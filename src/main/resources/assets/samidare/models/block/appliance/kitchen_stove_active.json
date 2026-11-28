@@ -1,0 +1,8040 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+    "common": "samidare:block/appliance/common",
+    "appliance_kitchen": "samidare:block/appliance/appliance_kitchen"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        0,
+        0,
+        3.44
+      ],
+      "to": [
+        16,
+        1.47,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "plinth_shadow_joint",
+      "from": [
+        0,
+        1.47,
+        3.44
+      ],
+      "to": [
+        16,
+        1.68,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "oven_lower_casing",
+      "from": [
+        0,
+        1.68,
+        3.3
+      ],
+      "to": [
+        16,
+        14.64,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5,
+            15,
+            3
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_storage",
+      "from": [
+        0.46,
+        1.77,
+        2.52
+      ],
+      "to": [
+        15.54,
+        6.95,
+        3.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "storage_pull_bracket",
+      "from": [
+        5.35,
+        6.32,
+        2.22
+      ],
+      "to": [
+        5.71,
+        6.61,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "storage_pull_bracket_2",
+      "from": [
+        10.29,
+        6.32,
+        2.22
+      ],
+      "to": [
+        10.65,
+        6.61,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "storage_pull_rail",
+      "from": [
+        5.3,
+        6.355,
+        2.08
+      ],
+      "to": [
+        10.7,
+        6.63,
+        2.22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "broiler_body",
+      "from": [
+        0.6,
+        7.12,
+        2.38
+      ],
+      "to": [
+        15.4,
+        11.89,
+        3.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "broiler_glass",
+      "from": [
+        2.22,
+        7.77,
+        2.3
+      ],
+      "to": [
+        13.78,
+        10.6,
+        2.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            6,
+            15.5,
+            6.75
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "broiler_handle_bracket",
+      "from": [
+        4.25,
+        10.97,
+        2.08
+      ],
+      "to": [
+        4.61,
+        11.26,
+        2.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "broiler_handle_bracket_2",
+      "from": [
+        11.39,
+        10.97,
+        2.08
+      ],
+      "to": [
+        11.75,
+        11.26,
+        2.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "broiler_handle_rail",
+      "from": [
+        4.2,
+        11.005,
+        1.94
+      ],
+      "to": [
+        11.8,
+        11.28,
+        2.08
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "control_strip",
+      "from": [
+        0.45,
+        12.03,
+        2.18
+      ],
+      "to": [
+        15.55,
+        14.55,
+        3.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            6.5,
+            2.5,
+            7.125
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_1",
+      "from": [
+        4.840467,
+        12.68,
+        1.84
+      ],
+      "to": [
+        5.279533,
+        13.051,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_2",
+      "from": [
+        5.215233,
+        12.835233,
+        1.845
+      ],
+      "to": [
+        5.6543,
+        13.206233,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          5.434767,
+          12.835233,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_3",
+      "from": [
+        5.219,
+        12.990467,
+        1.84
+      ],
+      "to": [
+        5.59,
+        13.429533,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_4",
+      "from": [
+        5.063767,
+        13.365233,
+        1.845
+      ],
+      "to": [
+        5.434767,
+        13.8043,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          5.434767,
+          13.584767,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_5",
+      "from": [
+        4.840467,
+        13.369,
+        1.84
+      ],
+      "to": [
+        5.279533,
+        13.74,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_6",
+      "from": [
+        4.4657,
+        13.213767,
+        1.845
+      ],
+      "to": [
+        4.904767,
+        13.584767,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          4.685234,
+          13.584767,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_7",
+      "from": [
+        4.53,
+        12.990467,
+        1.84
+      ],
+      "to": [
+        4.901,
+        13.429533,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_8",
+      "from": [
+        4.685233,
+        12.6157,
+        1.845
+      ],
+      "to": [
+        5.056233,
+        13.054767,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          4.685233,
+          12.835233,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_cap",
+      "from": [
+        4.53,
+        12.990467,
+        1.849
+      ],
+      "to": [
+        5.59,
+        13.429533,
+        2.181
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_cap_2",
+      "from": [
+        4.840467,
+        12.68,
+        1.852
+      ],
+      "to": [
+        5.279533,
+        13.74,
+        2.178
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "dial_index",
+      "from": [
+        5.2,
+        13.35,
+        1.8
+      ],
+      "to": [
+        5.31,
+        13.61,
+        1.86
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_1",
+      "from": [
+        7.780467,
+        12.68,
+        1.84
+      ],
+      "to": [
+        8.219533,
+        13.051,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_2",
+      "from": [
+        8.155233,
+        12.835233,
+        1.845
+      ],
+      "to": [
+        8.5943,
+        13.206233,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8.374767,
+          12.835233,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_3",
+      "from": [
+        8.159,
+        12.990467,
+        1.84
+      ],
+      "to": [
+        8.53,
+        13.429533,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_4",
+      "from": [
+        8.003767,
+        13.365233,
+        1.845
+      ],
+      "to": [
+        8.374767,
+        13.8043,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8.374767,
+          13.584767,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_5",
+      "from": [
+        7.780467,
+        13.369,
+        1.84
+      ],
+      "to": [
+        8.219533,
+        13.74,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_6",
+      "from": [
+        7.4057,
+        13.213767,
+        1.845
+      ],
+      "to": [
+        7.844767,
+        13.584767,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          7.625234,
+          13.584767,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_7",
+      "from": [
+        7.47,
+        12.990467,
+        1.84
+      ],
+      "to": [
+        7.841,
+        13.429533,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_8",
+      "from": [
+        7.625233,
+        12.6157,
+        1.845
+      ],
+      "to": [
+        7.996233,
+        13.054767,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          7.625233,
+          12.835233,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_cap_3",
+      "from": [
+        7.47,
+        12.990467,
+        1.849
+      ],
+      "to": [
+        8.53,
+        13.429533,
+        2.181
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_cap_4",
+      "from": [
+        7.780467,
+        12.68,
+        1.852
+      ],
+      "to": [
+        8.219533,
+        13.74,
+        2.178
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "dial_index_2",
+      "from": [
+        8.14,
+        13.35,
+        1.8
+      ],
+      "to": [
+        8.25,
+        13.61,
+        1.86
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_1",
+      "from": [
+        10.720467,
+        12.68,
+        1.84
+      ],
+      "to": [
+        11.159533,
+        13.051,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_2",
+      "from": [
+        11.095233,
+        12.835233,
+        1.845
+      ],
+      "to": [
+        11.5343,
+        13.206233,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          11.314767,
+          12.835233,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_3",
+      "from": [
+        11.099,
+        12.990467,
+        1.84
+      ],
+      "to": [
+        11.47,
+        13.429533,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_4",
+      "from": [
+        10.943767,
+        13.365233,
+        1.845
+      ],
+      "to": [
+        11.314767,
+        13.8043,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          11.314767,
+          13.584767,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_5",
+      "from": [
+        10.720467,
+        13.369,
+        1.84
+      ],
+      "to": [
+        11.159533,
+        13.74,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_6",
+      "from": [
+        10.3457,
+        13.213767,
+        1.845
+      ],
+      "to": [
+        10.784767,
+        13.584767,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          10.565234,
+          13.584767,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_7",
+      "from": [
+        10.41,
+        12.990467,
+        1.84
+      ],
+      "to": [
+        10.781,
+        13.429533,
+        2.19
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_edge_8",
+      "from": [
+        10.565233,
+        12.6157,
+        1.845
+      ],
+      "to": [
+        10.936233,
+        13.054767,
+        2.185
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          10.565233,
+          12.835233,
+          2.015
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_cap_5",
+      "from": [
+        10.41,
+        12.990467,
+        1.849
+      ],
+      "to": [
+        11.47,
+        13.429533,
+        2.181
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "gas_dial_cap_6",
+      "from": [
+        10.720467,
+        12.68,
+        1.852
+      ],
+      "to": [
+        11.159533,
+        13.74,
+        2.178
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "dial_index_3",
+      "from": [
+        11.08,
+        13.35,
+        1.8
+      ],
+      "to": [
+        11.19,
+        13.61,
+        1.86
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "ceramic_surface",
+      "from": [
+        0,
+        14.64,
+        1.38
+      ],
+      "to": [
+        16,
+        15.7,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            3
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "rear_grease_flange",
+      "from": [
+        0,
+        15.7,
+        15.32
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_1",
+      "from": [
+        2.9487,
+        15.7,
+        5.9727
+      ],
+      "to": [
+        3.87361,
+        15.88,
+        7.0673
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_2",
+      "from": [
+        3.3357,
+        15.705,
+        6.907
+      ],
+      "to": [
+        4.26061,
+        15.875,
+        8.001601
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.3357,
+          15.79,
+          7.4543
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_3",
+      "from": [
+        3.7227,
+        15.7,
+        6.91639
+      ],
+      "to": [
+        4.8173,
+        15.88,
+        7.8413
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_4",
+      "from": [
+        4.657,
+        15.705,
+        6.52939
+      ],
+      "to": [
+        5.751601,
+        15.875,
+        7.4543
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          5.2043,
+          15.79,
+          7.4543
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_5",
+      "from": [
+        4.66639,
+        15.7,
+        5.9727
+      ],
+      "to": [
+        5.5913,
+        15.88,
+        7.0673
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_6",
+      "from": [
+        4.27939,
+        15.705,
+        5.0384
+      ],
+      "to": [
+        5.2043,
+        15.875,
+        6.133001
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          5.2043,
+          15.79,
+          5.5857
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_7",
+      "from": [
+        3.7227,
+        15.7,
+        5.1987
+      ],
+      "to": [
+        4.8173,
+        15.88,
+        6.12361
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_8",
+      "from": [
+        2.788399,
+        15.705,
+        5.5857
+      ],
+      "to": [
+        3.883,
+        15.875,
+        6.51061
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.3357,
+          15.79,
+          5.5857
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_cap",
+      "from": [
+        3.7227,
+        15.709,
+        5.1987
+      ],
+      "to": [
+        4.8173,
+        15.871,
+        7.8413
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_cap_2",
+      "from": [
+        2.9487,
+        15.712,
+        5.9727
+      ],
+      "to": [
+        5.5913,
+        15.868,
+        7.0673
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_1",
+      "from": [
+        3.3469,
+        15.88,
+        6.137639
+      ],
+      "to": [
+        3.99307,
+        16.17,
+        6.902361
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_2",
+      "from": [
+        3.61727,
+        15.885,
+        6.79037
+      ],
+      "to": [
+        4.26344,
+        16.165,
+        7.555091
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.61727,
+          16.025,
+          7.17273
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_3",
+      "from": [
+        3.887639,
+        15.88,
+        6.79693
+      ],
+      "to": [
+        4.652361,
+        16.17,
+        7.4431
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_4",
+      "from": [
+        4.54037,
+        15.885,
+        6.52656
+      ],
+      "to": [
+        5.305091,
+        16.165,
+        7.17273
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.92273,
+          16.025,
+          7.17273
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_5",
+      "from": [
+        4.54693,
+        15.88,
+        6.137639
+      ],
+      "to": [
+        5.1931,
+        16.17,
+        6.902361
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_6",
+      "from": [
+        4.27656,
+        15.885,
+        5.484909
+      ],
+      "to": [
+        4.92273,
+        16.165,
+        6.24963
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.92273,
+          16.025,
+          5.867269
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_7",
+      "from": [
+        3.887639,
+        15.88,
+        5.5969
+      ],
+      "to": [
+        4.652361,
+        16.17,
+        6.24307
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_8",
+      "from": [
+        3.234909,
+        15.885,
+        5.86727
+      ],
+      "to": [
+        3.99963,
+        16.165,
+        6.51344
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.61727,
+          16.025,
+          5.86727
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_cap",
+      "from": [
+        3.887639,
+        15.889,
+        5.5969
+      ],
+      "to": [
+        4.652361,
+        16.161,
+        7.4431
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_cap_2",
+      "from": [
+        3.3469,
+        15.892,
+        6.137639
+      ],
+      "to": [
+        5.1931,
+        16.158,
+        6.902361
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support",
+      "from": [
+        4.05,
+        15.71,
+        7.5256
+      ],
+      "to": [
+        4.49,
+        16.23,
+        8.2656
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet",
+      "from": [
+        4.13,
+        16.01,
+        7.3393
+      ],
+      "to": [
+        4.41,
+        16.42,
+        7.6193
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.27,
+          16.01,
+          7.4793
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_2",
+      "from": [
+        5.2756,
+        15.71,
+        6.3
+      ],
+      "to": [
+        6.0156,
+        16.23,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_2",
+      "from": [
+        5.0893,
+        16.01,
+        6.38
+      ],
+      "to": [
+        5.3693,
+        16.42,
+        6.66
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          5.2293,
+          16.01,
+          6.52
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_3",
+      "from": [
+        4.05,
+        15.71,
+        4.7744
+      ],
+      "to": [
+        4.49,
+        16.23,
+        5.5144
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_3",
+      "from": [
+        4.13,
+        16.01,
+        5.4207
+      ],
+      "to": [
+        4.41,
+        16.42,
+        5.7007
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.27,
+          16.01,
+          5.5607
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_4",
+      "from": [
+        2.5244,
+        15.71,
+        6.3
+      ],
+      "to": [
+        3.2644,
+        16.23,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_4",
+      "from": [
+        3.1707,
+        16.01,
+        6.38
+      ],
+      "to": [
+        3.4507,
+        16.42,
+        6.66
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.3107,
+          16.01,
+          6.52
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_1",
+      "from": [
+        10.3087,
+        15.7,
+        5.9727
+      ],
+      "to": [
+        11.23361,
+        15.88,
+        7.0673
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_2",
+      "from": [
+        10.6957,
+        15.705,
+        6.907
+      ],
+      "to": [
+        11.62061,
+        15.875,
+        8.001601
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          10.6957,
+          15.79,
+          7.4543
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_3",
+      "from": [
+        11.0827,
+        15.7,
+        6.91639
+      ],
+      "to": [
+        12.1773,
+        15.88,
+        7.8413
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_4",
+      "from": [
+        12.017,
+        15.705,
+        6.52939
+      ],
+      "to": [
+        13.111601,
+        15.875,
+        7.4543
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          12.5643,
+          15.79,
+          7.4543
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_5",
+      "from": [
+        12.02639,
+        15.7,
+        5.9727
+      ],
+      "to": [
+        12.9513,
+        15.88,
+        7.0673
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_6",
+      "from": [
+        11.63939,
+        15.705,
+        5.0384
+      ],
+      "to": [
+        12.5643,
+        15.875,
+        6.133001
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          12.5643,
+          15.79,
+          5.5857
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_7",
+      "from": [
+        11.0827,
+        15.7,
+        5.1987
+      ],
+      "to": [
+        12.1773,
+        15.88,
+        6.12361
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_8",
+      "from": [
+        10.148399,
+        15.705,
+        5.5857
+      ],
+      "to": [
+        11.243,
+        15.875,
+        6.51061
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          10.6957,
+          15.79,
+          5.5857
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_cap_3",
+      "from": [
+        11.0827,
+        15.709,
+        5.1987
+      ],
+      "to": [
+        12.1773,
+        15.871,
+        7.8413
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_cap_4",
+      "from": [
+        10.3087,
+        15.712,
+        5.9727
+      ],
+      "to": [
+        12.9513,
+        15.868,
+        7.0673
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_1",
+      "from": [
+        10.7069,
+        15.88,
+        6.137639
+      ],
+      "to": [
+        11.35307,
+        16.17,
+        6.902361
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_2",
+      "from": [
+        10.97727,
+        15.885,
+        6.79037
+      ],
+      "to": [
+        11.62344,
+        16.165,
+        7.555091
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          10.97727,
+          16.025,
+          7.17273
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_3",
+      "from": [
+        11.247639,
+        15.88,
+        6.79693
+      ],
+      "to": [
+        12.012361,
+        16.17,
+        7.4431
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_4",
+      "from": [
+        11.90037,
+        15.885,
+        6.52656
+      ],
+      "to": [
+        12.665091,
+        16.165,
+        7.17273
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          12.28273,
+          16.025,
+          7.17273
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_5",
+      "from": [
+        11.90693,
+        15.88,
+        6.137639
+      ],
+      "to": [
+        12.5531,
+        16.17,
+        6.902361
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_6",
+      "from": [
+        11.63656,
+        15.885,
+        5.484909
+      ],
+      "to": [
+        12.28273,
+        16.165,
+        6.24963
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          12.28273,
+          16.025,
+          5.867269
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_7",
+      "from": [
+        11.247639,
+        15.88,
+        5.5969
+      ],
+      "to": [
+        12.012361,
+        16.17,
+        6.24307
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_8",
+      "from": [
+        10.594909,
+        15.885,
+        5.86727
+      ],
+      "to": [
+        11.35963,
+        16.165,
+        6.51344
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          10.97727,
+          16.025,
+          5.86727
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_cap_3",
+      "from": [
+        11.247639,
+        15.889,
+        5.5969
+      ],
+      "to": [
+        12.012361,
+        16.161,
+        7.4431
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_cap_4",
+      "from": [
+        10.7069,
+        15.892,
+        6.137639
+      ],
+      "to": [
+        12.5531,
+        16.158,
+        6.902361
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_5",
+      "from": [
+        11.41,
+        15.71,
+        7.5256
+      ],
+      "to": [
+        11.85,
+        16.23,
+        8.2656
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_5",
+      "from": [
+        11.49,
+        16.01,
+        7.3393
+      ],
+      "to": [
+        11.77,
+        16.42,
+        7.6193
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          11.63,
+          16.01,
+          7.4793
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_6",
+      "from": [
+        12.6356,
+        15.71,
+        6.3
+      ],
+      "to": [
+        13.3756,
+        16.23,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_6",
+      "from": [
+        12.4493,
+        16.01,
+        6.38
+      ],
+      "to": [
+        12.7293,
+        16.42,
+        6.66
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          12.5893,
+          16.01,
+          6.52
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_7",
+      "from": [
+        11.41,
+        15.71,
+        4.7744
+      ],
+      "to": [
+        11.85,
+        16.23,
+        5.5144
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_7",
+      "from": [
+        11.49,
+        16.01,
+        5.4207
+      ],
+      "to": [
+        11.77,
+        16.42,
+        5.7007
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          11.63,
+          16.01,
+          5.5607
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_8",
+      "from": [
+        9.8844,
+        15.71,
+        6.3
+      ],
+      "to": [
+        10.6244,
+        16.23,
+        6.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_8",
+      "from": [
+        10.5307,
+        16.01,
+        6.38
+      ],
+      "to": [
+        10.8107,
+        16.42,
+        6.66
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          10.6707,
+          16.01,
+          6.52
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_1",
+      "from": [
+        7.1021,
+        15.7,
+        11.538078
+      ],
+      "to": [
+        7.73063,
+        15.88,
+        12.281922
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_2",
+      "from": [
+        7.365089,
+        15.705,
+        12.172989
+      ],
+      "to": [
+        7.993619,
+        15.875,
+        12.916834
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.365089,
+          15.79,
+          12.544911
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_3",
+      "from": [
+        7.628078,
+        15.7,
+        12.17937
+      ],
+      "to": [
+        8.371922,
+        15.88,
+        12.8079
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_4",
+      "from": [
+        8.262989,
+        15.705,
+        11.916381
+      ],
+      "to": [
+        9.006834,
+        15.875,
+        12.544911
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.634911,
+          15.79,
+          12.544911
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_5",
+      "from": [
+        8.26937,
+        15.7,
+        11.538078
+      ],
+      "to": [
+        8.8979,
+        15.88,
+        12.281922
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_6",
+      "from": [
+        8.006381,
+        15.705,
+        10.903167
+      ],
+      "to": [
+        8.634911,
+        15.875,
+        11.647012
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.634911,
+          15.79,
+          11.275089
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_7",
+      "from": [
+        7.628078,
+        15.7,
+        11.0121
+      ],
+      "to": [
+        8.371922,
+        15.88,
+        11.64063
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_edge_8",
+      "from": [
+        6.993166,
+        15.705,
+        11.275089
+      ],
+      "to": [
+        7.737011,
+        15.875,
+        11.903619
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.365089,
+          15.79,
+          11.275089
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_cap_5",
+      "from": [
+        7.628078,
+        15.709,
+        11.0121
+      ],
+      "to": [
+        8.371922,
+        15.871,
+        12.8079
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_base_cap_6",
+      "from": [
+        7.1021,
+        15.712,
+        11.538078
+      ],
+      "to": [
+        8.8979,
+        15.868,
+        12.281922
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            5.0625,
+            15.4375,
+            5.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_1",
+      "from": [
+        7.3727,
+        15.88,
+        11.650164
+      ],
+      "to": [
+        7.81181,
+        16.17,
+        12.169836
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_2",
+      "from": [
+        7.556432,
+        15.885,
+        12.093732
+      ],
+      "to": [
+        7.995542,
+        16.165,
+        12.613404
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.556432,
+          16.025,
+          12.353568
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_3",
+      "from": [
+        7.740164,
+        15.88,
+        12.09819
+      ],
+      "to": [
+        8.259836,
+        16.17,
+        12.5373
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_4",
+      "from": [
+        8.183732,
+        15.885,
+        11.914458
+      ],
+      "to": [
+        8.703404,
+        16.165,
+        12.353568
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.443568,
+          16.025,
+          12.353568
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_5",
+      "from": [
+        8.18819,
+        15.88,
+        11.650164
+      ],
+      "to": [
+        8.6273,
+        16.17,
+        12.169836
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_6",
+      "from": [
+        8.004458,
+        15.885,
+        11.206596
+      ],
+      "to": [
+        8.443568,
+        16.165,
+        11.726268
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.443568,
+          16.025,
+          11.466432
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_7",
+      "from": [
+        7.740164,
+        15.88,
+        11.2827
+      ],
+      "to": [
+        8.259836,
+        16.17,
+        11.72181
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_edge_8",
+      "from": [
+        7.296596,
+        15.885,
+        11.466432
+      ],
+      "to": [
+        7.816268,
+        16.165,
+        11.905542
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.556432,
+          16.025,
+          11.466432
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_cap_5",
+      "from": [
+        7.740164,
+        15.889,
+        11.2827
+      ],
+      "to": [
+        8.259836,
+        16.161,
+        12.5373
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "burner_crown_cap_6",
+      "from": [
+        7.3727,
+        15.892,
+        11.650164
+      ],
+      "to": [
+        8.6273,
+        16.158,
+        12.169836
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            4.0625,
+            4.0625,
+            4.4375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_9",
+      "from": [
+        7.78,
+        15.71,
+        12.4748
+      ],
+      "to": [
+        8.22,
+        16.23,
+        13.2148
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_9",
+      "from": [
+        7.86,
+        16.01,
+        12.4219
+      ],
+      "to": [
+        8.14,
+        16.42,
+        12.7019
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          16.01,
+          12.5619
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_10",
+      "from": [
+        8.5648,
+        15.71,
+        11.69
+      ],
+      "to": [
+        9.3048,
+        16.23,
+        12.13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_10",
+      "from": [
+        8.5119,
+        16.01,
+        11.77
+      ],
+      "to": [
+        8.7919,
+        16.42,
+        12.05
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.6519,
+          16.01,
+          11.91
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_11",
+      "from": [
+        7.78,
+        15.71,
+        10.6052
+      ],
+      "to": [
+        8.22,
+        16.23,
+        11.3452
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_11",
+      "from": [
+        7.86,
+        16.01,
+        11.1181
+      ],
+      "to": [
+        8.14,
+        16.42,
+        11.3981
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          16.01,
+          11.2581
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    },
+    {
+      "name": "cast_iron_pan_support_12",
+      "from": [
+        6.6952,
+        15.71,
+        11.69
+      ],
+      "to": [
+        7.4352,
+        16.23,
+        12.13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "blue_gas_jet_12",
+      "from": [
+        7.2081,
+        16.01,
+        11.77
+      ],
+      "to": [
+        7.4881,
+        16.42,
+        12.05
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.3481,
+          16.01,
+          11.91
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common",
+          "neoforge_data": {
+            "block_light": 10,
+            "sky_light": 10
+          }
+        }
+      }
+    }
+  ]
+}

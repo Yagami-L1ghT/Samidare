@@ -1,0 +1,66 @@
+{
+	"loader": "neoforge:composite",
+	"textures": {
+		"particle": "samidare:block/konbini/konbini"
+	},
+	"children": {
+		"solid": {
+			"textures": {
+				"body": "samidare:block/konbini/konbini",
+				"particle": "samidare:block/konbini/konbini"
+			},
+			"elements": []
+		},
+		"glass": {
+			"render_type": "minecraft:translucent",
+			"textures": {
+				"body": "samidare:block/konbini/konbini",
+				"particle": "samidare:block/konbini/konbini"
+			},
+			"elements": [
+				{
+					"name": "glass",
+					"from": [
+						0,
+						0,
+						7.9
+					],
+					"to": [
+						16,
+						16,
+						8.1
+					],
+					"rotation": {
+						"angle": 0,
+						"axis": "y",
+						"origin": [
+							8,
+							8,
+							8
+						]
+					},
+					"faces": {
+						"north": {
+							"uv": [
+								8.0625,
+								0.0625,
+								8.1875,
+								0.1875
+							],
+							"texture": "#body"
+						},
+						"south": {
+							"uv": [
+								8.0625,
+								0.0625,
+								8.1875,
+								0.1875
+							],
+							"texture": "#body"
+						}
+					}
+				}
+			]
+		}
+	}
+}

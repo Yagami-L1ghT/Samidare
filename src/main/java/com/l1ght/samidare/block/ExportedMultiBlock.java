@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -25,9 +26,14 @@ public class ExportedMultiBlock extends MultiBlock {
         this.outlines = outlines;
     }
 
+    private ExportedMultiBlock(Properties properties, int width, int height, Property<?>[] extra) {
+        super(properties, width, height, extra);
+        this.outlines = index -> new double[0][];
+    }
+
     @Override
     public BlockPos anchorPos(BlockState state, BlockPos pos) {
-        return pos.relative(state.getValue(FACING).getCounterClockWise(), state.getValue(col()))
+        return pos.relative(state.getValue(FACING).getCounterClockWise(), colOf(state))
                 .below(MultiBlock.rowOf(state));
     }
 
@@ -43,7 +49,7 @@ public class ExportedMultiBlock extends MultiBlock {
 
     @Override
     protected double[][] boxes(BlockState state) {
-        return outlines.apply(state.getValue(col()) + w * MultiBlock.rowOf(state));
+        return outlines.apply(colOf(state) + w * MultiBlock.rowOf(state));
     }
 
     @Override
@@ -54,9 +60,9 @@ public class ExportedMultiBlock extends MultiBlock {
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty LOCKED =
             net.minecraft.world.level.block.state.properties.BooleanProperty.create("locked");
 
-    public static final class Lockable extends Gate {
-        public Lockable(Properties properties, int width, int height, double closedDepth) {
-            super(properties, width, height, closedDepth);
+    public static final class Lockable extends BuildingDoorBlock {
+        public Lockable(Properties properties) {
+            super(properties, 1, Kind.HINGED);
             registerDefaultState(defaultBlockState().setValue(LOCKED, false));
         }
 
@@ -91,9 +97,9 @@ public class ExportedMultiBlock extends MultiBlock {
         }
     }
 
-    public static final class Lit extends Gate {
-        public Lit(Properties properties, int width, int height, double closedDepth) {
-            super(properties, width, height, closedDepth);
+    public static final class Lit extends BuildingDoorBlock {
+        public Lit(Properties properties) {
+            super(properties, 1, Kind.SLIDING);
             registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));
         }
 
@@ -130,38 +136,30 @@ public class ExportedMultiBlock extends MultiBlock {
             if (!serviceDoor) PanelChunkRefresh.refreshPlacement(level, pos);
         }
 
-        private final double closedDepth;
-        private boolean sliding;
         private double[][] openBoxes;
-
-        public Gate sliding() {
-            sliding = true;
-            return this;
-        }
 
         public Gate opened(double[]... boxes) {
             openBoxes = boxes;
             return this;
         }
 
-        public Gate(Properties properties, int width, int height, double closedDepth) {
-            super(properties, width, height, index -> new double[0][]);
-            this.serviceDoor = closedDepth > 0;
-            this.closedDepth = closedDepth;
-            registerDefaultState(defaultBlockState().setValue(BlockStateProperties.OPEN, false)
-                    .setValue(BlockStateProperties.DOOR_HINGE, DoorHingeSide.LEFT));
+        public Gate(Properties properties, int width, int height) {
+            this(properties, width, height, false, false);
         }
 
-        @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-            super.createBlockStateDefinition(builder);
-            builder.add(BlockStateProperties.OPEN, BlockStateProperties.DOOR_HINGE);
+        protected Gate(Properties properties, int width, int height, boolean serviceDoor, boolean hinged) {
+            super(properties, width, height, hinged
+                    ? new Property<?>[]{BlockStateProperties.OPEN, BlockStateProperties.DOOR_HINGE}
+                    : new Property<?>[]{BlockStateProperties.OPEN});
+            this.serviceDoor = serviceDoor;
+            BlockState state = defaultBlockState().setValue(BlockStateProperties.OPEN, false);
+            registerDefaultState(hinged ? state.setValue(BlockStateProperties.DOOR_HINGE, DoorHingeSide.LEFT) : state);
         }
 
         @Override
         public BlockState getStateForPlacement(BlockPlaceContext context) {
             BlockState state = super.getStateForPlacement(context);
-            if (!serviceDoor) return state;
+            if (state == null || !state.hasProperty(BlockStateProperties.DOOR_HINGE)) return state;
             Direction right = state.getValue(FACING).getClockWise();
             BlockPos pos = context.getClickedPos();
             var hit = context.getClickLocation();
@@ -184,33 +182,17 @@ public class ExportedMultiBlock extends MultiBlock {
         protected double[][] boxes(BlockState state) {
             boolean open = state.getValue(BlockStateProperties.OPEN);
             if (open && openBoxes != null) return openBoxes;
-            if (serviceDoor) {
-                if (!open) return new double[][]{Shape.b(0, 0, 0, 16, 16, closedDepth)};
-                if (w == 2) {
-                    boolean first = state.getValue(col()) == 0;
-                    if (sliding) return new double[][]{Shape.b(first ? 0 : 7.2, 0, 0, first ? 8.8 : 16, 16, closedDepth)};
-                    boolean bottom = MultiBlock.rowOf(state) == 0;
-                    return new double[][]{
-                            Shape.b(first ? 0 : 15.2, 0, -.4, first ? .8 : 16, 16, 2.2),
-                            Shape.b(first ? .4 : 13.4, bottom ? .2 : 0, 1.6,
-                                    first ? 2.6 : 15.6, bottom ? 16 : 15.2, 16.7),
-                            Shape.b(0, bottom ? 0 : 15.2, -.4, 16, bottom ? .2 : 16, 2.2)
-                    };
-                }
-                boolean west = state.getValue(BlockStateProperties.DOOR_HINGE) == DoorHingeSide.RIGHT;
-                return new double[][]{Shape.b(west ? 0 : 13, 0, 0, west ? 3 : 16, 16, 16)};
-            }
             if (!open) return new double[][]{Shape.b(0, 0, 6.3, 16, 16, 9.7)};
             if (h == 1) return new double[][]{Shape.b(-.3, 0, 6.9, 2.5, 15.8, 23.2)};
-            boolean west = w == 2 && state.getValue(col()) == 0;
+            boolean west = w == 2 && colOf(state) == 0;
             return new double[][]{Shape.b(west ? 0 : 12.5, 0, 6.3, west ? 3.5 : 16, 16, 22.6)};
         }
 
         public boolean connectsMesh(BlockState state, int height, int row, Direction side) {
             if (serviceDoor || height != 1 && (height < h || row != MultiBlock.rowOf(state))) return false;
             Direction east = state.getValue(FACING).getClockWise();
-            return side == east && state.getValue(col()) == w - 1
-                    || side == east.getOpposite() && state.getValue(col()) == 0;
+            return side == east && colOf(state) == w - 1
+                    || side == east.getOpposite() && colOf(state) == 0;
         }
     }
 }

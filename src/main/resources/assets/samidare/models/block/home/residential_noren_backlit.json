@@ -1,0 +1,861 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/smooth_stone",
+    "housing_materials": "samidare:block/home/housing_materials",
+    "housing_room": "samidare:block/home/housing_room_pattern"
+  },
+  "elements": [
+    {
+      "name": "sealed_aluminum_track",
+      "from": [
+        0,
+        14.68,
+        6.88
+      ],
+      "to": [
+        16,
+        16,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            3.5,
+            14,
+            4.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "front_track_inset",
+      "from": [
+        0.35,
+        15.02,
+        6.8
+      ],
+      "to": [
+        15.65,
+        15.32,
+        6.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "linear_diffuser",
+      "from": [
+        0.6,
+        14.53,
+        7.11
+      ],
+      "to": [
+        15.4,
+        14.68,
+        7.46
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0625,
+            6.5625,
+            3.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials",
+          "neoforge_data": {
+            "block_light": 13,
+            "sky_light": 13
+          }
+        },
+        "east": {
+          "uv": [
+            3.0625,
+            6.5625,
+            3.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials",
+          "neoforge_data": {
+            "block_light": 13,
+            "sky_light": 13
+          }
+        },
+        "south": {
+          "uv": [
+            3.0625,
+            6.5625,
+            3.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials",
+          "neoforge_data": {
+            "block_light": 13,
+            "sky_light": 13
+          }
+        },
+        "west": {
+          "uv": [
+            3.0625,
+            6.5625,
+            3.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials",
+          "neoforge_data": {
+            "block_light": 13,
+            "sky_light": 13
+          }
+        },
+        "up": {
+          "uv": [
+            3.0625,
+            6.5625,
+            3.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials",
+          "neoforge_data": {
+            "block_light": 13,
+            "sky_light": 13
+          }
+        },
+        "down": {
+          "uv": [
+            3.5625,
+            9.5625,
+            3.9375,
+            9.9375
+          ],
+          "texture": "#housing_materials",
+          "neoforge_data": {
+            "block_light": 13,
+            "sky_light": 13
+          }
+        }
+      },
+      "shade": false
+    },
+    {
+      "name": "cloth_drop",
+      "from": [
+        0.43,
+        2.6,
+        7.5895
+      ],
+      "to": [
+        2.886667,
+        14.68,
+        7.7695
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.166667,
+            0.5,
+            13,
+            3.5
+          ],
+          "texture": "#housing_room"
+        },
+        "south": {
+          "uv": [
+            7,
+            4.5,
+            7.833333,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "west": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "sewn_pleat",
+      "from": [
+        2.861667,
+        2.6,
+        7.5595
+      ],
+      "to": [
+        2.911667,
+        14.66,
+        7.7295
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "cloth_drop_2",
+      "from": [
+        2.886667,
+        2.67,
+        7.466167
+      ],
+      "to": [
+        5.343333,
+        14.68,
+        7.646167
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.333333,
+            0.5,
+            12.166667,
+            3.5
+          ],
+          "texture": "#housing_room"
+        },
+        "south": {
+          "uv": [
+            7.833333,
+            4.5,
+            8.666667,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "sewn_pleat_2",
+      "from": [
+        5.318333,
+        2.67,
+        7.436167
+      ],
+      "to": [
+        5.368333,
+        14.66,
+        7.606167
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "cloth_drop_3",
+      "from": [
+        5.343333,
+        2.6,
+        7.46
+      ],
+      "to": [
+        7.8,
+        14.68,
+        7.64
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            0.5,
+            11.333333,
+            3.5
+          ],
+          "texture": "#housing_room"
+        },
+        "east": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            8.666667,
+            4.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "cloth_drop_4",
+      "from": [
+        8.2,
+        2.6,
+        7.5895
+      ],
+      "to": [
+        10.656667,
+        14.68,
+        7.7695
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.166667,
+            4.5,
+            6,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "south": {
+          "uv": [
+            7,
+            4.5,
+            7.833333,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "west": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "sewn_pleat_3",
+      "from": [
+        10.631667,
+        2.6,
+        7.5595
+      ],
+      "to": [
+        10.681667,
+        14.66,
+        7.7295
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "cloth_drop_5",
+      "from": [
+        10.656667,
+        2.67,
+        7.466167
+      ],
+      "to": [
+        13.113333,
+        14.68,
+        7.646167
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.333333,
+            4.5,
+            5.166667,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "south": {
+          "uv": [
+            7.833333,
+            4.5,
+            8.666667,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "sewn_pleat_4",
+      "from": [
+        13.088333,
+        2.67,
+        7.436167
+      ],
+      "to": [
+        13.138333,
+        14.66,
+        7.606167
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "cloth_drop_6",
+      "from": [
+        13.113333,
+        2.6,
+        7.46
+      ],
+      "to": [
+        15.57,
+        14.68,
+        7.64
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            4.5,
+            4.333333,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "east": {
+          "uv": [
+            5.0625,
+            8.5625,
+            5.4375,
+            8.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            8.666667,
+            4.5,
+            9.5,
+            7.5
+          ],
+          "texture": "#housing_room"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            8.0625,
+            15.4375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    }
+  ]
+}

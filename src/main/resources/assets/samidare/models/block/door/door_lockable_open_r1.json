@@ -1,0 +1,1514 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "samidare:block/door/entrance_fittings",
+    "entrance_fittings": "samidare:block/door/entrance_fittings",
+    "entrance_panels": "samidare:block/door/entrance_panels"
+  },
+  "elements": [
+    {
+      "name": "jamb",
+      "from": [
+        0,
+        0,
+        -0.18
+      ],
+      "to": [
+        0.82,
+        16,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "rebated_stop",
+      "from": [
+        0.82,
+        0,
+        1.64
+      ],
+      "to": [
+        1.14,
+        15.22,
+        1.91
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "weather_seal",
+      "from": [
+        0.86,
+        0,
+        1.59
+      ],
+      "to": [
+        1.1,
+        15.22,
+        1.64
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            1,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "jamb",
+      "from": [
+        15.18,
+        0,
+        -0.18
+      ],
+      "to": [
+        16,
+        16,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "rebated_stop",
+      "from": [
+        14.86,
+        0,
+        1.64
+      ],
+      "to": [
+        15.18,
+        15.22,
+        1.91
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "weather_seal",
+      "from": [
+        14.9,
+        0,
+        1.59
+      ],
+      "to": [
+        15.14,
+        15.22,
+        1.64
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            1,
+            14,
+            1.49049
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            1,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "head",
+      "from": [
+        0.82,
+        15.22,
+        -0.18
+      ],
+      "to": [
+        15.18,
+        16,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "panel_hinge_section",
+      "from": [
+        13.8,
+        0,
+        1.68
+      ],
+      "to": [
+        15.2,
+        15.12,
+        2.28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.48964
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            14.91573,
+            7,
+            15,
+            8.95855
+          ],
+          "texture": "#entrance_panels"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.48964
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            7,
+            13.08427,
+            8.95855
+          ],
+          "texture": "#entrance_panels"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "panel_latch_section",
+      "from": [
+        13.8,
+        0,
+        15.36
+      ],
+      "to": [
+        15.2,
+        15.12,
+        15.92
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.48964
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            7,
+            13.07865,
+            8.95855
+          ],
+          "texture": "#entrance_panels"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.48964
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            14.92135,
+            7,
+            15,
+            8.95855
+          ],
+          "texture": "#entrance_panels"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "panel_head",
+      "from": [
+        13.8,
+        14.1,
+        2.28
+      ],
+      "to": [
+        15.2,
+        15.12,
+        15.36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13.07865,
+            7,
+            14.91573,
+            7.13212
+          ],
+          "texture": "#entrance_panels"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13.08427,
+            7,
+            14.92135,
+            7.13212
+          ],
+          "texture": "#entrance_panels"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "pressed_field",
+      "from": [
+        13.92,
+        0,
+        2.28
+      ],
+      "to": [
+        15.08,
+        14.1,
+        15.36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.4889
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13.07865,
+            7.13212,
+            14.91573,
+            8.95855
+          ],
+          "texture": "#entrance_panels"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            4.4889
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13.08427,
+            7.13212,
+            14.92135,
+            8.95855
+          ],
+          "texture": "#entrance_panels"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "lock_escutcheon",
+      "from": [
+        13.74,
+        0,
+        13.05
+      ],
+      "to": [
+        13.92,
+        4.06,
+        14.98
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "lock_escutcheon",
+      "from": [
+        15.08,
+        0,
+        13.05
+      ],
+      "to": [
+        15.26,
+        4.06,
+        14.98
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            4.60417
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "key_cylinder",
+      "from": [
+        13.58,
+        2.13,
+        13.6
+      ],
+      "to": [
+        13.74,
+        3.23,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            10,
+            14,
+            11
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "thumbturn_rose",
+      "from": [
+        15.26,
+        2.13,
+        13.6
+      ],
+      "to": [
+        15.4,
+        3.23,
+        14.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "thumbturn",
+      "from": [
+        15.4,
+        2.25,
+        13.9
+      ],
+      "to": [
+        15.75,
+        3.11,
+        14.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "mechanical_flag",
+      "from": [
+        13.705,
+        1.58,
+        13.27
+      ],
+      "to": [
+        13.74,
+        2.03,
+        13.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            7,
+            14,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "inside_chain_keeper",
+      "from": [
+        15.08,
+        6.33,
+        13.86
+      ],
+      "to": [
+        15.38,
+        7.28,
+        15.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            10,
+            10,
+            11,
+            11
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            10,
+            4,
+            11,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "door_viewer",
+      "from": [
+        13.78,
+        7.45,
+        8.46
+      ],
+      "to": [
+        13.92,
+        8.13,
+        9.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            10,
+            14,
+            11
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "hinge_leaf",
+      "from": [
+        15.2,
+        10.9,
+        1.6
+      ],
+      "to": [
+        15.37,
+        12.18,
+        2.37
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            10,
+            10,
+            11,
+            11
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "hinge_barrel",
+      "from": [
+        15.16973,
+        11.02,
+        1.37
+      ],
+      "to": [
+        15.36027,
+        12.11,
+        1.83
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "hinge_barrel",
+      "from": [
+        15.16973,
+        11.024,
+        1.37
+      ],
+      "to": [
+        15.36027,
+        12.106,
+        1.83
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.265,
+          11.02,
+          1.6
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "hinge_barrel",
+      "from": [
+        15.16973,
+        11.028,
+        1.37
+      ],
+      "to": [
+        15.36027,
+        12.102,
+        1.83
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          15.265,
+          11.02,
+          1.6
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "hinge_barrel",
+      "from": [
+        15.035,
+        11.032,
+        1.50473
+      ],
+      "to": [
+        15.495,
+        12.098,
+        1.69527
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    }
+  ]
+}

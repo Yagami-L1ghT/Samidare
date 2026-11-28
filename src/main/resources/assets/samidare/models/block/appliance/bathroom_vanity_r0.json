@@ -1,0 +1,5050 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+    "appliance_bath": "samidare:block/appliance/appliance_bath",
+    "common": "samidare:block/appliance/common",
+    "appliance_bath_details": "samidare:block/appliance/appliance_bath_details"
+  },
+  "elements": [
+    {
+      "name": "recessed_toe_kick",
+      "from": [
+        0.4,
+        0,
+        3.24
+      ],
+      "to": [
+        15.6,
+        1.52,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_carcass",
+      "from": [
+        0.23,
+        1.52,
+        3.49
+      ],
+      "to": [
+        15.77,
+        10.42,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lacquer_drawer",
+      "from": [
+        0.4,
+        1.72,
+        2.88
+      ],
+      "to": [
+        7.89,
+        10.23,
+        3.49
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "recessed_finger_rail",
+      "from": [
+        0.75,
+        8.69,
+        2.72
+      ],
+      "to": [
+        7.54,
+        9.22,
+        2.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "rail_lip",
+      "from": [
+        0.75,
+        9.22,
+        2.65
+      ],
+      "to": [
+        7.54,
+        9.43,
+        2.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lacquer_drawer_2",
+      "from": [
+        8.11,
+        1.72,
+        2.88
+      ],
+      "to": [
+        15.6,
+        10.23,
+        3.49
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "recessed_finger_rail_2",
+      "from": [
+        8.46,
+        8.69,
+        2.72
+      ],
+      "to": [
+        15.25,
+        9.22,
+        2.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "rail_lip_2",
+      "from": [
+        8.46,
+        9.22,
+        2.65
+      ],
+      "to": [
+        15.25,
+        9.43,
+        2.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "vanity_front_lip",
+      "from": [
+        0.16,
+        10.42,
+        2.17
+      ],
+      "to": [
+        15.84,
+        14.6,
+        3.51
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "vanity_rear_deck",
+      "from": [
+        0.16,
+        10.42,
+        12.61
+      ],
+      "to": [
+        15.84,
+        14.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "down": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "vanity_end_deck",
+      "from": [
+        0.16,
+        10.42,
+        3.51
+      ],
+      "to": [
+        2.19,
+        14.6,
+        12.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "down": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "vanity_end_deck_2",
+      "from": [
+        13.81,
+        10.42,
+        3.51
+      ],
+      "to": [
+        15.84,
+        14.6,
+        12.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "down": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "basin_floor",
+      "from": [
+        2.19,
+        10.42,
+        3.51
+      ],
+      "to": [
+        13.81,
+        10.91,
+        12.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "bowled_end",
+      "from": [
+        2.19,
+        10.91,
+        3.51
+      ],
+      "to": [
+        13.81,
+        12.79,
+        4.06
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "bowled_end_2",
+      "from": [
+        2.19,
+        10.91,
+        12.06
+      ],
+      "to": [
+        13.81,
+        12.79,
+        12.61
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "bowled_side",
+      "from": [
+        2.19,
+        10.91,
+        4.06
+      ],
+      "to": [
+        2.74,
+        12.79,
+        12.06
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "bowled_side_2",
+      "from": [
+        13.26,
+        10.91,
+        4.06
+      ],
+      "to": [
+        13.81,
+        12.79,
+        12.06
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "washbasin_waste",
+      "from": [
+        7.44,
+        10.91,
+        8.38
+      ],
+      "to": [
+        8.56,
+        10.98,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13.5,
+            3,
+            14.5,
+            4
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_1",
+      "from": [
+        7.296,
+        14.6,
+        13.828394
+      ],
+      "to": [
+        7.7888,
+        14.68,
+        14.411606
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_2",
+      "from": [
+        7.502197,
+        14.605,
+        14.326197
+      ],
+      "to": [
+        7.994997,
+        14.675,
+        14.90941
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.502197,
+          14.64,
+          14.617803
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_3",
+      "from": [
+        7.708394,
+        14.6,
+        14.3312
+      ],
+      "to": [
+        8.291606,
+        14.68,
+        14.824
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_4",
+      "from": [
+        8.206197,
+        14.605,
+        14.125003
+      ],
+      "to": [
+        8.78941,
+        14.675,
+        14.617803
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.497803,
+          14.64,
+          14.617803
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_5",
+      "from": [
+        8.2112,
+        14.6,
+        13.828394
+      ],
+      "to": [
+        8.704,
+        14.68,
+        14.411606
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_6",
+      "from": [
+        8.005003,
+        14.605,
+        13.330591
+      ],
+      "to": [
+        8.497803,
+        14.675,
+        13.913804
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.497803,
+          14.64,
+          13.622197
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 180,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_7",
+      "from": [
+        7.708394,
+        14.6,
+        13.416
+      ],
+      "to": [
+        8.291606,
+        14.68,
+        13.9088
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_edge_8",
+      "from": [
+        7.21059,
+        14.605,
+        13.622197
+      ],
+      "to": [
+        7.793803,
+        14.675,
+        14.114997
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.502197,
+          14.64,
+          13.622197
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_cap",
+      "from": [
+        7.708394,
+        14.609,
+        13.416
+      ],
+      "to": [
+        8.291606,
+        14.671,
+        14.824
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_gasket_cap_2",
+      "from": [
+        7.296,
+        14.612,
+        13.828394
+      ],
+      "to": [
+        8.704,
+        14.668,
+        14.411606
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_1",
+      "from": [
+        7.312,
+        14.68,
+        13.835021
+      ],
+      "to": [
+        7.7936,
+        14.896,
+        14.404979
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_2",
+      "from": [
+        7.513511,
+        14.685,
+        14.321511
+      ],
+      "to": [
+        7.995111,
+        14.891,
+        14.891468
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.513511,
+          14.788,
+          14.606489
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_3",
+      "from": [
+        7.715021,
+        14.68,
+        14.3264
+      ],
+      "to": [
+        8.284979,
+        14.896,
+        14.808
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_4",
+      "from": [
+        8.201511,
+        14.685,
+        14.124889
+      ],
+      "to": [
+        8.771468,
+        14.891,
+        14.606489
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.486489,
+          14.788,
+          14.606489
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_5",
+      "from": [
+        8.2064,
+        14.68,
+        13.835021
+      ],
+      "to": [
+        8.688,
+        14.896,
+        14.404979
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_6",
+      "from": [
+        8.004889,
+        14.685,
+        13.348532
+      ],
+      "to": [
+        8.486489,
+        14.891,
+        13.918489
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.486489,
+          14.788,
+          13.63351
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_7",
+      "from": [
+        7.715021,
+        14.68,
+        13.432
+      ],
+      "to": [
+        8.284979,
+        14.896,
+        13.9136
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_edge_8",
+      "from": [
+        7.228532,
+        14.685,
+        13.633511
+      ],
+      "to": [
+        7.798489,
+        14.891,
+        14.115111
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.513511,
+          14.788,
+          13.633511
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_cap",
+      "from": [
+        7.715021,
+        14.689,
+        13.432
+      ],
+      "to": [
+        8.284979,
+        14.887,
+        14.808
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_escutcheon_cap_2",
+      "from": [
+        7.312,
+        14.692,
+        13.835021
+      ],
+      "to": [
+        8.688,
+        14.884,
+        14.404979
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_1",
+      "from": [
+        7.528,
+        14.896,
+        13.924491
+      ],
+      "to": [
+        7.8584,
+        15.712,
+        14.315509
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_2",
+      "from": [
+        7.666246,
+        14.901,
+        14.258246
+      ],
+      "to": [
+        7.996646,
+        15.707,
+        14.649263
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.666246,
+          15.304,
+          14.453754
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_3",
+      "from": [
+        7.804491,
+        14.896,
+        14.2616
+      ],
+      "to": [
+        8.195509,
+        15.712,
+        14.592
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_4",
+      "from": [
+        8.138246,
+        14.901,
+        14.123354
+      ],
+      "to": [
+        8.529263,
+        15.707,
+        14.453754
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.333754,
+          15.304,
+          14.453754
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_5",
+      "from": [
+        8.1416,
+        14.896,
+        13.924491
+      ],
+      "to": [
+        8.472,
+        15.712,
+        14.315509
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_6",
+      "from": [
+        8.003354,
+        14.901,
+        13.590737
+      ],
+      "to": [
+        8.333754,
+        15.707,
+        13.981754
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.333754,
+          15.304,
+          13.786245
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_7",
+      "from": [
+        7.804491,
+        14.896,
+        13.648
+      ],
+      "to": [
+        8.195509,
+        15.712,
+        13.9784
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_edge_8",
+      "from": [
+        7.470737,
+        14.901,
+        13.786246
+      ],
+      "to": [
+        7.861754,
+        15.707,
+        14.116646
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.666246,
+          15.304,
+          13.786246
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_cap",
+      "from": [
+        7.804491,
+        14.905,
+        13.648
+      ],
+      "to": [
+        8.195509,
+        15.703,
+        14.592
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_cartridge_base_cap_2",
+      "from": [
+        7.528,
+        14.908,
+        13.924491
+      ],
+      "to": [
+        8.472,
+        15.7,
+        14.315509
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_1",
+      "from": [
+        7.616,
+        15.712,
+        13.960942
+      ],
+      "to": [
+        7.8848,
+        15.976,
+        14.279058
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_2",
+      "from": [
+        7.728471,
+        15.717,
+        14.232471
+      ],
+      "to": [
+        7.997271,
+        15.971,
+        14.550587
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.728471,
+          15.844,
+          14.391529
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_3",
+      "from": [
+        7.840942,
+        15.712,
+        14.2352
+      ],
+      "to": [
+        8.159058,
+        15.976,
+        14.504
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_4",
+      "from": [
+        8.112471,
+        15.717,
+        14.122729
+      ],
+      "to": [
+        8.430587,
+        15.971,
+        14.391529
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.271529,
+          15.844,
+          14.391529
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_5",
+      "from": [
+        8.1152,
+        15.712,
+        13.960942
+      ],
+      "to": [
+        8.384,
+        15.976,
+        14.279058
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_6",
+      "from": [
+        8.002729,
+        15.717,
+        13.689413
+      ],
+      "to": [
+        8.271529,
+        15.971,
+        14.007529
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.271529,
+          15.844,
+          13.848471
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_7",
+      "from": [
+        7.840942,
+        15.712,
+        13.736
+      ],
+      "to": [
+        8.159058,
+        15.976,
+        14.0048
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_edge_8",
+      "from": [
+        7.569413,
+        15.717,
+        13.848471
+      ],
+      "to": [
+        7.887529,
+        15.971,
+        14.117271
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.728471,
+          15.844,
+          13.848471
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_cap",
+      "from": [
+        7.840942,
+        15.721,
+        13.736
+      ],
+      "to": [
+        8.159058,
+        15.967,
+        14.504
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_neck_collar_cap_2",
+      "from": [
+        7.616,
+        15.724,
+        13.960942
+      ],
+      "to": [
+        8.384,
+        15.964,
+        14.279058
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_1",
+      "from": [
+        7.728,
+        15.976,
+        14.007334
+      ],
+      "to": [
+        7.9184,
+        16,
+        14.232666
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_2",
+      "from": [
+        7.807667,
+        15.981,
+        14.199667
+      ],
+      "to": [
+        7.998067,
+        16,
+        14.424999
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.807667,
+          16.828,
+          14.312333
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_3",
+      "from": [
+        7.887334,
+        15.976,
+        14.2016
+      ],
+      "to": [
+        8.112666,
+        16,
+        14.392
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_4",
+      "from": [
+        8.079667,
+        15.981,
+        14.121933
+      ],
+      "to": [
+        8.304999,
+        16,
+        14.312333
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.192333,
+          16.828,
+          14.312333
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_5",
+      "from": [
+        8.0816,
+        15.976,
+        14.007334
+      ],
+      "to": [
+        8.272,
+        16,
+        14.232666
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_6",
+      "from": [
+        8.001933,
+        15.981,
+        13.815001
+      ],
+      "to": [
+        8.192333,
+        16,
+        14.040333
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.192333,
+          16.828,
+          13.927667
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_7",
+      "from": [
+        7.887334,
+        15.976,
+        13.848
+      ],
+      "to": [
+        8.112666,
+        16,
+        14.0384
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            2.471831,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_edge_8",
+      "from": [
+        7.695001,
+        15.981,
+        13.927667
+      ],
+      "to": [
+        7.920333,
+        16,
+        14.118067
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.807667,
+          16.828,
+          13.927667
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            2.477568,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_cap",
+      "from": [
+        7.887334,
+        15.985,
+        13.848
+      ],
+      "to": [
+        8.112666,
+        16,
+        14.392
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_riser_cap_2",
+      "from": [
+        7.728,
+        15.988,
+        14.007334
+      ],
+      "to": [
+        8.272,
+        16,
+        14.232666
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_mixer_hub",
+      "from": [
+        8.272,
+        15.248,
+        13.888
+      ],
+      "to": [
+        8.728,
+        15.712,
+        14.352
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_mixer_lever",
+      "from": [
+        8.624,
+        15.496,
+        13.9664
+      ],
+      "to": [
+        8.968,
+        15.72,
+        14.808
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_blue_index",
+      "from": [
+        8.728,
+        15.712,
+        14.02
+      ],
+      "to": [
+        8.848,
+        15.744,
+        14.132
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "wash_mixer_red_index",
+      "from": [
+        8.728,
+        15.712,
+        14.196
+      ],
+      "to": [
+        8.848,
+        15.744,
+        14.308
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13.5625,
+            8.5625,
+            13.9375,
+            8.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "tiled_splashback",
+      "from": [
+        0.16,
+        14.6,
+        15.35
+      ],
+      "to": [
+        15.84,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            5.582505,
+            10,
+            6
+          ],
+          "texture": "#appliance_bath_details"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.833126,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5625,
+            3.833126,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5625,
+            3.833126,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_1",
+      "from": [
+        1.79,
+        14.6,
+        13.453066
+      ],
+      "to": [
+        2.427,
+        14.86,
+        14.206934
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_2",
+      "from": [
+        2.056533,
+        14.605,
+        14.096533
+      ],
+      "to": [
+        2.693533,
+        14.855,
+        14.850402
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          2.056533,
+          14.73,
+          14.473467
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_3",
+      "from": [
+        2.323066,
+        14.6,
+        14.103
+      ],
+      "to": [
+        3.076934,
+        14.86,
+        14.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_4",
+      "from": [
+        2.966533,
+        14.605,
+        13.836467
+      ],
+      "to": [
+        3.720402,
+        14.855,
+        14.473467
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.343467,
+          14.73,
+          14.473467
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_5",
+      "from": [
+        2.973,
+        14.6,
+        13.453066
+      ],
+      "to": [
+        3.61,
+        14.86,
+        14.206934
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_6",
+      "from": [
+        2.706467,
+        14.605,
+        12.809599
+      ],
+      "to": [
+        3.343467,
+        14.855,
+        13.563468
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.343467,
+          14.73,
+          13.186533
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_7",
+      "from": [
+        2.323066,
+        14.6,
+        12.92
+      ],
+      "to": [
+        3.076934,
+        14.86,
+        13.557
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_edge_8",
+      "from": [
+        1.679598,
+        14.605,
+        13.186533
+      ],
+      "to": [
+        2.433467,
+        14.855,
+        13.823533
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          2.056533,
+          14.73,
+          13.186533
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_cap",
+      "from": [
+        2.323066,
+        14.609,
+        12.92
+      ],
+      "to": [
+        3.076934,
+        14.851,
+        14.74
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            10.5625,
+            3.5625,
+            10.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_base_cap_2",
+      "from": [
+        1.79,
+        14.612,
+        13.453066
+      ],
+      "to": [
+        3.61,
+        14.848,
+        14.206934
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            10.5625,
+            3.5625,
+            10.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_1",
+      "from": [
+        1.79,
+        14.86,
+        13.41
+      ],
+      "to": [
+        2,
+        16,
+        14.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_2",
+      "from": [
+        2.035,
+        14.865,
+        14.148518
+      ],
+      "to": [
+        2.245,
+        16,
+        14.841482
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          2.035,
+          15.56,
+          14.495
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_3",
+      "from": [
+        2.28,
+        14.86,
+        14.53
+      ],
+      "to": [
+        3.12,
+        16,
+        14.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_4",
+      "from": [
+        3.018518,
+        14.865,
+        14.285
+      ],
+      "to": [
+        3.711482,
+        16,
+        14.495
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.365,
+          15.56,
+          14.495
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_5",
+      "from": [
+        3.4,
+        14.86,
+        13.41
+      ],
+      "to": [
+        3.61,
+        16,
+        14.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_6",
+      "from": [
+        3.155,
+        14.865,
+        12.818518
+      ],
+      "to": [
+        3.365,
+        16,
+        13.511482
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3.365,
+          15.56,
+          13.165
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_7",
+      "from": [
+        2.28,
+        14.86,
+        12.92
+      ],
+      "to": [
+        3.12,
+        16,
+        13.13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.632143,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_tumbler_body_8",
+      "from": [
+        1.688518,
+        14.865,
+        13.165
+      ],
+      "to": [
+        2.381482,
+        16,
+        13.375
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          2.035,
+          15.56,
+          13.165
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            4.631295,
+            0.9375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            4.5625,
+            0.9375,
+            4.9375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_shank",
+      "from": [
+        2.295,
+        14.86,
+        13.51
+      ],
+      "to": [
+        2.485,
+        16,
+        13.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            8.802642,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            8.802642,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            8.802642,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            8.802642,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            8.5625,
+            12.4375,
+            8.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "toothbrush_shank_2",
+      "from": [
+        2.885,
+        14.86,
+        13.94
+      ],
+      "to": [
+        3.075,
+        16,
+        14.18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5625,
+            8.785904,
+            13.9375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            13.5625,
+            8.785904,
+            13.9375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            13.5625,
+            8.785904,
+            13.9375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            13.5625,
+            8.785904,
+            13.9375,
+            8.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            13.5625,
+            8.5625,
+            13.9375,
+            8.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "soap_pump_body",
+      "from": [
+        11.93,
+        14.6,
+        13.29
+      ],
+      "to": [
+        13.37,
+        16,
+        14.47
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.714286,
+            6,
+            6.5
+          ],
+          "texture": "#appliance_bath_details"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.714286,
+            6,
+            6.5
+          ],
+          "texture": "#appliance_bath_details"
+        },
+        "south": {
+          "uv": [
+            4,
+            4.714286,
+            6,
+            6.5
+          ],
+          "texture": "#appliance_bath_details"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.714286,
+            6,
+            6.5
+          ],
+          "texture": "#appliance_bath_details"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            6,
+            6.5
+          ],
+          "texture": "#appliance_bath_details"
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 package com.l1ght.samidare.block;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -22,8 +21,8 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
     private final double[][][] closed;
     private final double[][][] open;
 
-    public HousingGateBlock(Properties properties, String id, int height, double depth) {
-        super(properties, 1, height, depth);
+    public HousingGateBlock(Properties properties, String id, int height) {
+        super(properties, 1, height, true, false);
         closed = localRows(assembly(id, false, height), height);
         open = localRows(assembly(id, true, height), height);
     }
@@ -45,7 +44,8 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
         };
         if (id.equals("fusuma")) return open ? new double[][]{
                 b(0, 0, 6.6, 16, .54, 9.4), b(0, 30.66, 6.6, 16, 32, 9.4),
-                b(0, .54, 6.6, .41, 30.66, 9.4), b(7.71, .54, 6.6, 16, 30.66, 9.4)
+                b(0, .40, 6.6, .41, 30.80, 9.4), b(15.59, .40, 6.6, 16, 30.80, 9.4),
+                b(10.95, .40, 6.99, 18.83, 30.80, 7.84), b(10.95, .40, 8.16, 18.83, 30.80, 9.01)
         } : new double[][]{b(0, 0, 6.6, 16, 32, 9.4)};
         if (!open) return new double[][]{b(0, 0, 0, 16, height * 16, 16)};
         return switch (id) {
@@ -86,13 +86,7 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
         if (height == 1) return new double[][][]{boxes};
         double[][][] result = new double[height][][];
         for (int row = 0; row < height; row++) {
-            int offset = row * 16;
-            var local = new ArrayList<double[]>();
-            for (double[] box : boxes) {
-                double fromY = Math.max(0, box[1] - offset), toY = Math.min(16, box[4] - offset);
-                if (fromY < toY) local.add(b(box[0], fromY, box[2], box[3], toY, box[5]));
-            }
-            result[row] = local.toArray(double[][]::new);
+            result[row] = Shape.inRow(boxes, row);
         }
         return result;
     }
@@ -102,8 +96,8 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
         public static final BooleanProperty OPEN_EMPTY = BooleanProperty.create("open_empty");
         private final double[][] openFilled;
 
-        public GarbageStation(Properties properties, double depth) {
-            super(properties, "garbage_station", 1, depth);
+        public GarbageStation(Properties properties) {
+            super(properties, "garbage_station", 1);
             registerDefaultState(defaultBlockState().setValue(OPEN_EMPTY, false));
             var shell = super.boxes(defaultBlockState().setValue(BlockStateProperties.OPEN, true));
             openFilled = Arrays.copyOf(shell, shell.length + 1);

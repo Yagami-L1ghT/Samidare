@@ -1,0 +1,42 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/sign/screen",
+  "particle": "samidare:block/sign/screen"
+ },
+ "elements": [
+  {
+   "name": "cabinet",
+   "from": [
+    0,
+    0,
+    12.5
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.7421,
+      0.6928,
+      7.25,
+      1.4319
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      1.0625,
+      0.0625,
+      1.1875,
+      0.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  }
+ ]
+}

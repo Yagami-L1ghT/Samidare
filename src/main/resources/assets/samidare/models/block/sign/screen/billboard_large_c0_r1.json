@@ -1,0 +1,93 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/sign/screen",
+  "particle": "samidare:block/sign/screen"
+ },
+ "elements": [
+  {
+   "name": "cabinet",
+   "from": [
+    0.5,
+    0,
+    12.5
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.7579,
+      0.6928,
+      8.25,
+      1.4319
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      1.0625,
+      0.0625,
+      1.1875,
+      0.1875
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      15.0312,
+      0.0,
+      15.25,
+      1.0
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "frame_l",
+   "from": [
+    0.5,
+    0,
+    12.0
+   ],
+   "to": [
+    1.9,
+    16,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.0625,
+      0.0625,
+      2.1875,
+      0.1875
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      2.8125,
+      0.0625,
+      2.9375,
+      0.1875
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      2.8125,
+      0.0625,
+      2.9375,
+      0.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  }
+ ]
+}

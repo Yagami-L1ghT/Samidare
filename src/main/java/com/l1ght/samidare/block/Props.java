@@ -67,6 +67,8 @@ public final class Props {
     public static final EnumProperty<Hang> HANG = EnumProperty.create("hang", Hang.class);
     public static final IntegerProperty COL = IntegerProperty.create("col", 0, 2);
     public static final IntegerProperty ROW = IntegerProperty.create("row", 0, 2);
+    public static final IntegerProperty COL2 = IntegerProperty.create("col", 0, 1);
+    public static final IntegerProperty ROW2 = IntegerProperty.create("row", 0, 1);
     public static final IntegerProperty COL4 = IntegerProperty.create("col", 0, 3);
     public static final BooleanProperty SILL = BooleanProperty.create("sill");
     public static final BooleanProperty HEAD = BooleanProperty.create("head");

@@ -1,0 +1,119 @@
+<p align="center">
+  <img src="src/readme/streetscape-cover.webp" width="720" alt="A Samidare street with a convenience store, restaurant, glass shelter, and pedestrian signal">
+</p>
+
+<h1 align="center">Samidare · 五月雨</h1>
+
+<p align="center">
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="README.ja.md">日本語</a>
+</p>
+
+<p align="center">
+  <strong>Minecraft Java 1.21.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 21 &nbsp;·&nbsp; <code>samidare</code>
+</p>
+
+Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. Build a row of shops from concrete, curtain walls, and roof tiles. Lay out an intersection with tactile paving, curbs, and traffic lights. Outfit the shops and tram stops with their own fixtures, signs, and interiors.
+
+**[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)**
+
+## In-game views
+
+<table>
+  <tr>
+    <td width="50%"><img src="src/readme/street-fixtures.webp" alt="Red and blue vending machines, a postbox, and recycling bins"></td>
+    <td width="50%"><img src="src/readme/facade-and-paving.webp" alt="Exposed concrete facade and several paving finishes"></td>
+  </tr>
+  <tr>
+    <td><strong>Sidewalk fixtures</strong><br>Vending machines, a red postbox, recycling bins, and small-format pavers.</td>
+    <td><strong>Facades and paving</strong><br>Exposed concrete, glazing, and adjacent surfaces with different finishes.</td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Show the LabPBR floor and block galleries</strong></summary>
+
+![Rows of wood, stone, and metal flooring samples](src/readme/pbr-floor-gallery.webp)
+
+![A gallery of lights, furniture, street fixtures, and vehicles](src/readme/pbr-block-gallery.webp)
+
+These two screenshots use an optional LabPBR resource pack and shaders to show the materials on tiled surfaces and individual models. The base mod runs on NeoForge.
+
+</details>
+
+## What you can build
+
+| Scene | Blocks and details |
+| --- | --- |
+| **Streets and intersections** | Asphalt, curbs, drains, directional and warning tactile paving, streetlights, traffic signs, vehicle and pedestrian signals, and push buttons. Add postboxes, vending machines, phone booths, and recycling bins along the sidewalk. |
+| **Convenience stores and restaurants** | Modular fascia, paired automatic doors, storefront glazing, checkout counters, drink coolers, hot-food cases, oden counters, stocked shelves, and restaurant seating. |
+| **Homes and apartments** | Genkan entries, tatami, fusuma partitions, closets, tokonoma alcoves, mailboxes, and editable nameplates, with kitchen and bathroom fixtures, refrigerators, and outdoor AC units. |
+| **Structures and exteriors** | Exposed concrete columns, beams, and walls, curtain walls, roof tiles, louvers, sills, drainage fittings, and AC supports. Stone, tile, and timber collections include trim and other matching pieces. |
+| **Schools, clinics, and civic spaces** | School gates, desks and chairs, editable classroom boards, clinic seating, notice boards, public information displays, benches, and sports fencing. |
+| **Tram stops and station plazas** | Grooved track, platform paving, freestanding and hanging station signs, shelters, static rolling stock, and carbody and door components. The Create integration adds train placement tools and bogeys. |
+
+<details>
+<summary><strong>Browse all 16 Creative tabs</strong></summary>
+
+Each tab starts with “五月雨-”.
+
+| Use | Tabs |
+| --- | --- |
+| Building and finishing | Building Materials, Structure and Exterior, Interior Finishes, Lighting and Electrical |
+| Shops and homes | Commerce, Housing, Furniture, Kitchen and Bath |
+| Transport and streets | Roads and Traffic, Trams, Municipal, Signage |
+| Public spaces and equipment | Schools, Medical and Public Safety, Parks and Sports, Electronics |
+
+</details>
+
+### Build a corner convenience store
+
+1. Pick asphalt, curbs, and tactile blocks from Roads and Traffic. Run directional paving along the sidewalk and put warning tiles at crossings and platform edges.
+2. Place two convenience-store automatic doors side by side facing the same way and extend the storefront glazing on either side. Mount fascia against the wall, then extend it horizontally or stack rows for a taller sign band.
+3. Arrange the checkout, stocked shelves, and coolers inside. Add a vending machine and recycling bins by the sidewalk, and finish the wall with an outdoor AC unit, brackets, and pipework.
+
+## Placement and controls
+
+Find Samidare blocks in the **Creative inventory** under tabs beginning with “五月雨-”. Items for multi-block objects, such as a standing board or a large door, place the whole object when there is enough room.
+
+| Fixture | How to use it |
+| --- | --- |
+| **Station signs and boards** | Right-click with an empty hand to edit. A station sign has five fields for kana, kanji, romanization, and the neighboring stations on the left and right. |
+| **Nameplates, storefront signs, and displays** | Edit text on nameplates and toggle lighting on supported signs. Assemble Shibuya display panels into a full rectangle that can wrap around an outside corner. Sneak and right-click with an empty hand to import a PNG or JPEG up to **2 MiB**. Set the pixel density and illumination, then choose stretch, fill, or original aspect ratio. |
+| **Traffic signs and signal equipment** | Sneak and right-click a hanging sign with an empty hand to cycle four mounting depths. Place it directly against the side of a signal pole or streetlight pole to mount it there. Signal controllers, push buttons, and pedestrian heads share the signal pole profile. |
+| **Shop and household fixtures** | Convenience-store automatic doors open as you approach. Sneak and right-click with an empty hand to change a vending machine’s color or switch an outdoor AC fan. Other appliances have controls suited to their fixtures. |
+| **Furniture and street fixtures** | Sit on supported seats. Openable trash cans have closed, open-empty, and open-filled appearances. |
+
+## Install and build
+
+### Install the mod
+
+1. Set up a **Minecraft Java 1.21.1** instance with **NeoForge** and **Java 21**.
+2. Put the Samidare JAR in the instance’s `mods/` directory and enter Creative mode.
+3. Find **五月雨** in the Mods menu and select a Samidare category in the Creative inventory. Create is optional for the train integration.
+
+### Build from GitHub
+
+Install JDK 21, clone this repository, and run the wrapper from the project root. The first build downloads Gradle and the compile-time dependencies.
+
+```powershell
+.\gradlew.bat build
+```
+
+```bash
+./gradlew build
+```
+
+The JAR is written to `build/libs/`. Use `runClient` for a development client and `runData` to regenerate blockstates, translations, and related data.
+
+| Path | Contents |
+| --- | --- |
+| `src/main/java` | Block behavior, interaction, rendering, and data generation |
+| `src/main/resources` | Hand-authored runtime models, textures, structures, and the mod icon |
+| `src/generated/resources` | Generated blockstates, derived models, item models, translations, and loot tables |
+| `gradle/wrapper` | Gradle Wrapper pinned to the project’s build version |
+
+## Author and license
+
+Samidare is created and maintained by **Yagami-L1ghT**. Original code is licensed under **MIT** and original game assets under **CC BY-NC-ND 4.0**.
+
+[Code license](LICENSE) · [Asset license](src/main/resources/META-INF/SAMIDARE-ASSETS.txt) · [Report an issue](https://github.com/Yagami-L1ghT/Samidare/issues)

@@ -1,0 +1,44 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/glass/curtain",
+  "particle": "samidare:block/glass/curtain"
+ },
+ "elements": [
+  {
+   "name": "glass",
+   "from": [
+    8,
+    0,
+    0
+   ],
+   "to": [
+    8,
+    16,
+    8
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      2.0,
+      0.0,
+      4.0,
+      4.0
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      4.0
+     ],
+     "texture": "#body"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:translucent",
+ "ambientocclusion": false
+}

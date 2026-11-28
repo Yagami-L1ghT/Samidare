@@ -1,0 +1,146 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "b": "samidare:block/board/whiteboard",
+  "f": "samidare:block/board/frame_alu",
+  "particle": "#b"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    1,
+    7.25
+   ],
+   "to": [
+    16,
+    16,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "texture": "#b"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "texture": "#b"
+    },
+    "up": {
+     "uv": [
+      0,
+      7.25,
+      16,
+      8.75
+     ],
+     "texture": "#f"
+    },
+    "down": {
+     "uv": [
+      0,
+      7.25,
+      16,
+      8.75
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      7.25,
+      0,
+      8.75,
+      15
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      7.25,
+      0,
+      8.75,
+      15
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    6.5
+   ],
+   "to": [
+    16,
+    1,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      6.5,
+      15,
+      9.5,
+      16
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      6.5,
+      15,
+      9.5,
+      16
+     ],
+     "texture": "#f"
+    },
+    "up": {
+     "uv": [
+      0,
+      6.5,
+      16,
+      9.5
+     ],
+     "texture": "#f"
+    },
+    "down": {
+     "uv": [
+      0,
+      6.5,
+      16,
+      9.5
+     ],
+     "texture": "#f"
+    }
+   }
+  }
+ ]
+}

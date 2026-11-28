@@ -12,34 +12,58 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.SupportType;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class MultiBlock extends FacingBlock {
     public final int w, h;
 
-    private static final ThreadLocal<Integer> HEIGHT = ThreadLocal.withInitial(() -> 3);
+    private record Layout(int width, int height, Property<?>[] extra) {}
 
-    private static Properties height(Properties p, int h) {
-        HEIGHT.set(h);
+    private static final ThreadLocal<Layout> CONSTRUCTING = new ThreadLocal<>();
+    private static final Property<?>[] NO_EXTRA_STATES = {};
+
+    // Block calls createBlockStateDefinition before the instance fields are assigned.
+    private static Properties layout(Properties p, int w, int h, Property<?>[] extra) {
+        CONSTRUCTING.set(new Layout(w, h, extra));
         return p;
     }
 
     public MultiBlock(Properties p, int w, int h, double[]... boxes) {
-        super(height(p, h), boxes);
+        this(p, w, h, NO_EXTRA_STATES, boxes);
+    }
+
+    protected MultiBlock(Properties p, int w, int h, Property<?>[] extra, double[]... boxes) {
+        super(layout(p, w, h, extra), boxes);
+        CONSTRUCTING.remove();
         this.w = w;
         this.h = h;
         BlockState s = defaultBlockState();
         if (s.hasProperty(col())) s = s.setValue(col(), 0);
-        if (s.hasProperty(Props.ROW)) s = s.setValue(Props.ROW, 0);
+        if (s.hasProperty(rowProperty(h))) s = s.setValue(rowProperty(h), 0);
         registerDefaultState(s);
     }
 
     public static int rowOf(BlockState s) {
+        if (s.hasProperty(Props.ROW2)) return s.getValue(Props.ROW2);
         return s.hasProperty(Props.ROW) ? s.getValue(Props.ROW) : 0;
     }
 
-    public net.minecraft.world.level.block.state.properties.IntegerProperty col() {
-        return Props.COL;
+    public static IntegerProperty rowProperty(int height) {
+        return height == 2 ? Props.ROW2 : Props.ROW;
+    }
+
+    private static IntegerProperty columnProperty(int width) {
+        return switch (width) {
+            case 2 -> Props.COL2;
+            case 4 -> Props.COL4;
+            default -> Props.COL;
+        };
+    }
+
+    private IntegerProperty col() {
+        return columnProperty(w);
     }
 
     protected boolean hasCol() {
@@ -53,8 +77,10 @@ public class MultiBlock extends FacingBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         super.createBlockStateDefinition(b);
-        if (hasCol()) b.add(col());
-        if (HEIGHT.get() > 1) b.add(Props.ROW);
+        Layout layout = CONSTRUCTING.get();
+        if (layout.width() > 1 && hasCol()) b.add(columnProperty(layout.width()));
+        if (layout.height() > 1) b.add(rowProperty(layout.height()));
+        b.add(layout.extra());
     }
 
     public BlockPlaceContext placementContext(BlockPlaceContext context) {
@@ -86,7 +112,8 @@ public class MultiBlock extends FacingBlock {
 
     public BlockState member(BlockState state, int col, int row) {
         BlockState s = state.hasProperty(col()) ? state.setValue(col(), col) : state;
-        return s.hasProperty(Props.ROW) ? s.setValue(Props.ROW, row) : s;
+        IntegerProperty property = rowProperty(h);
+        return s.hasProperty(property) ? s.setValue(property, row) : s;
     }
 
     public BlockState memberAt(BlockState state, int index) {
@@ -162,7 +189,7 @@ public class MultiBlock extends FacingBlock {
     @Override
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
-        return mirror == net.minecraft.world.level.block.Mirror.NONE || w == 1 ? out
+        return mirror == net.minecraft.world.level.block.Mirror.NONE || !state.hasProperty(col()) ? out
                 : out.setValue(col(), w - 1 - colOf(state));
     }
 }

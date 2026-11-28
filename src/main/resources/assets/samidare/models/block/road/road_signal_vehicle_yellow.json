@@ -1,0 +1,36 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "t": "samidare:block/road/road_signal",
+  "particle": "samidare:block/road/road_signal"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    6,
+    6.3
+   ],
+   "to": [
+    10,
+    10,
+    6.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      4,
+      8,
+      8
+     ],
+     "texture": "#t",
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  }
+ ]
+}

@@ -16,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
@@ -57,7 +58,7 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
         if (rotor == models.getMissingModel()) return;
         float angle = ((entity.getLevel().getGameTime() % 360 + tick) * entry.degreesPerTick()) % 360;
         pose.pushPose();
-        pose.translate(.5, 0, .5);
+        pose.translate(.5, FanBlock.Outdoor.verticalOffset(state), .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(FacingBlock.FACING))));
         pose.translate(entry.x() - .5, entry.y(), -.5);
         pose.mulPose(Axis.ZP.rotationDegrees(angle));
@@ -69,5 +70,11 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
                     light, overlay, ModelData.EMPTY, layer);
         }
         pose.popPose();
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(FanBlock.RotorEntity entity) {
+        return BlockEntityRenderer.super.getRenderBoundingBox(entity)
+                .move(0, FanBlock.Outdoor.verticalOffset(entity.getBlockState()), 0);
     }
 }

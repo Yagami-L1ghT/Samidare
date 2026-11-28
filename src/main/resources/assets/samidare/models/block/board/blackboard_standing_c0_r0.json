@@ -1,0 +1,337 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "b": "samidare:block/board/blackboard",
+  "f": "samidare:block/board/frame_wood",
+  "particle": "#b"
+ },
+ "elements": [
+  {
+   "name": "upright",
+   "from": [
+    12,
+    1.43,
+    7.3
+   ],
+   "to": [
+    14,
+    16,
+    8.7
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "name": "upright",
+   "from": [
+    12.3,
+    1.43,
+    7
+   ],
+   "to": [
+    13.7,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    11.93787,
+    1.43,
+    7.15
+   ],
+   "to": [
+    12.36213,
+    16,
+    7.36213
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     12.15,
+     8.715,
+     7.15
+    ]
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    13.63787,
+    1.43,
+    7.15
+   ],
+   "to": [
+    14.06213,
+    16,
+    7.36213
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     13.85,
+     8.715,
+     7.15
+    ]
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    11.93787,
+    1.43,
+    8.63787
+   ],
+   "to": [
+    12.36213,
+    16,
+    8.85
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     12.15,
+     8.715,
+     8.85
+    ]
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    13.63787,
+    1.43,
+    8.63787
+   ],
+   "to": [
+    14.06213,
+    16,
+    8.85
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     13.85,
+     8.715,
+     8.85
+    ]
+   }
+  },
+  {
+   "name": "shoe_socket",
+   "from": [
+    11.86,
+    0.83,
+    6.86
+   ],
+   "to": [
+    14.14,
+    1.43,
+    9.14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      12,
+      0,
+      14,
+      15
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    },
+    "up": {
+     "uv": [
+      12,
+      7,
+      14,
+      9
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    0,
+    3
+   ],
+   "to": [
+    14.5,
+    1,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.5,
+      15,
+      14.5,
+      16
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      11.5,
+      15,
+      14.5,
+      16
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      3,
+      15,
+      13,
+      16
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      3,
+      15,
+      13,
+      16
+     ],
+     "texture": "#f"
+    },
+    "up": {
+     "uv": [
+      11.5,
+      3,
+      14.5,
+      13
+     ],
+     "texture": "#f"
+    },
+    "down": {
+     "uv": [
+      11.5,
+      3,
+      14.5,
+      13
+     ],
+     "texture": "#f"
+    }
+   },
+   "name": "stabilizer"
+  }
+ ]
+}

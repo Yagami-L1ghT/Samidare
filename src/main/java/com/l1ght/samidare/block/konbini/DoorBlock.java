@@ -11,45 +11,35 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.level.BlockGetter;
 
 public class DoorBlock extends MultiBlock {
     public enum Kind { AUTO, SLIDING, SWING }
 
     private static final double[][] AUTO = {Shape.b(0, 0, 7.25, 16, 32, 8.75)};
-    private static final double[][] SLIDE = {Shape.b(0, 0, 7.05, 16, 32, 8.95)};
-    private static final double[][] SLIDE_LEFT = {Shape.b(14.5, 0, 7.05, 16, 32, 8.95)};
-    private static final double[][] SLIDE_RIGHT = {Shape.b(0, 0, 7.05, 1.5, 32, 8.95)};
-    private static final double[][] SWING = {Shape.b(0, 0, 6.3, 16, 32, 9.7)};
-    private static final double[][] L_IN = {Shape.b(13.6, 0, 7.3, 16, 32, 16)};
-    private static final double[][] L_OUT = {Shape.b(13.6, 0, 0, 16, 32, 8.7)};
-    private static final double[][] R_IN = {Shape.b(0, 0, 7.3, 2.4, 32, 16)};
-    private static final double[][] R_OUT = {Shape.b(0, 0, 0, 2.4, 32, 8.7)};
+    private static final double[][] SLIDE = {Shape.b(0, 0, 7.35, 16, 32, 8.65)};
+    private static final double[][] SLIDE_LEFT = {Shape.b(14.5, 0, 7.35, 30.5, 32, 8.65)};
+    private static final double[][] SLIDE_RIGHT = {Shape.b(-14.5, 0, 7.35, 1.5, 32, 8.65)};
+    private static final double[][] SWING = {Shape.b(0, 0, 7.3, 16, 32, 8.7)};
+    private static final double[][] L_IN = {Shape.b(14.6, 0, 7.3, 16, 32, 23.3)};
+    private static final double[][] L_OUT = {Shape.b(14.6, 0, -7.3, 16, 32, 8.7)};
+    private static final double[][] R_IN = {Shape.b(0, 0, 7.3, 1.4, 32, 23.3)};
+    private static final double[][] R_OUT = {Shape.b(0, 0, -7.3, 1.4, 32, 8.7)};
 
     public final Kind kind;
 
     public DoorBlock(Properties p, Kind kind) {
-        super(p, 1, 2, AUTO);
+        super(p, 1, 2, new Property<?>[]{BlockStateProperties.DOOR_HINGE,
+                kind == Kind.SWING ? Props.SWING : BlockStateProperties.OPEN});
         this.kind = kind;
-        registerDefaultState(defaultBlockState()
-                .setValue(BlockStateProperties.OPEN, false)
-                .setValue(Props.SWING, Props.Swing.CLOSED)
-                .setValue(BlockStateProperties.DOOR_HINGE, DoorHingeSide.LEFT));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        super.createBlockStateDefinition(b);
-        b.add(BlockStateProperties.OPEN, Props.SWING, BlockStateProperties.DOOR_HINGE);
+        BlockState state = defaultBlockState().setValue(BlockStateProperties.DOOR_HINGE, DoorHingeSide.LEFT);
+        registerDefaultState(kind == Kind.SWING ? state.setValue(Props.SWING, Props.Swing.CLOSED)
+                : state.setValue(BlockStateProperties.OPEN, false));
     }
 
     @Override
@@ -111,7 +101,7 @@ public class DoorBlock extends MultiBlock {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-        return kind == Kind.SWING && s.getValue(Props.SWING) != Props.Swing.CLOSED ? Shapes.empty() : getShape(s, l, p, c);
+    protected VoxelShape computeShape(BlockState state) {
+        return Shape.unclipped(Shape.inRow(boxes(state), rowOf(state)), state.getValue(FACING));
     }
 }

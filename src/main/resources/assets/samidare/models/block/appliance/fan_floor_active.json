@@ -1,0 +1,6649 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block"
+  },
+  "children": {
+    "solid": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/iron_block",
+        "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+        "appliance_fans": "samidare:block/appliance/appliance_fans",
+        "common": "samidare:block/appliance/common"
+      },
+      "elements": [
+        {
+          "name": "weighted_base_edge_1",
+          "from": [
+            3.56,
+            0.22,
+            6.530892
+          ],
+          "to": [
+            6.668,
+            1.03,
+            10.209108
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_edge_2",
+          "from": [
+            4.860446,
+            0.225,
+            9.670446
+          ],
+          "to": [
+            7.968446,
+            1.025,
+            13.348662
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              4.860446,
+              0.625,
+              11.509554
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_edge_3",
+          "from": [
+            6.160892,
+            0.22,
+            9.702
+          ],
+          "to": [
+            9.839108,
+            1.03,
+            12.81
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_edge_4",
+          "from": [
+            9.300446,
+            0.225,
+            8.401554
+          ],
+          "to": [
+            12.978662,
+            1.025,
+            11.509554
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              11.139554,
+              0.625,
+              11.509554
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_edge_5",
+          "from": [
+            9.332,
+            0.22,
+            6.530892
+          ],
+          "to": [
+            12.44,
+            1.03,
+            10.209108
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_edge_6",
+          "from": [
+            8.031554,
+            0.225,
+            3.391338
+          ],
+          "to": [
+            11.139554,
+            1.025,
+            7.069554
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              11.139554,
+              0.625,
+              5.230446
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_edge_7",
+          "from": [
+            6.160892,
+            0.22,
+            3.93
+          ],
+          "to": [
+            9.839108,
+            1.03,
+            7.038
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_edge_8",
+          "from": [
+            3.021338,
+            0.225,
+            5.230446
+          ],
+          "to": [
+            6.699554,
+            1.025,
+            8.338446
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              4.860446,
+              0.625,
+              5.230446
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_cap",
+          "from": [
+            6.160892,
+            0.229,
+            3.93
+          ],
+          "to": [
+            9.839108,
+            1.021,
+            12.81
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weighted_base_cap_2",
+          "from": [
+            3.56,
+            0.232,
+            6.530892
+          ],
+          "to": [
+            12.44,
+            1.018,
+            10.209108
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "non_slip_pad",
+          "from": [
+            5.1,
+            0,
+            6.59
+          ],
+          "to": [
+            6.14,
+            0.22,
+            7.44
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "non_slip_pad_2",
+          "from": [
+            9.85,
+            0,
+            6.59
+          ],
+          "to": [
+            10.89,
+            0.22,
+            7.44
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "non_slip_pad_3",
+          "from": [
+            7.47,
+            0,
+            11.12
+          ],
+          "to": [
+            8.51,
+            0.22,
+            11.97
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "base_control_housing",
+          "from": [
+            5.48,
+            1.03,
+            5.22
+          ],
+          "to": [
+            10.52,
+            1.36,
+            7.28
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                8.5,
+                9,
+                10.5,
+                10
+              ],
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "selector_button",
+          "from": [
+            6.41,
+            1.36,
+            5.61
+          ],
+          "to": [
+            6.8,
+            1.53,
+            6.16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "selector_button_2",
+          "from": [
+            7.81,
+            1.36,
+            5.61
+          ],
+          "to": [
+            8.2,
+            1.53,
+            6.16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "selector_button_3",
+          "from": [
+            9.21,
+            1.36,
+            5.61
+          ],
+          "to": [
+            9.6,
+            1.53,
+            6.16
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "power_status",
+          "from": [
+            10.01,
+            1.36,
+            5.59
+          ],
+          "to": [
+            10.23,
+            1.42,
+            5.87
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                7.0625,
+                5.0625,
+                7.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes",
+              "neoforge_data": {
+                "block_light": 6,
+                "sky_light": 6
+              }
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_1",
+          "from": [
+            7.03,
+            1.03,
+            8.638213
+          ],
+          "to": [
+            7.709,
+            2.62,
+            9.441787
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_2",
+          "from": [
+            7.314106,
+            1.035,
+            9.324106
+          ],
+          "to": [
+            7.993106,
+            2.615,
+            10.127681
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              7.314106,
+              1.825,
+              9.725894
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_3",
+          "from": [
+            7.598213,
+            1.03,
+            9.331
+          ],
+          "to": [
+            8.401787,
+            2.62,
+            10.01
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_4",
+          "from": [
+            8.284106,
+            1.035,
+            9.046894
+          ],
+          "to": [
+            9.087681,
+            2.615,
+            9.725894
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              8.685894,
+              1.825,
+              9.725894
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_5",
+          "from": [
+            8.291,
+            1.03,
+            8.638213
+          ],
+          "to": [
+            8.97,
+            2.62,
+            9.441787
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_6",
+          "from": [
+            8.006894,
+            1.035,
+            7.952319
+          ],
+          "to": [
+            8.685894,
+            2.615,
+            8.755894
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              8.685894,
+              1.825,
+              8.354107
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_7",
+          "from": [
+            7.598213,
+            1.03,
+            8.07
+          ],
+          "to": [
+            8.401787,
+            2.62,
+            8.749
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_edge_8",
+          "from": [
+            6.912319,
+            1.035,
+            8.354106
+          ],
+          "to": [
+            7.715894,
+            2.615,
+            9.033106
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              7.314106,
+              1.825,
+              8.354106
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_cap",
+          "from": [
+            7.598213,
+            1.039,
+            8.07
+          ],
+          "to": [
+            8.401787,
+            2.611,
+            10.01
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "pedestal_socket_cap_2",
+          "from": [
+            7.03,
+            1.042,
+            8.638213
+          ],
+          "to": [
+            8.97,
+            2.608,
+            9.441787
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_1",
+          "from": [
+            7.52,
+            2.62,
+            8.841177
+          ],
+          "to": [
+            7.856,
+            9.52,
+            9.238823
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_2",
+          "from": [
+            7.660589,
+            2.625,
+            9.180589
+          ],
+          "to": [
+            7.996589,
+            9.515,
+            9.578234
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              7.660589,
+              6.07,
+              9.379411
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_3",
+          "from": [
+            7.801177,
+            2.62,
+            9.184
+          ],
+          "to": [
+            8.198823,
+            9.52,
+            9.52
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_4",
+          "from": [
+            8.140589,
+            2.625,
+            9.043411
+          ],
+          "to": [
+            8.538234,
+            9.515,
+            9.379411
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              8.339411,
+              6.07,
+              9.379411
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_5",
+          "from": [
+            8.144,
+            2.62,
+            8.841177
+          ],
+          "to": [
+            8.48,
+            9.52,
+            9.238823
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_6",
+          "from": [
+            8.003411,
+            2.625,
+            8.501766
+          ],
+          "to": [
+            8.339411,
+            9.515,
+            8.899411
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              8.339411,
+              6.07,
+              8.700588
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_7",
+          "from": [
+            7.801177,
+            2.62,
+            8.56
+          ],
+          "to": [
+            8.198823,
+            9.52,
+            8.896
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_edge_8",
+          "from": [
+            7.461766,
+            2.625,
+            8.700589
+          ],
+          "to": [
+            7.859411,
+            9.515,
+            9.036589
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              7.660589,
+              6.07,
+              8.700589
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_cap",
+          "from": [
+            7.801177,
+            2.629,
+            8.56
+          ],
+          "to": [
+            8.198823,
+            9.511,
+            9.52
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "telescoping_mast_cap_2",
+          "from": [
+            7.52,
+            2.632,
+            8.841177
+          ],
+          "to": [
+            8.48,
+            9.508,
+            9.238823
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_1",
+          "from": [
+            7.38,
+            5.11,
+            8.783188
+          ],
+          "to": [
+            7.814,
+            5.61,
+            9.296812
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_2",
+          "from": [
+            7.561594,
+            5.115,
+            9.221594
+          ],
+          "to": [
+            7.995594,
+            5.605,
+            9.735219
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              7.561594,
+              5.36,
+              9.478406
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_3",
+          "from": [
+            7.743188,
+            5.11,
+            9.226
+          ],
+          "to": [
+            8.256812,
+            5.61,
+            9.66
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_4",
+          "from": [
+            8.181594,
+            5.115,
+            9.044406
+          ],
+          "to": [
+            8.695219,
+            5.605,
+            9.478406
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              8.438406,
+              5.36,
+              9.478406
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_5",
+          "from": [
+            8.186,
+            5.11,
+            8.783188
+          ],
+          "to": [
+            8.62,
+            5.61,
+            9.296812
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_6",
+          "from": [
+            8.004406,
+            5.115,
+            8.344782
+          ],
+          "to": [
+            8.438406,
+            5.605,
+            8.858407
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              8.438406,
+              5.36,
+              8.601594
+            ]
+          },
+          "faces": {
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_7",
+          "from": [
+            7.743188,
+            5.11,
+            8.42
+          ],
+          "to": [
+            8.256812,
+            5.61,
+            8.854
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_edge_8",
+          "from": [
+            7.304781,
+            5.115,
+            8.601594
+          ],
+          "to": [
+            7.818406,
+            5.605,
+            9.035594
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "y",
+            "origin": [
+              7.561594,
+              5.36,
+              8.601594
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_cap",
+          "from": [
+            7.743188,
+            5.119,
+            8.42
+          ],
+          "to": [
+            8.256812,
+            5.601,
+            9.66
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "height_collar_cap_2",
+          "from": [
+            7.38,
+            5.122,
+            8.783188
+          ],
+          "to": [
+            8.62,
+            5.598,
+            9.296812
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "tilt_saddle",
+          "from": [
+            7.21,
+            9.52,
+            8.25
+          ],
+          "to": [
+            8.79,
+            10.55,
+            9.87
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_1",
+          "from": [
+            7.299979,
+            9.44,
+            6.71
+          ],
+          "to": [
+            8.700021,
+            10.623,
+            10.08
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_2",
+          "from": [
+            8.49499,
+            9.93499,
+            6.715
+          ],
+          "to": [
+            9.895031,
+            11.11799,
+            10.075
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              9.19501,
+              9.93499,
+              8.395
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_3",
+          "from": [
+            8.507,
+            10.429979,
+            6.71
+          ],
+          "to": [
+            9.69,
+            11.830021,
+            10.08
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_4",
+          "from": [
+            8.01201,
+            11.62499,
+            6.715
+          ],
+          "to": [
+            9.19501,
+            13.025031,
+            10.075
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              9.19501,
+              12.32501,
+              8.395
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_5",
+          "from": [
+            7.299979,
+            11.637,
+            6.71
+          ],
+          "to": [
+            8.700021,
+            12.82,
+            10.08
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_6",
+          "from": [
+            6.104969,
+            11.14201,
+            6.715
+          ],
+          "to": [
+            7.50501,
+            12.32501,
+            10.075
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.804989,
+              12.32501,
+              8.395
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_7",
+          "from": [
+            6.31,
+            10.429979,
+            6.71
+          ],
+          "to": [
+            7.493,
+            11.830021,
+            10.08
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_edge_8",
+          "from": [
+            6.80499,
+            9.234969,
+            6.715
+          ],
+          "to": [
+            7.98799,
+            10.63501,
+            10.075
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.80499,
+              9.93499,
+              8.395
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_cap",
+          "from": [
+            6.31,
+            10.429979,
+            6.719
+          ],
+          "to": [
+            9.69,
+            11.830021,
+            10.071
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_casing_cap_2",
+          "from": [
+            7.299979,
+            9.44,
+            6.722
+          ],
+          "to": [
+            8.700021,
+            12.82,
+            10.068
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_1",
+          "from": [
+            7.428385,
+            9.75,
+            10.08
+          ],
+          "to": [
+            8.571615,
+            10.716,
+            10.51
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_2",
+          "from": [
+            8.404193,
+            10.154193,
+            10.085
+          ],
+          "to": [
+            9.547422,
+            11.120193,
+            10.505
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.975807,
+              10.154193,
+              10.295
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_3",
+          "from": [
+            8.414,
+            10.558385,
+            10.08
+          ],
+          "to": [
+            9.38,
+            11.701615,
+            10.51
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_4",
+          "from": [
+            8.009807,
+            11.534193,
+            10.085
+          ],
+          "to": [
+            8.975807,
+            12.677422,
+            10.505
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.975807,
+              12.105807,
+              10.295
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_5",
+          "from": [
+            7.428385,
+            11.544,
+            10.08
+          ],
+          "to": [
+            8.571615,
+            12.51,
+            10.51
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_6",
+          "from": [
+            6.452578,
+            11.139807,
+            10.085
+          ],
+          "to": [
+            7.595807,
+            12.105807,
+            10.505
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.024192,
+              12.105807,
+              10.295
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_7",
+          "from": [
+            6.62,
+            10.558385,
+            10.08
+          ],
+          "to": [
+            7.586,
+            11.701615,
+            10.51
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_edge_8",
+          "from": [
+            7.024193,
+            9.582578,
+            10.085
+          ],
+          "to": [
+            7.990193,
+            10.725807,
+            10.505
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.024193,
+              10.154193,
+              10.295
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_cap",
+          "from": [
+            6.62,
+            10.558385,
+            10.089
+          ],
+          "to": [
+            9.38,
+            11.701615,
+            10.501
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_rear_cover_cap_2",
+          "from": [
+            7.428385,
+            9.75,
+            10.092
+          ],
+          "to": [
+            8.571615,
+            12.51,
+            10.498
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_1",
+          "from": [
+            7.838457,
+            10.74,
+            6.56
+          ],
+          "to": [
+            8.161543,
+            11.013,
+            6.71
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_2",
+          "from": [
+            8.114228,
+            10.854228,
+            6.565
+          ],
+          "to": [
+            8.437315,
+            11.127228,
+            6.705
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.275772,
+              10.854228,
+              6.635
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_3",
+          "from": [
+            8.117,
+            10.968457,
+            6.56
+          ],
+          "to": [
+            8.39,
+            11.291543,
+            6.71
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_4",
+          "from": [
+            8.002772,
+            11.244228,
+            6.565
+          ],
+          "to": [
+            8.275772,
+            11.567315,
+            6.705
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.275772,
+              11.405772,
+              6.635
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_5",
+          "from": [
+            7.838457,
+            11.247,
+            6.56
+          ],
+          "to": [
+            8.161543,
+            11.52,
+            6.71
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_6",
+          "from": [
+            7.562685,
+            11.132772,
+            6.565
+          ],
+          "to": [
+            7.885772,
+            11.405772,
+            6.705
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.724229,
+              11.405772,
+              6.635
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_7",
+          "from": [
+            7.61,
+            10.968457,
+            6.56
+          ],
+          "to": [
+            7.883,
+            11.291543,
+            6.71
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_edge_8",
+          "from": [
+            7.724228,
+            10.692685,
+            6.565
+          ],
+          "to": [
+            7.997228,
+            11.015772,
+            6.705
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.724228,
+              10.854228,
+              6.635
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_cap",
+          "from": [
+            7.61,
+            10.968457,
+            6.569
+          ],
+          "to": [
+            8.39,
+            11.291543,
+            6.701
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "output_shaft_cap_2",
+          "from": [
+            7.838457,
+            10.74,
+            6.572
+          ],
+          "to": [
+            8.161543,
+            11.52,
+            6.698
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_1",
+          "from": [
+            5.963,
+            6.28,
+            5.11
+          ],
+          "to": [
+            10.037,
+            6.6,
+            5.53
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_2",
+          "from": [
+            9.454409,
+            7.6865,
+            5.115
+          ],
+          "to": [
+            13.432591,
+            8.0065,
+            5.525
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              11.4435,
+              7.6865,
+              5.32
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_3",
+          "from": [
+            12.53,
+            9.093,
+            5.11
+          ],
+          "to": [
+            12.85,
+            13.167,
+            5.53
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_4",
+          "from": [
+            11.1235,
+            12.584409,
+            5.115
+          ],
+          "to": [
+            11.4435,
+            16.562591,
+            5.525
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              11.4435,
+              14.5735,
+              5.32
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_5",
+          "from": [
+            5.963,
+            15.66,
+            5.11
+          ],
+          "to": [
+            10.037,
+            15.98,
+            5.53
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_6",
+          "from": [
+            2.567409,
+            14.2535,
+            5.115
+          ],
+          "to": [
+            6.545591,
+            14.5735,
+            5.525
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              4.5565,
+              14.5735,
+              5.32
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_7",
+          "from": [
+            3.15,
+            9.093,
+            5.11
+          ],
+          "to": [
+            3.47,
+            13.167,
+            5.53
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_8",
+          "from": [
+            4.5565,
+            5.697409,
+            5.115
+          ],
+          "to": [
+            4.8765,
+            9.675591,
+            5.525
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              4.5565,
+              7.6865,
+              5.32
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                3.5625,
+                10.9375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_1",
+          "from": [
+            6.08732,
+            6.576,
+            6.75
+          ],
+          "to": [
+            9.91268,
+            6.826,
+            6.98
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_2",
+          "from": [
+            9.365645,
+            7.89666,
+            6.755
+          ],
+          "to": [
+            13.101035,
+            8.14666,
+            6.975
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              11.23334,
+              7.89666,
+              6.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_3",
+          "from": [
+            12.304,
+            9.21732,
+            6.75
+          ],
+          "to": [
+            12.554,
+            13.04268,
+            6.98
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_4",
+          "from": [
+            10.98334,
+            12.495645,
+            6.755
+          ],
+          "to": [
+            11.23334,
+            16.231035,
+            6.975
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              11.23334,
+              14.36334,
+              6.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_5",
+          "from": [
+            6.08732,
+            15.434,
+            6.75
+          ],
+          "to": [
+            9.91268,
+            15.684,
+            6.98
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_6",
+          "from": [
+            2.898965,
+            14.11334,
+            6.755
+          ],
+          "to": [
+            6.634355,
+            14.36334,
+            6.975
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              4.76666,
+              14.36334,
+              6.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_7",
+          "from": [
+            3.446,
+            9.21732,
+            6.75
+          ],
+          "to": [
+            3.696,
+            13.04268,
+            6.98
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_rear_8",
+          "from": [
+            4.76666,
+            6.028965,
+            6.755
+          ],
+          "to": [
+            5.01666,
+            9.764355,
+            6.975
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              4.76666,
+              7.89666,
+              6.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_1",
+          "from": [
+            7.658937,
+            10.3066,
+            5.02
+          ],
+          "to": [
+            8.341063,
+            10.88298,
+            5.25
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_2",
+          "from": [
+            8.241168,
+            10.547768,
+            5.025
+          ],
+          "to": [
+            8.923295,
+            11.124148,
+            5.245
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.582232,
+              10.547768,
+              5.135
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_3",
+          "from": [
+            8.24702,
+            10.788937,
+            5.02
+          ],
+          "to": [
+            8.8234,
+            11.471063,
+            5.25
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_4",
+          "from": [
+            8.005852,
+            11.371168,
+            5.025
+          ],
+          "to": [
+            8.582232,
+            12.053295,
+            5.245
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.582232,
+              11.712232,
+              5.135
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_5",
+          "from": [
+            7.658937,
+            11.37702,
+            5.02
+          ],
+          "to": [
+            8.341063,
+            11.9534,
+            5.25
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_6",
+          "from": [
+            7.076705,
+            11.135852,
+            5.025
+          ],
+          "to": [
+            7.758832,
+            11.712232,
+            5.245
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.417769,
+              11.712232,
+              5.135
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_7",
+          "from": [
+            7.1766,
+            10.788937,
+            5.02
+          ],
+          "to": [
+            7.75298,
+            11.471063,
+            5.25
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_8",
+          "from": [
+            7.417768,
+            10.206705,
+            5.025
+          ],
+          "to": [
+            7.994148,
+            10.888832,
+            5.245
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.417768,
+              10.547768,
+              5.135
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_cap",
+          "from": [
+            7.1766,
+            10.788937,
+            5.029
+          ],
+          "to": [
+            8.8234,
+            11.471063,
+            5.241
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_cap_2",
+          "from": [
+            7.658937,
+            10.3066,
+            5.032
+          ],
+          "to": [
+            8.341063,
+            11.9534,
+            5.238
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_1",
+          "from": [
+            7.697044,
+            10.3986,
+            5.88
+          ],
+          "to": [
+            8.302956,
+            10.91058,
+            6.59
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_2",
+          "from": [
+            8.214222,
+            10.612822,
+            5.885
+          ],
+          "to": [
+            8.820134,
+            11.124802,
+            6.585
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.517178,
+              10.612822,
+              6.235
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_3",
+          "from": [
+            8.21942,
+            10.827044,
+            5.88
+          ],
+          "to": [
+            8.7314,
+            11.432956,
+            6.59
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_4",
+          "from": [
+            8.005198,
+            11.344222,
+            5.885
+          ],
+          "to": [
+            8.517178,
+            11.950134,
+            6.585
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              8.517178,
+              11.647178,
+              6.235
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_5",
+          "from": [
+            7.697044,
+            11.34942,
+            5.88
+          ],
+          "to": [
+            8.302956,
+            11.8614,
+            6.59
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_6",
+          "from": [
+            7.179866,
+            11.135198,
+            5.885
+          ],
+          "to": [
+            7.785778,
+            11.647178,
+            6.585
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.482822,
+              11.647178,
+              6.235
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_7",
+          "from": [
+            7.2686,
+            10.827044,
+            5.88
+          ],
+          "to": [
+            7.78058,
+            11.432956,
+            6.59
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_8",
+          "from": [
+            7.482822,
+            10.309866,
+            5.885
+          ],
+          "to": [
+            7.994802,
+            10.915778,
+            6.585
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.482822,
+              10.612822,
+              6.235
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_cap",
+          "from": [
+            7.2686,
+            10.827044,
+            5.889
+          ],
+          "to": [
+            8.7314,
+            11.432956,
+            6.581
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_cap_2",
+          "from": [
+            7.697044,
+            10.3986,
+            5.892
+          ],
+          "to": [
+            8.302956,
+            11.8614,
+            6.578
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "retaining_clip",
+          "from": [
+            3.456,
+            10.91,
+            5.48
+          ],
+          "to": [
+            3.896,
+            11.35,
+            6.82
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "retaining_clip_2",
+          "from": [
+            12.104,
+            10.91,
+            5.48
+          ],
+          "to": [
+            12.544,
+            11.35,
+            6.82
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "retaining_clip_3",
+          "from": [
+            7.78,
+            6.586,
+            5.48
+          ],
+          "to": [
+            8.22,
+            7.026,
+            6.82
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "retaining_clip_4",
+          "from": [
+            7.78,
+            15.234,
+            5.48
+          ],
+          "to": [
+            8.22,
+            15.674,
+            6.82
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        }
+      ]
+    },
+    "cutout": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/iron_block",
+        "appliance_fans": "samidare:block/appliance/appliance_fans"
+      },
+      "elements": [
+        {
+          "name": "wire_front",
+          "from": [
+            3.446,
+            6.576,
+            5.23
+          ],
+          "to": [
+            12.554,
+            15.684,
+            5.31
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                4.5,
+                4.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                4.5,
+                4.5
+              ],
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "wire_rear",
+          "from": [
+            3.606,
+            6.736,
+            6.78
+          ],
+          "to": [
+            12.394,
+            15.524,
+            6.86
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                5.5,
+                3.5,
+                8.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                5.5,
+                3.5,
+                8.5
+              ],
+              "texture": "#appliance_fans"
+            }
+          }
+        }
+      ],
+      "render_type": "minecraft:cutout"
+    }
+  }
+}

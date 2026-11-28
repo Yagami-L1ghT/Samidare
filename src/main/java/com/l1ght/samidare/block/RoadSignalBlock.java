@@ -7,12 +7,12 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class RoadSignalBlock extends FacingBlock implements EntityBlock {
+public final class RoadSignalBlock extends SignalMountBlock implements EntityBlock {
     public static final int PERIOD = 800;
     public final boolean pedestrian;
 
     public RoadSignalBlock(Properties properties, boolean pedestrian, double[]... boxes) {
-        super(properties, boxes);
+        super(properties, pedestrian, boxes);
         this.pedestrian = pedestrian;
     }
 

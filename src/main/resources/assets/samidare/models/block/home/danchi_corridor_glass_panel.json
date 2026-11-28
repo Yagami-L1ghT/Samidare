@@ -1,0 +1,883 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/smooth_stone"
+  },
+  "children": {
+    "solid": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/smooth_stone",
+        "housing_materials": "samidare:block/home/housing_materials"
+      },
+      "elements": [
+        {
+          "name": "continuous_top_rail",
+          "from": [
+            0,
+            14.61,
+            0.4
+          ],
+          "to": [
+            16,
+            15.45,
+            2
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5,
+                3.5,
+                14,
+                4.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                10.5,
+                3.5,
+                14,
+                4.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "top_rail_cap",
+          "from": [
+            0,
+            15.45,
+            0.53
+          ],
+          "to": [
+            16,
+            15.8,
+            1.87
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                0.5625,
+                15.4375,
+                0.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                0.5625,
+                15.4375,
+                0.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                0.5625,
+                15.4375,
+                0.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                0.5625,
+                15.4375,
+                0.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                10.5,
+                3.5,
+                14,
+                4.5
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "lower_carrier",
+          "from": [
+            0,
+            0.72,
+            0.77
+          ],
+          "to": [
+            16,
+            1.31,
+            1.63
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5,
+                3.5,
+                14,
+                4.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "center_stanchion",
+          "from": [
+            7.48,
+            0.54,
+            0.61
+          ],
+          "to": [
+            8.52,
+            14.61,
+            1.79
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                8.5,
+                3.5,
+                9.5,
+                7
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                8.5,
+                3.5,
+                9.5,
+                7
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "stanchion_shoe",
+          "from": [
+            7.16,
+            0,
+            0.44
+          ],
+          "to": [
+            8.84,
+            0.54,
+            1.96
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "foot_fastener",
+          "from": [
+            7.27,
+            0.54,
+            1.01
+          ],
+          "to": [
+            7.42,
+            0.64,
+            1.24
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "foot_fastener_2",
+          "from": [
+            8.58,
+            0.54,
+            1.01
+          ],
+          "to": [
+            8.73,
+            0.64,
+            1.24
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                2.0625,
+                15.4375,
+                2.4375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "upper_glazing_channel",
+          "from": [
+            0,
+            13.01,
+            0.84
+          ],
+          "to": [
+            7.48,
+            13.53,
+            1.56
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "glazing_seal",
+          "from": [
+            0,
+            1.31,
+            0.95
+          ],
+          "to": [
+            7.48,
+            1.47,
+            1.45
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "upper_glazing_channel_2",
+          "from": [
+            8.52,
+            13.01,
+            0.84
+          ],
+          "to": [
+            16,
+            13.53,
+            1.56
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "glazing_seal_2",
+          "from": [
+            8.52,
+            1.31,
+            0.95
+          ],
+          "to": [
+            16,
+            1.47,
+            1.45
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                9.5625,
+                10.0625,
+                9.9375,
+                10.4375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        }
+      ]
+    },
+    "glass": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/smooth_stone",
+        "housing_materials": "samidare:block/home/housing_materials"
+      },
+      "elements": [
+        {
+          "name": "laminated_glass",
+          "from": [
+            0,
+            1.47,
+            1.08
+          ],
+          "to": [
+            7.48,
+            13.01,
+            1.32
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "laminated_glass_2",
+          "from": [
+            8.52,
+            1.47,
+            1.08
+          ],
+          "to": [
+            16,
+            13.01,
+            1.32
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                9,
+                0.5,
+                11,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        }
+      ],
+      "render_type": "minecraft:translucent"
+    }
+  }
+}

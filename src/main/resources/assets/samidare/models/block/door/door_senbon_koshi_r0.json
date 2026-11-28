@@ -1,0 +1,4841 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "samidare:block/door/entrance_fittings",
+    "entrance_fittings": "samidare:block/door/entrance_fittings",
+    "entrance_panels": "samidare:block/door/entrance_panels"
+  },
+  "elements": [
+    {
+      "name": "jamb",
+      "from": [
+        0,
+        0,
+        -0.18
+      ],
+      "to": [
+        0.82,
+        16,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "jamb",
+      "from": [
+        15.18,
+        0,
+        -0.18
+      ],
+      "to": [
+        16,
+        16,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.5,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "threshold",
+      "from": [
+        0.82,
+        0,
+        -0.18
+      ],
+      "to": [
+        15.18,
+        0.19,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            10,
+            1,
+            11,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "sill_track_lip",
+      "from": [
+        0.82,
+        0.19,
+        0.13
+      ],
+      "to": [
+        15.18,
+        0.3,
+        0.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "sill_track_lip",
+      "from": [
+        0.82,
+        0.19,
+        1.28
+      ],
+      "to": [
+        15.18,
+        0.3,
+        1.44
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "sill_track_lip",
+      "from": [
+        0.82,
+        0.19,
+        2.76
+      ],
+      "to": [
+        15.18,
+        0.3,
+        2.91
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "jambliner",
+      "from": [
+        0.82,
+        0.32,
+        1.24
+      ],
+      "to": [
+        0.98,
+        16,
+        1.51
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            1,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "jambliner",
+      "from": [
+        15.02,
+        0.32,
+        1.24
+      ],
+      "to": [
+        15.18,
+        16,
+        1.51
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            13,
+            1.48741,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            13,
+            1,
+            14,
+            2
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "mortised_stile",
+      "from": [
+        0.88,
+        0.34,
+        0.2
+      ],
+      "to": [
+        1.53,
+        16,
+        1.18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.82574,
+            2.96027,
+            7,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5,
+            2.96027,
+            5.17426,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "mortised_stile",
+      "from": [
+        7.69,
+        0.34,
+        0.2
+      ],
+      "to": [
+        8.34,
+        16,
+        1.18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            2.96027,
+            5.17426,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.82574,
+            2.96027,
+            7,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "lower_kick_rail",
+      "from": [
+        1.53,
+        0.34,
+        0.2
+      ],
+      "to": [
+        7.69,
+        4.85,
+        1.18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.17426,
+            4.41257,
+            2.82574,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1.17426,
+            4.41257,
+            2.82574,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "paper_screen",
+      "from": [
+        1.53,
+        4.85,
+        0.644
+      ],
+      "to": [
+        7.69,
+        16,
+        0.736
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.10334,
+            3,
+            15
+          ],
+          "texture": "#entrance_panels"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.10334,
+            3,
+            15
+          ],
+          "texture": "#entrance_panels"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        1.798,
+        4.85,
+        0.26
+      ],
+      "to": [
+        2.032,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.69115,
+            3.47867,
+            6.75389,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.24611,
+            3.47867,
+            5.30885,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        2.568,
+        4.85,
+        0.26
+      ],
+      "to": [
+        2.802,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.48472,
+            3.47867,
+            6.54745,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.45255,
+            3.47867,
+            5.51528,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        3.338,
+        4.85,
+        0.26
+      ],
+      "to": [
+        3.572,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.27828,
+            3.47867,
+            6.34102,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.65898,
+            3.47867,
+            5.72172,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        4.108,
+        4.85,
+        0.26
+      ],
+      "to": [
+        4.342,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.07185,
+            3.47867,
+            6.13458,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.86542,
+            3.47867,
+            5.92815,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        4.878,
+        4.85,
+        0.26
+      ],
+      "to": [
+        5.112,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.86542,
+            3.47867,
+            5.92815,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.07185,
+            3.47867,
+            6.13458,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        5.648,
+        4.85,
+        0.26
+      ],
+      "to": [
+        5.882,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.65898,
+            3.47867,
+            5.72172,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.27828,
+            3.47867,
+            6.34102,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        6.418,
+        4.85,
+        0.26
+      ],
+      "to": [
+        6.652,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.45255,
+            3.47867,
+            5.51528,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.48472,
+            3.47867,
+            6.54745,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        7.188,
+        4.85,
+        0.26
+      ],
+      "to": [
+        7.422,
+        12.02,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.24611,
+            3.47867,
+            5.30885,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.69115,
+            3.47867,
+            6.75389,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "transverse_kumiko",
+      "from": [
+        1.53,
+        12.02,
+        0.26
+      ],
+      "to": [
+        7.69,
+        12.3,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        1.798,
+        12.3,
+        0.26
+      ],
+      "to": [
+        2.032,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.69115,
+            2.96027,
+            6.75389,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.24611,
+            2.96027,
+            5.30885,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        2.568,
+        12.3,
+        0.26
+      ],
+      "to": [
+        2.802,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.48472,
+            2.96027,
+            6.54745,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.45255,
+            2.96027,
+            5.51528,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        3.338,
+        12.3,
+        0.26
+      ],
+      "to": [
+        3.572,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.27828,
+            2.96027,
+            6.34102,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.65898,
+            2.96027,
+            5.72172,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        4.108,
+        12.3,
+        0.26
+      ],
+      "to": [
+        4.342,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.07185,
+            2.96027,
+            6.13458,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.86542,
+            2.96027,
+            5.92815,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        4.878,
+        12.3,
+        0.26
+      ],
+      "to": [
+        5.112,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.86542,
+            2.96027,
+            5.92815,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.07185,
+            2.96027,
+            6.13458,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        5.648,
+        12.3,
+        0.26
+      ],
+      "to": [
+        5.882,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.65898,
+            2.96027,
+            5.72172,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.27828,
+            2.96027,
+            6.34102,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        6.418,
+        12.3,
+        0.26
+      ],
+      "to": [
+        6.652,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.45255,
+            2.96027,
+            5.51528,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.48472,
+            2.96027,
+            6.54745,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        7.188,
+        12.3,
+        0.26
+      ],
+      "to": [
+        7.422,
+        16,
+        0.644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.24611,
+            2.96027,
+            5.30885,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.69115,
+            2.96027,
+            6.75389,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        2.029,
+        4.85,
+        0.736
+      ],
+      "to": [
+        2.263,
+        12.02,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.62922,
+            3.47867,
+            6.69196,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.30804,
+            3.47867,
+            5.37078,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        3.261,
+        4.85,
+        0.736
+      ],
+      "to": [
+        3.495,
+        12.02,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.29893,
+            3.47867,
+            6.36166,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.63834,
+            3.47867,
+            5.70107,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        4.493,
+        4.85,
+        0.736
+      ],
+      "to": [
+        4.727,
+        12.02,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.96863,
+            3.47867,
+            6.03137,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.96863,
+            3.47867,
+            6.03137,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        5.725,
+        4.85,
+        0.736
+      ],
+      "to": [
+        5.959,
+        12.02,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.63834,
+            3.47867,
+            5.70107,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.29893,
+            3.47867,
+            6.36166,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        6.957,
+        4.85,
+        0.736
+      ],
+      "to": [
+        7.191,
+        12.02,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.30804,
+            3.47867,
+            5.37078,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.62922,
+            3.47867,
+            6.69196,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "transverse_kumiko",
+      "from": [
+        1.53,
+        12.02,
+        0.736
+      ],
+      "to": [
+        7.69,
+        12.3,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        2.029,
+        12.3,
+        0.736
+      ],
+      "to": [
+        2.263,
+        16,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.62922,
+            2.96027,
+            6.69196,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.30804,
+            2.96027,
+            5.37078,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        3.261,
+        12.3,
+        0.736
+      ],
+      "to": [
+        3.495,
+        16,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.29893,
+            2.96027,
+            6.36166,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.63834,
+            2.96027,
+            5.70107,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        4.493,
+        12.3,
+        0.736
+      ],
+      "to": [
+        4.727,
+        16,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.96863,
+            2.96027,
+            6.03137,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.96863,
+            2.96027,
+            6.03137,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        5.725,
+        12.3,
+        0.736
+      ],
+      "to": [
+        5.959,
+        16,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.63834,
+            2.96027,
+            5.70107,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.29893,
+            2.96027,
+            6.36166,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        6.957,
+        12.3,
+        0.736
+      ],
+      "to": [
+        7.191,
+        16,
+        1.12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.30804,
+            2.96027,
+            5.37078,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.62922,
+            2.96027,
+            6.69196,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "sash_pull_flange",
+      "from": [
+        7.79,
+        13.06,
+        0.129
+      ],
+      "to": [
+        8.27,
+        16,
+        0.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            7,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "sash_pull_well",
+      "from": [
+        7.903,
+        13.43,
+        0.114
+      ],
+      "to": [
+        8.157,
+        16,
+        0.129
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "mortised_stile",
+      "from": [
+        7.66,
+        0.34,
+        1.48
+      ],
+      "to": [
+        8.31,
+        16,
+        2.58
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.82574,
+            2.96027,
+            7,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5,
+            2.96027,
+            5.17426,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "mortised_stile",
+      "from": [
+        14.47,
+        0.34,
+        1.48
+      ],
+      "to": [
+        15.12,
+        16,
+        2.58
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            2.96027,
+            5.17426,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.82574,
+            2.96027,
+            7,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.49007,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "lower_kick_rail",
+      "from": [
+        8.31,
+        0.34,
+        1.48
+      ],
+      "to": [
+        14.47,
+        4.85,
+        2.58
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.17426,
+            4.41257,
+            2.82574,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1.17426,
+            4.41257,
+            2.82574,
+            5
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "paper_screen",
+      "from": [
+        8.31,
+        4.85,
+        1.984
+      ],
+      "to": [
+        14.47,
+        16,
+        2.076
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.10334,
+            3,
+            15
+          ],
+          "texture": "#entrance_panels"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.10334,
+            3,
+            15
+          ],
+          "texture": "#entrance_panels"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        8.578,
+        4.85,
+        1.54
+      ],
+      "to": [
+        8.812,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.69115,
+            3.47867,
+            6.75389,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.24611,
+            3.47867,
+            5.30885,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        9.348,
+        4.85,
+        1.54
+      ],
+      "to": [
+        9.582,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.48472,
+            3.47867,
+            6.54745,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.45255,
+            3.47867,
+            5.51528,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        10.118,
+        4.85,
+        1.54
+      ],
+      "to": [
+        10.352,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.27828,
+            3.47867,
+            6.34102,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.65898,
+            3.47867,
+            5.72172,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        10.888,
+        4.85,
+        1.54
+      ],
+      "to": [
+        11.122,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.07185,
+            3.47867,
+            6.13458,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.86542,
+            3.47867,
+            5.92815,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        11.658,
+        4.85,
+        1.54
+      ],
+      "to": [
+        11.892,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.86542,
+            3.47867,
+            5.92815,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.07185,
+            3.47867,
+            6.13458,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        12.428,
+        4.85,
+        1.54
+      ],
+      "to": [
+        12.662,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.65898,
+            3.47867,
+            5.72172,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.27828,
+            3.47867,
+            6.34102,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        13.198,
+        4.85,
+        1.54
+      ],
+      "to": [
+        13.432,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.45255,
+            3.47867,
+            5.51528,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.48472,
+            3.47867,
+            6.54745,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        13.968,
+        4.85,
+        1.54
+      ],
+      "to": [
+        14.202,
+        12.02,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.24611,
+            3.47867,
+            5.30885,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.69115,
+            3.47867,
+            6.75389,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "transverse_kumiko",
+      "from": [
+        8.31,
+        12.02,
+        1.54
+      ],
+      "to": [
+        14.47,
+        12.3,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        8.578,
+        12.3,
+        1.54
+      ],
+      "to": [
+        8.812,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.69115,
+            2.96027,
+            6.75389,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.24611,
+            2.96027,
+            5.30885,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        9.348,
+        12.3,
+        1.54
+      ],
+      "to": [
+        9.582,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.48472,
+            2.96027,
+            6.54745,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.45255,
+            2.96027,
+            5.51528,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        10.118,
+        12.3,
+        1.54
+      ],
+      "to": [
+        10.352,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.27828,
+            2.96027,
+            6.34102,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.65898,
+            2.96027,
+            5.72172,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        10.888,
+        12.3,
+        1.54
+      ],
+      "to": [
+        11.122,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.07185,
+            2.96027,
+            6.13458,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.86542,
+            2.96027,
+            5.92815,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        11.658,
+        12.3,
+        1.54
+      ],
+      "to": [
+        11.892,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.86542,
+            2.96027,
+            5.92815,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.07185,
+            2.96027,
+            6.13458,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        12.428,
+        12.3,
+        1.54
+      ],
+      "to": [
+        12.662,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.65898,
+            2.96027,
+            5.72172,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.27828,
+            2.96027,
+            6.34102,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        13.198,
+        12.3,
+        1.54
+      ],
+      "to": [
+        13.432,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.45255,
+            2.96027,
+            5.51528,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.48472,
+            2.96027,
+            6.54745,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        13.968,
+        12.3,
+        1.54
+      ],
+      "to": [
+        14.202,
+        16,
+        1.984
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.24611,
+            2.96027,
+            5.30885,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.69115,
+            2.96027,
+            6.75389,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        8.809,
+        4.85,
+        2.076
+      ],
+      "to": [
+        9.043,
+        12.02,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.62922,
+            3.47867,
+            6.69196,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.30804,
+            3.47867,
+            5.37078,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        10.041,
+        4.85,
+        2.076
+      ],
+      "to": [
+        10.275,
+        12.02,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.29893,
+            3.47867,
+            6.36166,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.63834,
+            3.47867,
+            5.70107,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        11.273,
+        4.85,
+        2.076
+      ],
+      "to": [
+        11.507,
+        12.02,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.96863,
+            3.47867,
+            6.03137,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.96863,
+            3.47867,
+            6.03137,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        12.505,
+        4.85,
+        2.076
+      ],
+      "to": [
+        12.739,
+        12.02,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.63834,
+            3.47867,
+            5.70107,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.29893,
+            3.47867,
+            6.36166,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        13.737,
+        4.85,
+        2.076
+      ],
+      "to": [
+        13.971,
+        12.02,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.30804,
+            3.47867,
+            5.37078,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.62922,
+            3.47867,
+            6.69196,
+            4.41257
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "transverse_kumiko",
+      "from": [
+        8.31,
+        12.02,
+        2.076
+      ],
+      "to": [
+        14.47,
+        12.3,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1.17426,
+            3.4422,
+            2.82574,
+            3.47867
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        8.809,
+        12.3,
+        2.076
+      ],
+      "to": [
+        9.043,
+        16,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.62922,
+            2.96027,
+            6.69196,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.30804,
+            2.96027,
+            5.37078,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        10.041,
+        12.3,
+        2.076
+      ],
+      "to": [
+        10.275,
+        16,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.29893,
+            2.96027,
+            6.36166,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.63834,
+            2.96027,
+            5.70107,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        11.273,
+        12.3,
+        2.076
+      ],
+      "to": [
+        11.507,
+        16,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.96863,
+            2.96027,
+            6.03137,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            5.96863,
+            2.96027,
+            6.03137,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        12.505,
+        12.3,
+        2.076
+      ],
+      "to": [
+        12.739,
+        16,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.63834,
+            2.96027,
+            5.70107,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.29893,
+            2.96027,
+            6.36166,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "vertical_kumiko",
+      "from": [
+        13.737,
+        12.3,
+        2.076
+      ],
+      "to": [
+        13.971,
+        16,
+        2.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.30804,
+            2.96027,
+            5.37078,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "east": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            6.62922,
+            2.96027,
+            6.69196,
+            3.4422
+          ],
+          "texture": "#entrance_panels"
+        },
+        "west": {
+          "uv": [
+            4,
+            4.53046,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "sash_pull_flange",
+      "from": [
+        7.73,
+        13.06,
+        2.58
+      ],
+      "to": [
+        8.21,
+        16,
+        2.651
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            4,
+            7.37045,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            4,
+            7,
+            5,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    },
+    {
+      "name": "sash_pull_well",
+      "from": [
+        7.843,
+        13.43,
+        2.651
+      ],
+      "to": [
+        8.097,
+        16,
+        2.666
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "east": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "south": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "west": {
+          "uv": [
+            1,
+            7.34772,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        },
+        "down": {
+          "uv": [
+            1,
+            7,
+            2,
+            8
+          ],
+          "texture": "#entrance_fittings"
+        }
+      }
+    }
+  ]
+}

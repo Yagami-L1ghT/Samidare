@@ -1,0 +1,202 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"body": "samidare:block/paving/paving",
+		"particle": "samidare:block/paving/paving"
+	},
+	"elements": [
+		{
+			"name": "blk",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [
+					8,
+					8,
+					8
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#body"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#body"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#body"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#body"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#body"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#body"
+				}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "paving_plaza",
+			"origin": [
+				8,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "paving_asphalt",
+			"origin": [
+				32,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": [
+				0
+			]
+		},
+		{
+			"name": "paving_kerb",
+			"origin": [
+				56,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "paving_tactile_guide",
+			"origin": [
+				80,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "paving_tactile_warning",
+			"origin": [
+				104,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "street_light_base",
+			"origin": [
+				128,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "street_light_pole",
+			"origin": [
+				152,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "street_light_head",
+			"origin": [
+				176,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "street_guardrail",
+			"origin": [
+				200,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		},
+		{
+			"name": "street_bin_sorted",
+			"origin": [
+				224,
+				0,
+				8
+			],
+			"scope": 0,
+			"color": 0,
+			"children": []
+		}
+	]
+}

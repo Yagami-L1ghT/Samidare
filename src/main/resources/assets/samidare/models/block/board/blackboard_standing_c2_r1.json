@@ -1,0 +1,353 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "b": "samidare:block/board/blackboard",
+  "f": "samidare:block/board/frame_wood",
+  "particle": "#b",
+  "hardware": "samidare:block/civic/refurbishment_hardware"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    1,
+    7.25
+   ],
+   "to": [
+    16,
+    16,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      0,
+      16,
+      15
+     ],
+     "texture": "#b"
+    },
+    "south": {
+     "uv": [
+      1,
+      0,
+      16,
+      15
+     ],
+     "texture": "#b"
+    },
+    "down": {
+     "uv": [
+      1,
+      7.25,
+      16,
+      8.75
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      7.25,
+      0,
+      8.75,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "name": "writing_panel"
+  },
+  {
+   "from": [
+    0,
+    0,
+    7
+   ],
+   "to": [
+    1,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      16
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      16
+     ],
+     "texture": "#f"
+    },
+    "down": {
+     "uv": [
+      0,
+      7,
+      1,
+      9
+     ],
+     "texture": "#f"
+    }
+   },
+   "name": "outer_frame"
+  },
+  {
+   "from": [
+    1,
+    0,
+    6.5
+   ],
+   "to": [
+    16,
+    1,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1,
+      15,
+      16,
+      16
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      1,
+      15,
+      16,
+      16
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      6.5,
+      15,
+      9.5,
+      16
+     ],
+     "texture": "#f"
+    },
+    "up": {
+     "uv": [
+      1,
+      6.5,
+      16,
+      9.5
+     ],
+     "texture": "#f"
+    },
+    "down": {
+     "uv": [
+      1,
+      6.5,
+      16,
+      9.5
+     ],
+     "texture": "#f"
+    }
+   },
+   "name": "cross_frame"
+  },
+  {
+   "name": "rear_stiffening_strip",
+   "from": [
+    1,
+    2.23,
+    8.74
+   ],
+   "to": [
+    16,
+    2.62,
+    9.04
+   ],
+   "faces": {
+    "south": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "rear_board_mount",
+   "from": [
+    2.42,
+    0.76,
+    8.73
+   ],
+   "to": [
+    3.58,
+    2.87,
+    9.15
+   ],
+   "faces": {
+    "south": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "#hardware",
+     "uv": [
+      4.5,
+      0.5,
+      7.5,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "mounting_screw",
+   "from": [
+    2.86,
+    1.2,
+    9.15
+   ],
+   "to": [
+    3.14,
+    1.48,
+    9.225
+   ],
+   "faces": {
+    "south": {
+     "texture": "#hardware",
+     "uv": [
+      12.5,
+      0.5,
+      15.5,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "#hardware",
+     "uv": [
+      0.5,
+      0.5,
+      3.5,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "#hardware",
+     "uv": [
+      0.5,
+      0.5,
+      3.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "#hardware",
+     "uv": [
+      0.5,
+      0.5,
+      3.5,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "#hardware",
+     "uv": [
+      0.5,
+      0.5,
+      3.5,
+      3.5
+     ]
+    }
+   }
+  }
+ ]
+}

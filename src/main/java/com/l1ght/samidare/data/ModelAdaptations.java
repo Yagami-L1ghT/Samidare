@@ -781,6 +781,97 @@ final class ModelAdaptations {
         return model;
     }
 
+    static JsonObject moveVertically(JsonObject model, double offset) {
+        transformElements(model, element -> translate(element, 1, offset));
+        return model;
+    }
+
+    private static void translate(JsonObject element, int axis, double offset) {
+        move(element.getAsJsonArray("from"), axis, offset);
+        move(element.getAsJsonArray("to"), axis, offset);
+        if (element.has("rotation")) move(element.getAsJsonObject("rotation").getAsJsonArray("origin"), axis, offset);
+    }
+
+    private static void move(JsonArray point, int axis, double offset) {
+        double value = point.get(axis).getAsDouble() + offset;
+        point.set(axis, new com.google.gson.JsonPrimitive(Math.round(value * 100000) / 100000d));
+    }
+
+    static JsonObject roadSign(JsonObject model, double depthOffset, boolean longArm, String shaftParent) {
+        if (longArm && shaftParent != null) {
+            model = withoutElements(model, name -> name.equals("bracket") || name.equals("clamp"));
+        }
+        transformElements(model, element -> {
+            translate(element, 2, depthOffset);
+            element.getAsJsonObject("faces").asMap().values().forEach(face -> face.getAsJsonObject().remove("cullface"));
+        });
+        if (shaftParent == null) return model;
+
+        var pole = new JsonObject();
+        pole.addProperty("parent", shaftParent);
+        var layers = new JsonObject();
+        layers.add("sign", model);
+        layers.add("pole", pole);
+        var composite = new JsonObject();
+        composite.addProperty("loader", "neoforge:composite");
+        composite.add("textures", model.getAsJsonObject("textures").deepCopy());
+        composite.add("children", layers);
+        return composite;
+    }
+
+    static JsonObject fascia(JsonObject model, boolean up, boolean down) {
+        JsonArray attached = new JsonArray();
+        for (var entry : model.getAsJsonArray("elements")) {
+            JsonObject element = entry.getAsJsonObject();
+            String name = element.get("name").getAsString();
+            switch (name) {
+                case "bk2", "bk13", "conduit" -> { continue; }
+                case "top", "lip_t", "coping" -> { if (up) continue; }
+                case "bottom", "lip_b", "dl3", "dl11" -> { if (down) continue; }
+                case "back" -> {
+                    set(element.getAsJsonArray("from"), 2, 11);
+                    set(element.getAsJsonArray("to"), 2, 16);
+                    if (up) {
+                        set(element.getAsJsonArray("to"), 1, 16);
+                        element.getAsJsonObject("faces").remove("up");
+                    }
+                    if (down) {
+                        set(element.getAsJsonArray("from"), 1, 0);
+                        element.getAsJsonObject("faces").remove("down");
+                    }
+                }
+                case "body" -> {
+                    if (up) attached.add(fasciaInfill(element, 14, 16, "upper_join"));
+                    if (down) {
+                        attached.add(fasciaInfill(element, 0, 6.5f, "lower_join"));
+                        set(element.getAsJsonArray("from"), 1, 6.5f);
+                        JsonArray uv = element.getAsJsonObject("faces").getAsJsonObject("north").getAsJsonArray("uv");
+                        float top = uv.get(1).getAsFloat();
+                        set(uv, 3, top + (uv.get(3).getAsFloat() - top) * .625f);
+                    }
+                }
+                default -> {}
+            }
+            element.getAsJsonObject("faces").asMap().values().forEach(face -> face.getAsJsonObject().remove("cullface"));
+            attached.add(element);
+        }
+        model.add("elements", attached);
+        model.remove("groups");
+        model.addProperty("ambientocclusion", false);
+        return model;
+    }
+
+    private static JsonObject fasciaInfill(JsonObject source, float low, float high, String name) {
+        JsonObject infill = source.deepCopy();
+        infill.addProperty("name", name);
+        set(infill.getAsJsonArray("from"), 1, low);
+        set(infill.getAsJsonArray("to"), 1, high);
+        JsonObject faces = infill.getAsJsonObject("faces");
+        faces.add("north", faces.getAsJsonObject("east").deepCopy());
+        faces.asMap().values().forEach(face -> face.getAsJsonObject().remove("cullface"));
+        return infill;
+    }
+
     static JsonObject redRailOffset(JsonObject model, float offset, boolean corner) {
         transformElements(model, element -> {
             var from = element.getAsJsonArray("from");

@@ -2,6 +2,7 @@ package com.l1ght.samidare.data;
 
 import com.google.gson.JsonObject;
 import com.l1ght.samidare.block.BathtubBlock;
+import com.l1ght.samidare.block.FanBlock;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.block.PlanarMultiBlock;
@@ -42,11 +43,12 @@ final class ApplianceModels {
         String active = state.getValue(BlockStateProperties.LIT) ? "_active" : "";
         if (id.equals("bathroom_vanity") || id.equals("refrigerator")) {
             int row = MultiBlock.rowOf(state);
-            if (state.getValue(Props.COL) != 0 || row > 1) return null;
+            if (row > 1) return null;
             return id + "_r" + row + (id.equals("refrigerator") && open ? "_open" : "") + active;
         }
         if (id.startsWith("toilet")) return id + (open ? "_open" : "") + active;
         if (id.equals("washing_machine") && open) return id + "_open";
+        if (FanBlock.Outdoor.onPlinth(state)) return id + active + FanBlock.Outdoor.PLINTH_MODEL_SUFFIX;
         return id + active;
     }
 

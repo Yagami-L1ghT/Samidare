@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -46,15 +47,18 @@ public final class ParasolBlock extends MultiBlock {
             Shape.b(6, 0, 6, 10, 12, 10), Shape.b(0, 7.5, 0, 16, 12.5, 16)
     };
 
+    private static final IntegerProperty X = IntegerProperty.create("model_x", 0, 2);
+    private static final IntegerProperty Z = IntegerProperty.create("model_z", 0, 2);
+
     public ParasolBlock(Properties properties) {
         super(properties, 1, 3);
-        registerDefaultState(defaultBlockState().setValue(PlanarMultiBlock.X, 1).setValue(PlanarMultiBlock.Z, 1)
+        registerDefaultState(defaultBlockState().setValue(X, 1).setValue(Z, 1)
                 .setValue(BlockStateProperties.OPEN, false).setValue(COLOR, Color.RED));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, Props.ROW, PlanarMultiBlock.X, PlanarMultiBlock.Z, BlockStateProperties.OPEN, COLOR);
+        builder.add(FACING, Props.ROW, X, Z, BlockStateProperties.OPEN, COLOR);
     }
 
     @Override
@@ -86,8 +90,8 @@ public final class ParasolBlock extends MultiBlock {
     @Override
     public BlockPos anchorPos(BlockState state, BlockPos pos) {
         Direction facing = state.getValue(FACING);
-        return pos.below(state.getValue(Props.ROW)).relative(facing.getClockWise(), 1 - state.getValue(PlanarMultiBlock.X))
-                .relative(facing.getOpposite(), 1 - state.getValue(PlanarMultiBlock.Z));
+        return pos.below(state.getValue(Props.ROW)).relative(facing.getClockWise(), 1 - state.getValue(X))
+                .relative(facing.getOpposite(), 1 - state.getValue(Z));
     }
 
     @Override
@@ -102,7 +106,7 @@ public final class ParasolBlock extends MultiBlock {
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return mirror == net.minecraft.world.level.block.Mirror.NONE ? out
-                : out.setValue(PlanarMultiBlock.X, 2 - state.getValue(PlanarMultiBlock.X));
+                : out.setValue(X, 2 - state.getValue(X));
     }
 
     @Override
@@ -113,7 +117,7 @@ public final class ParasolBlock extends MultiBlock {
     }
 
     private static boolean isCenter(BlockState state) {
-        return state.getValue(PlanarMultiBlock.X) == 1 && state.getValue(PlanarMultiBlock.Z) == 1;
+        return state.getValue(X) == 1 && state.getValue(Z) == 1;
     }
 
     @Override
@@ -125,7 +129,7 @@ public final class ParasolBlock extends MultiBlock {
         if (isCenter(state)) {
             return Shape.of(state.getValue(BlockStateProperties.OPEN) ? CENTER : CLOSED, facing, 0, 0);
         }
-        int x = state.getValue(PlanarMultiBlock.X), z = state.getValue(PlanarMultiBlock.Z);
+        int x = state.getValue(X), z = state.getValue(Z);
         return Shape.of(new double[][]{Shape.b(x == 0 ? 2 : 0, 0, z == 0 ? 2 : 0,
                 x == 2 ? 14 : 16, x == 1 || z == 1 ? 8.5 : 7.5, z == 2 ? 14 : 16)}, facing, 0, 0);
     }
@@ -161,7 +165,7 @@ public final class ParasolBlock extends MultiBlock {
             for (int z = 0; z < 3; z++) {
                 if (x == 1 && z == 1) continue;
                 BlockPos pos = canopyPos(anchor, facing, x, z);
-                BlockState piece = canopy.setValue(PlanarMultiBlock.X, x).setValue(PlanarMultiBlock.Z, z);
+                BlockState piece = canopy.setValue(X, x).setValue(Z, z);
                 if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
                         || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, face, ItemStack.EMPTY)
                         || !level.isEmptyBlock(pos) || !level.isUnobstructed(piece, pos, CollisionContext.empty())) return false;
@@ -189,12 +193,11 @@ public final class ParasolBlock extends MultiBlock {
     public static String model(BlockState state) {
         int row = state.getValue(Props.ROW);
         boolean open = state.getValue(BlockStateProperties.OPEN);
-        if (state.getValue(PlanarMultiBlock.X) == 3 || state.getValue(PlanarMultiBlock.Z) == 3) return null;
         if (!isCenter(state) && (row < 2 || !open)) return null;
         String part = switch (row) {
             case 0 -> "base";
             case 1 -> "pole";
-            default -> open ? "canopy_c" + state.getValue(PlanarMultiBlock.X) + "_z" + state.getValue(PlanarMultiBlock.Z)
+            default -> open ? "canopy_c" + state.getValue(X) + "_z" + state.getValue(Z)
                     : "canopy_closed";
         };
         return "outdoor_parasol_" + part + state.getValue(COLOR).suffix();

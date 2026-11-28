@@ -54,7 +54,7 @@ public final class ResizedSignBlock extends ExportedMultiBlock {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (!state.getValue(LARGE) && state.getValue(Props.COL) == 1 && MultiBlock.rowOf(state) == 0
+        if (!state.getValue(LARGE) && colOf(state) == 1 && MultiBlock.rowOf(state) == 0
                 && direction == Direction.DOWN
                 && !neighbor.isFaceSturdy(level, neighborPos, Direction.UP, SupportType.CENTER)) {
             return Blocks.AIR.defaultBlockState();
@@ -65,7 +65,7 @@ public final class ResizedSignBlock extends ExportedMultiBlock {
     @Override
     protected double[][] boxes(BlockState state) {
         int row = MultiBlock.rowOf(state);
-        int col = state.getValue(Props.COL);
+        int col = colOf(state);
         if (!state.getValue(LARGE)) return super.boxes(state);
         if (w == 1) {
             return switch (row) {

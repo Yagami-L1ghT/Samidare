@@ -35,7 +35,7 @@ public final class BusShelterBlock extends ExportedMultiBlock {
 
     @Override
     protected double[][] boxes(BlockState state) {
-        int row = MultiBlock.rowOf(state), col = state.getValue(Props.COL);
+        int row = MultiBlock.rowOf(state), col = colOf(state);
         if (row == (state.getValue(TALL) ? 2 : 1)) {
             var roof = Shape.b(0, 7.3, 0, 16, 11.5, 16);
             var rear = Shape.b(0, 0, 13.3, 16, 7.3, 15.9);

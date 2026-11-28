@@ -1,113 +1,119 @@
 <p align="center">
-  <img src="src/main/resources/samidare-icon.png" width="184" height="184" alt="Samidare stone S and red vending machine">
+  <img src="src/readme/streetscape-cover.webp" width="720" alt="五月雨街景，便利店、餐馆、玻璃候车亭和行人信号灯沿街排列">
 </p>
 
 <h1 align="center">五月雨 · Samidare</h1>
 
-<p align="center">现代日本建筑与街景 · Modern Japanese Streets &amp; Interiors · 現代日本の街並みと建築</p>
-
-<p align="center"><strong>Minecraft Java Edition 1.21.1</strong> · <strong>NeoForge</strong> · Java 21 · <code>samidare</code></p>
-
 <p align="center">
-  <a href="LICENSE">Code · MIT</a> &nbsp;·&nbsp;
-  <a href="src/main/resources/META-INF/SAMIDARE-ASSETS.txt">Assets · CC BY-NC-ND 4.0</a>
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
-  <a href="#简体中文">简体中文</a> &nbsp;·&nbsp;
-  <a href="#english">English</a> &nbsp;·&nbsp;
-  <a href="#日本語">日本語</a>
+  <strong>Minecraft Java 1.21.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 21 &nbsp;·&nbsp; <code>samidare</code>
 </p>
 
-## 简体中文
+五月雨是一套以**现代日本街区**为主题的创造模式建筑模组。用清水混凝土、幕墙和屋瓦搭起沿街建筑，用盲道、路缘石和信号灯做路口，再给便利店和车站补上货架、自动门、贩卖机和站名牌。建筑材料、店铺内装与公共设施可以在同一张地图里组合。
 
-在便利店门外铺一段路缘和盲道，放上红色邮筒与两台贩卖机，再把街道接到电车站。五月雨为 Minecraft 创造模式提供现代日本街景所需的建筑材料、街道设施、店铺内装和交通部件。
+**[游戏内实拍](#游戏内实拍)** · **[方块与场景](#从一条街搭到整座街区)** · **[放置与交互](#放置与交互)** · **[安装与构建](#安装与构建)**
 
-### 方块与场景
+## 游戏内实拍
 
-| 分类 | 代表性内容 |
+<table>
+  <tr>
+    <td width="50%"><img src="src/readme/street-fixtures.webp" alt="红蓝贩卖机、立式邮筒与回收箱"></td>
+    <td width="50%"><img src="src/readme/facade-and-paving.webp" alt="清水混凝土外立面与不同材质的连续铺装"></td>
+  </tr>
+  <tr>
+    <td><strong>人行道上的街具</strong><br>贩卖机、红色邮筒、回收箱和细尺度铺砖。</td>
+    <td><strong>建筑外立面与铺装</strong><br>清水混凝土、玻璃窗和分区铺设的地面材料。</td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>展开查看 LabPBR 地面与方块展示</strong></summary>
+
+![地面样板场，连续铺设的石材、木地板及金属板](src/readme/pbr-floor-gallery.webp)
+
+![方块样板场，灯具、家具、街道设备与车辆](src/readme/pbr-block-gallery.webp)
+
+这两张图使用可选的 LabPBR 资源包和光影，分别展示连续铺装与独立模型的材质表现。基础模组可直接在 NeoForge 上使用。
+
+</details>
+
+## 从一条街搭到整座街区
+
+| 想搭的场景 | 对应的方块和部件 |
 | --- | --- |
-| 建筑与铺装 | 清水混凝土柱墙梁、玻璃幕墙、门窗、屋瓦、石材与瓷砖。木地板、沥青、路缘石、盲道和标线可覆盖室内到街道的过渡。 |
-| 街道与公用设施 | 多色贩卖机、红色立式邮筒、检修井、路灯、电话亭、防撞桶，以及公告栏、候车棚和信号灯。 |
-| 商铺与住宅 | 便利店货架、冷柜、收银台和自动门，餐厅卡座和吧台，公寓信箱、暖帘、橱柜、厨卫和家电。 |
-| 学校、诊所与交番 | 可编辑的黑板、课桌椅、校园入口、候诊椅、接待台和告示板。 |
-| 电车与站台 | 槽轨、站台警示带、立式与悬挂式站名牌，以及静态车辆和车体部件。安装 Create 后可用联动车辆放置工具与转向架。 |
+| **商店街和路口** | 沥青、路缘石、排水沟、导向与警示盲道，配路灯、道路标识、车辆灯、行人灯和按钮盒。街边还能放邮筒、贩卖机、电话亭和分类回收桶。 |
+| **便利店和餐饮店** | 横向铺开的门头、相邻时合为一组的便利店自动门、玻璃橱窗、收银台、饮料冷柜、熟食柜、关东煮台、货架和餐厅席位。 |
+| **住宅和公寓** | 玄关、榻榻米、隔扇、壁橱、床之间、公寓信箱和门牌，配厨房、卫生间、浴缸、洗手池、冰箱与空调外机。 |
+| **结构与外立面** | 清水混凝土柱、墙、梁、玻璃幕墙、瓦屋面、百叶、窗台、排水件与外机支架。石材、瓷砖和木地板提供多种表面和建筑收边件。 |
+| **学校、诊所与公共设施** | 校门与门柱、学生课桌椅、教室黑板、诊所候诊椅、公告栏、公共信息屏、公园长椅和球场围网。 |
+| **电车站和站前广场** | 槽轨、站台铺装、立式与吊挂式站名牌、候车棚、静态列车、车体和车门部件。Create 联动另提供车辆放置工具与转向架。 |
 
-### 建造与交互
+<details>
+<summary><strong>查看 16 个创造分类</strong></summary>
 
-- **创造物品栏**按「五月雨-分类」查找。立式黑板等多格成品由一个物品放置。
-- **门牌、黑板与站名牌**支持编辑。电车站名牌可分别填写本站假名、汉字、罗马字和两侧的相邻站名。
-- **涩谷大屏**用贴墙薄板拼成矩形，画面可以沿建筑外角延伸。潜行右键可导入不超过 **2 MiB** 的 PNG 或 JPEG，并选择拉伸、填充或原比例显示，调整精度与发光。
-- **室内和街具**有可开启的门与家电、可坐的长椅，以及可在空桶和有垃圾之间切换的垃圾桶。
+每个标签页都以「五月雨-」开头。
 
-### 使用与源码
-
-在 **Minecraft Java 版 1.21.1** 的 **NeoForge** 实例中使用 Java 21，将模组 JAR 放入实例的 `mods/`，进入创造模式。联动车辆需要 Create。
-
-这里提供 **0.1.0 开发源码快照**。Java 源码、生成的数据和本地化文件位于 `src/`。完整构建需要项目工作区里的 Gradle 配置和美术资源。
-
-**署名：Yagami-L1ghT。** 原创代码采用 [MIT](LICENSE)。原创游戏资源（包括模型、贴图和图标）采用 [CC BY-NC-ND 4.0](src/main/resources/META-INF/SAMIDARE-ASSETS.txt)。
-
-[浏览源码](src) · [报告问题](https://github.com/Yagami-L1ghT/Samidare/issues)
-
-## English
-
-Lay out a tactile sidewalk outside a convenience store, place a red postbox and a pair of vending machines, then extend the street to a tram stop. Samidare provides the architecture, fixtures, and interiors for modern Japanese neighborhoods in Minecraft Creative mode.
-
-### Blocks and settings
-
-| Collection | Examples |
+| 用途 | 标签页 |
 | --- | --- |
-| Architecture and paving | Fair-faced concrete columns and beams, glass curtain walls, doors, windows, roof tiles, stone, ceramic tile, and floors. Asphalt, kerbs, tactile paving, and road markings connect buildings to the street. |
-| Streets and public fixtures | Vending machines in multiple colors, red postboxes, inspection manholes, streetlights, telephone booths, crash barrels, notice boards, bus shelters, and signals. |
-| Commercial and residential interiors | Convenience store shelving, coolers, counters, and automatic doors. Restaurant booths, apartment mailboxes, noren curtains, kitchens, bathrooms, and appliances. |
-| Schools, clinics, and kōban | Editable boards, student desks and chairs, school entrances, clinic seating, reception desks, and notice boards. |
-| Trams and platforms | Grooved rails, platform warning strips, freestanding and hanging station signs, and static rolling stock components. The optional Create integration adds train placement tools and bogeys. |
+| 建筑与装修 | 建筑材料、结构外立面、室内装修、灯具电气 |
+| 店铺与住宅 | 商业服务、住宅公寓、家具生活、厨卫电器 |
+| 交通与街具 | 道路交通、轨道电车、市政公用、标识文字 |
+| 公共空间与设备 | 学校校园、医院警消、公园体育、数码设备 |
 
-### Building and interactions
+</details>
 
-- **Creative inventory.** Find blocks in the themed Samidare tabs. Multiblock fixtures such as standing blackboards are placed with a single item.
-- **Editable signs.** Customize nameplates, boards, and station signs. Station signs have separate fields for kana, kanji, romanized text, and the names of the neighboring stations.
-- **Shibuya screens.** Assemble a rectangular wall display that can wrap around an outside corner. Sneak and right-click to import a PNG or JPEG up to **2 MiB**, choose stretch, fill, or original aspect ratio, and set resolution and glow.
-- **Interactive fixtures.** Open selected doors and appliances, sit on park benches, and switch bins between empty and filled appearances.
+### 搭一间街角便利店
 
-### Playing and source
+1. 从「道路交通」取沥青、路缘石和盲道。导向盲道沿人行道铺，警示盲道放在过街入口与站台边。
+2. 把两扇便利店自动门并排放在同一朝向，沿两边延伸玻璃橱窗。门头贴墙，沿外立面横排，也可以上下拼成更高的带状看板。
+3. 在店内安排收银、货架和冷柜。街边用贩卖机与分类回收桶，墙上用托架、外机和管路补齐设备层。
 
-Use **Minecraft Java Edition 1.21.1**, **NeoForge**, and Java 21. Place the mod JAR in the instance’s `mods/` directory and enter Creative mode. Train integration requires Create.
+## 放置与交互
 
-This repository publishes the **0.1.0 development source snapshot**. Java sources, generated data, and localizations are in `src/`. A complete build requires the Gradle configuration and art assets from the project workspace.
+方块集中在**创造物品栏**的「五月雨-分类」标签页。立式黑板、门和大型设备等多格成品用一个物品放置，周围留出对应的占格空间即可。
 
-**Credit: Yagami-L1ghT.** Original code is available under the [MIT License](LICENSE). Original game assets, including models, textures, and the icon, are licensed under [CC BY-NC-ND 4.0](src/main/resources/META-INF/SAMIDARE-ASSETS.txt).
-
-[Browse source](src) · [Report an issue](https://github.com/Yagami-L1ghT/Samidare/issues)
-
-## 日本語
-
-コンビニの前に点字ブロックのある歩道を敷き、赤い郵便ポストと自動販売機を並べ、その通りを路面電車の停留場まで延ばす。五月雨（Samidare）は、現代日本の街並みや屋内を作るためのクリエイティブモード向け建築 Mod です。
-
-### ブロックと用途
-
-| 分類 | 主な内容 |
+| 设备 | 操作 |
 | --- | --- |
-| 建築・舗装 | 打放しコンクリートの柱や梁、ガラスカーテンウォール、ドア、窓、屋根瓦、石材、タイル、床材。アスファルト、縁石、点字ブロック、路面標示もあります。 |
-| 道路・公共設備 | 色違いの自動販売機、赤いポスト、マンホール、街灯、電話ボックス、衝突緩衝材、掲示板、バス停の上屋、信号機。 |
-| 店舗・住宅 | コンビニの陳列棚、冷蔵ケース、レジ台、自動ドア。飲食店のボックス席、集合住宅の郵便受け、のれん、台所、水回り、家電。 |
-| 学校・診療所・交番 | 編集できる黒板、机と椅子、校門、待合椅子、受付カウンター、掲示板。 |
-| 路面電車・停留場 | 溝付きレール、ホームの警告帯、自立式と吊り下げ式の駅名標、展示用の車両と車両部品。Create 導入時は車両設置ツールと台車が使えます。 |
+| **站名牌与黑板** | 空手右键编辑。电车站名牌分五个输入框，分别填写本站假名、汉字、罗马字与左右相邻站名。 |
+| **门牌、店招与大屏** | 门牌支持改字。部分店招可切换发光。涩谷大屏由薄板拼成完整矩形，也能沿外转角延伸画面。空手潜行右键可导入最多 **2 MiB** 的 PNG 或 JPEG，设置精度、发光及拉伸、填充或原比例显示。 |
+| **道路标识与信号设备** | 空手潜行右键可切换挂式标识的四档深度。持标识点击信号杆或路灯杆的侧面可贴杆。信号控制箱、按钮盒和行人灯可以拼在同一根信号杆上。 |
+| **便利店与住宅设施** | 走近便利店自动门会触发开启。空手潜行右键切换贩卖机配色和空调外机风扇。家电与厨卫部件按各自的开关方式操作。 |
+| **家具与街具** | 部分座椅支持坐下。可开启的垃圾桶有关闭、开盖空桶和开盖有垃圾三种外观。 |
 
-### 建築と操作
+## 安装与构建
 
-- **クリエイティブインベントリ**の「五月雨」タブからブロックを探せます。自立式黒板などの複数ブロックの設備も、1 つのアイテムで設置できます。
-- **表札、黒板、駅名標**の文字を編集できます。駅名標は当駅のかな、漢字、ローマ字と、両隣の駅名を別々に設定できます。
-- **渋谷大型スクリーン**は壁面で長方形に組み、建物の出隅に沿って延ばせます。スニークしながら右クリックすると、**2 MiB** までの PNG・JPEG を読み込み、表示方法、解像度、発光を設定できます。
-- **操作できる設備**にはドア、家電、公園のベンチ、ごみの有無を切り替えられるごみ箱などがあります。
+### 在游戏中安装
 
-### 導入とソース
+1. 创建 **Minecraft Java 1.21.1** 的 **NeoForge** 实例，使用 **Java 21**。
+2. 把五月雨 JAR 放入实例的 `mods/` 文件夹，启动后进入创造模式。
+3. 在模组列表确认 **五月雨**，再在创造物品栏中选择所需分类。Create 是车体联动的可选依赖。
 
-**Minecraft Java 版 1.21.1**、**NeoForge**、Java 21 を使用します。Mod の JAR をインスタンスの `mods/` に入れ、クリエイティブモードで遊べます。車両連携には Create が必要です。
+### 从 GitHub 源码构建
 
-このリポジトリでは **0.1.0 の開発中のソーススナップショット**を公開しています。Java ソース、生成データ、翻訳ファイルは `src/` にあります。完全なビルドには、開発環境の Gradle 設定とアート素材が必要です。
+安装 JDK 21，克隆仓库并在根目录运行。首次构建由 Gradle Wrapper 下载 Gradle 与编译依赖。
 
-**クレジットは Yagami-L1ghT。** オリジナルのコードには [MIT License](LICENSE)、モデル、テクスチャ、アイコンなどのオリジナル素材には [CC BY-NC-ND 4.0](src/main/resources/META-INF/SAMIDARE-ASSETS.txt) が適用されます。
+```powershell
+.\gradlew.bat build
+```
 
-[ソースを見る](src) · [不具合を報告する](https://github.com/Yagami-L1ghT/Samidare/issues)
+```bash
+./gradlew build
+```
+
+构建产物位于 `build/libs/`。开发时可运行 `runClient`，需要重新生成方块状态、译文等数据时可运行 `runData`。
+
+| 路径 | 内容 |
+| --- | --- |
+| `src/main/java` | 方块行为、交互、渲染与数据生成代码 |
+| `src/main/resources` | 游戏运行用的手工模型、贴图、结构和模组图标 |
+| `src/generated/resources` | 生成的方块状态、派生模型、物品模型、译文与战利品表 |
+| `gradle/wrapper` | 本项目固定版本的 Gradle Wrapper |
+
+## 作者与许可
+
+**Yagami-L1ghT** 创作并维护五月雨。原创代码采用 **MIT**，原创游戏资源采用 **CC BY-NC-ND 4.0**。
+
+[代码许可](LICENSE) · [资源许可](src/main/resources/META-INF/SAMIDARE-ASSETS.txt) · [提交问题](https://github.com/Yagami-L1ghT/Samidare/issues)

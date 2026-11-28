@@ -47,7 +47,7 @@ public final class StandingBoardBlock extends MultiBlock implements EntityBlock 
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
-        return com.l1ght.samidare.block.MultiBlock.rowOf(state) == 0 && state.getValue(Props.COL) == 1
+        return com.l1ght.samidare.block.MultiBlock.rowOf(state) == 0 && colOf(state) == 1
                 ? Shapes.empty() : super.computeShape(state);
     }
 }

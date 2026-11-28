@@ -1,0 +1,264 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/structure/facade",
+  "particle": "samidare:block/structure/facade"
+ },
+ "elements": [
+  {
+   "name": "core",
+   "from": [
+    0,
+    0,
+    4
+   ],
+   "to": [
+    16,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      4.0
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      4.0
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      1.0,
+      8.0,
+      3.0
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      1.5625,
+      8.0625,
+      1.6875,
+      8.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "fillet",
+   "from": [
+    0,
+    6,
+    3.2
+   ],
+   "to": [
+    16,
+    16,
+    4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      2.5
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      2.5
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.8,
+      8.0,
+      1.0
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      1.5625,
+      8.0625,
+      1.6875,
+      8.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "bed",
+   "from": [
+    0,
+    9,
+    1.8
+   ],
+   "to": [
+    16,
+    16,
+    3.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      1.75
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      1.75
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.45,
+      8.0,
+      0.8
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      1.5625,
+      8.0625,
+      1.6875,
+      8.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "corona",
+   "from": [
+    0,
+    11.6,
+    0.6
+   ],
+   "to": [
+    16,
+    16,
+    1.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      1.1
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      1.1
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.15,
+      8.0,
+      0.45
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      1.5625,
+      8.0625,
+      1.6875,
+      8.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "cyma",
+   "from": [
+    0,
+    12.2,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    0.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      0.95
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      0.95
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.0,
+      8.0,
+      0.15
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      1.5625,
+      8.0625,
+      1.6875,
+      8.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  }
+ ]
+}

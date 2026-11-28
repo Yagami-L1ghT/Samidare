@@ -1,0 +1,2242 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+    "common": "samidare:block/appliance/common",
+    "appliance_kitchen": "samidare:block/appliance/appliance_kitchen"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        0,
+        0,
+        3.44
+      ],
+      "to": [
+        12.65,
+        1.47,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "plinth_shadow_joint",
+      "from": [
+        0,
+        1.47,
+        3.44
+      ],
+      "to": [
+        12.65,
+        1.68,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_chassis",
+      "from": [
+        0,
+        1.68,
+        3.52
+      ],
+      "to": [
+        12.87,
+        10.37,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "upper_chassis_back",
+      "from": [
+        0,
+        10.37,
+        4.77
+      ],
+      "to": [
+        12.87,
+        14.64,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "drawer_cavity_floor",
+      "from": [
+        0,
+        10.37,
+        3.52
+      ],
+      "to": [
+        12.87,
+        10.65,
+        4.77
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "under_worktop_brace",
+      "from": [
+        0,
+        14.37,
+        3.52
+      ],
+      "to": [
+        12.87,
+        14.64,
+        4.77
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_recess_shadow",
+      "from": [
+        0,
+        1.68,
+        3.19
+      ],
+      "to": [
+        12.87,
+        10.37,
+        3.39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "drawer_recess_back",
+      "from": [
+        0,
+        10.37,
+        3.19
+      ],
+      "to": [
+        12.87,
+        14.64,
+        3.42
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_door",
+      "from": [
+        0.09,
+        1.77,
+        2.67
+      ],
+      "to": [
+        12.78,
+        10.2,
+        3.17
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_door_shadow",
+      "from": [
+        0.46,
+        8.98,
+        2.63
+      ],
+      "to": [
+        12.41,
+        9.14,
+        2.67
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "lower_pull_bracket",
+      "from": [
+        3.985,
+        8.89,
+        2.33
+      ],
+      "to": [
+        4.345,
+        9.18,
+        2.63
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "lower_pull_bracket_2",
+      "from": [
+        8.525,
+        8.89,
+        2.33
+      ],
+      "to": [
+        8.885,
+        9.18,
+        2.63
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "lower_pull_rail",
+      "from": [
+        3.935,
+        8.925,
+        2.19
+      ],
+      "to": [
+        8.935,
+        9.2,
+        2.33
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "drawer_face",
+      "from": [
+        0.09,
+        10.37,
+        2.67
+      ],
+      "to": [
+        12.78,
+        14.02,
+        3.22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "drawer_pull_bracket",
+      "from": [
+        3.985,
+        12.52,
+        2.37
+      ],
+      "to": [
+        4.345,
+        12.81,
+        2.67
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "drawer_pull_bracket_2",
+      "from": [
+        8.525,
+        12.52,
+        2.37
+      ],
+      "to": [
+        8.885,
+        12.81,
+        2.67
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "drawer_pull_rail",
+      "from": [
+        3.935,
+        12.555,
+        2.23
+      ],
+      "to": [
+        8.935,
+        12.83,
+        2.37
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "stone_worktop",
+      "from": [
+        0,
+        14.64,
+        1.38
+      ],
+      "to": [
+        14.22,
+        15.7,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3.5,
+            3.5
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "eased_nose",
+      "from": [
+        0,
+        15.22,
+        1.25
+      ],
+      "to": [
+        14.22,
+        15.59,
+        1.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "rear_upstand",
+      "from": [
+        0,
+        15.7,
+        15.32
+      ],
+      "to": [
+        14.22,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            3.5,
+            3.5
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            0.5,
+            3.5,
+            3.5
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3.5,
+            3.5
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3.5,
+            3.5
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3.5,
+            3.5
+          ],
+          "texture": "#appliance_kitchen"
+        }
+      }
+    },
+    {
+      "name": "end_lip",
+      "from": [
+        14.22,
+        15.22,
+        1.38
+      ],
+      "to": [
+        14.34,
+        15.59,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_recess_shadow",
+      "from": [
+        12.83,
+        1.68,
+        3.52
+      ],
+      "to": [
+        13.03,
+        10.37,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "drawer_recess_back",
+      "from": [
+        12.8,
+        10.37,
+        3.52
+      ],
+      "to": [
+        13.03,
+        14.64,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            5.5625,
+            4.0625,
+            5.9375,
+            4.4375
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_door",
+      "from": [
+        13.05,
+        1.77,
+        3.61
+      ],
+      "to": [
+        13.55,
+        10.2,
+        15.91
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_door_shadow",
+      "from": [
+        13.55,
+        8.98,
+        3.98
+      ],
+      "to": [
+        13.59,
+        9.14,
+        15.54
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "lower_pull_bracket",
+      "from": [
+        13.59,
+        8.89,
+        7.31
+      ],
+      "to": [
+        13.89,
+        9.18,
+        7.67
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "lower_pull_bracket_2",
+      "from": [
+        13.59,
+        8.89,
+        11.85
+      ],
+      "to": [
+        13.89,
+        9.18,
+        12.21
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "lower_pull_rail",
+      "from": [
+        13.89,
+        8.925,
+        7.26
+      ],
+      "to": [
+        14.03,
+        9.2,
+        12.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "drawer_face",
+      "from": [
+        13,
+        10.37,
+        3.61
+      ],
+      "to": [
+        13.55,
+        14.02,
+        15.91
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            4,
+            7,
+            6
+          ],
+          "texture": "#appliance_kitchen"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            3,
+            3.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "drawer_pull_bracket",
+      "from": [
+        13.55,
+        12.52,
+        7.31
+      ],
+      "to": [
+        13.85,
+        12.81,
+        7.67
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "drawer_pull_bracket_2",
+      "from": [
+        13.55,
+        12.52,
+        11.85
+      ],
+      "to": [
+        13.85,
+        12.81,
+        12.21
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 90,
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "rotation": 270,
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "drawer_pull_rail",
+      "from": [
+        13.85,
+        12.555,
+        7.26
+      ],
+      "to": [
+        13.99,
+        12.83,
+        12.26
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    }
+  ]
+}

@@ -225,8 +225,8 @@ public final class SamidareContent {
         registerBlock("konbini_sliding_door", () -> new DoorBlock(decoration(), DoorBlock.Kind.SLIDING), "commerce");
         registerBlock("konbini_swing_door", () -> new DoorBlock(decoration(), DoorBlock.Kind.SWING), "commerce");
         registerBlock("konbini_window", () -> new WindowBlock(decoration()), "commerce");
-        registerBlock("konbini_fascia", () -> new FacingBlock(common(), Shape.b(0, 4, 0, 16, 12, 16)), "commerce");
-        registerBlock("konbini_fascia_logo", () -> new FacingBlock(common(), Shape.b(0, 4, 0, 16, 12, 16)), "commerce");
+        registerBlock("konbini_fascia", () -> new com.l1ght.samidare.block.konbini.FasciaBlock(decoration()), "commerce");
+        registerBlock("konbini_fascia_logo", () -> new com.l1ght.samidare.block.konbini.FasciaBlock(decoration()), "commerce");
         registerBlock("konbini_register", () -> new CountertopApplianceBlock(common(), CountertopApplianceBlock.Kind.REGISTER), "commerce");
         registerBlock("konbini_hot_case", () -> new CountertopApplianceBlock(decoration(), CountertopApplianceBlock.Kind.HOT_CASE), "commerce");
         registerBlock("konbini_oden", () -> new CountertopApplianceBlock(decoration(), CountertopApplianceBlock.Kind.ODEN), "commerce");
@@ -239,7 +239,7 @@ public final class SamidareContent {
         registerBlock("rail_red_end_left", () -> new RedRailBlock(decoration(), RedRailBlock.Part.LEFT), "roads_traffic");
         registerBlock("rail_red_end_right", () -> new RedRailBlock(decoration(), RedRailBlock.Part.RIGHT), "roads_traffic");
         registerBlock("street_light_base", () -> new FacingBlock(common(), Shape.b(2, 0, 2, 14, 3, 14)), "lighting_electrical");
-        registerBlock("street_light_pole", () -> new FacingBlock(common(), Shape.b(6, 0, 6, 10, 16, 10)), "lighting_electrical");
+        registerBlock("street_light_pole", () -> new com.l1ght.samidare.block.SignalMountBlock.Pole(decoration(), true), "lighting_electrical");
         registerBlock("street_light_head", () -> new StreetLampBlock(decoration()), "lighting_electrical");
         registerBlock("street_guardrail", () -> new GuardrailBlock(common()), "roads_traffic");
         registerBlock("street_bin_sorted", () -> new OpenBinBlock(decoration().sound(SoundType.METAL),
@@ -319,13 +319,24 @@ public final class SamidareContent {
         var properties = decoration();
         var appliance = ApplianceBlocks.create(asset, properties);
         if (appliance != null) return appliance;
+        if (com.l1ght.samidare.block.RoadSignBlock.handles(asset.id(), asset.family())) {
+            boolean sideArm = asset.id().equals("road_sign_no_parking_mount");
+            return new com.l1ght.samidare.block.RoadSignBlock(properties, sideArm,
+                    sideArm ? new double[][]{Shape.b(3.5, 3.5, 6.8, 12.5, 12.5, 8.6)} : asset.boxes());
+        }
         var seat = UsableFurnitureBlock.seat(asset.id());
         String control = UsableFurnitureBlock.control(asset.id());
-        if (asset.id().equals("fan_desk") || asset.id().equals("air_conditioner_outdoor")) {
-            return new com.l1ght.samidare.block.FanBlock(properties, asset.id().equals("air_conditioner_outdoor"), asset.boxes());
-        }
+        if (asset.id().equals("fan_desk")) return new com.l1ght.samidare.block.FanBlock(properties, false, asset.boxes());
+        if (asset.id().equals("air_conditioner_outdoor")) return new com.l1ght.samidare.block.FanBlock.Outdoor(properties);
+        if (asset.id().equals("ac_bracket") || asset.id().equals("plinth_ac"))
+            return new com.l1ght.samidare.block.AcSupportBlock(properties, asset.id().equals("plinth_ac"));
+        if (asset.id().startsWith("downpipe_") || asset.id().equals("wall_base_sleeve") || asset.id().equals("gutter_outlet"))
+            return com.l1ght.samidare.block.DownpipeBlock.create(properties, asset.id(), asset.boxes());
         if (asset.id().startsWith("rail_crossing_barrier") || asset.id().startsWith("rail_crossing_warning_light"))
             return new com.l1ght.samidare.block.CrossingBlock(properties, asset.id().equals("rail_crossing_barrier"), asset.boxes());
+        if (asset.id().equals("road_signal_pole")) return new com.l1ght.samidare.block.SignalMountBlock.Pole(properties);
+        if (asset.id().equals("road_signal_controller"))
+            return new com.l1ght.samidare.block.SignalMountBlock(properties, asset.boxes());
         if (asset.id().equals("road_signal_vehicle") || asset.id().equals("road_signal_pedestrian"))
             return new com.l1ght.samidare.block.RoadSignalBlock(properties, asset.id().equals("road_signal_pedestrian"), asset.boxes());
         if (asset.id().equals("road_signal_button"))
@@ -401,18 +412,18 @@ public final class SamidareContent {
                             ? properties.lightLevel(state -> com.l1ght.samidare.block.MultiBlock.rowOf(state) == 2 ? 15 : 0) : properties,
                             asset.width(), asset.height(), index -> exportedBoxes(asset, index));
             case GATE -> {
-                double depth = asset.id().equals("restaurant_service_door") ? 4.2 : asset.id().equals("residential_entry_door") ? 2.4
-                        : asset.family().equals("door") || asset.family().equals("home") ? Math.max(1, asset.boxes()[0][5]) : 0;
-                yield asset.id().equals("door_lockable") ? new ExportedMultiBlock.Lockable(properties, asset.width(), asset.height(), depth)
+                yield asset.id().equals("door_lockable") ? new ExportedMultiBlock.Lockable(properties)
                         : asset.id().equals("door_senbon_koshi") ? new ExportedMultiBlock.Lit(properties.lightLevel(state ->
-                        state.getValue(BlockStateProperties.LIT) ? 12 : 0), asset.width(), asset.height(), depth)
-                        : asset.id().equals("garbage_station") ? new HousingGateBlock.GarbageStation(properties, depth)
+                        state.getValue(BlockStateProperties.LIT) ? 12 : 0))
+                        : asset.id().equals("garbage_station") ? new HousingGateBlock.GarbageStation(properties)
                         : asset.tab().equals("housing") && asset.family().equals("home")
-                        ? new HousingGateBlock(properties, asset.id(), asset.height(), depth)
-                        : asset.id().equals("green_mesh_gate") ? new ExportedMultiBlock.Gate(properties, 1, 1, depth).opened(
+                        ? new HousingGateBlock(properties, asset.id(), asset.height())
+                        : asset.id().equals("green_mesh_gate") ? new ExportedMultiBlock.Gate(properties, 1, 1).opened(
                                 Shape.b(0, 0, 7.2, 1.6, 15.8, 8.8), Shape.b(.96, .8, 8.45, 3.08, 15.2, 21.95))
-                        : asset.id().contains("sliding") ? new ExportedMultiBlock.Gate(properties, asset.width(), asset.height(), depth).sliding()
-                        : new ExportedMultiBlock.Gate(properties, asset.width(), asset.height(), depth);
+                        : asset.family().equals("door") || asset.id().equals("restaurant_service_door")
+                        ? new com.l1ght.samidare.block.BuildingDoorBlock(properties, asset.width(),
+                                com.l1ght.samidare.block.BuildingDoorBlock.Kind.forId(asset.id()))
+                        : new ExportedMultiBlock.Gate(properties, asset.width(), asset.height());
             }
             case PLANAR -> new PlanarMultiBlock(asset.id().equals("parking_bay_marking_accessible")
                     ? properties.noCollission() : properties, ExportedBlocks.footprint(asset),
@@ -434,6 +445,7 @@ public final class SamidareContent {
     private static double[][] exportedBoxes(ExportedBlocks.Asset asset, int index) {
         int row = index / asset.width(), col = index % asset.width();
         return switch (asset.id()) {
+            case "tokonoma" -> tokonomaBoxes(row);
             case "plaza_lamp" -> new double[][]{row == 0 ? Shape.b(4.6, 0, 4.6, 11.4, 16, 11.4)
                     : row == 1 ? Shape.b(6.65, 0, 6.65, 9.35, 16, 9.35)
                     : Shape.b(4.3, 0, 4.3, 11.7, 16, 11.7)};
@@ -446,6 +458,16 @@ public final class SamidareContent {
                             Shape.b(col == 0 ? 3.95 : 0, 6, 7.6, col == 0 ? 16 : 12.05, 6.8, 8.8)}
                     : new double[][]{Shape.b(0, 0, 5.2, 16, 10, 10.4), Shape.b(0, 10, 2.4, 16, 12.1, 12.4)};
             default -> asset.boxes();
+        };
+    }
+
+    private static double[][] tokonomaBoxes(int row) {
+        return new double[][]{
+                row == 0 ? Shape.b(0, 0, 2.2, 16, 2.35, 16) : Shape.b(0, 15.28, 2.2, 16, 16, 16),
+                Shape.b(0, 0, 15.26, 16, 16, 16),
+                Shape.b(0, 0, 2.24, .86, 16, 15.26),
+                Shape.b(.43, 0, 2.24, 1.91, 16, 3.74),
+                Shape.b(15.32, 0, 2.24, 16, 16, 15.26)
         };
     }
 

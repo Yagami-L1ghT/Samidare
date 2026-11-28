@@ -1,0 +1,878 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/smooth_stone",
+    "housing_materials": "samidare:block/home/housing_materials",
+    "housing_entrance": "samidare:block/home/housing_entrance"
+  },
+  "elements": [
+    {
+      "name": "toe_kick",
+      "from": [
+        0,
+        0,
+        5.2
+      ],
+      "to": [
+        16,
+        1.1,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "niche_base",
+      "from": [
+        0,
+        1.1,
+        4.15
+      ],
+      "to": [
+        16,
+        1.65,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            3,
+            0.5,
+            5,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "rear_panel",
+      "from": [
+        0,
+        1.65,
+        15.24
+      ],
+      "to": [
+        16,
+        14.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "shoe_niche_ceiling",
+      "from": [
+        0,
+        4.35,
+        4.15
+      ],
+      "to": [
+        16,
+        4.9,
+        15.24
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "top_shelf",
+      "from": [
+        0,
+        14.6,
+        3.42
+      ],
+      "to": [
+        16,
+        15.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0.5,
+            5,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            3.5625,
+            8.0625,
+            3.9375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            3,
+            0.5,
+            5,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            3.5625,
+            8.0625,
+            3.9375,
+            8.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "center_stile",
+      "from": [
+        7.9,
+        4.9,
+        4.75
+      ],
+      "to": [
+        8.1,
+        14.6,
+        15.24
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            5.5625,
+            10.9375,
+            5.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "enamel_door",
+      "from": [
+        0.08,
+        4.9,
+        4.1
+      ],
+      "to": [
+        7.91,
+        14.44,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5,
+            3.5,
+            11,
+            5.5
+          ],
+          "texture": "#housing_entrance"
+        },
+        "east": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "pull_mount",
+      "from": [
+        6.31,
+        9.7,
+        3.81
+      ],
+      "to": [
+        6.69,
+        10.04,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "pull_mount_2",
+      "from": [
+        6.31,
+        11.23,
+        3.81
+      ],
+      "to": [
+        6.69,
+        11.57,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "satin_pull",
+      "from": [
+        6.33,
+        9.57,
+        3.56
+      ],
+      "to": [
+        6.67,
+        11.7,
+        3.81
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "enamel_door_2",
+      "from": [
+        8.09,
+        4.9,
+        4.1
+      ],
+      "to": [
+        15.92,
+        14.44,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5,
+            3.5,
+            11,
+            5.5
+          ],
+          "texture": "#housing_entrance"
+        },
+        "east": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            6,
+            3.5,
+            7.5,
+            6
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "pull_mount_3",
+      "from": [
+        9.31,
+        9.7,
+        3.81
+      ],
+      "to": [
+        9.69,
+        10.04,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "pull_mount_4",
+      "from": [
+        9.31,
+        11.23,
+        3.81
+      ],
+      "to": [
+        9.69,
+        11.57,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "satin_pull_2",
+      "from": [
+        9.33,
+        9.57,
+        3.56
+      ],
+      "to": [
+        9.67,
+        11.7,
+        3.81
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            7
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    }
+  ]
+}

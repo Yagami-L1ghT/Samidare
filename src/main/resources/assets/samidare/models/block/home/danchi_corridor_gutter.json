@@ -1,0 +1,410 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/smooth_stone"
+  },
+  "children": {
+    "solid": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/smooth_stone",
+        "housing_materials": "samidare:block/home/housing_materials"
+      },
+      "elements": [
+        {
+          "name": "sloped_drain_bed",
+          "from": [
+            0,
+            0,
+            2
+          ],
+          "to": [
+            16,
+            0.45,
+            5
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                7.0625,
+                12.4375,
+                7.4375
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "drain_inner_wall",
+          "from": [
+            0,
+            0.45,
+            2
+          ],
+          "to": [
+            16,
+            1.53,
+            2.41
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "galvanized_grate_seat",
+          "from": [
+            0,
+            1.53,
+            2
+          ],
+          "to": [
+            16,
+            1.8,
+            2.41
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                10.5,
+                3.5,
+                14,
+                4.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "drain_inner_wall_2",
+          "from": [
+            0,
+            0.45,
+            4.59
+          ],
+          "to": [
+            16,
+            1.53,
+            5
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                6,
+                0.5,
+                8,
+                2.5
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        },
+        {
+          "name": "galvanized_grate_seat_2",
+          "from": [
+            0,
+            1.53,
+            4.59
+          ],
+          "to": [
+            16,
+            1.8,
+            5
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                10.5,
+                3.5,
+                14,
+                4.5
+              ],
+              "texture": "#housing_materials"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            }
+          }
+        }
+      ]
+    },
+    "cutout": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/smooth_stone",
+        "housing_materials": "samidare:block/home/housing_materials",
+        "housing_corridor": "samidare:block/home/housing_corridor"
+      },
+      "elements": [
+        {
+          "name": "recessed_grate",
+          "from": [
+            0,
+            1.58,
+            2.41
+          ],
+          "to": [
+            16,
+            1.77,
+            4.59
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                3.5625,
+                15.4375,
+                3.9375
+              ],
+              "texture": "#housing_materials"
+            },
+            "up": {
+              "uv": [
+                6.5,
+                4,
+                9.5,
+                4.5
+              ],
+              "texture": "#housing_corridor"
+            },
+            "down": {
+              "uv": [
+                6.5,
+                4,
+                9.5,
+                4.5
+              ],
+              "texture": "#housing_corridor"
+            }
+          }
+        }
+      ],
+      "render_type": "minecraft:cutout"
+    }
+  }
+}

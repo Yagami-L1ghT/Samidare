@@ -1,0 +1,6549 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block"
+  },
+  "children": {
+    "solid": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/iron_block",
+        "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+        "appliance_fans": "samidare:block/appliance/appliance_fans",
+        "common": "samidare:block/appliance/common"
+      },
+      "elements": [
+        {
+          "name": "stamped_base_pan",
+          "from": [
+            0.62,
+            0.72,
+            1.21
+          ],
+          "to": [
+            15.82,
+            1.49,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rubber_isolation_pad",
+          "from": [
+            1.32,
+            0,
+            2.48
+          ],
+          "to": [
+            3.87,
+            0.25,
+            13.44
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "long_mounting_runner",
+          "from": [
+            1.53,
+            0.25,
+            2.04
+          ],
+          "to": [
+            3.65,
+            0.72,
+            13.82
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rubber_isolation_pad_2",
+          "from": [
+            12.57,
+            0,
+            2.48
+          ],
+          "to": [
+            15.12,
+            0.25,
+            13.44
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "long_mounting_runner_2",
+          "from": [
+            12.78,
+            0.25,
+            2.04
+          ],
+          "to": [
+            14.9,
+            0.72,
+            13.82
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "folded_weather_panel",
+          "from": [
+            0.62,
+            1.49,
+            1.21
+          ],
+          "to": [
+            1.49,
+            12.72,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "folded_weather_panel_2",
+          "from": [
+            14.95,
+            1.49,
+            1.21
+          ],
+          "to": [
+            15.82,
+            12.72,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "weather_lid",
+          "from": [
+            0.56,
+            12.72,
+            1.14
+          ],
+          "to": [
+            15.88,
+            13.57,
+            14.44
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "lid_front_hem",
+          "from": [
+            0.62,
+            12.6,
+            1.09
+          ],
+          "to": [
+            15.82,
+            12.72,
+            1.36
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "service_door",
+          "from": [
+            11.76,
+            1.49,
+            1.18
+          ],
+          "to": [
+            15.54,
+            12.72,
+            1.47
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "ivory_service_label",
+          "from": [
+            12.02,
+            8.88,
+            1.12
+          ],
+          "to": [
+            15.1,
+            11.78,
+            1.18
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                8.5,
+                5.5,
+                11,
+                8
+              ],
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "run_led_socket",
+          "from": [
+            13.23,
+            7.58,
+            1.1
+          ],
+          "to": [
+            14.4,
+            8.19,
+            1.18
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                13.5,
+                0.5,
+                15.5,
+                2
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "run_led",
+          "from": [
+            13.57,
+            7.75,
+            1.05
+          ],
+          "to": [
+            14.05,
+            8.01,
+            1.1
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                8.5625,
+                5.0625,
+                8.9375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "compressor_bulkhead",
+          "from": [
+            11.54,
+            1.49,
+            1.47
+          ],
+          "to": [
+            11.76,
+            12.72,
+            13.78
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "coil_rear_liner",
+          "from": [
+            1.49,
+            1.49,
+            11.91
+          ],
+          "to": [
+            11.54,
+            12.72,
+            12.18
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.5,
+                5.5,
+                7.5,
+                8.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                4.5,
+                5.5,
+                7.5,
+                8.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "exposed_condenser_core",
+          "from": [
+            1.54,
+            1.7,
+            13.69
+          ],
+          "to": [
+            11.6,
+            12.49,
+            13.83
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                4.5,
+                5.5,
+                7.5,
+                8.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre",
+          "from": [
+            1.44,
+            2.06,
+            13.84
+          ],
+          "to": [
+            11.68,
+            2.34,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre_2",
+          "from": [
+            1.44,
+            3.49,
+            13.84
+          ],
+          "to": [
+            11.68,
+            3.77,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre_3",
+          "from": [
+            1.44,
+            4.92,
+            13.84
+          ],
+          "to": [
+            11.68,
+            5.2,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre_4",
+          "from": [
+            1.44,
+            6.35,
+            13.84
+          ],
+          "to": [
+            11.68,
+            6.63,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre_5",
+          "from": [
+            1.44,
+            7.78,
+            13.84
+          ],
+          "to": [
+            11.68,
+            8.06,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre_6",
+          "from": [
+            1.44,
+            9.21,
+            13.84
+          ],
+          "to": [
+            11.68,
+            9.49,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre_7",
+          "from": [
+            1.44,
+            10.64,
+            13.84
+          ],
+          "to": [
+            11.68,
+            10.92,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_protection_louvre_8",
+          "from": [
+            1.44,
+            12.07,
+            13.84
+          ],
+          "to": [
+            11.68,
+            12.35,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rear_service_column",
+          "from": [
+            11.68,
+            1.49,
+            12.87
+          ],
+          "to": [
+            14.95,
+            12.72,
+            14.33
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "valve_enclosure",
+          "from": [
+            13.42,
+            2.05,
+            14.33
+          ],
+          "to": [
+            15.47,
+            6.91,
+            14.76
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                8.5,
+                5.5,
+                11,
+                8
+              ],
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                3,
+                3.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_1",
+          "from": [
+            14.64331,
+            3.09,
+            14.76
+          ],
+          "to": [
+            14.91669,
+            3.321,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_2",
+          "from": [
+            14.876655,
+            3.186655,
+            14.765
+          ],
+          "to": [
+            15.150036,
+            3.417655,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              15.013345,
+              3.186655,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_3",
+          "from": [
+            14.879,
+            3.28331,
+            14.76
+          ],
+          "to": [
+            15.11,
+            3.55669,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_4",
+          "from": [
+            14.782345,
+            3.516655,
+            14.765
+          ],
+          "to": [
+            15.013345,
+            3.790036,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              15.013345,
+              3.653345,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_5",
+          "from": [
+            14.64331,
+            3.519,
+            14.76
+          ],
+          "to": [
+            14.91669,
+            3.75,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_6",
+          "from": [
+            14.409965,
+            3.422345,
+            14.765
+          ],
+          "to": [
+            14.683346,
+            3.653345,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              14.546655,
+              3.653345,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_7",
+          "from": [
+            14.45,
+            3.28331,
+            14.76
+          ],
+          "to": [
+            14.681,
+            3.55669,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_8",
+          "from": [
+            14.546655,
+            3.049964,
+            14.765
+          ],
+          "to": [
+            14.777655,
+            3.323345,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              14.546655,
+              3.186655,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_cap",
+          "from": [
+            14.45,
+            3.28331,
+            14.769
+          ],
+          "to": [
+            15.11,
+            3.55669,
+            15.181
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_cap_2",
+          "from": [
+            14.64331,
+            3.09,
+            14.772
+          ],
+          "to": [
+            14.91669,
+            3.75,
+            15.178
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "insulated_pipe_stub",
+          "from": [
+            14.56,
+            3.22,
+            15.19
+          ],
+          "to": [
+            15,
+            3.64,
+            15.69
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_1",
+          "from": [
+            13.75331,
+            4.49,
+            14.76
+          ],
+          "to": [
+            14.02669,
+            4.721,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_2",
+          "from": [
+            13.986655,
+            4.586655,
+            14.765
+          ],
+          "to": [
+            14.260036,
+            4.817655,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              14.123345,
+              4.586655,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_3",
+          "from": [
+            13.989,
+            4.68331,
+            14.76
+          ],
+          "to": [
+            14.22,
+            4.95669,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_4",
+          "from": [
+            13.892345,
+            4.916655,
+            14.765
+          ],
+          "to": [
+            14.123345,
+            5.190036,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              14.123345,
+              5.053345,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_5",
+          "from": [
+            13.75331,
+            4.919,
+            14.76
+          ],
+          "to": [
+            14.02669,
+            5.15,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_6",
+          "from": [
+            13.519965,
+            4.822345,
+            14.765
+          ],
+          "to": [
+            13.793346,
+            5.053345,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              13.656655,
+              5.053345,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_7",
+          "from": [
+            13.56,
+            4.68331,
+            14.76
+          ],
+          "to": [
+            13.791,
+            4.95669,
+            15.19
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_edge_8",
+          "from": [
+            13.656655,
+            4.449964,
+            14.765
+          ],
+          "to": [
+            13.887655,
+            4.723345,
+            15.185
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              13.656655,
+              4.586655,
+              14.975
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_cap_3",
+          "from": [
+            13.56,
+            4.68331,
+            14.769
+          ],
+          "to": [
+            14.22,
+            4.95669,
+            15.181
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "brazed_service_valve_cap_4",
+          "from": [
+            13.75331,
+            4.49,
+            14.772
+          ],
+          "to": [
+            14.02669,
+            5.15,
+            15.178
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.0625,
+                5.0625,
+                10.4375,
+                5.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "insulated_pipe_stub_2",
+          "from": [
+            13.67,
+            4.62,
+            15.19
+          ],
+          "to": [
+            14.11,
+            5.04,
+            15.69
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "drain_outlet",
+          "from": [
+            3.06,
+            0.44,
+            10.6
+          ],
+          "to": [
+            3.75,
+            0.72,
+            11.36
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                2.0625,
+                4.5625,
+                2.4375,
+                4.9375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_1",
+          "from": [
+            5.57868,
+            5.8,
+            3.15
+          ],
+          "to": [
+            6.82132,
+            6.85,
+            5.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_2",
+          "from": [
+            6.63934,
+            6.23934,
+            3.155
+          ],
+          "to": [
+            7.881981,
+            7.28934,
+            5.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.26066,
+              6.23934,
+              4.16
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_3",
+          "from": [
+            6.65,
+            6.67868,
+            3.15
+          ],
+          "to": [
+            7.7,
+            7.92132,
+            5.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_4",
+          "from": [
+            6.21066,
+            7.73934,
+            3.155
+          ],
+          "to": [
+            7.26066,
+            8.981981,
+            5.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              7.26066,
+              8.36066,
+              4.16
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_5",
+          "from": [
+            5.57868,
+            7.75,
+            3.15
+          ],
+          "to": [
+            6.82132,
+            8.8,
+            5.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_6",
+          "from": [
+            4.51802,
+            7.31066,
+            3.155
+          ],
+          "to": [
+            5.760661,
+            8.36066,
+            5.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.13934,
+              8.36066,
+              4.16
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_7",
+          "from": [
+            4.7,
+            6.67868,
+            3.15
+          ],
+          "to": [
+            5.75,
+            7.92132,
+            5.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_edge_8",
+          "from": [
+            5.13934,
+            5.618019,
+            3.155
+          ],
+          "to": [
+            6.18934,
+            6.86066,
+            5.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.13934,
+              6.23934,
+              4.16
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_cap",
+          "from": [
+            4.7,
+            6.67868,
+            3.159
+          ],
+          "to": [
+            7.7,
+            7.92132,
+            5.161
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "motor_mount_cap_2",
+          "from": [
+            5.57868,
+            5.8,
+            3.162
+          ],
+          "to": [
+            6.82132,
+            8.8,
+            5.158
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_1",
+          "from": [
+            6.042599,
+            6.92,
+            2.56
+          ],
+          "to": [
+            6.357401,
+            7.186,
+            3.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_2",
+          "from": [
+            6.311299,
+            7.031299,
+            2.565
+          ],
+          "to": [
+            6.626102,
+            7.297299,
+            3.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.468701,
+              7.031299,
+              2.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_3",
+          "from": [
+            6.314,
+            7.142599,
+            2.56
+          ],
+          "to": [
+            6.58,
+            7.457401,
+            3.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_4",
+          "from": [
+            6.202701,
+            7.411299,
+            2.565
+          ],
+          "to": [
+            6.468701,
+            7.726102,
+            3.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.468701,
+              7.568701,
+              2.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_5",
+          "from": [
+            6.042599,
+            7.414,
+            2.56
+          ],
+          "to": [
+            6.357401,
+            7.68,
+            3.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_6",
+          "from": [
+            5.773898,
+            7.302701,
+            2.565
+          ],
+          "to": [
+            6.088701,
+            7.568701,
+            3.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.9313,
+              7.568701,
+              2.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_7",
+          "from": [
+            5.82,
+            7.142599,
+            2.56
+          ],
+          "to": [
+            6.086,
+            7.457401,
+            3.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_edge_8",
+          "from": [
+            5.931299,
+            6.873898,
+            2.565
+          ],
+          "to": [
+            6.197299,
+            7.188701,
+            3.165
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.931299,
+              7.031299,
+              2.865
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_cap",
+          "from": [
+            5.82,
+            7.142599,
+            2.569
+          ],
+          "to": [
+            6.58,
+            7.457401,
+            3.161
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "condenser_motor_shaft_cap_2",
+          "from": [
+            6.042599,
+            6.92,
+            2.572
+          ],
+          "to": [
+            6.357401,
+            7.68,
+            3.158
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "motor_bracket",
+          "from": [
+            5.78,
+            2.04,
+            4.65
+          ],
+          "to": [
+            6.62,
+            12.5,
+            5.17
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "shroud_anchor",
+          "from": [
+            1.59,
+            2.49,
+            1.22
+          ],
+          "to": [
+            1.9,
+            12.1,
+            1.57
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "shroud_anchor_2",
+          "from": [
+            10.5,
+            2.49,
+            1.22
+          ],
+          "to": [
+            10.81,
+            12.1,
+            1.57
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_1",
+          "from": [
+            4.0286,
+            2.13,
+            0.86
+          ],
+          "to": [
+            8.3714,
+            2.45,
+            1.28
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_2",
+          "from": [
+            7.75037,
+            3.6293,
+            0.865
+          ],
+          "to": [
+            11.99103,
+            3.9493,
+            1.275
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              9.8707,
+              3.6293,
+              1.07
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_3",
+          "from": [
+            11.05,
+            5.1286,
+            0.86
+          ],
+          "to": [
+            11.37,
+            9.4714,
+            1.28
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_4",
+          "from": [
+            9.5507,
+            8.85037,
+            0.865
+          ],
+          "to": [
+            9.8707,
+            13.09103,
+            1.275
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              9.8707,
+              10.9707,
+              1.07
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_5",
+          "from": [
+            4.0286,
+            12.15,
+            0.86
+          ],
+          "to": [
+            8.3714,
+            12.47,
+            1.28
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_6",
+          "from": [
+            0.40897,
+            10.6507,
+            0.865
+          ],
+          "to": [
+            4.64963,
+            10.9707,
+            1.275
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              2.5293,
+              10.9707,
+              1.07
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_7",
+          "from": [
+            1.03,
+            5.1286,
+            0.86
+          ],
+          "to": [
+            1.35,
+            9.4714,
+            1.28
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "rolled_guard_front_8",
+          "from": [
+            2.5293,
+            1.50897,
+            0.865
+          ],
+          "to": [
+            2.8493,
+            5.74963,
+            1.275
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              2.5293,
+              3.6293,
+              1.07
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12.0625,
+                3.5625,
+                12.4375,
+                3.9375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_1",
+          "from": [
+            5.83521,
+            6.41932,
+            0.77
+          ],
+          "to": [
+            6.56479,
+            7.035796,
+            1
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_2",
+          "from": [
+            6.457945,
+            6.677265,
+            0.775
+          ],
+          "to": [
+            7.187524,
+            7.293741,
+            0.995
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.822735,
+              6.677265,
+              0.885
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_3",
+          "from": [
+            6.464204,
+            6.93521,
+            0.77
+          ],
+          "to": [
+            7.08068,
+            7.66479,
+            1
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_4",
+          "from": [
+            6.206259,
+            7.557945,
+            0.775
+          ],
+          "to": [
+            6.822735,
+            8.287524,
+            0.995
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.822735,
+              7.922735,
+              0.885
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_5",
+          "from": [
+            5.83521,
+            7.564204,
+            0.77
+          ],
+          "to": [
+            6.56479,
+            8.18068,
+            1
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_6",
+          "from": [
+            5.212475,
+            7.306259,
+            0.775
+          ],
+          "to": [
+            5.942054,
+            7.922735,
+            0.995
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.577265,
+              7.922735,
+              0.885
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "up": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            },
+            "down": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 180,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_7",
+          "from": [
+            5.31932,
+            6.93521,
+            0.77
+          ],
+          "to": [
+            5.935796,
+            7.66479,
+            1
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_edge_8",
+          "from": [
+            5.577265,
+            6.312476,
+            0.775
+          ],
+          "to": [
+            6.193741,
+            7.042055,
+            0.995
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.577265,
+              6.677265,
+              0.885
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 270,
+              "texture": "#common"
+            },
+            "east": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            },
+            "west": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "rotation": 90,
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_cap",
+          "from": [
+            5.31932,
+            6.93521,
+            0.779
+          ],
+          "to": [
+            7.08068,
+            7.66479,
+            0.991
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "front_badge_cap_2",
+          "from": [
+            5.83521,
+            6.41932,
+            0.782
+          ],
+          "to": [
+            6.56479,
+            8.18068,
+            0.988
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5625,
+                5.5625,
+                10.9375,
+                5.9375
+              ],
+              "texture": "#common"
+            },
+            "south": {
+              "uv": [
+                15.0625,
+                5.0625,
+                15.4375,
+                5.4375
+              ],
+              "texture": "#common"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_1",
+          "from": [
+            5.875969,
+            6.51772,
+            2.07
+          ],
+          "to": [
+            6.524031,
+            7.065316,
+            2.78
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_2",
+          "from": [
+            6.429125,
+            6.746845,
+            2.075
+          ],
+          "to": [
+            7.077186,
+            7.294441,
+            2.775
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.753155,
+              6.746845,
+              2.425
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_3",
+          "from": [
+            6.434684,
+            6.975969,
+            2.07
+          ],
+          "to": [
+            6.98228,
+            7.624031,
+            2.78
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_4",
+          "from": [
+            6.205559,
+            7.529125,
+            2.075
+          ],
+          "to": [
+            6.753155,
+            8.177186,
+            2.775
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              6.753155,
+              7.853155,
+              2.425
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_5",
+          "from": [
+            5.875969,
+            7.534684,
+            2.07
+          ],
+          "to": [
+            6.524031,
+            8.08228,
+            2.78
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_6",
+          "from": [
+            5.322814,
+            7.305559,
+            2.075
+          ],
+          "to": [
+            5.970875,
+            7.853155,
+            2.775
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.646844,
+              7.853155,
+              2.425
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "up": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            },
+            "down": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 180,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_7",
+          "from": [
+            5.41772,
+            6.975969,
+            2.07
+          ],
+          "to": [
+            5.965316,
+            7.624031,
+            2.78
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_edge_8",
+          "from": [
+            5.646845,
+            6.422814,
+            2.075
+          ],
+          "to": [
+            6.194441,
+            7.070875,
+            2.775
+          ],
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              5.646845,
+              6.746845,
+              2.425
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 270,
+              "texture": "#appliance_finishes"
+            },
+            "east": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            },
+            "west": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "rotation": 90,
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_cap",
+          "from": [
+            5.41772,
+            6.975969,
+            2.079
+          ],
+          "to": [
+            6.98228,
+            7.624031,
+            2.771
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "blade_drive_hub_cap_2",
+          "from": [
+            5.875969,
+            6.51772,
+            2.082
+          ],
+          "to": [
+            6.524031,
+            8.08228,
+            2.768
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                0.5,
+                9.5,
+                2.5
+              ],
+              "texture": "#appliance_finishes"
+            },
+            "south": {
+              "uv": [
+                4.0625,
+                4.0625,
+                4.4375,
+                4.4375
+              ],
+              "texture": "#appliance_finishes"
+            }
+          }
+        },
+        {
+          "name": "moulded_blade_0",
+          "from": [
+            6.7166,
+            6.8818,
+            2.13
+          ],
+          "to": [
+            10.3082,
+            8.1856,
+            2.4
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "swept_tip_0",
+          "from": [
+            10.0868,
+            7.13272,
+            2.17
+          ],
+          "to": [
+            10.5788,
+            8.06752,
+            2.35
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "moulded_blade_1",
+          "from": [
+            5.3144,
+            7.8166,
+            2.13
+          ],
+          "to": [
+            6.6182,
+            11.4082,
+            2.4
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "swept_tip_1",
+          "from": [
+            5.43248,
+            11.1868,
+            2.17
+          ],
+          "to": [
+            6.36728,
+            11.6788,
+            2.35
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "moulded_blade_2",
+          "from": [
+            2.0918,
+            6.4144,
+            2.13
+          ],
+          "to": [
+            5.6834,
+            7.7182,
+            2.4
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "swept_tip_2",
+          "from": [
+            1.8212,
+            6.53248,
+            2.17
+          ],
+          "to": [
+            2.3132,
+            7.46728,
+            2.35
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 180,
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "moulded_blade_3",
+          "from": [
+            5.7818,
+            3.1918,
+            2.13
+          ],
+          "to": [
+            7.0856,
+            6.7834,
+            2.4
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "swept_tip_3",
+          "from": [
+            6.03272,
+            2.9212,
+            2.17
+          ],
+          "to": [
+            6.96752,
+            3.4132,
+            2.35
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              6.2,
+              7.3,
+              2.25
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 270,
+              "texture": "#appliance_fans"
+            },
+            "east": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "west": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "up": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            },
+            "down": {
+              "uv": [
+                12,
+                8,
+                13.5,
+                9.5
+              ],
+              "rotation": 90,
+              "texture": "#appliance_fans"
+            }
+          }
+        }
+      ]
+    },
+    "cutout": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "minecraft:block/iron_block",
+        "appliance_fans": "samidare:block/appliance/appliance_fans"
+      },
+      "elements": [
+        {
+          "name": "condenser_front_sheet",
+          "from": [
+            0.83,
+            1.49,
+            1.17
+          ],
+          "to": [
+            11.76,
+            12.72,
+            1.27
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                10.5,
+                0.5,
+                14.5,
+                4.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                10.5,
+                0.5,
+                14.5,
+                4.5
+              ],
+              "texture": "#appliance_fans"
+            }
+          }
+        },
+        {
+          "name": "wire_front",
+          "from": [
+            1.3292,
+            2.4292,
+            0.98
+          ],
+          "to": [
+            11.0708,
+            12.1708,
+            1.06
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                5.5,
+                0.5,
+                9.5,
+                4.5
+              ],
+              "texture": "#appliance_fans"
+            },
+            "south": {
+              "uv": [
+                5.5,
+                0.5,
+                9.5,
+                4.5
+              ],
+              "texture": "#appliance_fans"
+            }
+          }
+        }
+      ],
+      "render_type": "minecraft:cutout"
+    }
+  }
+}

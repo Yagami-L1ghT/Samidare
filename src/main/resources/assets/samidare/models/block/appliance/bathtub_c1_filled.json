@@ -1,0 +1,2614 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "common": "samidare:block/appliance/common",
+    "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+    "appliance_bath": "samidare:block/appliance/appliance_bath",
+    "appliance_bath_details": "samidare:block/appliance/appliance_bath_details"
+  },
+  "elements": [
+    {
+      "name": "insulated_base",
+      "from": [
+        0,
+        0,
+        0.76
+      ],
+      "to": [
+        15.72,
+        3.2,
+        15.82
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.25,
+            6.9375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            15.0625,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            15.25,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            15.25,
+            6.5625,
+            15.4375,
+            6.9375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "adjustable_foot_3",
+      "from": [
+        13.2,
+        0,
+        2.16
+      ],
+      "to": [
+        15,
+        0.32,
+        3.46
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "adjustable_foot_4",
+      "from": [
+        13.2,
+        0,
+        12.74
+      ],
+      "to": [
+        15,
+        0.32,
+        14.04
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "front_skirt",
+      "from": [
+        0,
+        3.2,
+        0.62
+      ],
+      "to": [
+        15.72,
+        13.48,
+        2.86
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "up": {
+          "uv": [
+            6,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "down": {
+          "uv": [
+            6,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        }
+      }
+    },
+    {
+      "name": "hot_water_access",
+      "from": [
+        11.1,
+        4.22,
+        0.55
+      ],
+      "to": [
+        14.91,
+        10.5,
+        0.62
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            0.5,
+            11,
+            2
+          ],
+          "texture": "#appliance_bath"
+        }
+      }
+    },
+    {
+      "name": "rear_skirt",
+      "from": [
+        0,
+        3.2,
+        13.74
+      ],
+      "to": [
+        15.72,
+        13.48,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "up": {
+          "uv": [
+            6,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "down": {
+          "uv": [
+            6,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        }
+      }
+    },
+    {
+      "name": "end_skirt_2",
+      "from": [
+        9.54,
+        3.2,
+        2.86
+      ],
+      "to": [
+        15.72,
+        13.48,
+        13.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        }
+      }
+    },
+    {
+      "name": "inner_floor",
+      "from": [
+        0,
+        3.2,
+        2.86
+      ],
+      "to": [
+        9.54,
+        3.58,
+        13.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.71657,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.78343,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            11.678295,
+            0.5,
+            12.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.78343,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "rolled_front_rim",
+      "from": [
+        0,
+        13.48,
+        0.57
+      ],
+      "to": [
+        15.72,
+        14.52,
+        3.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.75,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.75,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.75,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "rolled_rear_rim",
+      "from": [
+        0,
+        13.48,
+        13.46
+      ],
+      "to": [
+        15.72,
+        14.52,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.75,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "up": {
+          "uv": [
+            7.75,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.75,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "wide_tap_deck",
+      "from": [
+        9.28,
+        13.48,
+        3.14
+      ],
+      "to": [
+        15.72,
+        14.52,
+        13.46
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#appliance_bath"
+        },
+        "south": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "right_outer_fold",
+      "from": [
+        15.68,
+        13.72,
+        0.86
+      ],
+      "to": [
+        15.76,
+        14.33,
+        15.68
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_bowl_moulding_front",
+      "from": [
+        0,
+        3.58,
+        2.85
+      ],
+      "to": [
+        9.55,
+        4.1,
+        3.16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.216599,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.283401,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.783401,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.283401,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_bowl_moulding_back",
+      "from": [
+        0,
+        3.58,
+        13.44
+      ],
+      "to": [
+        9.55,
+        4.1,
+        13.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.216599,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.283401,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.783401,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.283401,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "lower_bowl_moulding_right",
+      "from": [
+        9.24,
+        3.58,
+        3.16
+      ],
+      "to": [
+        9.55,
+        4.1,
+        13.44
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5625,
+            3.5625,
+            7.9375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            9.0625,
+            3.5625,
+            9.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "toe_end_drain",
+      "from": [
+        7.06,
+        3.58,
+        7.51
+      ],
+      "to": [
+        8.44,
+        3.64,
+        8.89
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13.5,
+            3,
+            14.5,
+            4
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "overflow_trim",
+      "from": [
+        9.47,
+        11.67,
+        7.38
+      ],
+      "to": [
+        9.54,
+        12.2,
+        9.54
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            0.5,
+            15.5,
+            2
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "mixer_escutcheon",
+      "from": [
+        10.59,
+        14.52,
+        6.82
+      ],
+      "to": [
+        14.72,
+        14.74,
+        9.27
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "tap_body",
+      "from": [
+        10.77,
+        14.74,
+        7.39
+      ],
+      "to": [
+        13.89,
+        15.38,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "bath_spout",
+      "from": [
+        8.65,
+        15.03,
+        7.73
+      ],
+      "to": [
+        11.12,
+        15.46,
+        8.41
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "bath_aerator",
+      "from": [
+        8.65,
+        14.84,
+        7.74
+      ],
+      "to": [
+        9.38,
+        15.03,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            2.0625,
+            4.5625,
+            2.4375,
+            4.9375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_1",
+      "from": [
+        13.17,
+        14.74,
+        6.937035
+      ],
+      "to": [
+        13.513,
+        15.52,
+        7.342965
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_2",
+      "from": [
+        13.313518,
+        14.745,
+        7.283518
+      ],
+      "to": [
+        13.656518,
+        15.515,
+        7.689447
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          13.313518,
+          15.13,
+          7.486482
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_3",
+      "from": [
+        13.457035,
+        14.74,
+        7.287
+      ],
+      "to": [
+        13.862965,
+        15.52,
+        7.63
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_4",
+      "from": [
+        13.803518,
+        14.745,
+        7.143482
+      ],
+      "to": [
+        14.209447,
+        15.515,
+        7.486482
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          14.006482,
+          15.13,
+          7.486482
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_5",
+      "from": [
+        13.807,
+        14.74,
+        6.937035
+      ],
+      "to": [
+        14.15,
+        15.52,
+        7.342965
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_6",
+      "from": [
+        13.663482,
+        14.745,
+        6.590553
+      ],
+      "to": [
+        14.006482,
+        15.515,
+        6.996482
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          14.006482,
+          15.13,
+          6.793517
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_7",
+      "from": [
+        13.457035,
+        14.74,
+        6.65
+      ],
+      "to": [
+        13.862965,
+        15.52,
+        6.993
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_8",
+      "from": [
+        13.110553,
+        14.745,
+        6.793518
+      ],
+      "to": [
+        13.516482,
+        15.515,
+        7.136518
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          13.313518,
+          15.13,
+          6.793518
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_cap",
+      "from": [
+        13.457035,
+        14.749,
+        6.65
+      ],
+      "to": [
+        13.862965,
+        15.511,
+        7.63
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_cap_2",
+      "from": [
+        13.17,
+        14.752,
+        6.937035
+      ],
+      "to": [
+        14.15,
+        15.508,
+        7.342965
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "temperature_index",
+      "from": [
+        13.57,
+        15.52,
+        6.91
+      ],
+      "to": [
+        13.75,
+        15.56,
+        7.29
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.0625,
+            5.0625,
+            7.4375,
+            5.4375
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_1",
+      "from": [
+        13.17,
+        14.74,
+        8.747035
+      ],
+      "to": [
+        13.513,
+        15.52,
+        9.152965
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_2",
+      "from": [
+        13.313518,
+        14.745,
+        9.093518
+      ],
+      "to": [
+        13.656518,
+        15.515,
+        9.499447
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          13.313518,
+          15.13,
+          9.296482
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_3",
+      "from": [
+        13.457035,
+        14.74,
+        9.097
+      ],
+      "to": [
+        13.862965,
+        15.52,
+        9.44
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_4",
+      "from": [
+        13.803518,
+        14.745,
+        8.953482
+      ],
+      "to": [
+        14.209447,
+        15.515,
+        9.296482
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          14.006482,
+          15.13,
+          9.296482
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_5",
+      "from": [
+        13.807,
+        14.74,
+        8.747035
+      ],
+      "to": [
+        14.15,
+        15.52,
+        9.152965
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_6",
+      "from": [
+        13.663482,
+        14.745,
+        8.400553
+      ],
+      "to": [
+        14.006482,
+        15.515,
+        8.806482
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          14.006482,
+          15.13,
+          8.603517
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 180,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_7",
+      "from": [
+        13.457035,
+        14.74,
+        8.46
+      ],
+      "to": [
+        13.862965,
+        15.52,
+        8.803
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_edge_8",
+      "from": [
+        13.110553,
+        14.745,
+        8.603518
+      ],
+      "to": [
+        13.516482,
+        15.515,
+        8.946518
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          13.313518,
+          15.13,
+          8.603518
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 90,
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_cap_3",
+      "from": [
+        13.457035,
+        14.749,
+        8.46
+      ],
+      "to": [
+        13.862965,
+        15.511,
+        9.44
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "deck_knob_cap_4",
+      "from": [
+        13.17,
+        14.752,
+        8.747035
+      ],
+      "to": [
+        14.15,
+        15.508,
+        9.152965
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "temperature_index_2",
+      "from": [
+        13.57,
+        15.52,
+        8.72
+      ],
+      "to": [
+        13.75,
+        15.56,
+        9.1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13.5625,
+            8.5625,
+            13.9375,
+            8.9375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "console_gasket",
+      "from": [
+        10.39,
+        14.52,
+        3.53
+      ],
+      "to": [
+        15.14,
+        14.62,
+        6.39
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "east": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "south": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "west": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "up": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        },
+        "down": {
+          "uv": [
+            9.5625,
+            10.0625,
+            9.9375,
+            10.4375
+          ],
+          "texture": "#common"
+        }
+      }
+    },
+    {
+      "name": "console_bezel",
+      "from": [
+        10.47,
+        14.62,
+        3.61
+      ],
+      "to": [
+        15.06,
+        14.87,
+        6.31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            12.0625,
+            3.5625,
+            12.4375,
+            3.9375
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    },
+    {
+      "name": "console_face",
+      "from": [
+        10.63,
+        14.87,
+        3.76
+      ],
+      "to": [
+        14.92,
+        14.92,
+        6.17
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            0.5,
+            9.5,
+            3
+          ],
+          "texture": "#appliance_bath_details"
+        }
+      }
+    },
+    {
+      "name": "bath_overflow_jet",
+      "from": [
+        0,
+        8.51,
+        13.56
+      ],
+      "to": [
+        0.64,
+        9.23,
+        13.74
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            3,
+            14,
+            4
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#appliance_finishes"
+        }
+      }
+    }
+  ]
+}

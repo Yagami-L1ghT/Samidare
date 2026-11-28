@@ -1,6 +1,9 @@
 package com.l1ght.samidare.data;
 
 import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.block.FanBlock;
+import com.l1ght.samidare.block.DownpipeBlock;
+import com.l1ght.samidare.block.RoadSignBlock;
 import com.l1ght.samidare.block.GuardrailBlock;
 import com.l1ght.samidare.block.HousingGateBlock;
 import com.l1ght.samidare.block.LiddedBinBlock;
@@ -25,6 +28,7 @@ import com.l1ght.samidare.block.RedRailBlock;
 import com.l1ght.samidare.block.SeawallFenceBlock;
 import com.l1ght.samidare.block.konbini.CounterBlock;
 import com.l1ght.samidare.block.konbini.AutoDoorBlock;
+import com.l1ght.samidare.block.konbini.FasciaBlock;
 import com.l1ght.samidare.block.konbini.WindowBlock;
 import com.l1ght.samidare.board.BoardBlock;
 import com.l1ght.samidare.board.ClassroomBoardBlock;
@@ -33,6 +37,9 @@ import com.l1ght.samidare.registry.FloorMaterials;
 import com.l1ght.samidare.registry.ExportedBlocks;
 import com.l1ght.samidare.registry.SamidareContent;
 import com.l1ght.samidare.registry.TramKit;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.DataProvider;
@@ -47,16 +54,21 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.PartialBlockstate;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class SamidareData {
+    private static final String MOD_DESCRIPTION = "fml.menu.mods.info.description." + Samidare.MOD_ID;
+    private static final String TRADITIONAL_DESCRIPTION = "五月雨是為創造模式打造的日本現代建築模組。"
+            + "使用道路、軌道與靜態列車、便利商店、住宅、家具及城市設施搭建街區，還可編輯站名牌、招牌與電子看板。";
     private static final String[] WASTE_BINS = {
             "dumpster_green", "wastebasket_plastic_mesh", "trash_can_galvanized", "trash_can_stainless", "recycling_bin_bottles",
             "konbini_cup_recycler", "station_recycling_cabinet", "park_litter_bin", "school_paper_recycling_bin",
@@ -151,6 +163,39 @@ public final class SamidareData {
                     }
                     var postbox = ModelAdaptations.model("block/postbox/postbox_red_pillar");
                     addCells(tasks, cache, models, postbox, reader.load(postbox), 1);
+                    for (String name : new String[]{"air_conditioner_outdoor", "air_conditioner_outdoor_active"}) {
+                        var source = ModelAdaptations.model("block/appliance/" + name);
+                        tasks.add(DataProvider.saveStable(cache, ModelAdaptations.moveVertically(reader.load(source), FanBlock.Outdoor.PLINTH_MODEL_Y),
+                                models.json(source.withSuffix(FanBlock.Outdoor.PLINTH_MODEL_SUFFIX))));
+                    }
+                    for (String name : new String[]{"konbini_fascia", "konbini_fascia_logo"}) {
+                        var source = ModelAdaptations.model("block/konbini/" + name);
+                        JsonObject fascia = reader.load(source);
+                        for (boolean up : new boolean[]{false, true}) {
+                            for (boolean down : new boolean[]{false, true}) {
+                                tasks.add(DataProvider.saveStable(cache, ModelAdaptations.fascia(fascia.deepCopy(), up, down),
+                                        models.json(source.withSuffix(FasciaBlock.modelSuffix(up, down)))));
+                            }
+                        }
+                    }
+                    for (var asset : ExportedBlocks.ALL) {
+                        String id = asset.id(), family = asset.family();
+                        if (!RoadSignBlock.handles(id, family)) continue;
+                        var source = ModelAdaptations.model("block/" + family + "/" + id);
+                        JsonObject sign = reader.load(source);
+                        for (var mount : RoadSignBlock.Mount.values()) {
+                            String variant = RoadSignBlock.modelName(id, mount);
+                            if (variant.equals(id)) continue;
+                            String shaft = switch (mount) {
+                                case SIGNAL_POLE -> "samidare:block/road/road_signal_pole";
+                                case STREET_POLE -> "samidare:block/street/street_light_pole";
+                                default -> null;
+                            };
+                            var model = ModelAdaptations.roadSign(sign.deepCopy(), RoadSignBlock.translation(id, mount),
+                                    id.equals("road_sign_no_parking_mount"), shaft);
+                            tasks.add(DataProvider.saveStable(cache, model, models.json(source.withPath("block/" + family + "/" + variant))));
+                        }
+                    }
                     for (String name : WASTE_BINS) {
                         var bin = (MultiBlock) block(name);
                         if (bin.w == 1 && bin.h == 1) continue;
@@ -221,6 +266,14 @@ public final class SamidareData {
                                 default -> asset.en();
                             });
                         }
+                    }
+                });
+            }
+            for (String locale : new String[]{"zh_tw", "zh_hk"}) {
+                event.addProvider(new LanguageProvider(output, Samidare.MOD_ID, locale) {
+                    @Override
+                    protected void addTranslations() {
+                        add(MOD_DESCRIPTION, TRADITIONAL_DESCRIPTION);
                     }
                 });
             }
@@ -777,7 +830,9 @@ public final class SamidareData {
                 }
             }
             frontItem("konbini_window", existing("konbini", "konbini_window_glass"));
-            for (String id : new String[]{"konbini_fascia", "konbini_fascia_logo", "konbini_register", "konbini_hot_case", "konbini_oden"})
+            for (String id : new String[]{"konbini_fascia", "konbini_fascia_logo"})
+                appliance(id, "konbini", id, state -> id + FasciaBlock.modelSuffix(state.getValue(Props.UP), state.getValue(Props.DOWN)));
+            for (String id : new String[]{"konbini_register", "konbini_hot_case", "konbini_oden"})
                 appliance(id, "konbini", id, state -> id);
             for (String id : new String[]{"vending_drink_1x2", "vending_coffee_1x2", "vending_drink_2x2", "vending_snack_2x2"})
                 appliance(id, "vending", id + "_red", state -> cellModel(state, id + "_" + state.getValue(Props.COLOR).getSerializedName(),
@@ -819,13 +874,17 @@ public final class SamidareData {
             simpleBlock(SamidareContent.STREET_LAMP_LIGHT.get(), models().getExistingFile(modLoc("block/empty")));
             appliance("postbox_red_pillar", "postbox", "postbox_red_pillar", state -> cellModel(state, "postbox_red_pillar", 1));
             appliance("postbox_red_small", "postbox", "postbox_red_small", state -> "postbox_red_small");
-            for (String id : new String[]{"paving_asphalt", "paving_tactile_warning"}) simpleBlockWithItem(block(id), existing("paving", id));
+            for (String id : new String[]{"paving_asphalt", "paving_tactile_warning"}) {
+                ModelFile paving = existing("paving", id);
+                simpleBlock(block(id), paving);
+                frontItem(id, paving);
+            }
             for (String id : new String[]{"paving_kerb", "paving_tactile_guide", "paving_kerb_ramp"}) appliance(id, "paving", id, state -> id);
             drains();
             appliance("shop_signboard", "board", "shop_signboard", state -> state.getValue(BoardBlock.BACKGROUND) ? "shop_signboard" : null);
             for (String id : new String[]{"blackboard_wall_panel", "whiteboard_wall_panel"}) appliance(id, "board", id, state -> id);
             for (String id : new String[]{"blackboard_standing", "whiteboard_standing"})
-                appliance(id, "board", id + "_item", state -> id + "_c" + state.getValue(Props.COL) + "_r" + com.l1ght.samidare.block.MultiBlock.rowOf(state));
+                appliance(id, "board", id + "_item", state -> id + "_c" + ((MultiBlock) state.getBlock()).colOf(state) + "_r" + MultiBlock.rowOf(state));
         }
 
         private void drains() {
@@ -870,12 +929,18 @@ public final class SamidareData {
 
         private void exported(ExportedBlocks.Asset asset) {
             String id = asset.id(), family = asset.family(), model = asset.model();
+            if (RoadSignBlock.handles(id, family)) {
+                appliance(id, family, id, state -> RoadSignBlock.modelName(id, state.getValue(RoadSignBlock.MOUNT)));
+                return;
+            }
+            if (id.equals("downpipe_elbow")) {
+                appliance(id, family, id, DownpipeBlock.Elbow::model);
+                return;
+            }
             if (ApplianceModels.includes(id)) {
-                getVariantBuilder(block(id)).forAllStates(state -> {
-                    String name = ApplianceModels.select(id, state);
-                    return configured(name == null ? models().getExistingFile(modLoc("block/empty")) : existing("appliance", name),
-                            0, Shape.rotY(ApplianceModels.modelFacing(id, state)));
-                });
+                compactVariants(block(id), state -> variant(ApplianceModels.select(id, state), ApplianceModels.modelFacing(id, state)),
+                        name -> name.endsWith(FanBlock.Outdoor.PLINTH_MODEL_SUFFIX)
+                                ? new ModelFile.UncheckedModelFile(modLoc("block/appliance/" + name)) : existing("appliance", name));
                 if (!builtItem(asset)) frontItem(id, existing("appliance", ApplianceModels.select(id, block(id).defaultBlockState())));
                 return;
             }
@@ -889,8 +954,7 @@ public final class SamidareData {
                 appliance(id, family, item, state -> {
                     String part = model;
                     if (asset.height() > 1) {
-                        if (state.getValue(Props.COL) != 0 || com.l1ght.samidare.block.MultiBlock.rowOf(state) >= asset.height()) return null;
-                        part = ExportedBlocks.columnModel(asset, 0, com.l1ght.samidare.block.MultiBlock.rowOf(state));
+                        part = ExportedBlocks.columnModel(asset, 0, MultiBlock.rowOf(state));
                     }
                     if ((id.equals("washing_machine") || id.equals("refrigerator") || id.equals("toilet")) && state.getValue(BlockStateProperties.OPEN))
                         return part + "_open";
@@ -1034,7 +1098,7 @@ public final class SamidareData {
                     String item = id.equals("green_mesh_gate") ? id : builtItem(asset) ? null : id + "_item";
                     boolean net = id.startsWith("green_mesh_") || id.startsWith("ball_net_");
                     appliance(id, family, net ? null : item, state -> {
-                        int col = state.getValue(Props.COL), row = com.l1ght.samidare.block.MultiBlock.rowOf(state);
+                        int col = ((MultiBlock) state.getBlock()).colOf(state), row = MultiBlock.rowOf(state);
                         if (col >= asset.width() || row >= asset.height()) return null;
                         String name = id;
                         if (state.hasProperty(com.l1ght.samidare.block.ExportedMultiBlock.LOCKED)
@@ -1182,7 +1246,7 @@ public final class SamidareData {
 
         private static net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder.PartBuilder rowCond(
                 net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder.PartBuilder builder, ExportedBlocks.Asset asset, int row) {
-            return asset.height() > 1 ? builder.condition(Props.ROW, row) : builder;
+            return asset.height() > 1 ? builder.condition(MultiBlock.rowProperty(asset.height()), row) : builder;
         }
 
         private static net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder.PartBuilder applyMask(
@@ -1229,14 +1293,59 @@ public final class SamidareData {
             return models().withExistingParent(name, modLoc("block/floor/template_" + template)).texture("all", texture);
         }
 
-        private void appliance(String id, String family, String itemModel, java.util.function.Function<BlockState, String> select) {
-            Block block = block(id);
-            getVariantBuilder(block).forAllStates(state -> {
-                String model = select.apply(state);
-                return configured(model == null ? models().getExistingFile(modLoc("block/empty")) : worldModel(family, model),
-                        0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING)));
-            });
+        private void appliance(String id, String family, String itemModel, Function<BlockState, String> select) {
+            compactVariants(block(id), state -> variant(select.apply(state), state.getValue(HorizontalDirectionalBlock.FACING)),
+                    name -> worldModel(family, name));
             if (itemModel != null) frontItem(id, existing(family, itemModel));
+        }
+
+        private record Variant(String model, int rotation) {}
+
+        private static Variant variant(String model, Direction facing) {
+            return new Variant(model, model == null ? 0 : Shape.rotY(facing));
+        }
+
+        private void compactVariants(Block block, Function<BlockState, Variant> select, Function<String, ModelFile> modelFile) {
+            Map<Map<Property<?>, Comparable<?>>, Variant> variants = new LinkedHashMap<>();
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                variants.put(state.getValues(), select.apply(state));
+            }
+            int previousSize;
+            do {
+                previousSize = variants.size();
+                for (Property<?> property : block.getStateDefinition().getProperties()) {
+                    // Only merge when all values of a property lead to the same model and rotation.
+                    record Group(Map<Property<?>, Comparable<?>> conditions, Variant variant) {}
+                    Map<Group, java.util.List<Map<Property<?>, Comparable<?>>>> groups = new LinkedHashMap<>();
+                    for (var entry : variants.entrySet()) {
+                        if (!entry.getKey().containsKey(property)) continue;
+                        var conditions = new LinkedHashMap<>(entry.getKey());
+                        conditions.remove(property);
+                        var group = new Group(conditions, entry.getValue());
+                        groups.computeIfAbsent(group, key -> new java.util.ArrayList<>()).add(entry.getKey());
+                    }
+                    for (var entry : groups.entrySet()) {
+                        if (entry.getValue().size() != property.getPossibleValues().size()) continue;
+                        entry.getValue().forEach(variants::remove);
+                        variants.put(entry.getKey().conditions(), entry.getKey().variant());
+                    }
+                }
+            } while (variants.size() < previousSize);
+
+            var builder = getVariantBuilder(block);
+            for (var entry : variants.entrySet()) {
+                var condition = builder.partialState();
+                for (var value : entry.getKey().entrySet()) {
+                    condition = withValue(condition, value.getKey(), value.getValue());
+                }
+                Variant variant = entry.getValue();
+                ModelFile model = variant.model() == null ? models().getExistingFile(modLoc("block/empty")) : modelFile.apply(variant.model());
+                condition.addModels(configured(model, 0, variant.rotation()));
+            }
+        }
+
+        private static <T extends Comparable<T>> PartialBlockstate withValue(PartialBlockstate condition, Property<T> property, Comparable<?> value) {
+            return condition.with(property, property.getValueClass().cast(value));
         }
 
         private void wasteBins() {
@@ -1268,7 +1377,7 @@ public final class SamidareData {
                     || model.endsWith("_emissive") || model.equals("green_mesh_gate_open") || model.endsWith("_cutout")
                     || model.endsWith("_faces") || model.endsWith("_active") || model.contains("_hang_") || model.startsWith("dining_table_join_")
                     || model.endsWith("_join_arm") || model.endsWith("_large")
-                    || model.endsWith("_smooth_top") || model.endsWith("_joined_bar")
+                    || model.endsWith("_smooth_top") || model.endsWith("_joined_bar") || model.contains("_flush") || model.contains("_depth_")
                     || model.startsWith("garbage_station_") && (model.endsWith("_empty") || model.endsWith("_filled"))
                     || model.endsWith("_meeting_stile") || model.endsWith("_post_only")
                     || model.startsWith("tram_station_name_sign_hanging_")
@@ -1315,13 +1424,17 @@ public final class SamidareData {
         }
 
         private static String cellModel(BlockState state, String source, int width) {
-            int col = state.getValue(Props.COL), row = com.l1ght.samidare.block.MultiBlock.rowOf(state);
+            int col = ((MultiBlock) state.getBlock()).colOf(state), row = MultiBlock.rowOf(state);
             return col < width && row < 2 ? source + cellSuffix(col, row) : null;
         }
 
     }
 
     private static final String[][] NAMES = {
+            {MOD_DESCRIPTION,
+                    "五月雨是为创造模式打造的日本现代建筑模组。使用道路、轨道与静态列车、便利店、住宅、家具和城市设施搭建街区，还可编辑站名牌、招牌与电子看板。",
+                    "五月雨は、クリエイティブモードで現代日本の街並みを作るための建築MODです。道路・線路・静態展示用の車両、コンビニ、住宅、家具や街の設備を収録し、駅名標・看板・電光掲示板の内容も編集できます。",
+                    "Samidare is a creative-mode building mod for modern Japanese streets and interiors. Build neighborhoods with roads, tracks, static trains, convenience stores, housing, furniture, and street fixtures. Customize station signs, storefront lettering, and digital displays."},
             {"konbini_shelf", "便利店货架", "コンビニ陳列棚", "Convenience Store Shelf"},
             {"konbini_cooler", "便利店冷柜", "コンビニ冷蔵棚", "Convenience Store Cooler"},
             {"konbini_counter", "便利店柜台", "コンビニカウンター", "Convenience Store Counter"},

@@ -1,6 +1,7 @@
 package com.l1ght.samidare.block;
 
 import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.block.konbini.FasciaBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -27,12 +28,12 @@ public final class PanelChunkRefresh {
         var sections = chunk.getSections();
         for (int index = 0; index < sections.length; index++) {
             var section = sections[index];
-            if (!section.maybeHas(PanelChunkRefresh::isPanel)) continue;
+            if (!section.maybeHas(PanelChunkRefresh::needsRefresh)) continue;
             int y0 = level.getSectionYFromSectionIndex(index) * 16;
             for (int y = 0; y < 16; y++) {
                 for (int z = 0; z < 16; z++) {
                     for (int x = 0; x < 16; x++) {
-                        if (!isPanel(section.getBlockState(x, y, z))) continue;
+                        if (!needsRefresh(section.getBlockState(x, y, z))) continue;
                         refreshAt(level, pos.set(x0 + x, y0 + y, z0 + z));
                     }
                 }
@@ -61,6 +62,10 @@ public final class PanelChunkRefresh {
         return state.getBlock() instanceof ConnectedPanelBlock || state.getBlock() instanceof MeshPostBlock;
     }
 
+    private static boolean needsRefresh(BlockState state) {
+        return isPanel(state) || state.getBlock() instanceof FasciaBlock;
+    }
+
     static void refreshPlacement(ServerLevel level, java.util.List<BlockPos> positions) {
         for (BlockPos pos : positions) refreshPlacement(level, pos);
     }
@@ -77,6 +82,8 @@ public final class PanelChunkRefresh {
         BlockState before = level.getBlockState(pos), after = before;
         if (before.getBlock() instanceof ConnectedPanelBlock panel) {
             after = panel.connect(before, level, pos);
+        } else if (before.getBlock() instanceof FasciaBlock fascia) {
+            after = fascia.connect(before, level, pos);
         } else if (before.getBlock() instanceof MeshPostBlock post) {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos neighbor = pos.relative(side);

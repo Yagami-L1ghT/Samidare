@@ -1,0 +1,166 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "samidare:block/door/entrance_fittings"
+  },
+  "children": {
+    "solid": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "samidare:block/door/entrance_fittings",
+        "entrance_fittings": "samidare:block/door/entrance_fittings"
+      },
+      "elements": [
+        {
+          "name": "panel_coupler",
+          "from": [
+            14.32,
+            0,
+            12.11929
+          ],
+          "to": [
+            15.12,
+            16,
+            12.91929
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            },
+            "east": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            },
+            "south": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            },
+            "west": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            }
+          }
+        },
+        {
+          "name": "panel_coupler",
+          "from": [
+            14.32,
+            0,
+            3.08071
+          ],
+          "to": [
+            15.12,
+            16,
+            3.88071
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            },
+            "east": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            },
+            "south": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            },
+            "west": {
+              "uv": [
+                1,
+                1.26895,
+                2,
+                1.63863
+              ],
+              "texture": "#entrance_fittings"
+            }
+          }
+        }
+      ]
+    },
+    "glass": {
+      "parent": "minecraft:block/block",
+      "ambientocclusion": false,
+      "textures": {
+        "particle": "samidare:block/door/entrance_fittings",
+        "entrance_glazing": "samidare:block/door/entrance_glazing"
+      },
+      "elements": [
+        {
+          "name": "drum_glass",
+          "from": [
+            14.6,
+            0,
+            3.73071
+          ],
+          "to": [
+            14.84,
+            16,
+            12.26929
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                1,
+                2.04624,
+                3,
+                3.61219
+              ],
+              "texture": "#entrance_glazing"
+            },
+            "west": {
+              "uv": [
+                1,
+                2.04624,
+                3,
+                3.61219
+              ],
+              "texture": "#entrance_glazing"
+            }
+          }
+        }
+      ],
+      "render_type": "minecraft:translucent"
+    }
+  }
+}

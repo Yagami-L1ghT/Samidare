@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "body": "samidare:block/civic/outdoor_parasol",
+    "particle": "#body"
+  },
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {
+      "name": "continuous_corner_trim",
+      "from": [
+        0,
+        -0.11,
+        -0.36
+      ],
+      "to": [
+        16,
+        0.11,
+        0.36
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.125,
+            4.125,
+            2.375,
+            4.375
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.125,
+            4.125,
+            2.375,
+            4.375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            4.125,
+            2.375,
+            4.375
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            4.125,
+            2.375,
+            4.375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.125,
+            4.125,
+            2.375,
+            4.375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.125,
+            4.125,
+            2.375,
+            4.375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/smooth_stone",
+    "housing_materials": "samidare:block/home/housing_materials",
+    "housing_entrance": "samidare:block/home/housing_entrance"
+  },
+  "elements": [
+    {
+      "name": "mortar_plinth",
+      "from": [
+        0,
+        0,
+        0.85
+      ],
+      "to": [
+        16,
+        0.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "clad_riser",
+      "from": [
+        0,
+        0.6,
+        0.55
+      ],
+      "to": [
+        16,
+        6.95,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "granite_tread",
+      "from": [
+        0,
+        6.95,
+        0.42
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3,
+            5.5,
+            5
+          ],
+          "texture": "#housing_entrance"
+        },
+        "down": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "metal_nosing",
+      "from": [
+        0,
+        7.05,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        0.42
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            3.5,
+            14,
+            4.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            15.0625,
+            3.5625,
+            15.4375,
+            3.9375
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    }
+  ]
+}

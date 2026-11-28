@@ -1,0 +1,120 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/rail/rail",
+  "particle": "samidare:block/rail/rail"
+ },
+ "elements": [
+  {
+   "name": "wall",
+   "from": [
+    0,
+    0,
+    5.0
+   ],
+   "to": [
+    16,
+    16,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      1.25,
+      2.0,
+      3.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      1.25,
+      2.0,
+      3.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      0.625,
+      1.25,
+      1.375,
+      3.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      0.625,
+      1.25,
+      1.375,
+      3.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      2.0,
+      1.875,
+      4.0,
+      2.625
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "joint",
+   "from": [
+    7.9,
+    0,
+    4.95
+   ],
+   "to": [
+    8.1,
+    16,
+    11.05
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.5625,
+      0.0625,
+      14.6875,
+      0.1875
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      14.5625,
+      0.0625,
+      14.6875,
+      0.1875
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      14.5625,
+      0.0625,
+      14.6875,
+      0.1875
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      14.5625,
+      0.0625,
+      14.6875,
+      0.1875
+     ],
+     "texture": "#body"
+    }
+   }
+  }
+ ]
+}

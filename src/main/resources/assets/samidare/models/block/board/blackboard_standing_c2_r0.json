@@ -1,0 +1,337 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "b": "samidare:block/board/blackboard",
+  "f": "samidare:block/board/frame_wood",
+  "particle": "#b"
+ },
+ "elements": [
+  {
+   "name": "upright",
+   "from": [
+    2,
+    1.43,
+    7.3
+   ],
+   "to": [
+    4,
+    16,
+    8.7
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "name": "upright",
+   "from": [
+    2.3,
+    1.43,
+    7
+   ],
+   "to": [
+    3.7,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    1.93787,
+    1.43,
+    7.15
+   ],
+   "to": [
+    2.36213,
+    16,
+    7.36213
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     2.15,
+     8.715,
+     7.15
+    ]
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    3.63787,
+    1.43,
+    7.15
+   ],
+   "to": [
+    4.06213,
+    16,
+    7.36213
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     3.85,
+     8.715,
+     7.15
+    ]
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    1.93787,
+    1.43,
+    8.63787
+   ],
+   "to": [
+    2.36213,
+    16,
+    8.85
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     2.15,
+     8.715,
+     8.85
+    ]
+   }
+  },
+  {
+   "name": "upright_chamfer",
+   "from": [
+    3.63787,
+    1.43,
+    8.63787
+   ],
+   "to": [
+    4.06213,
+    16,
+    8.85
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    }
+   },
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     3.85,
+     8.715,
+     8.85
+    ]
+   }
+  },
+  {
+   "name": "shoe_socket",
+   "from": [
+    1.86,
+    0.83,
+    6.86
+   ],
+   "to": [
+    4.14,
+    1.43,
+    9.14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      2,
+      0,
+      4,
+      15
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      7,
+      0,
+      9,
+      15
+     ],
+     "texture": "#f"
+    },
+    "up": {
+     "uv": [
+      2,
+      7,
+      4,
+      9
+     ],
+     "texture": "#f"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    0,
+    3
+   ],
+   "to": [
+    4.5,
+    1,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.5,
+      15,
+      4.5,
+      16
+     ],
+     "texture": "#f"
+    },
+    "south": {
+     "uv": [
+      1.5,
+      15,
+      4.5,
+      16
+     ],
+     "texture": "#f"
+    },
+    "east": {
+     "uv": [
+      3,
+      15,
+      13,
+      16
+     ],
+     "texture": "#f"
+    },
+    "west": {
+     "uv": [
+      3,
+      15,
+      13,
+      16
+     ],
+     "texture": "#f"
+    },
+    "up": {
+     "uv": [
+      1.5,
+      3,
+      4.5,
+      13
+     ],
+     "texture": "#f"
+    },
+    "down": {
+     "uv": [
+      1.5,
+      3,
+      4.5,
+      13
+     ],
+     "texture": "#f"
+    }
+   },
+   "name": "stabilizer"
+  }
+ ]
+}

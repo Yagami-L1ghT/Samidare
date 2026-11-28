@@ -67,7 +67,7 @@ public final class ApplianceBlocks {
 
         @Override
         protected FluidState getFluidState(BlockState state) {
-            if (rowOf(state) == 0 && state.getValue(col()) == 0 && state.getValue(LIT)) {
+            if (rowOf(state) == 0 && state.getValue(LIT)) {
                 return BasinWater.state(BasinWater.Basin.VANITY, state.getValue(FACING));
             }
             return super.getFluidState(state);

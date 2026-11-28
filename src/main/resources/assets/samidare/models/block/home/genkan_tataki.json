@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "particle": "minecraft:block/smooth_stone",
+    "housing_materials": "samidare:block/home/housing_materials",
+    "housing_entrance": "samidare:block/home/housing_entrance"
+  },
+  "elements": [
+    {
+      "name": "mortar_bed",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        14.95,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        },
+        "down": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            2.5
+          ],
+          "texture": "#housing_materials"
+        }
+      }
+    },
+    {
+      "name": "terrazzo_tile_skin",
+      "from": [
+        0,
+        14.95,
+        0
+      ],
+      "to": [
+        16,
+        15.75,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "east": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "south": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "west": {
+          "uv": [
+            12.0625,
+            7.0625,
+            12.4375,
+            7.4375
+          ],
+          "texture": "#housing_materials"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            3.5,
+            8.5,
+            5.5
+          ],
+          "texture": "#housing_entrance"
+        }
+      }
+    }
+  ]
+}

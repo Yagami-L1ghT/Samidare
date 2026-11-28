@@ -1,7 +1,6 @@
 package com.l1ght.samidare.screen;
 
 import com.l1ght.samidare.block.ExportedMultiBlock;
-import com.l1ght.samidare.block.Props;
 import java.util.function.IntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
@@ -32,7 +30,7 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
 
     public static BillboardBlock create(Properties properties, int width, int height, IntFunction<double[][]> outlines, Plane plane) {
         properties.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 12 : 0);
-        return width > 3 ? new Wide(properties, width, height, outlines, plane) : new BillboardBlock(properties, width, height, outlines, plane);
+        return new BillboardBlock(properties, width, height, outlines, plane);
     }
 
     public final Plane plane;
@@ -65,14 +63,4 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    public static final class Wide extends BillboardBlock {
-        public Wide(Properties properties, int width, int height, IntFunction<double[][]> outlines, Plane plane) {
-            super(properties, width, height, outlines, plane);
-        }
-
-        @Override
-        public IntegerProperty col() {
-            return Props.COL4;
-        }
-    }
 }

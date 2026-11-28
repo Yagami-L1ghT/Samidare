@@ -1,0 +1,165 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/rail/rail",
+  "particle": "samidare:block/rail/rail"
+ },
+ "loader": "neoforge:composite",
+ "children": {
+  "solid": {
+   "parent": "block/block",
+   "textures": {
+    "body": "samidare:block/rail/rail",
+    "particle": "samidare:block/rail/rail"
+   },
+   "render_type": "minecraft:solid",
+   "elements": [
+    {
+     "name": "base_r",
+     "from": [
+      6.0,
+      0,
+      0
+     ],
+     "to": [
+      10.0,
+      6.0,
+      8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.75,
+        2.5,
+        1.25,
+        3.25
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        0.75,
+        2.5,
+        1.25,
+        3.25
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        1.0,
+        2.5,
+        2.0,
+        3.25
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        0.0,
+        2.5,
+        1.0,
+        3.25
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.75,
+        1.25,
+        3.25,
+        2.25
+       ],
+       "texture": "#body"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "block/block",
+   "ambientocclusion": false,
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "noise_wall_clear_pane": "samidare:block/rail/noise_wall_clear_pane",
+    "particle": "samidare:block/rail/noise_wall_clear_pane"
+   },
+   "elements": [
+    {
+     "name": "panel_r",
+     "from": [
+      7.6,
+      6.0,
+      0
+     ],
+     "to": [
+      8.4,
+      16,
+      8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "texture": "#noise_wall_clear_pane"
+      },
+      "south": {
+       "uv": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "texture": "#noise_wall_clear_pane"
+      },
+      "east": {
+       "uv": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "texture": "#noise_wall_clear_pane"
+      },
+      "west": {
+       "uv": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "texture": "#noise_wall_clear_pane"
+      },
+      "up": {
+       "uv": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "texture": "#noise_wall_clear_pane"
+      },
+      "down": {
+       "uv": [
+        0,
+        0,
+        16,
+        16
+       ],
+       "texture": "#noise_wall_clear_pane"
+      }
+     },
+     "shade": false
+    }
+   ]
+  }
+ },
+ "item_render_order": [
+  "solid",
+  "glass"
+ ]
+}

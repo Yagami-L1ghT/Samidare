@@ -1,0 +1,50 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/structure/seaside",
+  "particle": "samidare:block/structure/seaside"
+ },
+ "elements": [
+  {
+   "name": "lamp_glow",
+   "from": [
+    1.9,
+    7.5,
+    5.85
+   ],
+   "to": [
+    4.9,
+    10.5,
+    5.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0625,
+      12.0625,
+      8.1875,
+      12.1875
+     ],
+     "texture": "#body",
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    },
+    "south": {
+     "uv": [
+      8.0625,
+      12.0625,
+      8.1875,
+      12.1875
+     ],
+     "texture": "#body",
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   }
+  }
+ ]
+}

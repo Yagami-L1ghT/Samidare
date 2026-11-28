@@ -1,0 +1,67 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/sign/lightbox",
+  "particle": "samidare:block/sign/lightbox"
+ },
+ "elements": [
+  {
+   "name": "mesh_poster_n",
+   "from": [
+    1.7,
+    0,
+    6.95
+   ],
+   "to": [
+    14.3,
+    14.3,
+    6.95
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.2812,
+      5.8438,
+      8.0625,
+      6.7339
+     ],
+     "texture": "#body",
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   },
+   "shade": false
+  },
+  {
+   "name": "mesh_poster_s",
+   "from": [
+    1.7,
+    0,
+    9.05
+   ],
+   "to": [
+    14.3,
+    14.3,
+    9.05
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      8.125,
+      5.8438,
+      8.9062,
+      6.7339
+     ],
+     "texture": "#body",
+     "neoforge_data": {
+      "block_light": 15,
+      "sky_light": 15
+     }
+    }
+   },
+   "shade": false
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "body": "samidare:block/civic/outdoor_parasol_green",
+    "particle": "#body"
+  },
+  "loader": "neoforge:composite",
+  "children": {
+    "fabric": {
+      "parent": "samidare:block/civic/outdoor_parasol_canopy_center_fabric",
+      "textures": {
+        "body": "samidare:block/civic/outdoor_parasol_green",
+        "particle": "#body"
+      }
+    },
+    "nw": {
+      "parent": "samidare:block/civic/outdoor_parasol_canopy_seam",
+      "textures": {
+        "body": "samidare:block/civic/outdoor_parasol_green",
+        "particle": "#body"
+      },
+      "transform": {
+        "matrix": [
+          [
+            -1.3347151,
+            -0.19875685,
+            0.70710678,
+            0.48
+          ],
+          [
+            -0.5528571,
+            0.95968298,
+            0,
+            0.74296573
+          ],
+          [
+            -1.3347151,
+            -0.19875685,
+            -0.70710678,
+            0.48
+          ]
+        ]
+      }
+    },
+    "ne": {
+      "parent": "samidare:block/civic/outdoor_parasol_canopy_seam",
+      "textures": {
+        "body": "samidare:block/civic/outdoor_parasol_green",
+        "particle": "#body"
+      },
+      "transform": {
+        "matrix": [
+          [
+            1.3347151,
+            0.19875685,
+            0.70710678,
+            0.52
+          ],
+          [
+            -0.5528571,
+            0.95968298,
+            0,
+            0.74296573
+          ],
+          [
+            -1.3347151,
+            -0.19875685,
+            0.70710678,
+            0.48
+          ]
+        ]
+      }
+    },
+    "sw": {
+      "parent": "samidare:block/civic/outdoor_parasol_canopy_seam",
+      "textures": {
+        "body": "samidare:block/civic/outdoor_parasol_green",
+        "particle": "#body"
+      },
+      "transform": {
+        "matrix": [
+          [
+            -1.3347151,
+            -0.19875685,
+            -0.70710678,
+            0.48
+          ],
+          [
+            -0.5528571,
+            0.95968298,
+            0,
+            0.74296573
+          ],
+          [
+            1.3347151,
+            0.19875685,
+            -0.70710678,
+            0.52
+          ]
+        ]
+      }
+    },
+    "se": {
+      "parent": "samidare:block/civic/outdoor_parasol_canopy_seam",
+      "textures": {
+        "body": "samidare:block/civic/outdoor_parasol_green",
+        "particle": "#body"
+      },
+      "transform": {
+        "matrix": [
+          [
+            1.3347151,
+            0.19875685,
+            -0.70710678,
+            0.52
+          ],
+          [
+            -0.5528571,
+            0.95968298,
+            0,
+            0.74296573
+          ],
+          [
+            1.3347151,
+            0.19875685,
+            0.70710678,
+            0.52
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,13 +1,5 @@
 {
   "variants": {
-    "facing=east,open=false,shape=inner": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 90
-    },
-    "facing=east,open=false,shape=inner_flip": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 180
-    },
     "facing=east,open=false,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left",
       "y": 90
@@ -30,14 +22,6 @@
     "facing=east,open=false,shape=single": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_single",
       "y": 90
-    },
-    "facing=east,open=true,shape=inner": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 90
-    },
-    "facing=east,open=true,shape=inner_flip": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 180
     },
     "facing=east,open=true,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left_open",
@@ -62,12 +46,13 @@
       "model": "samidare:block/appliance/kitchen_base_cabinet_single_open",
       "y": 90
     },
-    "facing=north,open=false,shape=inner": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner"
-    },
-    "facing=north,open=false,shape=inner_flip": {
+    "facing=east,shape=inner": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
       "y": 90
+    },
+    "facing=east,shape=inner_flip": {
+      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
+      "y": 180
     },
     "facing=north,open=false,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left"
@@ -88,13 +73,6 @@
     "facing=north,open=false,shape=single": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_single"
     },
-    "facing=north,open=true,shape=inner": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner"
-    },
-    "facing=north,open=true,shape=inner_flip": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 90
-    },
     "facing=north,open=true,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left_open"
     },
@@ -114,13 +92,12 @@
     "facing=north,open=true,shape=single": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_single_open"
     },
-    "facing=south,open=false,shape=inner": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 180
+    "facing=north,shape=inner": {
+      "model": "samidare:block/appliance/kitchen_base_cabinet_inner"
     },
-    "facing=south,open=false,shape=inner_flip": {
+    "facing=north,shape=inner_flip": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 270
+      "y": 90
     },
     "facing=south,open=false,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left",
@@ -146,14 +123,6 @@
       "model": "samidare:block/appliance/kitchen_base_cabinet_single",
       "y": 180
     },
-    "facing=south,open=true,shape=inner": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 180
-    },
-    "facing=south,open=true,shape=inner_flip": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 270
-    },
     "facing=south,open=true,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left_open",
       "y": 180
@@ -178,12 +147,13 @@
       "model": "samidare:block/appliance/kitchen_base_cabinet_single_open",
       "y": 180
     },
-    "facing=west,open=false,shape=inner": {
+    "facing=south,shape=inner": {
+      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
+      "y": 180
+    },
+    "facing=south,shape=inner_flip": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
       "y": 270
-    },
-    "facing=west,open=false,shape=inner_flip": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner"
     },
     "facing=west,open=false,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left",
@@ -209,13 +179,6 @@
       "model": "samidare:block/appliance/kitchen_base_cabinet_single",
       "y": 270
     },
-    "facing=west,open=true,shape=inner": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
-      "y": 270
-    },
-    "facing=west,open=true,shape=inner_flip": {
-      "model": "samidare:block/appliance/kitchen_base_cabinet_inner"
-    },
     "facing=west,open=true,shape=left": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_left_open",
       "y": 270
@@ -239,6 +202,13 @@
     "facing=west,open=true,shape=single": {
       "model": "samidare:block/appliance/kitchen_base_cabinet_single_open",
       "y": 270
+    },
+    "facing=west,shape=inner": {
+      "model": "samidare:block/appliance/kitchen_base_cabinet_inner",
+      "y": 270
+    },
+    "facing=west,shape=inner_flip": {
+      "model": "samidare:block/appliance/kitchen_base_cabinet_inner"
     }
   }
 }

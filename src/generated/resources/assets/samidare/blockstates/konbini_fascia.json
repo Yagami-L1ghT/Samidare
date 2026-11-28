@@ -1,18 +1,63 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "samidare:block/konbini/konbini_fascia",
+    "down=false,facing=east,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush",
       "y": 90
     },
-    "facing=north": {
-      "model": "samidare:block/konbini/konbini_fascia"
+    "down=false,facing=east,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up",
+      "y": 90
     },
-    "facing=south": {
-      "model": "samidare:block/konbini/konbini_fascia",
+    "down=false,facing=north,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush"
+    },
+    "down=false,facing=north,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up"
+    },
+    "down=false,facing=south,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush",
       "y": 180
     },
-    "facing=west": {
-      "model": "samidare:block/konbini/konbini_fascia",
+    "down=false,facing=south,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up",
+      "y": 180
+    },
+    "down=false,facing=west,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush",
+      "y": 270
+    },
+    "down=false,facing=west,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up",
+      "y": 270
+    },
+    "down=true,facing=east,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_down",
+      "y": 90
+    },
+    "down=true,facing=east,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up_down",
+      "y": 90
+    },
+    "down=true,facing=north,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_down"
+    },
+    "down=true,facing=north,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up_down"
+    },
+    "down=true,facing=south,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_down",
+      "y": 180
+    },
+    "down=true,facing=south,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up_down",
+      "y": 180
+    },
+    "down=true,facing=west,up=false": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_down",
+      "y": 270
+    },
+    "down=true,facing=west,up=true": {
+      "model": "samidare:block/konbini/konbini_fascia_flush_up_down",
       "y": 270
     }
   }

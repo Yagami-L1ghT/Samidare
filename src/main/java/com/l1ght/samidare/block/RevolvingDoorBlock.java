@@ -2,12 +2,14 @@ package com.l1ght.samidare.block;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -15,6 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class RevolvingDoorBlock extends MultiBlock {
@@ -22,10 +26,9 @@ public final class RevolvingDoorBlock extends MultiBlock {
     public static final IntegerProperty X = IntegerProperty.create("model_x", 0, SIZE - 1);
     public static final IntegerProperty Z = IntegerProperty.create("model_z", 0, SIZE - 1);
     public static final IntegerProperty SPIN = IntegerProperty.create("spin", 0, 3);
-    private static final double[][] BODY = {
-            Shape.b(.5, 0, 12, 4, 44, 36), Shape.b(3, 0, 7, 8, 44, 12), Shape.b(3, 0, 36, 8, 44, 41),
-            Shape.b(44, 0, 12, 47.5, 44, 36), Shape.b(40, 0, 7, 45, 44, 12), Shape.b(40, 0, 36, 45, 44, 41),
-            Shape.b(22.8, 0, 22.8, 25.2, 44, 25.2), Shape.b(.5, 44, .5, 47.5, 47.4, 47.5)};
+    private static final double[][] HOUSING = housingBoxes();
+    private static final double[][][] WINGS = {wingBoxes(0), wingBoxes(1), wingBoxes(2), wingBoxes(3)};
+    private final ConcurrentHashMap<BlockState, VoxelShape> housingShapes = new ConcurrentHashMap<>();
 
     public RevolvingDoorBlock(Properties properties) {
         super(properties, SIZE, SIZE);
@@ -82,14 +85,78 @@ public final class RevolvingDoorBlock extends MultiBlock {
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
-        double dx = 16 * state.getValue(X), dy = 16 * state.getValue(Props.ROW), dz = 16 * state.getValue(Z);
-        var local = new ArrayList<double[]>();
-        for (double[] b : BODY) {
-            double x0 = Math.max(0, b[0] - dx), y0 = Math.max(0, b[1] - dy), z0 = Math.max(0, b[2] - dz);
-            double x1 = Math.min(16, b[3] - dx), y1 = Math.min(16, b[4] - dy), z1 = Math.min(16, b[5] - dz);
-            if (x1 > x0 && y1 > y0 && z1 > z0) local.add(Shape.b(x0, y0, z0, x1, y1, z1));
+        return Shapes.or(housingShape(state), cellShape(WINGS[state.getValue(SPIN)], state));
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        // The stepped hand-operated rotor can turn through a player. Only the fixed assembly blocks movement.
+        return housingShape(state);
+    }
+
+    private VoxelShape housingShape(BlockState state) {
+        return housingShapes.computeIfAbsent(state.setValue(SPIN, 0), cell -> cellShape(HOUSING, cell));
+    }
+
+    private static VoxelShape cellShape(double[][] boxes, BlockState state) {
+        return Shape.clipped(boxes, state.getValue(FACING), 16 * state.getValue(X),
+                16 * state.getValue(Props.ROW), 16 * state.getValue(Z));
+    }
+
+    private static double[][] housingBoxes() {
+        var boxes = new ArrayList<double[]>();
+        disc(boxes, 23.45, 0, .36);
+        disc(boxes, 23.45, 43.61, 47.4);
+        boxes.add(Shape.b(22.78, .36, 22.78, 25.22, 43.61, 25.22));
+        boxes.add(Shape.b(22.42, .36, 22.42, 25.58, 1.54, 25.58));
+        double radius = 22.72;
+        double half = radius * Math.tan(Math.PI / 16);
+        for (int side : new int[]{0, 180}) {
+            for (int panel = -2; panel <= 2; panel++) {
+                double angle = Math.toRadians(side + 22.5 * panel);
+                double x = 24 + radius * Math.cos(angle), z = 24 - radius * Math.sin(angle);
+                double tx = -half * Math.sin(angle), tz = -half * Math.cos(angle);
+                strip(boxes, x - tx, z - tz, x + tx, z + tz, .39, .36, 43.61, 2);
+            }
+            for (int joint = -5; joint <= 5; joint += 2) {
+                double angle = Math.toRadians(side + 11.25 * joint);
+                double vertex = radius / Math.cos(Math.PI / 16);
+                double x = 24 + vertex * Math.cos(angle), z = 24 - vertex * Math.sin(angle);
+                double halfWidth = Math.abs(joint) == 5 ? .64 : .4;
+                boxes.add(Shape.b(x - halfWidth, .36, z - halfWidth, x + halfWidth, 43.64, z + halfWidth));
+            }
         }
-        return Shape.of(local.toArray(double[][]::new), state.getValue(FACING), 0, 0);
+        return boxes.toArray(double[][]::new);
+    }
+
+    private static void disc(List<double[]> boxes, double radius, double y0, double y1) {
+        double step = radius / 4;
+        for (int i = 0; i < 4; i++) {
+            double edge = Math.sqrt(radius * radius - Math.pow((i + .5) * step, 2));
+            double inner = i * step, outer = (i + 1) * step;
+            boxes.add(Shape.b(24 - edge, y0, 24 + inner, 24 + edge, y1, 24 + outer));
+            boxes.add(Shape.b(24 - edge, y0, 24 - outer, 24 + edge, y1, 24 - inner));
+        }
+    }
+
+    private static double[][] wingBoxes(int spin) {
+        var boxes = new ArrayList<double[]>();
+        for (int wing = 0; wing < 4; wing++) {
+            double angle = Math.toRadians(45 + 22.5 * spin + 90 * wing);
+            double x = Math.cos(angle), z = -Math.sin(angle);
+            strip(boxes, 24 + x * 1.2, 24 + z * 1.2, 24 + x * 22.24, 24 + z * 22.24, .44, 1.23, 42.96, 6);
+        }
+        return boxes.toArray(double[][]::new);
+    }
+
+    private static void strip(List<double[]> boxes, double x0, double z0, double x1, double z1,
+            double pad, double y0, double y1, int segments) {
+        double dx = (x1 - x0) / segments, dz = (z1 - z0) / segments;
+        for (int i = 0; i < segments; i++) {
+            double x = x0 + i * dx, z = z0 + i * dz;
+            boxes.add(Shape.b(Math.min(x, x + dx) - pad, y0, Math.min(z, z + dz) - pad,
+                    Math.max(x, x + dx) + pad, y1, Math.max(z, z + dz) + pad));
+        }
     }
 
     @Override
