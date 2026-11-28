@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/plaza_ashlar_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/plaza_ashlar_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/plaza_ashlar_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_single_post"
+      },
+      "when": {
+        "post": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_single_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "post": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_single_cap"
+      },
+      "when": {
+        "post": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_single_side_cutout"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_single_side_cutout",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_single_side_cutout",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_single_side_cutout",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    }
+  ]
+}

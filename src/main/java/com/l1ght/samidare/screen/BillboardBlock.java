@@ -1,0 +1,78 @@
+package com.l1ght.samidare.screen;
+
+import com.l1ght.samidare.block.ExportedMultiBlock;
+import com.l1ght.samidare.block.Props;
+import java.util.function.IntFunction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+
+public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
+    public record Plane(double z, double x0, double y0, double x1, double y1, String preset) {}
+
+    public static Plane plane(String id) {
+        return switch (id) {
+            case "electronic_display" -> new Plane(14.6, 3.0, 0.7, 29.0, 15.3, "preset_3");
+            case "billboard_small" -> new Plane(13, 1.4, 1.4, 30.6, 14.6, "preset_2");
+            case "billboard_medium" -> new Plane(12.5, 1.7, 3.2, 46.3, 29.8, "preset_1");
+            case "billboard_large" -> new Plane(12.5, 1.9, 5.1, 62.1, 45.6, "preset_0");
+            default -> null;
+        };
+    }
+
+    public static BillboardBlock create(Properties properties, int width, int height, IntFunction<double[][]> outlines, Plane plane) {
+        properties.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 12 : 0);
+        return width > 3 ? new Wide(properties, width, height, outlines, plane) : new BillboardBlock(properties, width, height, outlines, plane);
+    }
+
+    public final Plane plane;
+
+    public BillboardBlock(Properties properties, int width, int height, IntFunction<double[][]> outlines, Plane plane) {
+        super(properties, width, height, outlines);
+        this.plane = plane;
+        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(BlockStateProperties.LIT);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        if (!anchor(state)) return null;
+        var screen = new ScreenBlockEntity(pos, state);
+        screen.image = plane.preset();
+        screen.w = screen.h = 1;
+        return screen;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
+        if (player instanceof ServerPlayer serverPlayer) ScreenPackets.open(serverPlayer, pos);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    public static final class Wide extends BillboardBlock {
+        public Wide(Properties properties, int width, int height, IntFunction<double[][]> outlines, Plane plane) {
+            super(properties, width, height, outlines, plane);
+        }
+
+        @Override
+        public IntegerProperty col() {
+            return Props.COL4;
+        }
+    }
+}

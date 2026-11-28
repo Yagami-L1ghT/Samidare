@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/koguchi_tile_brown_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/koguchi_tile_brown_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/koguchi_tile_brown_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

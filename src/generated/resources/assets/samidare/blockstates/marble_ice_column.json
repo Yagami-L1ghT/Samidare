@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/marble_ice_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/marble_ice_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/marble_ice_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

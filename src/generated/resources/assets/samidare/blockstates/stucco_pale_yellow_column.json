@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/stucco_pale_yellow_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/stucco_pale_yellow_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/stucco_pale_yellow_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

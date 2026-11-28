@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/wood_plank_ash_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/wood_plank_ash_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/wood_plank_ash_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

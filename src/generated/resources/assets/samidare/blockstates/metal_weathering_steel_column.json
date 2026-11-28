@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/metal_weathering_steel_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/metal_weathering_steel_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/metal_weathering_steel_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

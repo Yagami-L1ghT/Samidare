@@ -1,0 +1,90 @@
+{
+  "children": {
+    "glass": {
+      "elements": [
+        {
+          "faces": {
+            "north": {
+              "texture": "#body",
+              "uv": [
+                8.0625,
+                0.0625,
+                8.1875,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                8.0625,
+                0.0625,
+                8.1875,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            0,
+            0,
+            7.9
+          ],
+          "name": "glass",
+          "to": [
+            6.4,
+            16,
+            8.1
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                8.0625,
+                0.0625,
+                8.1875,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                8.0625,
+                0.0625,
+                8.1875,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            7.8999996,
+            0,
+            0.0
+          ],
+          "name": "glass",
+          "to": [
+            8.1,
+            16,
+            6.4
+          ]
+        }
+      ],
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "body": "samidare:block/konbini/konbini",
+        "particle": "samidare:block/konbini/konbini"
+      }
+    },
+    "solid": {
+      "elements": [],
+      "textures": {
+        "body": "samidare:block/konbini/konbini",
+        "particle": "samidare:block/konbini/konbini"
+      }
+    }
+  },
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "samidare:block/konbini/konbini"
+  }
+}

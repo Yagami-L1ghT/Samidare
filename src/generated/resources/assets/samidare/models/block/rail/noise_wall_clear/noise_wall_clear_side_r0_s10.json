@@ -1,0 +1,165 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "body": "samidare:block/rail/rail",
+    "particle": "samidare:block/rail/rail"
+  },
+  "loader": "neoforge:composite",
+  "children": {
+    "solid": {
+      "parent": "block/block",
+      "textures": {
+        "body": "samidare:block/rail/rail",
+        "particle": "samidare:block/rail/rail"
+      },
+      "render_type": "minecraft:solid",
+      "elements": [
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                1.0,
+                2.5,
+                2.0,
+                3.25
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                0.75,
+                2.5,
+                1.25,
+                3.25
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                0.75,
+                2.5,
+                1.25,
+                3.25
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                2.75,
+                1.25,
+                3.25,
+                2.25
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                2.5,
+                1.0,
+                3.25
+              ]
+            }
+          },
+          "from": [
+            6.0,
+            0,
+            0
+          ],
+          "name": "base_r",
+          "to": [
+            10.0,
+            6.0,
+            2.25
+          ]
+        }
+      ]
+    },
+    "glass": {
+      "parent": "block/block",
+      "ambientocclusion": false,
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "noise_wall_clear_pane": "samidare:block/rail/noise_wall_clear_pane",
+        "particle": "samidare:block/rail/noise_wall_clear_pane"
+      },
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "east": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "south": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "up": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "west": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          },
+          "from": [
+            7.6,
+            6.0,
+            0
+          ],
+          "name": "panel_r",
+          "to": [
+            8.4,
+            16,
+            2.25
+          ],
+          "shade": false
+        }
+      ]
+    }
+  },
+  "item_render_order": [
+    "solid",
+    "glass"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/brick_grey_wide_joint_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/brick_grey_wide_joint_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/brick_grey_wide_joint_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

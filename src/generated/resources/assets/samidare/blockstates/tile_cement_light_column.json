@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/tile_cement_light_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/tile_cement_light_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/tile_cement_light_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "parent": "samidare:item/konbini_shelf_drinks",
+  "overrides": [
+    {
+      "model": "samidare:item/konbini_shelf_snacks",
+      "predicate": {
+        "samidare:shelf_goods": 1.0
+      }
+    },
+    {
+      "model": "samidare:item/konbini_shelf_canned",
+      "predicate": {
+        "samidare:shelf_goods": 2.0
+      }
+    },
+    {
+      "model": "samidare:item/konbini_shelf_milk",
+      "predicate": {
+        "samidare:shelf_goods": 3.0
+      }
+    },
+    {
+      "model": "samidare:item/konbini_shelf_daily",
+      "predicate": {
+        "samidare:shelf_goods": 4.0
+      }
+    },
+    {
+      "model": "samidare:item/konbini_shelf_candy",
+      "predicate": {
+        "samidare:shelf_goods": 5.0
+      }
+    },
+    {
+      "model": "samidare:item/konbini_shelf_tools",
+      "predicate": {
+        "samidare:shelf_goods": 6.0
+      }
+    }
+  ]
+}

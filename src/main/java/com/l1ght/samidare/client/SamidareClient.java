@@ -1,0 +1,101 @@
+package com.l1ght.samidare.client;
+
+import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.block.BasinWater;
+import com.l1ght.samidare.block.Props;
+import com.l1ght.samidare.registry.FloorMaterials;
+import com.l1ght.samidare.registry.SamidareContent;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.Material;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+
+@EventBusSubscriber(modid = Samidare.MOD_ID, value = Dist.CLIENT)
+public final class SamidareClient {
+    @SubscribeEvent
+    public static void itemProperties(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(SamidareContent.ITEMS_BY_ID.get("konbini_shelf").get(),
+                SamidareContent.SHELF_GOODS, (stack, level, entity, seed) -> {
+                    Props.Goods goods = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(Props.GOODS);
+                    return goods == null ? Props.Goods.DRINKS.ordinal() : goods.ordinal();
+                }));
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(BasinWater.WATER.get(), RenderType.translucent()));
+    }
+
+    @SubscribeEvent
+    public static void clientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerFluidType(new BasinWaterRenderer(), BasinWater.TYPE.get());
+    }
+
+    @SubscribeEvent
+    public static void reload(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) resources -> {
+            SignGlyphs.reload(resources);
+            StationSignTexture.reload(resources);
+        });
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(SamidareContent.FAN_BE.get(), FanRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.CROSSING_BE.get(), CrossingRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.ROAD_SIGNAL_BE.get(), RoadSignalRenderer::new);
+        event.registerEntityRenderer(SamidareContent.FURNITURE_SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.BOARD_BE.get(), BoardRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.WRITABLE_SIGN_BE.get(), WritableSignRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.SCREEN_BE.get(), ScreenRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.AUTO_DOOR_BE.get(), AutoDoorRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.PARKING_GATE_BE.get(), ParkingGateRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void additionalModels(ModelEvent.RegisterAdditional event) {
+        FanRenderer.registerModels(event);
+        event.register(CrossingRenderer.ARM);
+        event.register(ParkingGateRenderer.ARM);
+        event.register(CrossingRenderer.LAMP0);
+        event.register(CrossingRenderer.LAMP1);
+        for (var model : RoadSignalRenderer.MODELS) event.register(model);
+        for (var leaves : AutoDoorRenderer.LEAVES) {
+            for (var model : leaves) event.register(model);
+        }
+    }
+
+    @SubscribeEvent
+    public static void floorModels(ModelEvent.ModifyBakingResult event) {
+        Map<String, TextureAtlasSprite[]> materials = new HashMap<>();
+        for (String[] material : FloorMaterials.ALL) {
+            TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];
+            for (int variant = 0; variant < sprites.length; variant++) {
+                var name = ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+                        "block/floor/" + FloorMaterials.texture(material[0]) + "_v" + variant);
+                sprites[variant] = event.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS, name));
+            }
+            for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, sprites);
+        }
+        event.getModels().replaceAll((id, model) -> {
+            String path = id.id().getPath();
+            if (path.startsWith("block/")) path = path.substring("block/".length());
+            var sprites = id.id().getNamespace().equals(Samidare.MOD_ID) ? materials.get(path) : null;
+            return sprites == null ? model : new FloorBakedModel(model, sprites, id.variant().equals("inventory"));
+        });
+    }
+
+    private SamidareClient() {}
+}

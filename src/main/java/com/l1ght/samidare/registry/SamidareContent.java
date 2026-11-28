@@ -1,0 +1,487 @@
+package com.l1ght.samidare.registry;
+
+import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.block.ColorMultiBlock;
+import com.l1ght.samidare.block.ApplianceBlocks;
+import com.l1ght.samidare.block.BathtubBlock;
+import com.l1ght.samidare.block.BusShelterBlock;
+import com.l1ght.samidare.block.ResizedSignBlock;
+import com.l1ght.samidare.block.LargeTelevisionBlock;
+import com.l1ght.samidare.block.DiningTableBlock;
+import com.l1ght.samidare.block.FurnitureBedBlock;
+import com.l1ght.samidare.block.FurnitureSeat;
+import com.l1ght.samidare.block.MeshPostBlock;
+import com.l1ght.samidare.block.UsableFurnitureBlock;
+import com.l1ght.samidare.board.StationSignBlock;
+import com.l1ght.samidare.block.ConnectedPanelBlock;
+import com.l1ght.samidare.block.ConnBlock;
+import com.l1ght.samidare.block.ExportedMultiBlock;
+import com.l1ght.samidare.block.FacingBlock;
+import com.l1ght.samidare.block.GuardrailBlock;
+import com.l1ght.samidare.block.HousingGateBlock;
+import com.l1ght.samidare.block.LiddedBinBlock;
+import com.l1ght.samidare.block.OpenBinBlock;
+import com.l1ght.samidare.block.MultiBlock;
+import com.l1ght.samidare.block.ManholeBlock;
+import com.l1ght.samidare.block.MultiBlockItem;
+import com.l1ght.samidare.block.NoticeBoardBlock;
+import com.l1ght.samidare.block.PlanarMultiBlock;
+import com.l1ght.samidare.block.PoweredDecorationBlock;
+import com.l1ght.samidare.block.SchoolGateBlock;
+import com.l1ght.samidare.block.Props;
+import com.l1ght.samidare.block.RampRailBlock;
+import com.l1ght.samidare.block.RedRailBlock;
+import com.l1ght.samidare.block.StreetLampBlock;
+import com.l1ght.samidare.block.StreetLampLightBlock;
+import com.l1ght.samidare.block.Shape;
+import com.l1ght.samidare.block.floor.FloorColumnBlock;
+import com.l1ght.samidare.block.floor.FloorPlateBlock;
+import com.l1ght.samidare.block.floor.FloorShapeBlock;
+import com.l1ght.samidare.block.konbini.CoolerBlock;
+import com.l1ght.samidare.block.konbini.AutoDoorBlock;
+import com.l1ght.samidare.block.konbini.AutoDoorBlockEntity;
+import com.l1ght.samidare.block.konbini.CounterBlock;
+import com.l1ght.samidare.block.konbini.CountertopApplianceBlock;
+import com.l1ght.samidare.block.konbini.DoorBlock;
+import com.l1ght.samidare.block.konbini.ShelfBlock;
+import com.l1ght.samidare.block.konbini.WindowBlock;
+import com.l1ght.samidare.board.Board;
+import com.l1ght.samidare.board.BoardBlock;
+import com.l1ght.samidare.board.BoardBlockEntity;
+import com.l1ght.samidare.board.ClassroomBoardBlock;
+import com.l1ght.samidare.board.StandingBoardBlock;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class SamidareContent {
+    private static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES =
+            DeferredRegister.create(Registries.ENTITY_TYPE, Samidare.MOD_ID);
+    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<FurnitureSeat>> FURNITURE_SEAT =
+            ENTITIES.register("furniture_seat", () -> net.minecraft.world.entity.EntityType.Builder
+                    .<FurnitureSeat>of(FurnitureSeat::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(.1f, .1f).noSave().noSummon().clientTrackingRange(4).build("samidare:furniture_seat"));
+    public static final net.minecraft.resources.ResourceLocation SHELF_GOODS =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "shelf_goods");
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Samidare.MOD_ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Samidare.MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Samidare.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Samidare.MOD_ID);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.FanBlock.RotorEntity>> FAN_BE =
+            BLOCK_ENTITY_TYPES.register("fan_rotor", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.FanBlock.RotorEntity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("fan_desk").get(), SamidareContent.BLOCKS_BY_ID.get("air_conditioner_outdoor").get(),
+                    SamidareContent.BLOCKS_BY_ID.get("fan_floor").get(), SamidareContent.BLOCKS_BY_ID.get("fan_wall").get(),
+                    SamidareContent.BLOCKS_BY_ID.get("washing_machine").get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.CrossingBlock.Entity>> CROSSING_BE =
+            BLOCK_ENTITY_TYPES.register("rail_crossing", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.CrossingBlock.Entity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("rail_crossing_barrier").get(), SamidareContent.BLOCKS_BY_ID.get("rail_crossing_warning_light").get(),
+                    SamidareContent.BLOCKS_BY_ID.get("rail_crossing_warning_light_mount").get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.RoadSignalBlock.Entity>> ROAD_SIGNAL_BE =
+            BLOCK_ENTITY_TYPES.register("road_signal", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.RoadSignalBlock.Entity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("road_signal_vehicle").get(), SamidareContent.BLOCKS_BY_ID.get("road_signal_pedestrian").get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.ParkingGateBlock.Entity>> PARKING_GATE_BE =
+            BLOCK_ENTITY_TYPES.register("parking_gate", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.ParkingGateBlock.Entity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("parking_barrier_gate").get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.ShowerBlock.Entity>> SHOWER_BE =
+            BLOCK_ENTITY_TYPES.register("shower", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.ShowerBlock.Entity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("shower_fixture").get()).build(null));
+    public static final DeferredBlock<StreetLampLightBlock> STREET_LAMP_LIGHT = BLOCKS.register("street_lamp_light",
+            () -> new StreetLampLightBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion().replaceable().noLootTable()
+                    .lightLevel(state -> 15).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final Map<String, DeferredBlock<? extends Block>> BLOCKS_BY_ID = new LinkedHashMap<>();
+    public static final Map<String, DeferredItem<? extends Item>> ITEMS_BY_ID = new LinkedHashMap<>();
+    public static final Map<String, List<DeferredItem<? extends Item>>> TAB_ITEMS = new LinkedHashMap<>();
+    public static final List<DeferredBlock<? extends Block>> TRAM_DOORS = new ArrayList<>();
+    public static final DeferredBlock<AutoDoorBlock> AUTO_DOOR = BLOCKS.register("konbini_auto_door",
+            () -> new AutoDoorBlock(decoration()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoDoorBlockEntity>> AUTO_DOOR_BE =
+            BLOCK_ENTITY_TYPES.register("auto_door", () -> BlockEntityType.Builder.of(AutoDoorBlockEntity::new,
+                    AUTO_DOOR.get()).build(null));
+
+    public static final DeferredBlock<Block> BOARD_SIGN = BLOCKS.register("shop_signboard", () -> new BoardBlock(
+            decoration().lightLevel(state -> state.getValue(BoardBlock.GLOWING) ? 8 : 0), Board.Kind.SIGN));
+    public static final DeferredBlock<Block> BOARD_BLACK = BLOCKS.register("blackboard_wall_panel", () -> new BoardBlock(wood().noOcclusion(), Board.Kind.BLACK));
+    public static final DeferredBlock<Block> BOARD_WHITE = BLOCKS.register("whiteboard_wall_panel", () -> new BoardBlock(decoration(), Board.Kind.WHITE));
+    public static final DeferredBlock<Block> STANDING_BLACK = BLOCKS.register("blackboard_standing", () -> new StandingBoardBlock(wood().noOcclusion(), Board.Kind.BLACK));
+    public static final DeferredBlock<Block> STANDING_WHITE = BLOCKS.register("whiteboard_standing", () -> new StandingBoardBlock(decoration(), Board.Kind.WHITE));
+    private static final DeferredBlock<ClassroomBoardBlock> CLASSROOM_BOARD = BLOCKS.register("classroom_blackboard",
+            () -> new ClassroomBoardBlock(wood().noOcclusion(), false));
+    private static final DeferredBlock<ClassroomBoardBlock> CLASSROOM_BLANK = BLOCKS.register("classroom_blackboard_blank",
+            () -> new ClassroomBoardBlock(wood().noOcclusion(), true));
+    private static final DeferredBlock<StationSignBlock> STATION_SIGN = BLOCKS.register("tram_station_name_sign",
+            () -> new StationSignBlock(decoration(), false));
+    private static final DeferredBlock<StationSignBlock> HANGING_STATION_SIGN = BLOCKS.register("tram_station_name_sign_hanging",
+            () -> new StationSignBlock(decoration(), true));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoardBlockEntity>> BOARD_BE =
+            BLOCK_ENTITY_TYPES.register("board", () -> BlockEntityType.Builder.of(BoardBlockEntity::new,
+                    BOARD_SIGN.get(), BOARD_BLACK.get(), BOARD_WHITE.get(), STANDING_BLACK.get(), STANDING_WHITE.get(),
+                    CLASSROOM_BOARD.get(), CLASSROOM_BLANK.get(), STATION_SIGN.get(), HANGING_STATION_SIGN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.board.WritableSignBlockEntity>> WRITABLE_SIGN_BE =
+            BLOCK_ENTITY_TYPES.register("writable_sign", () -> BlockEntityType.Builder.of(com.l1ght.samidare.board.WritableSignBlockEntity::new,
+                    BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
+                            .filter(block -> block instanceof com.l1ght.samidare.board.WritableSignBlock).toArray(Block[]::new)).build(null));
+    public static final DeferredBlock<com.l1ght.samidare.screen.ScreenBlock> SHIBUYA_SCREEN = BLOCKS.register("shibuya_screen",
+            () -> new com.l1ght.samidare.screen.ScreenBlock(decoration().lightLevel(state -> state.getValue(com.l1ght.samidare.screen.ScreenBlock.LIT) ? 12 : 0)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.screen.ScreenBlockEntity>> SCREEN_BE =
+            BLOCK_ENTITY_TYPES.register("screen", () -> BlockEntityType.Builder.of(com.l1ght.samidare.screen.ScreenBlockEntity::new,
+                    java.util.stream.Stream.concat(java.util.stream.Stream.of(SHIBUYA_SCREEN.get()), BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
+                            .filter(block -> block instanceof com.l1ght.samidare.screen.BillboardBlock)).toArray(Block[]::new)).build(null));
+
+    private SamidareContent() {}
+
+    public static void register(IEventBus modBus) {
+        registerTabs();
+        registerFloors();
+        registerStreetAndRetail();
+        registerExportedBlocks();
+        registerBoardsAndItems();
+        registerTramKit();
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        TABS.register(modBus);
+        BLOCK_ENTITY_TYPES.register(modBus);
+        ENTITIES.register(modBus);
+    }
+
+    private static void registerTabs() {
+        net.minecraft.resources.ResourceLocation previous = null;
+        for (String id : new String[]{"building_materials", "structure_exterior", "interior_finishes", "housing",
+                "furniture", "kitchen_bath_appliances", "electronics", "lighting_electrical", "roads_traffic",
+                "rail_trams", "municipal", "parks_sports", "commerce", "schools", "medical_safety", "signage"}) {
+            TAB_ITEMS.put(id, new ArrayList<>());
+            var before = previous;
+            previous = TABS.register("tab_" + id, () -> {
+                var builder = CreativeModeTab.builder().title(Component.translatable("itemGroup.samidare." + id))
+                        .icon(() -> new ItemStack(TAB_ITEMS.get(id).getFirst().get()))
+                        .displayItems((parameters, output) -> TAB_ITEMS.get(id).forEach(item -> {
+                            if (item.get() instanceof BlockItem blockItem && blockItem.getBlock() instanceof ShelfBlock) {
+                                for (Props.Goods goods : Props.Goods.values()) {
+                                    ItemStack stack = new ItemStack(blockItem);
+                                    stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(Props.GOODS, goods));
+                                    output.accept(stack);
+                                }
+                            } else output.accept(item.get());
+                        }));
+                if (before != null) builder.withTabsAfter(before);
+                return builder.build();
+            }).getId();
+        }
+    }
+
+    private static void registerFloors() {
+        for (String[] material : FloorMaterials.ALL) {
+            String id = material[0];
+            DeferredBlock<Block> base = BLOCKS.register(id, () -> new Block(materialProperties(id)));
+            BLOCKS_BY_ID.put(id, base);
+            addItem(id, base, FloorMaterials.tab(id));
+            DeferredBlock<SlabBlock> slab = BLOCKS.register(id + "_slab", () -> new SlabBlock(materialProperties(id)));
+            addItem(id + "_slab", slab, FloorMaterials.tab(id));
+            DeferredBlock<StairBlock> stairs = BLOCKS.register(id + "_stairs", () -> new StairBlock(base.get().defaultBlockState(), materialProperties(id)));
+            addItem(id + "_stairs", stairs, FloorMaterials.tab(id));
+            DeferredBlock<WallBlock> wall = BLOCKS.register(id + "_wall", () -> new WallBlock(materialProperties(id)));
+            addItem(id + "_wall", wall, FloorMaterials.tab(id));
+            DeferredBlock<FloorPlateBlock> plate = BLOCKS.register(id + "_plate", () -> new FloorPlateBlock(materialProperties(id)));
+            addItem(id + "_plate", plate, FloorMaterials.tab(id));
+            DeferredBlock<FloorColumnBlock> column = BLOCKS.register(id + "_column", () -> new FloorColumnBlock(materialProperties(id)));
+            addItem(id + "_column", column, FloorMaterials.tab(id));
+            DeferredBlock<FloorShapeBlock> coping = BLOCKS.register(id + "_coping", () -> new FloorShapeBlock(materialProperties(id), false, FloorShapeBlock.COPING));
+            addItem(id + "_coping", coping, FloorMaterials.tab(id));
+            DeferredBlock<FloorShapeBlock> skirting = BLOCKS.register(id + "_skirting", () -> new FloorShapeBlock(materialProperties(id), true, FloorShapeBlock.SKIRTING));
+            addItem(id + "_skirting", skirting, FloorMaterials.tab(id));
+            DeferredBlock<FloorShapeBlock> end = BLOCKS.register(id + "_end", () -> new FloorShapeBlock(materialProperties(id), false, FloorShapeBlock.END));
+            addItem(id + "_end", end, FloorMaterials.tab(id));
+        }
+    }
+
+    private static void registerStreetAndRetail() {
+        registerBlock("konbini_shelf", () -> new ShelfBlock(wood().noOcclusion()), "commerce");
+        registerBlock("konbini_cooler", () -> new CoolerBlock(decoration()), "commerce");
+        registerBlock("konbini_counter", () -> new CounterBlock(wood().noOcclusion()), "commerce");
+        addItem("konbini_auto_door", AUTO_DOOR, "commerce");
+        addItem("shibuya_screen", SHIBUYA_SCREEN, "signage");
+        registerBlock("konbini_sliding_door", () -> new DoorBlock(decoration(), DoorBlock.Kind.SLIDING), "commerce");
+        registerBlock("konbini_swing_door", () -> new DoorBlock(decoration(), DoorBlock.Kind.SWING), "commerce");
+        registerBlock("konbini_window", () -> new WindowBlock(decoration()), "commerce");
+        registerBlock("konbini_fascia", () -> new FacingBlock(common(), Shape.b(0, 4, 0, 16, 12, 16)), "commerce");
+        registerBlock("konbini_fascia_logo", () -> new FacingBlock(common(), Shape.b(0, 4, 0, 16, 12, 16)), "commerce");
+        registerBlock("konbini_register", () -> new CountertopApplianceBlock(common(), CountertopApplianceBlock.Kind.REGISTER), "commerce");
+        registerBlock("konbini_hot_case", () -> new CountertopApplianceBlock(decoration(), CountertopApplianceBlock.Kind.HOT_CASE), "commerce");
+        registerBlock("konbini_oden", () -> new CountertopApplianceBlock(decoration(), CountertopApplianceBlock.Kind.ODEN), "commerce");
+        registerBlock("vending_drink_1x2", () -> vending(1), "municipal");
+        registerBlock("vending_coffee_1x2", () -> vending(1), "municipal");
+        registerBlock("vending_drink_2x2", () -> vending(2), "municipal");
+        registerBlock("vending_snack_2x2", () -> vending(2), "municipal");
+        registerBlock("rail_red_straight", () -> new RedRailBlock(decoration(), RedRailBlock.Part.STRAIGHT), "roads_traffic");
+        registerBlock("rail_red_ramp", () -> new RampRailBlock(decoration()), "roads_traffic");
+        registerBlock("rail_red_end_left", () -> new RedRailBlock(decoration(), RedRailBlock.Part.LEFT), "roads_traffic");
+        registerBlock("rail_red_end_right", () -> new RedRailBlock(decoration(), RedRailBlock.Part.RIGHT), "roads_traffic");
+        registerBlock("street_light_base", () -> new FacingBlock(common(), Shape.b(2, 0, 2, 14, 3, 14)), "lighting_electrical");
+        registerBlock("street_light_pole", () -> new FacingBlock(common(), Shape.b(6, 0, 6, 10, 16, 10)), "lighting_electrical");
+        registerBlock("street_light_head", () -> new StreetLampBlock(decoration()), "lighting_electrical");
+        registerBlock("street_guardrail", () -> new GuardrailBlock(common()), "roads_traffic");
+        registerBlock("street_bin_sorted", () -> new OpenBinBlock(decoration().sound(SoundType.METAL),
+                Shape.b(.52, 0, 2.91, 15.48, 14.04, 13.14)), "municipal");
+        registerBlock("dumpster_green", () -> LiddedBinBlock.dumpster(decoration().sound(SoundType.METAL)), "municipal");
+        registerBlock("wastebasket_plastic_mesh", () -> new OpenBinBlock(decoration().sound(SoundType.WOOD),
+                Shape.b(3.2, 0, 3.2, 12.8, 8.48, 12.8), Shape.b(2.86, 8.48, 2.86, 13.14, 9.1, 13.14)), "furniture");
+        registerBlock("trash_can_galvanized", () -> LiddedBinBlock.galvanized(decoration().sound(SoundType.METAL)), "municipal");
+        registerBlock("trash_can_stainless", () -> new OpenBinBlock(decoration().sound(SoundType.METAL),
+                Shape.b(4.27, 0, 4.27, 11.73, .59, 11.73),
+                Shape.b(4.46, .59, 4.46, 11.54, 14.36, 11.54),
+                Shape.b(4.17, 14.36, 4.17, 11.83, 14.91, 11.83)), "municipal");
+        registerBlock("recycling_bin_bottles", () -> new OpenBinBlock(decoration(),
+                Shape.b(2.55, 0, 3.25, 13.45, 10.66, 13.12),
+                Shape.b(2.55, 10.66, 5.95, 13.45, 12.20, 13.12),
+                Shape.b(2.55, 12.20, 9.16, 13.45, 14.68, 13.12)), "municipal");
+        registerBlock("konbini_cup_recycler", () -> LiddedBinBlock.cupRecycler(decoration().sound(SoundType.METAL)), "commerce");
+        registerBlock("station_recycling_cabinet", () -> OpenBinBlock.station(decoration().sound(SoundType.METAL)), "rail_trams");
+        registerBlock("park_litter_bin", () -> new OpenBinBlock(decoration().sound(SoundType.METAL),
+                Shape.b(2.07, 0, 2.07, 13.93, 11.19, 13.93),
+                Shape.b(2.76, 11.19, 6.47, 3.34, 15.04, 9.53),
+                Shape.b(12.66, 11.19, 6.47, 13.24, 15.04, 9.53),
+                Shape.b(1.79, 15.04, 1.79, 14.21, 15.57, 14.21)), "parks_sports");
+        registerBlock("school_paper_recycling_bin", () -> new OpenBinBlock(decoration().sound(SoundType.METAL),
+                Shape.b(1.56, 0, 3.45, 14.44, 7.22, 12.39),
+                Shape.b(1.56, 7.22, 5.44, 14.44, 9.16, 12.39),
+                Shape.b(1.56, 9.16, 9.31, 14.44, 11, 12.39)), "schools");
+        registerBlock("clinic_pedal_bin", () -> LiddedBinBlock.clinic(decoration().sound(SoundType.METAL)), "medical_safety");
+        registerBlock("shop_wheelie_bin", () -> LiddedBinBlock.wheelie(decoration()), "commerce");
+        registerBlock("restroom_wall_bin", () -> LiddedBinBlock.restroom(decoration().sound(SoundType.METAL)), "municipal");
+        registerBlock("postbox_red_pillar", () -> new MultiBlock(common(), 1, 2, Shape.b(2, 0, 3, 14, 32, 13)), "municipal");
+        registerBlock("postbox_red_small", () -> new FacingBlock(common(), Shape.b(2, 2, 3, 14, 14, 13)), "municipal");
+        registerBlock("paving_asphalt", () -> new Block(materialProperties("paving_asphalt")), "roads_traffic");
+        registerBlock("paving_kerb", () -> new FacingBlock(common(), Shape.b(0, 0, 0, 16, 16, 16)), "roads_traffic");
+        registerBlock("paving_tactile_guide", () -> new FacingBlock(common(), Shape.b(0, 0, 0, 16, 16, 16)), "roads_traffic");
+        registerBlock("paving_tactile_warning", () -> new Block(materialProperties("paving_tactile_warning")), "roads_traffic");
+        registerBlock("paving_kerb_ramp", () -> new FacingBlock(decoration(), Shape.b(0, 0, 0, 16, 15, 16)), "roads_traffic");
+        registerBlock("storm_drain_inlet", () -> new com.l1ght.samidare.block.StormDrainBlock(decoration()), "roads_traffic");
+        registerBlock("manhole_cover", () -> new ManholeBlock(decoration()), "roads_traffic");
+    }
+
+    private static void registerBoardsAndItems() {
+        addItem("shop_signboard", BOARD_SIGN, "signage");
+        addItem("blackboard_wall_panel", BOARD_BLACK, "schools");
+        addItem("whiteboard_wall_panel", BOARD_WHITE, "schools");
+        addItem("blackboard_standing", STANDING_BLACK, "schools");
+        addItem("whiteboard_standing", STANDING_WHITE, "schools");
+    }
+
+    private static void registerTramKit() {
+        for (String[] door : java.util.stream.Stream.concat(java.util.Arrays.stream(TramKit.DOOR_NAMES), java.util.Arrays.stream(ShinkansenKit.DOOR_NAMES)).toList()) {
+            TRAM_DOORS.add(registerBlock(door[0], () -> new net.minecraft.world.level.block.DoorBlock(
+                    net.minecraft.world.level.block.state.properties.BlockSetType.COPPER, decoration()), "rail_trams"));
+        }
+    }
+
+    private static void registerExportedBlocks() {
+        for (var asset : ExportedBlocks.ALL) {
+            switch (asset.id()) {
+                case "classroom_blackboard" -> addItem(asset.id(), CLASSROOM_BOARD, asset.tab());
+                case "classroom_blackboard_blank" -> addItem(asset.id(), CLASSROOM_BLANK, asset.tab());
+                case "tram_station_name_sign" -> addItem(asset.id(), STATION_SIGN, asset.tab());
+                case "tram_station_name_sign_hanging" -> addItem(asset.id(), HANGING_STATION_SIGN, asset.tab());
+                default -> registerBlock(asset.id(), () -> exportedBlock(asset), asset.tab());
+            }
+        }
+    }
+
+    private static final java.util.Set<String> SOLID = java.util.Set.of("roof_flat",
+            "ceramic_siding_brick_corner_out", "ceramic_siding_stone_corner_out", "ceramic_siding_cutstone_corner_out",
+            "ceramic_siding_stripe_corner_out", "concrete_fair_faced", "concrete_fair_faced_horizontal_seam",
+            "concrete_fair_faced_vertical_seam", "concrete_fair_faced_floor_band", "concrete_fair_faced_patched",
+            "concrete_fair_faced_stained", "concrete_fair_faced_rain_streaked", "retaining_wall_stone",
+            "tram_grooved_rail_straight");
+
+    private static Block exportedBlock(ExportedBlocks.Asset asset) {
+        var properties = decoration();
+        var appliance = ApplianceBlocks.create(asset, properties);
+        if (appliance != null) return appliance;
+        var seat = UsableFurnitureBlock.seat(asset.id());
+        String control = UsableFurnitureBlock.control(asset.id());
+        if (asset.id().equals("fan_desk") || asset.id().equals("air_conditioner_outdoor")) {
+            return new com.l1ght.samidare.block.FanBlock(properties, asset.id().equals("air_conditioner_outdoor"), asset.boxes());
+        }
+        if (asset.id().startsWith("rail_crossing_barrier") || asset.id().startsWith("rail_crossing_warning_light"))
+            return new com.l1ght.samidare.block.CrossingBlock(properties, asset.id().equals("rail_crossing_barrier"), asset.boxes());
+        if (asset.id().equals("road_signal_vehicle") || asset.id().equals("road_signal_pedestrian"))
+            return new com.l1ght.samidare.block.RoadSignalBlock(properties, asset.id().equals("road_signal_pedestrian"), asset.boxes());
+        if (asset.id().equals("road_signal_button"))
+            return new com.l1ght.samidare.block.SignalButtonBlock(properties, asset.boxes());
+        if (asset.id().equals("parking_barrier_gate"))
+            return new com.l1ght.samidare.block.ParkingGateBlock(properties, asset.boxes());
+        if (asset.id().equals("municipal_info_screen"))
+            return new com.l1ght.samidare.block.InfoScreenBlock(properties.lightLevel(s -> 7), asset.boxes());
+        if (asset.id().equals("seawall_pipe_fence")) return new com.l1ght.samidare.block.SeawallFenceBlock(properties);
+        if (asset.id().equals("shower_fixture")) return new com.l1ght.samidare.block.ShowerBlock(properties, asset.boxes());
+        if (TramKit.bench(asset.id())) return net.neoforged.fml.ModList.get().isLoaded("create")
+                ? com.l1ght.samidare.compat.create.CreateCompat.bench(properties, asset.boxes())
+                : new UsableFurnitureBlock.Line(properties, new UsableFurnitureBlock.Seat(.45, .45, 0), asset.boxes());
+        if (asset.light() > 0 && asset.style() == ExportedBlocks.Style.LINE) properties.lightLevel(s -> asset.light());
+        if (seat != null) return switch (asset.style()) {
+            case LINE -> new UsableFurnitureBlock.Line(properties, seat, asset.boxes());
+            case CORNER -> new UsableFurnitureBlock.Corner(properties, seat, asset.boxes());
+            default -> new UsableFurnitureBlock.Single(properties, seat, asset.boxes());
+        };
+        if (control != null) return asset.style() == ExportedBlocks.Style.ROWS
+                ? new UsableFurnitureBlock.TallAppliance(properties, control, index -> exportedBoxes(asset, index))
+                : new UsableFurnitureBlock.Appliance(properties.lightLevel(state ->
+                    control.equals("gas") && state.getValue(BlockStateProperties.LIT) ? 4 : 0), control, asset.boxes());
+        if (asset.id().startsWith("green_mesh_") && asset.id().endsWith("_post")) {
+            return new MeshPostBlock(properties, asset.id(), asset.boxes());
+        }
+        if (com.l1ght.samidare.board.WritableSignBlock.writable(asset.id())) {
+            boolean powered = asset.style() == ExportedBlocks.Style.POWERED;
+            if (powered) properties.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? asset.light() : 0);
+            var run = asset.id().equals("shop_sign_horizontal") ? com.l1ght.samidare.board.WritableSignBlock.Run.HORIZONTAL
+                    : asset.id().equals("shop_sign_vertical") ? com.l1ght.samidare.board.WritableSignBlock.Run.VERTICAL
+                    : com.l1ght.samidare.board.WritableSignBlock.Run.NONE;
+            return new com.l1ght.samidare.board.WritableSignBlock(properties, run, powered, asset.boxes()[0]).plane(asset.id());
+        }
+        switch (asset.id()) {
+            case "dining_table": return new DiningTableBlock(properties);
+            case "bus_stop_shelter": return new BusShelterBlock(properties);
+            case "street_notice_board", "bus_stop_sign":
+                return new ResizedSignBlock(properties, asset.width(), asset.height(),
+                        index -> exportedBoxes(asset, index));
+            case "television_3x2", "television_wall_3x2":
+                return new LargeTelevisionBlock(properties, asset.id().equals("television_wall_3x2"));
+            case "bathtub": return new BathtubBlock(properties, ExportedBlocks.footprint(asset), asset.boxes()[0]);
+            case "bed", "bed_double": return new FurnitureBedBlock(properties, ExportedBlocks.footprint(asset), asset.boxes()[0]);
+        }
+        return switch (asset.style()) {
+            case SINGLE -> com.l1ght.samidare.block.RoofBlock.ridge(asset.id())
+                    ? new com.l1ght.samidare.block.RoofBlock.Ridge(properties, asset.id(), asset.boxes())
+                    : com.l1ght.samidare.block.RoofBlock.roof(asset.id())
+                    ? new com.l1ght.samidare.block.RoofBlock(properties, asset.id(), asset.boxes())
+                    : new FacingBlock(SOLID.contains(asset.id()) ? common() : properties, asset.boxes());
+            case THIN -> asset.id().contains("_noren") ? new com.l1ght.samidare.block.NorenBlock((asset.id().endsWith("_backlit")
+                    ? properties.lightLevel(s -> 10) : properties).noCollission(), asset.boxes())
+                    : new FacingBlock(properties.noCollission(), asset.boxes());
+            case POWERED -> new PoweredDecorationBlock(properties.lightLevel(state ->
+                    state.getValue(BlockStateProperties.LIT) ? asset.light() : 0), asset.boxes());
+            case LINE -> asset.id().equals("kerb_gutter") ? new com.l1ght.samidare.block.KerbGutterBlock(properties)
+                    : com.l1ght.samidare.block.RoofBlock.roof(asset.id())
+                    ? new com.l1ght.samidare.block.RoofBlock.Line(properties, asset.id(), asset.boxes())
+                    : asset.id().startsWith("shinkansen_") ? new ConnBlock.Fixed(properties, asset.boxes())
+                    : asset.family().startsWith("rail/") ? new com.l1ght.samidare.block.RailLineBlock(properties,
+                            com.l1ght.samidare.block.RailLineBlock.hasSinglePost(asset.id())
+                                    ? Shape.b(6.9, 0, 6.7, 9.1, asset.boxes()[0][4], 9.3) : null,
+                            asset.boxes())
+                    : new ConnBlock(properties, asset.boxes());
+            case CORNER -> new CounterBlock(properties, asset.boxes());
+            case ROWS, GRID -> com.l1ght.samidare.screen.BillboardBlock.plane(asset.id()) != null
+                    ? com.l1ght.samidare.screen.BillboardBlock.create(properties, asset.width(), asset.height(),
+                            index -> exportedBoxes(asset, index), com.l1ght.samidare.screen.BillboardBlock.plane(asset.id()))
+                    : asset.id().equals("storage_cabinet")
+                    ? new CoolerBlock(properties, new double[][]{Shape.b(0, 0, 0, 16, 32, 16)})
+                    : new ExportedMultiBlock(asset.id().equals("plaza_lamp")
+                            ? properties.lightLevel(state -> com.l1ght.samidare.block.MultiBlock.rowOf(state) == 2 ? 15 : 0) : properties,
+                            asset.width(), asset.height(), index -> exportedBoxes(asset, index));
+            case GATE -> {
+                double depth = asset.id().equals("restaurant_service_door") ? 4.2 : asset.id().equals("residential_entry_door") ? 2.4
+                        : asset.family().equals("door") || asset.family().equals("home") ? Math.max(1, asset.boxes()[0][5]) : 0;
+                yield asset.id().equals("door_lockable") ? new ExportedMultiBlock.Lockable(properties, asset.width(), asset.height(), depth)
+                        : asset.id().equals("door_senbon_koshi") ? new ExportedMultiBlock.Lit(properties.lightLevel(state ->
+                        state.getValue(BlockStateProperties.LIT) ? 12 : 0), asset.width(), asset.height(), depth)
+                        : asset.id().equals("garbage_station") ? new HousingGateBlock.GarbageStation(properties, depth)
+                        : asset.tab().equals("housing") && asset.family().equals("home")
+                        ? new HousingGateBlock(properties, asset.id(), asset.height(), depth)
+                        : asset.id().equals("green_mesh_gate") ? new ExportedMultiBlock.Gate(properties, 1, 1, depth).opened(
+                                Shape.b(0, 0, 7.2, 1.6, 15.8, 8.8), Shape.b(.96, .8, 8.45, 3.08, 15.2, 21.95))
+                        : asset.id().contains("sliding") ? new ExportedMultiBlock.Gate(properties, asset.width(), asset.height(), depth).sliding()
+                        : new ExportedMultiBlock.Gate(properties, asset.width(), asset.height(), depth);
+            }
+            case PLANAR -> new PlanarMultiBlock(asset.id().equals("parking_bay_marking_accessible")
+                    ? properties.noCollission() : properties, ExportedBlocks.footprint(asset),
+                    !asset.id().startsWith("tram_grooved_rail_curve"), asset.boxes()[0]);
+            case PANE -> ConnectedPanelBlock.shiftable(asset.id(), asset.family())
+                    ? new com.l1ght.samidare.block.ShiftPanelBlock(properties, asset.height(), asset.boxes())
+                    : new ConnectedPanelBlock(properties, asset.height(), asset.id().equals("curtain_glass"), false,
+                            asset.id().equals("ball_net_single"), asset.boxes());
+            case CONE -> new ConnectedPanelBlock(properties, 1, false, true, asset.boxes());
+            case PAINT -> new ColorMultiBlock(properties, 1, 1, asset.boxes());
+            case RUN_GATE -> new SchoolGateBlock(properties);
+            case NOTICE -> new NoticeBoardBlock(properties, asset.boxes());
+            case PARASOL -> new com.l1ght.samidare.block.ParasolBlock(properties);
+            case TRAM -> new com.l1ght.samidare.block.TramCarBlock(properties, asset.id().endsWith("_middle"));
+            case REVOLVE -> new com.l1ght.samidare.block.RevolvingDoorBlock(properties);
+        };
+    }
+
+    private static double[][] exportedBoxes(ExportedBlocks.Asset asset, int index) {
+        int row = index / asset.width(), col = index % asset.width();
+        return switch (asset.id()) {
+            case "plaza_lamp" -> new double[][]{row == 0 ? Shape.b(4.6, 0, 4.6, 11.4, 16, 11.4)
+                    : row == 1 ? Shape.b(6.65, 0, 6.65, 9.35, 16, 9.35)
+                    : Shape.b(4.3, 0, 4.3, 11.7, 16, 11.7)};
+            case "bus_stop_sign" -> new double[][]{row == 0 ? Shape.b(6.8, 0, 6.8, 9.2, 16, 9.2)
+                    : Shape.b(2, 0, 7.05, 14, 16, 8.95)};
+            case "bathroom_vanity" -> new double[][]{row == 0 ? Shape.b(0, 0, 2.65, 16, 16, 16)
+                    : Shape.b(0, 0, 9, 16, 16, 16)};
+            case "street_notice_board" -> row == 0
+                    ? new double[][]{Shape.b(col == 0 ? .8 : 11.5, 0, 5.2, col == 0 ? 4.5 : 15.2, 16, 10.4),
+                            Shape.b(col == 0 ? 3.95 : 0, 6, 7.6, col == 0 ? 16 : 12.05, 6.8, 8.8)}
+                    : new double[][]{Shape.b(0, 0, 5.2, 16, 10, 10.4), Shape.b(0, 10, 2.4, 16, 12.1, 12.4)};
+            default -> asset.boxes();
+        };
+    }
+
+    private static <T extends Block> DeferredBlock<T> registerBlock(String id, java.util.function.Supplier<T> block, String tab) {
+        DeferredBlock<T> registered = BLOCKS.register(id, block);
+        addItem(id, registered, tab);
+        return registered;
+    }
+
+    private static <T extends Block> void addItem(String id, DeferredBlock<T> block, String tab) {
+        BLOCKS_BY_ID.put(id, block);
+        DeferredItem<BlockItem> item = ITEMS.register(id, () -> block.get() instanceof MultiBlock multi
+                ? new MultiBlockItem(multi) : new BlockItem(block.get(), new Item.Properties()));
+        ITEMS_BY_ID.put(id, item);
+        TAB_ITEMS.get(tab).add(item);
+    }
+
+    private static BlockBehaviour.Properties materialProperties(String id) {
+        return FloorMaterials.wood(id) ? wood() : common();
+    }
+
+    private static BlockBehaviour.Properties common() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5f, 6f).sound(SoundType.STONE);
+    }
+
+    private static BlockBehaviour.Properties decoration() {
+        return common().noOcclusion().isViewBlocking((state, level, pos) -> false);
+    }
+
+    private static ColorMultiBlock vending(int width) {
+        return new ColorMultiBlock(decoration(), width, 2, Shape.b(width == 2 ? -15 : -.5, 0, 3.1,
+                width == 2 ? 15 : 16.5, 30, 15.9));
+    }
+
+    private static BlockBehaviour.Properties wood() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f, 3f).sound(SoundType.WOOD);
+    }
+
+}

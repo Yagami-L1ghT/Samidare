@@ -1,0 +1,576 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "body": "samidare:block/rail/rail",
+    "particle": "samidare:block/rail/rail"
+  },
+  "loader": "neoforge:composite",
+  "children": {
+    "solid": {
+      "parent": "block/block",
+      "textures": {
+        "body": "samidare:block/rail/rail",
+        "particle": "samidare:block/rail/rail"
+      },
+      "render_type": "minecraft:solid",
+      "elements": [
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                4.8125,
+                0.0625,
+                4.9375,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                4.8125,
+                0.0625,
+                4.9375,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            13.0,
+            14.7893,
+            0
+          ],
+          "name": "rail",
+          "to": [
+            14.5,
+            15.4107,
+            8.0
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                4.8125,
+                0.0625,
+                4.9375,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                4.8125,
+                0.0625,
+                4.9375,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            13.0,
+            14.7893,
+            0
+          ],
+          "name": "rail",
+          "rotation": {
+            "angle": 45,
+            "axis": "z",
+            "origin": [
+              13.75,
+              15.1,
+              0.0
+            ]
+          },
+          "to": [
+            14.5,
+            15.4107,
+            8.0
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                4.8125,
+                0.0625,
+                4.9375,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                4.8125,
+                0.0625,
+                4.9375,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            13.0,
+            14.7893,
+            0
+          ],
+          "name": "rail",
+          "rotation": {
+            "angle": -45,
+            "axis": "z",
+            "origin": [
+              13.75,
+              15.1,
+              0.0
+            ]
+          },
+          "to": [
+            14.5,
+            15.4107,
+            8.0
+          ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#body",
+              "uv": [
+                4.5625,
+                0.0625,
+                4.6875,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                4.0625,
+                0.0625,
+                4.1875,
+                0.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                4.3125,
+                0.0625,
+                4.4375,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            13.439301,
+            14.35,
+            0
+          ],
+          "name": "rail",
+          "to": [
+            14.0607,
+            15.85,
+            8.0
+          ]
+        },
+        {
+          "faces": {
+            "down": {
+              "texture": "#body",
+              "uv": [
+                4.5625,
+                0.0625,
+                4.6875,
+                0.1875
+              ]
+            },
+            "east": {
+              "texture": "#body",
+              "uv": [
+                4.5625,
+                0.0625,
+                4.6875,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                4.5625,
+                0.0625,
+                4.6875,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                4.5625,
+                0.0625,
+                4.6875,
+                0.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                4.5625,
+                0.0625,
+                4.6875,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                4.5625,
+                0.0625,
+                4.6875,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            13.35,
+            14.2,
+            0
+          ],
+          "name": "rail_slot",
+          "to": [
+            14.15,
+            14.6,
+            8.0
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                15.8125,
+                0.0625,
+                15.9375,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                15.0625,
+                0.0625,
+                15.1875,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                15.0625,
+                0.0625,
+                15.1875,
+                0.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                15.8125,
+                0.0625,
+                15.9375,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            12.95,
+            0,
+            0
+          ],
+          "name": "shoe",
+          "to": [
+            14.55,
+            1.4,
+            8.0
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            12.95,
+            1.4,
+            0
+          ],
+          "name": "shoe_lip_w",
+          "to": [
+            13.3,
+            1.7,
+            8.0
+          ]
+        },
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                15.3125,
+                0.0625,
+                15.4375,
+                0.1875
+              ]
+            }
+          },
+          "from": [
+            14.2,
+            1.4,
+            0
+          ],
+          "name": "shoe_lip_e",
+          "to": [
+            14.55,
+            1.7,
+            8.0
+          ]
+        }
+      ]
+    },
+    "glass": {
+      "parent": "block/block",
+      "ambientocclusion": false,
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "rail_glass_steel_pane": "samidare:block/rail/rail_glass_steel_pane",
+        "particle": "samidare:block/rail/rail_glass_steel_pane"
+      },
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "east": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "south": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "up": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "west": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          },
+          "from": [
+            13.5,
+            1.0,
+            0.15
+          ],
+          "name": "glass",
+          "to": [
+            14.0,
+            14.4,
+            8.0
+          ],
+          "shade": false
+        }
+      ]
+    }
+  },
+  "item_render_order": [
+    "solid",
+    "glass"
+  ]
+}

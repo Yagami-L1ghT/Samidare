@@ -1,0 +1,51 @@
+package com.l1ght.samidare.block;
+
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+public final class Shape {
+    public static double[] b(double... v) {
+        return v;
+    }
+
+    public static int rotY(Direction facing) {
+        return ((int) facing.toYRot() + 180) % 360;
+    }
+
+    public static VoxelShape of(double[][] boxes, Direction facing, double dx, double dy) {
+        VoxelShape shape = of(boxes, facing, dx, dy, true);
+        return shape.isEmpty() ? Block.box(0, 0, 0, 16, 1, 16) : shape;
+    }
+
+    public static VoxelShape unclipped(double[][] boxes, Direction facing) {
+        return of(boxes, facing, 0, 0, false);
+    }
+
+    private static VoxelShape of(double[][] boxes, Direction facing, double dx, double dy, boolean clip) {
+        int n = rotY(facing) / 90;
+        VoxelShape s = Shapes.empty();
+        for (double[] b : boxes) {
+            double x0 = b[0] - dx, y0 = b[1] - dy, z0 = b[2];
+            double x1 = b[3] - dx, y1 = b[4] - dy, z1 = b[5];
+            if (clip) {
+                x0 = Math.max(0, x0); y0 = Math.max(0, y0); z0 = Math.max(0, z0);
+                x1 = Math.min(16, x1); y1 = Math.min(16, y1); z1 = Math.min(16, z1);
+            }
+            if (x0 >= x1 || y0 >= y1 || z0 >= z1) continue;
+            for (int i = 0; i < n; i++) {
+                double t0 = x0, t1 = x1;
+                x0 = 16 - z1;
+                x1 = 16 - z0;
+                z0 = t0;
+                z1 = t1;
+            }
+            s = Shapes.or(s, Block.box(x0, y0, z0, x1, y1, z1));
+        }
+        return s.optimize();
+    }
+
+    private Shape() {
+    }
+}

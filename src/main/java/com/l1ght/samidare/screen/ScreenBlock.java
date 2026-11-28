@@ -1,0 +1,198 @@
+package com.l1ght.samidare.screen;
+
+import com.l1ght.samidare.block.FacingBlock;
+import com.l1ght.samidare.block.Shape;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
+
+public class ScreenBlock extends FacingBlock implements EntityBlock {
+    public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN, LIT = BlockStateProperties.LIT;
+    public static final BooleanProperty CW = BooleanProperty.create("cw"), CCW = BooleanProperty.create("ccw");
+    public static final int MAX_CELLS = 4096;
+
+    public record Layout(int width, int height, boolean complete, BlockPos topLeft, Map<BlockPos, int[]> cells) {}
+
+    public ScreenBlock(Properties properties) {
+        super(properties, Shape.b(0, 0, 13.6, 16, 16, 16));
+        registerDefaultState(defaultBlockState().setValue(UP, false).setValue(DOWN, false).setValue(CW, false)
+                .setValue(CCW, false).setValue(LIT, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(UP, DOWN, CW, CCW, LIT);
+    }
+
+    public static Direction right(Direction facing) {
+        return facing.getCounterClockWise();
+    }
+
+    private boolean screen(BlockGetter level, BlockPos pos, Direction facing) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(this) && state.getValue(FACING) == facing;
+    }
+
+    public BlockPos side(BlockGetter level, BlockPos pos, Direction facing, Direction side) {
+        BlockPos flat = pos.relative(side);
+        if (screen(level, flat, facing)) return flat;
+        BlockPos corner = flat.relative(facing.getOpposite());
+        return screen(level, corner, side) ? corner : null;
+    }
+
+    private BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        return state.setValue(UP, screen(level, pos.above(), facing)).setValue(DOWN, screen(level, pos.below(), facing))
+                .setValue(CCW, side(level, pos, facing, right(facing)) != null)
+                .setValue(CW, side(level, pos, facing, facing.getClockWise()) != null);
+    }
+
+    public Layout layout(BlockGetter level, BlockPos start) {
+        Map<BlockPos, int[]> cells = new HashMap<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        cells.put(start, new int[]{0, 0});
+        queue.add(start);
+        int minU = 0, maxU = 0, minV = 0, maxV = 0;
+        while (!queue.isEmpty() && cells.size() <= MAX_CELLS) {
+            BlockPos pos = queue.poll();
+            int[] uv = cells.get(pos);
+            Direction facing = level.getBlockState(pos).getValue(FACING);
+            BlockPos[] next = {screen(level, pos.above(), facing) ? pos.above() : null, screen(level, pos.below(), facing) ? pos.below() : null,
+                    side(level, pos, facing, right(facing)), side(level, pos, facing, facing.getClockWise())};
+            int[][] step = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+            for (int i = 0; i < 4; i++) {
+                if (next[i] == null || cells.containsKey(next[i])) continue;
+                int u = uv[0] + step[i][0], v = uv[1] + step[i][1];
+                minU = Math.min(minU, u); maxU = Math.max(maxU, u);
+                minV = Math.min(minV, v); maxV = Math.max(maxV, v);
+                cells.put(next[i], new int[]{u, v});
+                queue.add(next[i]);
+            }
+        }
+        int width = maxU - minU + 1, height = maxV - minV + 1;
+        Set<Long> seen = new HashSet<>();
+        BlockPos topLeft = start;
+        for (var entry : cells.entrySet()) {
+            int[] uv = entry.getValue();
+            uv[0] -= minU;
+            uv[1] = maxV - uv[1];
+            seen.add((long) uv[0] << 32 | uv[1]);
+            if (uv[0] == 0 && uv[1] == 0) topLeft = entry.getKey();
+        }
+        boolean complete = cells.size() <= MAX_CELLS && seen.size() == cells.size() && cells.size() == width * height;
+        return new Layout(width, height, complete, topLeft, cells);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+        if (context.getClickedFace().getAxis().isHorizontal()) state = state.setValue(FACING, context.getClickedFace());
+        return connect(state, context.getLevel(), context.getClickedPos());
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        return connect(state, level, pos);
+    }
+
+    private void refreshCorners(Level level, BlockPos pos, Direction facing) {
+        for (Direction side : new Direction[]{facing.getClockWise(), facing.getCounterClockWise()}) {
+            BlockPos corner = pos.relative(side).relative(facing.getOpposite());
+            BlockState state = level.getBlockState(corner);
+            if (!state.is(this) || state.getValue(FACING) != side) continue;
+            BlockState connected = connect(state, level, corner);
+            if (connected != state) level.setBlock(corner, connected, UPDATE_ALL);
+        }
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+        super.onPlace(state, level, pos, old, moving);
+        if (!level.isClientSide && !old.is(this)) refreshCorners(level, pos, state.getValue(FACING));
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        super.onRemove(state, level, pos, next, moving);
+        if (level.isClientSide || next.is(this)) return;
+        refreshCorners(level, pos, state.getValue(FACING));
+        neighbours(level, pos, state.getValue(FACING));
+    }
+
+    public ScreenBlockEntity source(Level level, Layout layout) {
+        ScreenBlockEntity fallback = null;
+        for (BlockPos cell : layout.cells().keySet()) {
+            if (!(level.getBlockEntity(cell) instanceof ScreenBlockEntity screen)) continue;
+            if (!screen.image.isEmpty()) return screen;
+            if (fallback == null || cell.equals(layout.topLeft())) fallback = screen;
+        }
+        return fallback;
+    }
+
+    public void apply(Level level, Layout layout, String image, int precision, int fit, boolean lit) {
+        for (var entry : layout.cells().entrySet()) {
+            BlockPos cell = entry.getKey();
+            BlockState state = level.getBlockState(cell);
+            if (state.getValue(LIT) != lit) level.setBlock(cell, state.setValue(LIT, lit), UPDATE_ALL);
+            if (!(level.getBlockEntity(cell) instanceof ScreenBlockEntity screen)) continue;
+            int[] uv = entry.getValue();
+            if (layout.complete()) screen.set(image, precision, fit, uv[0], uv[1], layout.width(), layout.height());
+            else screen.set(image, precision, fit, 0, 0, 0, 0);
+        }
+    }
+
+    private void relayout(Level level, BlockPos start, Set<BlockPos> done) {
+        if (done.contains(start) || !level.getBlockState(start).is(this)) return;
+        Layout layout = layout(level, start);
+        done.addAll(layout.cells().keySet());
+        ScreenBlockEntity source = source(level, layout);
+        if (source == null) return;
+        apply(level, layout, source.image, source.precision, source.fit, source.getBlockState().getValue(LIT));
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        if (!level.isClientSide) relayout(level, pos, new HashSet<>());
+    }
+
+    private void neighbours(Level level, BlockPos pos, Direction facing) {
+        Set<BlockPos> done = new HashSet<>();
+        for (BlockPos other : new BlockPos[]{pos.below(), pos.above(), side(level, pos, facing, right(facing)), side(level, pos, facing, facing.getClockWise())}) {
+            if (other != null) relayout(level, other, done);
+        }
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ScreenBlockEntity(pos, state);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (player instanceof ServerPlayer serverPlayer) ScreenPackets.open(serverPlayer, pos);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+}

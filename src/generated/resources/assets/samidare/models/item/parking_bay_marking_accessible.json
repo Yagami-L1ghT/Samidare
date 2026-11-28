@@ -1,0 +1,305 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "part_0_solid": {
+      "parent": "block/block",
+      "elements": [
+        {
+          "faces": {
+            "north": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                4.0,
+                4.0,
+                8.0
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            }
+          },
+          "from": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "paint",
+          "to": [
+            8.0,
+            0.04,
+            8.0
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "body": "samidare:block/road/road",
+        "particle": "samidare:block/road/road"
+      }
+    },
+    "part_1_solid": {
+      "parent": "block/block",
+      "elements": [
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            },
+            "north": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                4.0,
+                4.0,
+                8.0,
+                8.0
+              ]
+            }
+          },
+          "from": [
+            8.0,
+            0.0,
+            0.0
+          ],
+          "name": "paint",
+          "to": [
+            16.0,
+            0.04,
+            8.0
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "body": "samidare:block/road/road",
+        "particle": "samidare:block/road/road"
+      }
+    },
+    "part_2_solid": {
+      "parent": "block/block",
+      "elements": [
+        {
+          "faces": {
+            "south": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                8.0,
+                4.0,
+                12.0,
+                8.0
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            }
+          },
+          "from": [
+            0.0,
+            0.0,
+            8.0
+          ],
+          "name": "paint",
+          "to": [
+            8.0,
+            0.04,
+            16.0
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "body": "samidare:block/road/road",
+        "particle": "samidare:block/road/road"
+      }
+    },
+    "part_3_solid": {
+      "parent": "block/block",
+      "elements": [
+        {
+          "faces": {
+            "east": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                0.0625,
+                12.0625,
+                0.1875,
+                12.1875
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                12.0,
+                4.0,
+                16.0,
+                8.0
+              ]
+            }
+          },
+          "from": [
+            8.0,
+            0.0,
+            8.0
+          ],
+          "name": "paint",
+          "to": [
+            16.0,
+            0.04,
+            16.0
+          ]
+        }
+      ],
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "body": "samidare:block/road/road",
+        "particle": "samidare:block/road/road"
+      }
+    }
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0.0,
+        159.0,
+        0.0
+      ],
+      "scale": [
+        0.26,
+        0.26,
+        0.26
+      ],
+      "translation": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0.0,
+        159.0,
+        0.0
+      ],
+      "scale": [
+        0.26,
+        0.26,
+        0.26
+      ],
+      "translation": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        12.0,
+        159.0,
+        0.0
+      ],
+      "scale": [
+        0.657921,
+        0.657921,
+        0.657921
+      ],
+      "translation": [
+        -0.0,
+        5.1354804,
+        0.0
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0.0,
+        159.0,
+        0.0
+      ],
+      "scale": [
+        0.26,
+        0.26,
+        0.26
+      ],
+      "translation": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0.0,
+        159.0,
+        0.0
+      ],
+      "scale": [
+        0.26,
+        0.26,
+        0.26
+      ],
+      "translation": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "loader": "neoforge:composite",
+  "textures": {
+    "body": "samidare:block/road/road",
+    "particle": "samidare:block/road/road"
+  }
+}

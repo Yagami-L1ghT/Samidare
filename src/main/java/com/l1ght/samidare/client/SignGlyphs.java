@@ -1,0 +1,183 @@
+package com.l1ght.samidare.client;
+
+import com.google.gson.JsonParser;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import java.util.zip.ZipInputStream;
+
+final class SignGlyphs {
+    private static final RenderType SURFACE = RenderType.entityCutout(ResourceLocation.withDefaultNamespace("textures/misc/white.png"));
+    private static final float DEPTH = 1.15f / 16;
+    private static Map<Integer, Mask> masks = Map.of();
+    private static final Map<Integer, Mesh> MESHES = new HashMap<>();
+
+    static void reload(ResourceManager resources) {
+        var result = new HashMap<Integer, Mask>();
+        try {
+            readHex(resources, result);
+            readBitmap(resources, result);
+        } catch (IOException exception) {
+            com.mojang.logging.LogUtils.getLogger().warn("Could not load Minecraft glyphs for Samidare shop signs", exception);
+        }
+        if (!result.containsKey((int)'?')) result.put((int)'?', new Mask(3, 5, new int[]{7, 1, 3, 0, 2}));
+        masks = Map.copyOf(result);
+        MESHES.clear();
+    }
+
+    private static void readHex(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
+        var resource = resources.getResource(ResourceLocation.withDefaultNamespace("font/unifont.zip"));
+        if (resource.isEmpty()) return;
+        try (var zip = new ZipInputStream(resource.get().open())) {
+            for (var entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
+                if (!entry.getName().endsWith(".hex")) continue;
+                var reader = new BufferedReader(new InputStreamReader(zip, StandardCharsets.US_ASCII));
+                for (String line; (line = reader.readLine()) != null;) {
+                    int separator = line.indexOf(':');
+                    if (separator < 4) continue;
+                    String pixels = line.substring(separator + 1);
+                    int stride = pixels.length() / 16;
+                    if (pixels.length() % 16 != 0 || stride < 2 || stride > 8) continue;
+                    int[] rows = new int[16];
+                    for (int y = 0; y < rows.length; y++) {
+                        rows[y] = Integer.parseUnsignedInt(pixels, y * stride, (y + 1) * stride, 16);
+                    }
+                    result.put(Integer.parseInt(line, 0, separator, 16), new Mask(stride * 4, 16, rows));
+                }
+            }
+        }
+    }
+
+    private static void readBitmap(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
+        var config = ResourceLocation.withDefaultNamespace("font/include/default.json");
+        try (var reader = resources.openAsReader(config)) {
+            for (var entry : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("providers")) {
+                var provider = entry.getAsJsonObject();
+                if (!provider.get("type").getAsString().equals("bitmap")) continue;
+                var id = ResourceLocation.parse(provider.get("file").getAsString()).withPrefix("textures/");
+                var chars = provider.getAsJsonArray("chars");
+                if (chars.isEmpty()) continue;
+                try (var stream = resources.open(id); var image = NativeImage.read(stream)) {
+                    int columns = chars.get(0).getAsString().codePointCount(0, chars.get(0).getAsString().length());
+                    if (columns == 0) continue;
+                    int width = image.getWidth() / columns, height = image.getHeight() / chars.size();
+                    if (width < 1 || width > 32 || height < 1 || height > 32) continue;
+                    for (int row = 0; row < chars.size(); row++) {
+                        int[] characters = chars.get(row).getAsString().codePoints().toArray();
+                        for (int col = 0; col < Math.min(columns, characters.length); col++) {
+                            if (characters[col] == 0) continue;
+                            int[] rows = new int[height];
+                            for (int y = 0; y < height; y++) {
+                                for (int x = 0; x < width; x++) {
+                                    if ((image.getPixelRGBA(col * width + x, row * height + y) >>> 24) >= 128)
+                                        rows[y] |= 1 << (width - 1 - x);
+                                }
+                            }
+                            result.put(characters[col], new Mask(width, height, rows));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    static void draw(int codepoint, float x, float size, float slot, boolean glow, int light,
+            PoseStack.Pose pose, MultiBufferSource buffers) {
+        Mesh mesh = MESHES.computeIfAbsent(codepoint, SignGlyphs::mesh);
+        if (mesh.faces.isEmpty()) return;
+        float scale = Math.min(slot * size / mesh.width, slot * size / mesh.height);
+        float left = x + (slot - mesh.width * scale) / 2;
+        float top = (slot - mesh.height * scale) / 2;
+        var out = buffers.getBuffer(SURFACE);
+        for (Face face : mesh.faces) {
+            float tone = face.nz == -1 ? 1 : face.ny == -1 ? .81f : face.ny == 1 ? .52f : .66f;
+            int rgb = (int) (tone * 255);
+            int packed = glow && face.nz == -1 ? LightTexture.FULL_BRIGHT : light;
+            for (int i = 0; i < face.points.length; i += 3) {
+                out.addVertex(pose, left + face.points[i] * scale, top + face.points[i+1] * scale, -.002f - face.points[i+2] * DEPTH)
+                        .setColor(rgb, rgb, rgb, 255).setUv(.5f, .5f).setOverlay(OverlayTexture.NO_OVERLAY)
+                        .setLight(packed).setNormal(pose, face.nx, face.ny, face.nz);
+            }
+        }
+    }
+
+    private static Mesh mesh(int codepoint) {
+        Mask mask = masks.getOrDefault(codepoint, masks.get((int)'?'));
+        if (mask == null) return new Mesh(1, 1, List.of());
+        int left = mask.width, right = -1, top = mask.height, bottom = -1;
+        for (int y = 0; y < mask.height; y++) {
+            for (int x = 0; x < mask.width; x++) {
+                if (!mask.filled(x, y)) continue;
+                left = Math.min(left, x); right = Math.max(right, x);
+                top = Math.min(top, y); bottom = Math.max(bottom, y);
+            }
+        }
+        List<Face> faces = new ArrayList<>();
+        for (int row = top; row <= bottom; row++) {
+            for (int col = left; col <= right; col++) {
+                if (!mask.filled(col, row)) continue;
+                int x = col-left, y = row-top, r = x+1, b = y+1;
+                if (!mask.filled(col-1, row)) {
+                    int end = col + 1;
+                    while (mask.filled(end, row)) end++;
+                    int edge = end-left;
+                    faces.add(new Face(0,0,-1,x,y,1, x,b,1, edge,b,1, edge,y,1));
+                    faces.add(new Face(0,0,1,x,y,0, edge,y,0, edge,b,0, x,b,0));
+                    faces.add(new Face(-1,0,0,x,y,0, x,b,0, x,b,1, x,y,1));
+                }
+                if (!mask.filled(col+1,row)) faces.add(new Face(1,0,0,r,y,1, r,b,1, r,b,0, r,y,0));
+                if (!mask.filled(col,row-1)) faces.add(new Face(0,-1,0,x,y,0, x,y,1, r,y,1, r,y,0));
+                if (!mask.filled(col,row+1)) faces.add(new Face(0,1,0,x,b,1, x,b,0, r,b,0, r,b,1));
+            }
+        }
+        return new Mesh(right-left+1, bottom-top+1, List.copyOf(faces));
+    }
+
+    private record Mask(int width, int height, int[] rows) {
+        boolean filled(int x, int y) {
+            return x >= 0 && x < width && y >= 0 && y < height && ((rows[y] >>> (width - 1 - x)) & 1) == 1;
+        }
+    }
+
+    static java.awt.image.BufferedImage stationGlyph(int codepoint) {
+        Mask mask = masks.getOrDefault(codepoint, masks.get((int)'?'));
+        if (mask == null || Character.isWhitespace(codepoint)) return null;
+        int minX = mask.width, maxX = -1, minY = mask.height, maxY = -1;
+        for (int y = 0; y < mask.height; y++) {
+            for (int x = 0; x < mask.width; x++) {
+                if (!mask.filled(x, y)) continue;
+                minX = Math.min(x, minX);
+                maxX = Math.max(x, maxX);
+                minY = Math.min(y, minY);
+                maxY = Math.max(y, maxY);
+            }
+        }
+        if (maxX < minX) return null;
+        var image = new java.awt.image.BufferedImage(maxX - minX + 1, maxY - minY + 1,
+                java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        for (int y = minY; y <= maxY; y++) {
+            for (int x = minX; x <= maxX; x++) {
+                if (mask.filled(x, y)) image.setRGB(x - minX, y - minY, 0xFFFFFFFF);
+            }
+        }
+        return image;
+    }
+
+    private record Mesh(int width, int height, List<Face> faces) {}
+    private record Face(float nx, float ny, float nz, float... points) {}
+    private SignGlyphs() {}
+}
