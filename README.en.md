@@ -14,7 +14,7 @@
 
 Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. Build a row of shops from concrete, curtain walls, and roof tiles. Lay out an intersection with tactile paving, curbs, and traffic lights. Outfit the shops and tram stops with their own fixtures, signs, and interiors.
 
-**[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)**
+**[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)**
 
 ## In-game views
 
