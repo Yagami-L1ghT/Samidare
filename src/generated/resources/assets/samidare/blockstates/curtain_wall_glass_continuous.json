@@ -1,0 +1,544 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_glass_side"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_side"
+      },
+      "when": {
+        "down": "false",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_side"
+      },
+      "when": {
+        "north": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_glass_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_side",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_glass_side",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_side",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_side",
+        "y": 180
+      },
+      "when": {
+        "south": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_glass_side",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_side",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_side",
+        "y": 270
+      },
+      "when": {
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_mullion"
+      },
+      "when": {
+        "post": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_mullion"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "post": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_end",
+        "y": 180
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_end",
+        "y": 270
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_end"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_end",
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_sill_post"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/curtain_wall_glass_continuous_head_post"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true"
+      }
+    }
+  ]
+}

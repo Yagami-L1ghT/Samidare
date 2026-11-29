@@ -49,7 +49,7 @@ These two screenshots use an optional LabPBR resource pack and shaders to show t
 | **Homes and apartments** | Genkan entries, tatami, fusuma partitions, closets, tokonoma alcoves, mailboxes, and editable nameplates, with kitchen and bathroom fixtures, refrigerators, and outdoor AC units. |
 | **Structures and exteriors** | Exposed concrete columns, beams, and walls, curtain walls, roof tiles, louvers, sills, drainage fittings, and AC supports. Stone, tile, and timber collections include trim and other matching pieces. |
 | **Schools, clinics, and civic spaces** | School gates, desks and chairs, editable classroom boards, clinic seating, notice boards, public information displays, benches, and sports fencing. |
-| **Tram stops and station plazas** | Grooved track, platform paving, freestanding and hanging station signs, shelters, static rolling stock, and carbody and door components. The Create integration adds train placement tools and bogeys. |
+| **Tram stops and station plazas** | Grooved rails, raised ballast track, platform paving, freestanding and hanging station signs, shelters, ticket gates, static train sets, bogeys, and carbody components. |
 
 <details>
 <summary><strong>Browse all 16 Creative tabs</strong></summary>
@@ -80,6 +80,7 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 | **Station signs and boards** | Right-click with an empty hand to edit. A station sign has five fields for kana, kanji, romanization, and the neighboring stations on the left and right. |
 | **Nameplates, storefront signs, and displays** | Edit text on nameplates and toggle lighting on supported signs. Assemble Shibuya display panels into a full rectangle that can wrap around an outside corner. Sneak and right-click with an empty hand to import a PNG or JPEG up to **2 MiB**. Set the pixel density and illumination, then choose stretch, fill, or original aspect ratio. |
 | **Traffic signs and signal equipment** | Sneak and right-click a hanging sign with an empty hand to cycle four mounting depths. Place it directly against the side of a signal pole or streetlight pole to mount it there. Signal controllers, push buttons, and pedestrian heads share the signal pole profile. |
+| **Trains and level crossings** | Pick a train placer from the Samidare Trams tab. Face along the train's length and right-click open ground or straight, level track. Crossing lights and barriers run in a synchronized cycle by default. Sneak and right-click with an empty hand to switch to redstone control. Right-click ticket gates with an empty hand to open or close them. |
 | **Shop and household fixtures** | Convenience-store automatic doors open as you approach. Sneak and right-click with an empty hand to change a vending machine’s color or switch an outdoor AC fan. Other appliances have controls suited to their fixtures. |
 | **Furniture and street fixtures** | Sit on supported seats. Openable trash cans have closed, open-empty, and open-filled appearances. |
 

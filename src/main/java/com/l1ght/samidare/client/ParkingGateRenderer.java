@@ -18,8 +18,12 @@ import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class ParkingGateRenderer implements BlockEntityRenderer<ParkingGateBlock.Entity> {
-    static final ModelResourceLocation ARM = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath("samidare", "block/road/parking_barrier_gate_arm"));
+    static final ModelResourceLocation ARM = armModel(""), ARM_ROOT = armModel("_root"), ARM_TIP = armModel("_tip");
+
+    private static ModelResourceLocation armModel(String suffix) {
+        return ModelResourceLocation.standalone(
+                ResourceLocation.fromNamespaceAndPath("samidare", "block/road/parking_barrier_gate_arm" + suffix));
+    }
     private final net.minecraft.client.renderer.block.BlockRenderDispatcher blocks;
     private final RandomSource random = RandomSource.create();
 
@@ -39,10 +43,11 @@ final class ParkingGateRenderer implements BlockEntityRenderer<ParkingGateBlock.
         pose.translate(.75, 11 / 16f, .5);
         pose.mulPose(Axis.ZP.rotationDegrees(80 * raised));
         pose.translate(-.75, -11 / 16f, -.5);
-        var arm = Minecraft.getInstance().getModelManager().getModel(ARM);
+        var models = Minecraft.getInstance().getModelManager();
         pose.translate(.75, 0, 0);
         random.setSeed(42);
         for (int i = 0; i < 3; i++) {
+            var arm = models.getModel(i == 0 ? ARM_ROOT : i == 2 ? ARM_TIP : ARM);
             for (var layer : arm.getRenderTypes(state, random, ModelData.EMPTY)) {
                 var consumers = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
                 blocks.getModelRenderer().renderModel(pose.last(), consumers, state, arm, 1, 1, 1, light, overlay, ModelData.EMPTY, layer);

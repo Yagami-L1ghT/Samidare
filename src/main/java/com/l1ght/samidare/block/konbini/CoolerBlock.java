@@ -53,6 +53,16 @@ public class CoolerBlock extends MultiBlock {
     }
 
     @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape computeShape(BlockState state) {
+        if (cabinet) return super.computeShape(state);
+        boolean open = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN);
+        double[][] shape = {Shape.b(0, 0, .50, 16, 32, 16),
+                open ? Shape.b(.73, 2.48, -14.3, 1.56, 29.02, .32)
+                        : Shape.b(.72, 2.48, .08, 15.55, 29.02, .50)};
+        return Shape.unclipped(Shape.inRow(shape, rowOf(state)), state.getValue(FACING));
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext c) {
         BlockState s = super.getStateForPlacement(c);
         return s == null ? null : connect(s, c.getLevel(), c.getClickedPos());

@@ -135,6 +135,8 @@ public final class UsableFurnitureBlock {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (control.equals("gas") && hit.getDirection() == net.minecraft.core.Direction.UP && !player.getMainHandItem().isEmpty())
+                return InteractionResult.PASS;
             if (control.equals("flush") && player.isShiftKeyDown()) {
                 if (!level.isClientSide) {
                     level.setBlock(pos, state.cycle(BlockStateProperties.OPEN), UPDATE_ALL);

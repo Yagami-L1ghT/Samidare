@@ -1,281 +1,1037 @@
 {
- "parent": "block/block",
- "textures": {
-  "t": "samidare:block/road/road_batch2",
-  "particle": "samidare:block/road/road_batch2"
- },
- "elements": [
-  {
-   "from": [
-    6.5,
-    0,
-    6.5
-   ],
-   "to": [
-    9.5,
-    16,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      4,
-      8,
-      8
-     ],
-     "texture": "#t"
-    },
-    "south": {
-     "uv": [
-      0,
-      4,
-      8,
-      8
-     ],
-     "texture": "#t"
-    },
-    "east": {
-     "uv": [
-      0,
-      4,
-      8,
-      8
-     ],
-     "texture": "#t"
-    },
-    "west": {
-     "uv": [
-      0,
-      4,
-      8,
-      8
-     ],
-     "texture": "#t"
-    },
-    "up": {
-     "uv": [
-      0,
-      4,
-      8,
-      8
-     ],
-     "texture": "#t"
-    },
-    "down": {
-     "uv": [
-      0,
-      4,
-      8,
-      8
-     ],
-     "texture": "#t"
-    }
-   }
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "samidare:block/structure/rail_crossing_alarm_box",
+    "particle": "samidare:block/structure/rail_crossing_alarm_box"
   },
-  {
-   "from": [
-    4,
-    8,
-    9.5
-   ],
-   "to": [
-    12,
-    15,
-    13
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
+  "elements": [
+    {
+      "name": "painted_shaft_facet_1",
+      "from": [
+        7.378679656440357,
+        0,
+        6.5
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
     },
-    "south": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
+    {
+      "name": "painted_shaft_facet_2",
+      "from": [
+        7.378679656440357,
+        0,
+        6.5
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        6.6
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
     },
-    "east": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
+    {
+      "name": "painted_shaft_facet_3",
+      "from": [
+        6.5,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        6.6,
+        16,
+        8.621320343559642
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
     },
-    "west": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
+    {
+      "name": "painted_shaft_facet_4",
+      "from": [
+        6.5,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        6.6,
+        16,
+        8.621320343559642
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
     },
-    "up": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
+    {
+      "name": "painted_shaft_facet_5",
+      "from": [
+        7.378679656440357,
+        0,
+        9.4
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        9.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
     },
-    "down": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
+    {
+      "name": "painted_shaft_facet_6",
+      "from": [
+        7.378679656440357,
+        0,
+        9.4
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        9.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_7",
+      "from": [
+        9.4,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        9.5,
+        16,
+        8.621320343559642
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_8",
+      "from": [
+        9.4,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        9.5,
+        16,
+        8.621320343559642
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            3.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "shaft_top",
+      "from": [
+        6.5,
+        15.875,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            2.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "shaft_bottom",
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        0.125,
+        9.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.5,
+            0.5,
+            2.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "bolt_collar",
+      "from": [
+        6.25,
+        7.5,
+        6.25
+      ],
+      "to": [
+        9.75,
+        8,
+        9.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "mounting_saddle",
+      "from": [
+        5.5,
+        7.5,
+        5.625
+      ],
+      "to": [
+        10.5,
+        8,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "bolt_collar",
+      "from": [
+        6.25,
+        11.5,
+        6.25
+      ],
+      "to": [
+        9.75,
+        12,
+        9.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "mounting_saddle",
+      "from": [
+        5.5,
+        11.5,
+        5.625
+      ],
+      "to": [
+        10.5,
+        12,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "mounting_spine",
+      "from": [
+        6.375,
+        7,
+        5.625
+      ],
+      "to": [
+        9.625,
+        13,
+        6.1875
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "weatherproof_shell",
+      "from": [
+        4.75,
+        7,
+        3.625
+      ],
+      "to": [
+        11.25,
+        13.5,
+        5.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5,
+            0.5,
+            6.5,
+            2
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.5,
+            9,
+            2
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5,
+            0.5,
+            6.5,
+            2
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            5,
+            0.5,
+            6.5,
+            2
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5,
+            0.5,
+            6.5,
+            2
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "recessed_speaker_grille",
+      "from": [
+        5.25,
+        7.75,
+        3.25
+      ],
+      "to": [
+        10.75,
+        12.75,
+        3.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0.5,
+            11.5,
+            1.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "rolled_rain_hood",
+      "from": [
+        4.5,
+        13.5,
+        2.75
+      ],
+      "to": [
+        11.5,
+        14.25,
+        5.875
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            3.5,
+            2,
+            4.25
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            3.5,
+            2,
+            4.25
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            3.5,
+            2,
+            4.25
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            3.5,
+            2,
+            4.25
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            3.5,
+            2,
+            4.25
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5,
+            0.5,
+            6.5,
+            2
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "gland",
+      "from": [
+        7.25,
+        6.5,
+        4.25
+      ],
+      "to": [
+        8.75,
+        7,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5,
+            13.5,
+            1.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "protected_cable",
+      "from": [
+        7.625,
+        3.75,
+        4.75
+      ],
+      "to": [
+        8.375,
+        6.5,
+        5.375
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "cable_return",
+      "from": [
+        7.625,
+        3.25,
+        4.75
+      ],
+      "to": [
+        8.375,
+        3.75,
+        6.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            3,
+            3.5,
+            4,
+            4
+          ],
+          "texture": "#body"
+        }
+      }
     }
-   }
-  },
-  {
-   "from": [
-    5,
-    2,
-    9.5
-   ],
-   "to": [
-    11,
-    6,
-    12
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "south": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "east": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "west": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    }
-   }
-  },
-  {
-   "from": [
-    4.5,
-    15,
-    9
-   ],
-   "to": [
-    11.5,
-    16,
-    13.5
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "south": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "east": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "west": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      4,
-      4
-     ],
-     "texture": "#t"
-    }
-   }
-  }
- ]
+  ],
+  "render_type": "minecraft:cutout"
 }

@@ -1,0 +1,287 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "samidare:block/structure/rail_crossing_pole_segment",
+    "particle": "samidare:block/structure/rail_crossing_pole_segment"
+  },
+  "elements": [
+    {
+      "name": "painted_shaft_facet_1",
+      "from": [
+        7.378679656440357,
+        0,
+        6.5
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_2",
+      "from": [
+        7.378679656440357,
+        0,
+        6.5
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        6.6
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_3",
+      "from": [
+        6.5,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        6.6,
+        16,
+        8.621320343559642
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_4",
+      "from": [
+        6.5,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        6.6,
+        16,
+        8.621320343559642
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_5",
+      "from": [
+        7.378679656440357,
+        0,
+        9.4
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        9.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_6",
+      "from": [
+        7.378679656440357,
+        0,
+        9.4
+      ],
+      "to": [
+        8.621320343559642,
+        16,
+        9.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_7",
+      "from": [
+        9.4,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        9.5,
+        16,
+        8.621320343559642
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "painted_shaft_facet_8",
+      "from": [
+        9.4,
+        0,
+        7.378679656440357
+      ],
+      "to": [
+        9.5,
+        16,
+        8.621320343559642
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            1,
+            8,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "shaft_top",
+      "from": [
+        6.5,
+        15.875,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            1,
+            5,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "shaft_bottom",
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        0.125,
+        9.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1,
+            1,
+            5,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

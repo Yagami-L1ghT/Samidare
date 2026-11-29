@@ -4,6 +4,7 @@ import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.block.konbini.AutoDoorBlock;
 import com.l1ght.samidare.block.konbini.AutoDoorBlockEntity;
+import com.l1ght.samidare.block.konbini.ResidentialAutoDoorBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -22,9 +23,18 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity> {
     static final ModelResourceLocation[][] LEAVES = new ModelResourceLocation[AutoDoorBlock.Pair.values().length][2];
+    static final ModelResourceLocation[][][] RESIDENTIAL = new ModelResourceLocation[2][2][2];
     static {
         for (var pair : AutoDoorBlock.Pair.values()) {
             for (int row = 0; row < 2; row++) LEAVES[pair.ordinal()][row] = leaf(pair, row);
+        }
+        for (int panel = 0; panel < 2; panel++) {
+            for (int col = 0; col < 2; col++) {
+                for (int row = 0; row < 2; row++) {
+                    RESIDENTIAL[panel][col][row] = ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
+                            Samidare.MOD_ID, "block/door/door_sliding_automatic_travel_" + panel + "_c" + col + "_r" + row));
+                }
+            }
         }
     }
     private final BlockRenderDispatcher blocks;
@@ -40,28 +50,50 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         var state = door.getBlockState();
         if (!state.getValue(AutoDoorBlock.MOVING)) return;
         var level = door.getLevel();
-        float distance = door.progress(level.getGameTime(), partialTick) * AutoDoorBlock.slideDirection(state);
-        var models = Minecraft.getInstance().getModelManager();
+        float progress = door.progress(level.getGameTime(), partialTick);
         int angle = Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING));
 
         pose.pushPose();
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-angle));
-        pose.translate(distance - .5, 0, -.5);
-        for (int row = 0; row < 2; row++) {
-            var model = models.getModel(LEAVES[state.getValue(AutoDoorBlock.PAIR).ordinal()][row]);
-            if (model == models.getMissingModel()) {
-                pose.translate(0, 1, 0);
-                continue;
+        pose.translate(-.5, 0, -.5);
+        if (state.getBlock() instanceof ResidentialAutoDoorBlock) {
+            for (int panel = 0; panel < 2; panel++) {
+                float distance = (panel == 0 ? ResidentialAutoDoorBlock.MAIN_TRAVEL
+                        : ResidentialAutoDoorBlock.SECONDARY_TRAVEL) * progress / 16;
+                for (int col = 0; col < 2; col++) {
+                    drawRows(door, RESIDENTIAL[panel][col], pose, buffers, overlay,
+                            col + (col == 0 ? -distance : distance), col);
+                }
             }
-            int light = LevelRenderer.getLightColor(level, door.getBlockPos().above(row));
+        } else {
+            drawRows(door, LEAVES[state.getValue(AutoDoorBlock.PAIR).ordinal()], pose, buffers, overlay,
+                    progress * AutoDoorBlock.slideDirection(state), 0);
+        }
+        pose.popPose();
+    }
+
+    private void drawRows(AutoDoorBlockEntity door, ModelResourceLocation[] leaves, PoseStack pose, MultiBufferSource buffers,
+            int overlay, float x, int column) {
+        var models = Minecraft.getInstance().getModelManager();
+        var state = door.getBlockState();
+        var level = door.getLevel();
+        var cell = door.getBlockPos().relative(state.getValue(HorizontalDirectionalBlock.FACING).getClockWise(), column);
+        pose.pushPose();
+        pose.translate(x, 0, 0);
+        for (int row = 0; row < 2; row++) {
+            var model = models.getModel(leaves[row]);
+            if (model == models.getMissingModel()) continue;
+            int light = LevelRenderer.getLightColor(level, cell.above(row));
+            pose.pushPose();
+            pose.translate(0, row, 0);
             random.setSeed(42);
             for (var layer : model.getRenderTypes(state, random, ModelData.EMPTY)) {
                 var consumer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
                 blocks.getModelRenderer().renderModel(pose.last(), consumer, state, model,
                         1, 1, 1, light, overlay, ModelData.EMPTY, layer);
             }
-            pose.translate(0, 1, 0);
+            pose.popPose();
         }
         pose.popPose();
     }

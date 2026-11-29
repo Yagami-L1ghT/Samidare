@@ -35,15 +35,21 @@ public final class AcSupportBlock extends FacingBlock {
             b(12.73, 15.4, 2.8, 14.97, 16, 4.4), b(12.73, 15.4, 10.8, 14.97, 16, 12.4)
     };
     private final boolean plinth;
+    private final boolean flush;
     private final ConcurrentHashMap<BlockState, VoxelShape> installedOutline = new ConcurrentHashMap<>();
 
     public AcSupportBlock(Properties properties, boolean plinth) {
-        super(properties, plinth ? PLINTH : BRACKET);
+        this(properties, plinth, false);
+    }
+
+    public AcSupportBlock(Properties properties, boolean plinth, boolean flush) {
+        super(properties, flush ? new double[][]{b(0, 12, 0, 16, 16, 16)} : plinth ? PLINTH : BRACKET);
         this.plinth = plinth;
+        this.flush = flush;
     }
 
     public boolean isPlinth() {
-        return plinth;
+        return plinth && !flush;
     }
 
     @Override
@@ -58,7 +64,7 @@ public final class AcSupportBlock extends FacingBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape base = super.getShape(state, level, pos, context);
-        if (!plinth) return base;
+        if (!isPlinth()) return base;
         BlockPos upper = pos.above();
         BlockState above = level.getBlockState(upper);
         if (!FanBlock.Outdoor.onPlinth(above) || state.getValue(FACING) != above.getValue(FACING)) return base;
@@ -76,7 +82,7 @@ public final class AcSupportBlock extends FacingBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!plinth || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+        if (!isPlinth() || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         BlockPos upper = pos.above();
         BlockState above = level.getBlockState(upper);
         return FanBlock.Outdoor.onPlinth(above) ? above.useWithoutItem(level, player, hit.withPosition(upper)) : InteractionResult.PASS;

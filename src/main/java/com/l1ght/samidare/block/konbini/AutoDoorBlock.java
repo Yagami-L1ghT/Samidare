@@ -131,6 +131,10 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
         for (BlockPos pos : BlockPos.betweenClosed(feet.offset(-3, -2, -3), feet.offset(3, 1, 3))) {
             if (!level.hasChunkAt(pos)) continue;
             BlockState state = level.getBlockState(pos);
+            if (state.getBlock() instanceof ResidentialAutoDoorBlock residential && anchor(state)) {
+                residential.detect(level, pos, state, body);
+                continue;
+            }
             if (!(state.getBlock() instanceof AutoDoorBlock door) || !anchor(state)) continue;
             boolean northSouth = state.getValue(FACING).getAxis() == Direction.Axis.Z;
             double x = northSouth ? .2 : 1.75;

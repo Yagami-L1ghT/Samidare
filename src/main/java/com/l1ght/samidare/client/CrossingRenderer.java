@@ -14,12 +14,14 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity> {
     static final ModelResourceLocation ARM = model("rail_crossing_barrier_arm"),
+            ARM_ROOT = model("rail_crossing_barrier_arm_root"), ARM_TIP = model("rail_crossing_barrier_arm_tip"),
             LAMP0 = model("rail_crossing_warning_light_lamp0"), LAMP1 = model("rail_crossing_warning_light_lamp1");
     private final net.minecraft.client.renderer.block.BlockRenderDispatcher blocks;
     private final RandomSource random = RandomSource.create();
@@ -41,14 +43,17 @@ final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(CrossingBlock.FACING))));
         pose.translate(-.5, 0, -.5);
         if (((CrossingBlock) state.getBlock()).barrier) {
-            pose.translate(10.8 / 16, 9.9 / 16, 0);
-            pose.mulPose(Axis.ZP.rotationDegrees(84 * (1 - CrossingBlock.armDown(time, tick))));
+            double height = 9.75 / 16;
+            pose.translate(.75, height, 0);
+            pose.mulPose(Axis.ZP.rotationDegrees(84 * (1 - entity.armDown(time, tick))));
+            pose.translate(0, -height, 0);
             var arm = get(ARM);
             for (int i = 0; i < CrossingBlock.ARM_BLOCKS; i++) {
-                draw(arm, state, pose, buffers, light, overlay);
+                draw(i == 0 ? get(ARM_ROOT) : i == CrossingBlock.ARM_BLOCKS - 1 ? get(ARM_TIP) : arm,
+                        state, pose, buffers, light, overlay);
                 pose.translate(1, 0, 0);
             }
-        } else if (CrossingBlock.active(time)) {
+        } else if (state.getValue(BlockStateProperties.POWERED)) {
             draw(get(time / 10 % 2 == 0 ? LAMP0 : LAMP1), state, pose, buffers, LightTexture.FULL_BRIGHT, overlay);
         }
         pose.popPose();

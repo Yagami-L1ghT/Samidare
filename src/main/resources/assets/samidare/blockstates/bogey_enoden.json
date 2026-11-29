@@ -1,1 +1,88 @@
-{"variants": {"": {"model": "samidare:block/bogey/bogey_enoden_block"}}}
+{
+  "multipart": [
+    {
+      "when": {
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/bogey_enoden_block"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "floor": "tram"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram_create",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "floor": "series_0"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_series_0_create",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "floor": "n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_n700s_create",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram_create",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "tram"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram_create"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "series_0"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_series_0_create"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_n700s_create"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram_create"
+      }
+    }
+  ]
+}

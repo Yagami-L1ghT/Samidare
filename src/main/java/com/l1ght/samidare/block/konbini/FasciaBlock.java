@@ -3,6 +3,7 @@ package com.l1ght.samidare.block.konbini;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Props;
 import com.l1ght.samidare.block.Shape;
+import com.l1ght.samidare.block.WallFixtureBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -31,12 +32,21 @@ public final class FasciaBlock extends FacingBlock {
         var level = context.getLevel();
         Direction face = context.getClickedFace();
         BlockState clicked = level.getBlockState(pos.relative(face.getOpposite()));
-        if (clicked.getBlock() instanceof FasciaBlock && face.getAxis() != clicked.getValue(FACING).getAxis()) {
-            state = state.setValue(FACING, clicked.getValue(FACING));
+        Direction adjoining = adjoiningFacing(clicked, face);
+        if (adjoining != null) {
+            state = state.setValue(FACING, adjoining);
         } else if (face.getAxis().isHorizontal()) {
             state = state.setValue(FACING, face);
         }
         return connect(state, level, pos);
+    }
+
+    public static Direction adjoiningFacing(BlockState state, Direction exit) {
+        if (state.getBlock() instanceof FasciaBlock && exit.getAxis() != state.getValue(FACING).getAxis()) {
+            return state.getValue(FACING);
+        }
+        return state.getBlock() instanceof WallFixtureBlock fixture && exit.getAxis().isHorizontal()
+                ? fixture.adjoiningFacing(state, exit) : null;
     }
 
     public BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {

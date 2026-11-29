@@ -1,6 +1,7 @@
 package com.l1ght.samidare.compat.create;
 
 import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.block.RailBogeyBlock;
 import com.l1ght.samidare.registry.SamidareContent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBogeyStyles;
@@ -35,8 +36,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -52,6 +55,7 @@ public final class SamidareBogey {
     public static final Map<String, DeferredBlock<Low>> BLOCKS = new LinkedHashMap<>();
     public static final Map<String, BogeyStyle> STYLES = new LinkedHashMap<>();
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
+    private static final float WHEEL_Y = .73f;
 
     private SamidareBogey() {
     }
@@ -66,7 +70,16 @@ public final class SamidareBogey {
             DeferredBlock<Low> block = SamidareContent.BLOCKS.register(bid, () -> new Low(BlockBehaviour.Properties.of()
                     .mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(2f, 6f).sound(net.minecraft.world.level.block.SoundType.NETHERITE_BLOCK).noOcclusion(), key));
             BLOCKS.put(key, block);
-            var item = SamidareContent.ITEMS.register(bid, () -> new BlockItem(block.get(), new Item.Properties()));
+            var item = SamidareContent.ITEMS.register(bid, () -> new BlockItem(block.get(), new Item.Properties()) {
+                @Override
+                protected BlockState getPlacementState(BlockPlaceContext context) {
+                    if (CreateCompat.isTrack(context.getLevel().getBlockState(context.getClickedPos().below()))) {
+                        return super.getPlacementState(context);
+                    }
+                    var stationary = SamidareContent.BLOCKS_BY_ID.get(bid + "_static").get().getStateForPlacement(context);
+                    return canPlace(context, stationary) ? stationary : null;
+                }
+            });
             SamidareContent.ITEMS_BY_ID.put(bid, item);
             SamidareContent.TAB_ITEMS.get("rail_trams").add(item);
             STYLES.put(key, new BogeyStyle.Builder(id(key), AllBogeyStyles.STANDARD_CYCLE_GROUP)
@@ -94,6 +107,17 @@ public final class SamidareBogey {
         @Override
         public BogeyStyle getDefaultStyle() {
             return STYLES.get(key);
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(RailBogeyBlock.MOUNT, RailBogeyBlock.FLOOR);
+        }
+
+        @Override
+        public RenderShape getRenderShape(BlockState state) {
+            return state.getValue(RailBogeyBlock.FLOOR) == RailBogeyBlock.Floor.NONE ? RenderShape.INVISIBLE : RenderShape.MODEL;
         }
 
         @Override
@@ -143,7 +167,7 @@ public final class SamidareBogey {
             CachedBuffers.partial(m[0], Blocks.AIR.defaultBlockState()).translate(-0.5, 0, -0.5).light(light).overlay(overlay).renderInto(ms, vb);
             var wheels = CachedBuffers.partial(m[1], Blocks.AIR.defaultBlockState());
             for (float z : new float[]{-1, 1})
-                wheels.translate(0, 0.75, z).rotateXDegrees(wheelAngle).translate(-0.5, -0.5, -0.5).light(light).overlay(overlay).renderInto(ms, vb);
+                wheels.translate(0, WHEEL_Y, z).rotateXDegrees(wheelAngle).translate(-0.5, -0.5, -0.5).light(light).overlay(overlay).renderInto(ms, vb);
         }
     }
 
@@ -168,7 +192,7 @@ public final class SamidareBogey {
         public void update(CompoundTag data, float wheelAngle, PoseStack ms) {
             frame.setTransform(ms).translate(-0.5, 0, -0.5).setChanged();
             for (int i = 0; i < wheels.length; i++)
-                wheels[i].setTransform(ms).translate(0, 0.75, i == 0 ? -1 : 1).rotateXDegrees(wheelAngle).translate(-0.5, -0.5, -0.5).setChanged();
+                wheels[i].setTransform(ms).translate(0, WHEEL_Y, i == 0 ? -1 : 1).rotateXDegrees(wheelAngle).translate(-0.5, -0.5, -0.5).setChanged();
         }
 
         @Override

@@ -20,7 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import static com.l1ght.samidare.block.Shape.b;
 
 public class DownpipeBlock extends FacingBlock {
-    public enum Part { VERTICAL, OFFSET, SHOE, GUTTER, ELBOW, HORIZONTAL, CORNER, SLEEVE }
+    public enum Part { VERTICAL, OFFSET, SHOE, GUTTER, ELBOW, HORIZONTAL, CORNER, REVERSE, TEE, CAP, RISER, REDUCER, NARROW, SLEEVE }
 
     private final Part part;
 
@@ -36,13 +36,22 @@ public class DownpipeBlock extends FacingBlock {
             case "downpipe_shoe" -> new DownpipeBlock(properties, Part.SHOE, boxes);
             case "gutter_outlet" -> new DownpipeBlock(properties, Part.GUTTER, boxes);
             case "downpipe_horizontal_corner" -> new DownpipeBlock(properties, Part.CORNER, boxes);
-            case "wall_base_sleeve" -> new DownpipeBlock(properties, Part.SLEEVE, boxes);
+            case "downpipe_horizontal_corner_reverse" -> new DownpipeBlock(properties, Part.REVERSE, boxes);
+            case "downpipe_horizontal_tee" -> new DownpipeBlock(properties, Part.TEE, boxes);
+            case "downpipe_horizontal_end" -> new DownpipeBlock(properties, Part.CAP, boxes);
+            case "downpipe_horizontal_riser" -> new DownpipeBlock(properties, Part.RISER, boxes);
+            case "downpipe_horizontal_reducer" -> new DownpipeBlock(properties, Part.REDUCER, boxes);
+            case "downpipe_horizontal_narrow" -> new DownpipeBlock(properties, Part.NARROW, boxes);
+            case "wall_base_sleeve", "wall_base_sleeve_back" -> new DownpipeBlock(properties, Part.SLEEVE, boxes);
             default -> new DownpipeBlock(properties, id.startsWith("downpipe_horizontal") ? Part.HORIZONTAL : Part.VERTICAL, boxes);
         };
     }
 
     private boolean horizontal() {
-        return part == Part.HORIZONTAL || part == Part.CORNER;
+        return switch (part) {
+            case HORIZONTAL, CORNER, REVERSE, TEE, CAP, RISER, REDUCER, NARROW -> true;
+            default -> false;
+        };
     }
 
     @Override
@@ -50,10 +59,14 @@ public class DownpipeBlock extends FacingBlock {
         if (part == Part.CORNER && mirror != Mirror.NONE) {
             return state.setValue(FACING, mirror.mirror(state.getValue(FACING).getClockWise()));
         }
+        if (part == Part.REVERSE && mirror != Mirror.NONE) {
+            return state.setValue(FACING, mirror.mirror(state.getValue(FACING).getCounterClockWise()));
+        }
         return super.mirror(state, mirror);
     }
 
     private static Direction verticalFacing(BlockState state, Direction port) {
+        if (!port.getAxis().isVertical()) return null;
         if (!(state.getBlock() instanceof DownpipeBlock pipe)) return null;
         Direction facing = state.getValue(FACING);
         return switch (pipe.part) {
@@ -62,6 +75,7 @@ public class DownpipeBlock extends FacingBlock {
             case SHOE -> port == Direction.UP ? facing : null;
             case GUTTER -> port == Direction.DOWN ? facing : null;
             case ELBOW -> (state.getValue(Elbow.INVERTED) ? Direction.DOWN : Direction.UP) == port ? facing : null;
+            case RISER -> port == Direction.DOWN ? facing : null;
             default -> null;
         };
     }
@@ -75,16 +89,62 @@ public class DownpipeBlock extends FacingBlock {
             if (part == Part.SLEEVE) return state.setValue(FACING, face);
             if (horizontal()) {
                 Direction facing = state.getValue(FACING);
-                if (support.getBlock() instanceof DownpipeBlock) facing = face.getOpposite();
+                if (support.getBlock() instanceof DownpipeBlock pipe && pipe.hasPort(support, face)) facing = face.getOpposite();
                 else if (facing.getAxis() == face.getAxis()) facing = face.getClockWise();
-                return state.setValue(FACING, facing);
+                return orient(context, state.setValue(FACING, facing));
             }
             if (part == Part.VERTICAL || part == Part.OFFSET || part == Part.SHOE || part == Part.GUTTER) return state.setValue(FACING, face);
         } else if (!horizontal() && part != Part.ELBOW && part != Part.SLEEVE) {
             Direction facing = verticalFacing(support, face);
             if (facing != null) return state.setValue(FACING, part == Part.OFFSET && face == Direction.DOWN ? facing.getOpposite() : facing);
         }
-        return state;
+        return horizontal() ? orient(context, state) : state;
+    }
+
+    private BlockState orient(BlockPlaceContext context, BlockState preferred) {
+        BlockPos pos = context.getClickedPos();
+        Direction clicked = context.getClickedFace().getOpposite();
+        var level = context.getLevel();
+        BlockState best = preferred;
+        int bestScore = -1;
+        Direction facing = preferred.getValue(FACING);
+        for (int turn = 0; turn < 4; turn++, facing = facing.getClockWise()) {
+            BlockState candidate = preferred.setValue(FACING, facing);
+            int score = 0;
+            for (Direction side : Direction.values()) {
+                if (!hasPort(candidate, side)) continue;
+                BlockState adj = level.getBlockState(pos.relative(side));
+                if (adj.getBlock() instanceof DownpipeBlock pipe && pipe.hasPort(adj, side.getOpposite())
+                        && (side.getAxis().isVertical()
+                                ? verticalFacing(candidate, side) == verticalFacing(adj, side.getOpposite())
+                                : narrow(candidate, side) == pipe.narrow(adj, side.getOpposite()))) {
+                    score += side == clicked ? 8 : 2;
+                }
+            }
+            if (score > bestScore) {
+                best = candidate;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    private boolean hasPort(BlockState state, Direction side) {
+        Direction facing = state.getValue(FACING);
+        return switch (part) {
+            case HORIZONTAL, SLEEVE, REDUCER, NARROW -> facing.getAxis() == side.getAxis();
+            case CORNER -> side == facing || side == facing.getClockWise();
+            case REVERSE -> side == facing || side == facing.getCounterClockWise();
+            case TEE -> side == facing || side.getAxis() != facing.getAxis() && side.getAxis().isHorizontal();
+            case CAP -> side == facing;
+            case RISER -> side == facing || side == Direction.DOWN;
+            case ELBOW -> state.getValue(Elbow.OUTLET).direction(facing) == side || verticalFacing(state, side) != null;
+            default -> side.getAxis().isVertical() && verticalFacing(state, side) != null;
+        };
+    }
+
+    private boolean narrow(BlockState state, Direction side) {
+        return part == Part.NARROW || part == Part.REDUCER && side == state.getValue(FACING).getOpposite();
     }
 
     @Override
@@ -147,9 +207,18 @@ public class DownpipeBlock extends FacingBlock {
                 backplate = support.getValue(FACING);
             if (backplate == null) backplate = state.getValue(FACING);
             Outlet outlet = Outlet.FRONT;
-            if (face.getAxis().isHorizontal() && support.getBlock() instanceof DownpipeBlock) {
+            if (face.getAxis().isHorizontal() && support.getBlock() instanceof DownpipeBlock pipe && pipe.hasPort(support, face)) {
                 for (Outlet candidate : Outlet.values()) {
                     if (candidate.direction(backplate) == face.getOpposite()) outlet = candidate;
+                }
+            } else {
+                for (Outlet candidate : Outlet.values()) {
+                    Direction side = candidate.direction(backplate);
+                    BlockState neighbor = level.getBlockState(pos.relative(side));
+                    if (neighbor.getBlock() instanceof DownpipeBlock pipe && pipe.hasPort(neighbor, side.getOpposite())) {
+                        outlet = candidate;
+                        break;
+                    }
                 }
             }
             return state.setValue(FACING, backplate).setValue(INVERTED, inverted).setValue(OUTLET, outlet);

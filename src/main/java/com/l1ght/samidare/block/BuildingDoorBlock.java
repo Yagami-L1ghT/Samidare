@@ -46,14 +46,14 @@ public class BuildingDoorBlock extends ExportedMultiBlock.Gate {
         switch (kind) {
             case SLIDING -> {
                 frame(parts, 3, 31.1, .30, true, true);
-                parts.add(b(open ? 11.40 : .88, .34, .20, open ? 18.86 : 8.34, 31.05, 1.18));
-                parts.add(b(open ? 12.18 : 7.66, .34, 1.48, open ? 19.64 : 15.12, 31.05, 2.58));
+                parts.add(b(open ? 14 : .88, .34, .20, open ? 21.46 : 8.34, 31.05, 1.18));
+                parts.add(b(open ? 14.78 : 7.66, .34, 1.48, open ? 22.24 : 15.12, 31.05, 2.58));
             }
             case FOLDING -> {
                 frame(parts, 2.2, 31.22, .19, true, true);
                 if (open) {
-                    parts.add(b(12.24, .24, 1.68, 13.64, 31.12, 8.76));
-                    parts.add(b(13.80, .24, 1.68, 15.20, 31.12, 8.76));
+                    parts.add(b(13.44, .24, 1.68, 14.27, 31.12, 8.76));
+                    parts.add(b(14.36, .24, 1.68, 15.20, 31.12, 8.76));
                 } else parts.add(b(.88, .24, .20, 15.12, 31.12, 1.60));
             }
             case FRAMELESS -> {
@@ -76,10 +76,11 @@ public class BuildingDoorBlock extends ExportedMultiBlock.Gate {
             case AUTOMATIC -> {
                 boolean first = colOf(state) == 0;
                 frame(parts, 3.4, 29.25, .24, first, !first);
-                parts.add(first ? b(.88, .24, .11, 8.42, 29.35, 1.13)
-                        : b(7.58, .24, .11, 15.12, 29.35, 1.13));
-                parts.add(first ? b(open ? .88 : 8.02, .24, 1.47, open ? 8.79 : 15.93, 29.25, 2.34)
-                        : b(open ? 7.21 : .07, .24, 1.47, open ? 15.12 : 7.98, 29.25, 2.34));
+                var glazing = b(.88, .24, .11, 6.02, 29.25, 1.13);
+                var leaf = open ? b(1.05, .24, 1.42, 6.12, 29.25, 2.98)
+                        : b(6.13, .24, 1.42, 15.93, 29.25, 2.98);
+                parts.add(first ? glazing : mirror(glazing));
+                parts.add(first ? leaf : mirror(leaf));
             }
             case SHUTTER -> {
                 parts.add(b(0, 0, .22, 1.45, 29.89, 2.28));

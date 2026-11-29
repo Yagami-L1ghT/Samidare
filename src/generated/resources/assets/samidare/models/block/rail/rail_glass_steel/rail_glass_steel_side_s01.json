@@ -1,18 +1,89 @@
 {
   "parent": "block/block",
-  "textures": {
-    "body": "samidare:block/rail/rail",
-    "particle": "samidare:block/rail/rail"
-  },
-  "loader": "neoforge:composite",
   "children": {
+    "glass": {
+      "parent": "block/block",
+      "ambientocclusion": false,
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "east": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "south": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "up": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "west": {
+              "texture": "#rail_glass_steel_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          },
+          "from": [
+            2.0,
+            1.0,
+            0.15
+          ],
+          "name": "glass",
+          "shade": false,
+          "to": [
+            2.5,
+            14.4,
+            8.0
+          ]
+        }
+      ],
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "particle": "samidare:block/rail/rail_glass_steel_pane",
+        "rail_glass_steel_pane": "samidare:block/rail/rail_glass_steel_pane"
+      }
+    },
     "solid": {
       "parent": "block/block",
-      "textures": {
-        "body": "samidare:block/rail/rail",
-        "particle": "samidare:block/rail/rail"
-      },
-      "render_type": "minecraft:solid",
       "elements": [
         {
           "faces": {
@@ -485,92 +556,21 @@
             8.0
           ]
         }
-      ]
-    },
-    "glass": {
-      "parent": "block/block",
-      "ambientocclusion": false,
-      "render_type": "minecraft:translucent",
+      ],
+      "render_type": "minecraft:solid",
       "textures": {
-        "rail_glass_steel_pane": "samidare:block/rail/rail_glass_steel_pane",
-        "particle": "samidare:block/rail/rail_glass_steel_pane"
-      },
-      "elements": [
-        {
-          "faces": {
-            "down": {
-              "texture": "#rail_glass_steel_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "east": {
-              "texture": "#rail_glass_steel_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "north": {
-              "texture": "#rail_glass_steel_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "south": {
-              "texture": "#rail_glass_steel_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "up": {
-              "texture": "#rail_glass_steel_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "west": {
-              "texture": "#rail_glass_steel_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            }
-          },
-          "from": [
-            2.0,
-            1.0,
-            0.15
-          ],
-          "name": "glass",
-          "to": [
-            2.5,
-            14.4,
-            8.0
-          ],
-          "shade": false
-        }
-      ]
+        "body": "samidare:block/rail/rail",
+        "particle": "samidare:block/rail/rail"
+      }
     }
   },
   "item_render_order": [
     "solid",
     "glass"
-  ]
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "body": "samidare:block/rail/rail",
+    "particle": "samidare:block/rail/rail"
+  }
 }

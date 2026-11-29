@@ -786,6 +786,68 @@ final class ModelAdaptations {
         return model;
     }
 
+    static JsonObject stationCabinetCells(JsonObject model) {
+        // Blockbench's editable assembly fits [-16, 32]. MultiBlock columns use [0, -16, -32].
+        transformElements(model, element -> translate(element, 0, -16));
+        return model;
+    }
+
+    static JsonObject mountedFitting(JsonObject model, double dy, double dz) {
+        transformElements(model, element -> {
+            translate(element, 1, dy);
+            translate(element, 2, dz);
+        });
+        return model;
+    }
+
+    static JsonObject shelterBay(JsonObject model, int column, int row) {
+        shelter(model, column, row);
+        if (column != 1) {
+            return withoutElements(model, name -> name.startsWith("b_") || name.startsWith("slat")
+                    || name.equals("nose") || name.equals("lean") || name.equals("lean_b"));
+        }
+        var glassLayer = model.getAsJsonObject("children").getAsJsonObject("glass");
+        var solidLayer = model.getAsJsonObject("children").getAsJsonObject("solid");
+        var rear = copyElement(glassLayer, "gl_back_a");
+        var post = copyElement(solidLayer, "st_l");
+        var kick = row == 0 ? copyElement(solidLayer, "kick_a") : null;
+        var rail = row == 0 ? copyElement(solidLayer, "rail_a") : null;
+        withoutElements(model, name -> name.startsWith("gl_back_") || name.startsWith("kick_") || name.startsWith("rail_")
+                || name.startsWith("st_") || name.startsWith("leg") || name.startsWith("np_")
+                || name.equals("ad") || name.equals("map") || name.equals("gl_ad") || name.equals("gl_map")
+                || name.equals("top") || name.equals("bot"));
+        resizeRearPanel(rear, 0, 16, row == 0 ? 3 : 0, row == 2 ? 7.4f : 16);
+        resizeRearPanel(post, 7.56f, 8.44f, row == 0 ? .3f : 0, row == 2 ? 7.4f : 16);
+        set(post.getAsJsonArray("from"), 2, 14.19f);
+        set(post.getAsJsonArray("to"), 2, 15.48f);
+        glassLayer.getAsJsonArray("elements").add(rear);
+        solidLayer.getAsJsonArray("elements").add(post);
+        if (row == 0) {
+            resizeRearPanel(kick, 0, 16, .3f, 2.4f);
+            resizeRearPanel(rail, 0, 16, 2.4f, 3);
+            solidLayer.getAsJsonArray("elements").add(kick);
+            solidLayer.getAsJsonArray("elements").add(rail);
+        }
+        return model;
+    }
+
+    private static JsonObject copyElement(JsonObject model, String name) {
+        for (var entry : model.getAsJsonArray("elements")) {
+            var element = entry.getAsJsonObject();
+            if (element.get("name").getAsString().equals(name)) return element.deepCopy();
+        }
+        throw new IllegalArgumentException("Missing shelter profile " + name);
+    }
+
+    private static void resizeRearPanel(JsonObject element, float x0, float x1, float y0, float y1) {
+        var from = element.getAsJsonArray("from");
+        var to = element.getAsJsonArray("to");
+        set(from, 0, x0);
+        set(to, 0, x1);
+        set(from, 1, y0);
+        set(to, 1, y1);
+    }
+
     private static void translate(JsonObject element, int axis, double offset) {
         move(element.getAsJsonArray("from"), axis, offset);
         move(element.getAsJsonArray("to"), axis, offset);
@@ -841,6 +903,7 @@ final class ModelAdaptations {
                     }
                 }
                 case "body" -> {
+                    element.addProperty("shade", false);
                     if (up) attached.add(fasciaInfill(element, 14, 16, "upper_join"));
                     if (down) {
                         attached.add(fasciaInfill(element, 0, 6.5f, "lower_join"));
@@ -867,7 +930,12 @@ final class ModelAdaptations {
         set(infill.getAsJsonArray("from"), 1, low);
         set(infill.getAsJsonArray("to"), 1, high);
         JsonObject faces = infill.getAsJsonObject("faces");
-        faces.add("north", faces.getAsJsonObject("east").deepCopy());
+        JsonArray uv = faces.getAsJsonObject("north").getAsJsonArray("uv");
+        float first = uv.get(1).getAsFloat();
+        float last = uv.get(3).getAsFloat();
+        set(uv, 1, first + (last - first) * .045f);
+        set(uv, 3, first + (last - first) * .18f);
+        faces.remove(name.equals("upper_join") ? "down" : "up");
         faces.asMap().values().forEach(face -> face.getAsJsonObject().remove("cullface"));
         return infill;
     }

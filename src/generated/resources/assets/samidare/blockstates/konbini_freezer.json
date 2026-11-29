@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,open=false": {
       "model": "samidare:block/konbini/konbini_freezer",
       "y": 90
     },
-    "facing=north": {
+    "facing=east,open=true": {
+      "model": "samidare:block/konbini/konbini_freezer_open",
+      "y": 90
+    },
+    "facing=north,open=false": {
       "model": "samidare:block/konbini/konbini_freezer"
     },
-    "facing=south": {
+    "facing=north,open=true": {
+      "model": "samidare:block/konbini/konbini_freezer_open"
+    },
+    "facing=south,open=false": {
       "model": "samidare:block/konbini/konbini_freezer",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,open=true": {
+      "model": "samidare:block/konbini/konbini_freezer_open",
+      "y": 180
+    },
+    "facing=west,open=false": {
       "model": "samidare:block/konbini/konbini_freezer",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "samidare:block/konbini/konbini_freezer_open",
       "y": 270
     }
   }

@@ -1,124 +1,530 @@
 {
-  "variants": {
-    "facing=east,shape=left,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_left",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_single"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "single"
+      }
     },
-    "facing=east,shape=left,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_left",
-      "y": 90
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_left"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "left"
+      }
     },
-    "facing=east,shape=middle,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_middle",
-      "y": 90
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_middle"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "middle"
+      }
     },
-    "facing=east,shape=middle,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_middle",
-      "y": 90
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_right"
+      },
+      "when": {
+        "facing": "north",
+        "shape": "right"
+      }
     },
-    "facing=east,shape=right,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_right",
-      "y": 90
+    {
+      "apply": [
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean",
+          "weight": 4752
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack",
+          "weight": 432
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack_short",
+          "weight": 216
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near",
+          "weight": 1056
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack",
+          "weight": 96
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack_short",
+          "weight": 48
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far",
+          "weight": 968
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack",
+          "weight": 88
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack_short",
+          "weight": 44
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves",
+          "weight": 880
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack",
+          "weight": 80
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack_short",
+          "weight": 40
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris",
+          "weight": 704
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack",
+          "weight": 64
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack_short",
+          "weight": 32
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss",
+          "weight": 440
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack",
+          "weight": 40
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack_short",
+          "weight": 20
+        }
+      ],
+      "when": {
+        "facing": "north"
+      }
     },
-    "facing=east,shape=right,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_right",
-      "y": 90
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_single",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "single"
+      }
     },
-    "facing=east,shape=single,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_single",
-      "y": 90
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "left"
+      }
     },
-    "facing=east,shape=single,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_single",
-      "y": 90
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_middle",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "middle"
+      }
     },
-    "facing=north,shape=left,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_left"
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "shape": "right"
+      }
     },
-    "facing=north,shape=left,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_left"
+    {
+      "apply": [
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean",
+          "weight": 4752,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack",
+          "weight": 432,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack_short",
+          "weight": 216,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near",
+          "weight": 1056,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack",
+          "weight": 96,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack_short",
+          "weight": 48,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far",
+          "weight": 968,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack",
+          "weight": 88,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack_short",
+          "weight": 44,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves",
+          "weight": 880,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack",
+          "weight": 80,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack_short",
+          "weight": 40,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris",
+          "weight": 704,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack",
+          "weight": 64,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack_short",
+          "weight": 32,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss",
+          "weight": 440,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack",
+          "weight": 40,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack_short",
+          "weight": 20,
+          "y": 90
+        }
+      ],
+      "when": {
+        "facing": "east"
+      }
     },
-    "facing=north,shape=middle,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_middle"
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_single",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "single"
+      }
     },
-    "facing=north,shape=middle,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_middle"
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "left"
+      }
     },
-    "facing=north,shape=right,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_right"
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_middle",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "middle"
+      }
     },
-    "facing=north,shape=right,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_right"
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "shape": "right"
+      }
     },
-    "facing=north,shape=single,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_single"
+    {
+      "apply": [
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean",
+          "weight": 4752,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack",
+          "weight": 432,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack_short",
+          "weight": 216,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near",
+          "weight": 1056,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack",
+          "weight": 96,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack_short",
+          "weight": 48,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far",
+          "weight": 968,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack",
+          "weight": 88,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack_short",
+          "weight": 44,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves",
+          "weight": 880,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack",
+          "weight": 80,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack_short",
+          "weight": 40,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris",
+          "weight": 704,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack",
+          "weight": 64,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack_short",
+          "weight": 32,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss",
+          "weight": 440,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack",
+          "weight": 40,
+          "y": 180
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack_short",
+          "weight": 20,
+          "y": 180
+        }
+      ],
+      "when": {
+        "facing": "south"
+      }
     },
-    "facing=north,shape=single,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_single"
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_single",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "single"
+      }
     },
-    "facing=south,shape=left,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_left",
-      "y": 180
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "left"
+      }
     },
-    "facing=south,shape=left,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_left",
-      "y": 180
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_middle",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "middle"
+      }
     },
-    "facing=south,shape=middle,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_middle",
-      "y": 180
+    {
+      "apply": {
+        "model": "samidare:block/paving/kerb_gutter_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "shape": "right"
+      }
     },
-    "facing=south,shape=middle,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_middle",
-      "y": 180
-    },
-    "facing=south,shape=right,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_right",
-      "y": 180
-    },
-    "facing=south,shape=right,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_right",
-      "y": 180
-    },
-    "facing=south,shape=single,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_single",
-      "y": 180
-    },
-    "facing=south,shape=single,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_single",
-      "y": 180
-    },
-    "facing=west,shape=left,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_left",
-      "y": 270
-    },
-    "facing=west,shape=left,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_left",
-      "y": 270
-    },
-    "facing=west,shape=middle,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_middle",
-      "y": 270
-    },
-    "facing=west,shape=middle,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_middle",
-      "y": 270
-    },
-    "facing=west,shape=right,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_right",
-      "y": 270
-    },
-    "facing=west,shape=right,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_right",
-      "y": 270
-    },
-    "facing=west,shape=single,waterlogged=false": {
-      "model": "samidare:block/paving/kerb_gutter_single",
-      "y": 270
-    },
-    "facing=west,shape=single,waterlogged=true": {
-      "model": "samidare:block/paving/kerb_gutter_single",
-      "y": 270
+    {
+      "apply": [
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean",
+          "weight": 4752,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack",
+          "weight": 432,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_clean_crack_short",
+          "weight": 216,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near",
+          "weight": 1056,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack",
+          "weight": 96,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_near_crack_short",
+          "weight": 48,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far",
+          "weight": 968,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack",
+          "weight": 88,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaf_far_crack_short",
+          "weight": 44,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves",
+          "weight": 880,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack",
+          "weight": 80,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_leaves_crack_short",
+          "weight": 40,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris",
+          "weight": 704,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack",
+          "weight": 64,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_small_debris_crack_short",
+          "weight": 32,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss",
+          "weight": 440,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack",
+          "weight": 40,
+          "y": 270
+        },
+        {
+          "model": "samidare:block/paving/kerb_gutter_detail_moss_crack_short",
+          "weight": 20,
+          "y": 270
+        }
+      ],
+      "when": {
+        "facing": "west"
+      }
     }
-  }
+  ]
 }

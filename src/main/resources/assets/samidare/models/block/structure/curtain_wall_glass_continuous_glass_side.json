@@ -1,0 +1,44 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/structure/assembly_parts",
+  "particle": "samidare:block/structure/assembly_parts"
+ },
+ "elements": [
+  {
+   "name": "low_iron_glass",
+   "from": [
+    7.86,
+    0,
+    0
+   ],
+   "to": [
+    8.14,
+    16,
+    8
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0.5,
+      6.0,
+      2.5,
+      8.0
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      0.5,
+      6.0,
+      2.5,
+      8.0
+     ],
+     "texture": "#body"
+    }
+   }
+  }
+ ],
+ "ambientocclusion": false,
+ "render_type": "minecraft:translucent"
+}

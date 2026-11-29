@@ -1,8 +1,12 @@
 {
  "parent": "block/block",
+ "ambientocclusion": false,
  "loader": "neoforge:obj",
  "model": "samidare:models/block/tram/shinkansen_s0_nose_z0_r0_middle.obj",
  "flip_v": true,
+ "automatic_culling": false,
+ "emissive_ambient": false,
+ "shade_quads": false,
  "render_type": "minecraft:solid",
  "textures": {
   "body": "samidare:block/tram/shinkansen_s0_nose",

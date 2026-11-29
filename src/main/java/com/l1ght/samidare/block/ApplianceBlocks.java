@@ -5,6 +5,7 @@ import com.l1ght.samidare.registry.ExportedBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -48,6 +49,12 @@ public final class ApplianceBlocks {
         @Override
         protected FluidState getFluidState(BlockState state) {
             return state.getValue(LIT) ? BasinWater.state(basin, state.getValue(FACING)) : super.getFluidState(state);
+        }
+
+        @Override
+        protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+            // The inset surface does not waterlog the whole cabinet cell.
+            return true;
         }
 
         @Override
@@ -188,7 +195,25 @@ public final class ApplianceBlocks {
         }
 
         @Override
+        protected Props.Conn compute(net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.core.Direction facing) {
+            Props.Conn shape = super.compute(level, pos, facing);
+            if (!shape.linear()) return shape;
+            return Props.Conn.of(shape == Props.Conn.RIGHT || shape == Props.Conn.MIDDLE
+                            || kitchenMate(level.getBlockState(pos.relative(facing.getClockWise())), facing),
+                    shape == Props.Conn.LEFT || shape == Props.Conn.MIDDLE
+                            || kitchenMate(level.getBlockState(pos.relative(facing.getCounterClockWise())), facing));
+        }
+
+        private static boolean kitchenMate(BlockState state, net.minecraft.core.Direction facing) {
+            var blocks = com.l1ght.samidare.registry.SamidareContent.BLOCKS_BY_ID;
+            return (state.getBlock() instanceof KitchenSink || state.is(blocks.get("kitchen_stove").get()))
+                    && state.getValue(FACING) == facing;
+        }
+
+        @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (hit.getDirection() == net.minecraft.core.Direction.UP && !player.getMainHandItem().isEmpty())
+                return InteractionResult.PASS;
             var shape = state.getValue(conn());
             if (!shape.linear() && !shape.outer() && !state.getValue(OPEN)) return InteractionResult.PASS;
             return UsableFurnitureBlock.toggle(level, pos, "drawer",
@@ -200,9 +225,10 @@ public final class ApplianceBlocks {
             var shape = state.getValue(conn());
             double end = shape.outer() ? 14.34 : 16;
             var body = Shape.b(0, 0, 1.25, end, 16, 16);
-            var returnLeg = Shape.b(13.1, 0, 0, 16, 16, 1.25);
+            var returnLeg = Shape.b(13.1, 0, 0, 16, 14.64, 1.25);
+            var returnWorktop = Shape.b(14.49, 14.64, 0, 16, 16, 1.25);
             var drawer = Shape.b(.09, 10.37, -1.32, end-.09, 14.02, 1.25);
-            double[][] bounds = !shape.linear() && !shape.outer() ? new double[][]{body, returnLeg}
+            double[][] bounds = !shape.linear() && !shape.outer() ? new double[][]{body, returnLeg, returnWorktop}
                     : state.getValue(OPEN) ? new double[][]{body, drawer} : new double[][]{body};
             return Shape.unclipped(bounds, modelFacing(state));
         }

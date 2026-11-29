@@ -46,7 +46,7 @@ public final class PanelChunkRefresh {
             if (neighbor == null) continue;
             for (int index = 0; index < sections.length; index++) {
                 var section = neighbor.getSections()[index];
-                if (!section.maybeHas(PanelChunkRefresh::isPanel)) continue;
+                if (!section.maybeHas(PanelChunkRefresh::needsNeighborRefresh)) continue;
                 int y0 = level.getSectionYFromSectionIndex(index) * 16;
                 for (int y = 0; y < 16; y++) {
                     for (int i = 0; i < 16; i++) {
@@ -58,12 +58,13 @@ public final class PanelChunkRefresh {
         }
     }
 
-    private static boolean isPanel(BlockState state) {
-        return state.getBlock() instanceof ConnectedPanelBlock || state.getBlock() instanceof MeshPostBlock;
+    private static boolean needsNeighborRefresh(BlockState state) {
+        return state.getBlock() instanceof ConnectedPanelBlock || state.getBlock() instanceof MeshPostBlock
+                || RailBogeyBlock.needsFloor(state);
     }
 
     private static boolean needsRefresh(BlockState state) {
-        return isPanel(state) || state.getBlock() instanceof FasciaBlock;
+        return needsNeighborRefresh(state) || state.getBlock() instanceof FasciaBlock;
     }
 
     static void refreshPlacement(ServerLevel level, java.util.List<BlockPos> positions) {
@@ -89,6 +90,8 @@ public final class PanelChunkRefresh {
                 BlockPos neighbor = pos.relative(side);
                 if (level.hasChunkAt(neighbor)) after = post.connect(after, side, level.getBlockState(neighbor));
             }
+        } else if (RailBogeyBlock.needsFloor(before)) {
+            after = RailBogeyBlock.matchCarFloor(before, level, pos);
         }
         if (after != before) level.setBlock(pos.immutable(), after, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }

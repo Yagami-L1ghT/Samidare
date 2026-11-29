@@ -34,7 +34,17 @@
         "model": "samidare:block/fence/ball_net_single_side_cutout"
       },
       "when": {
-        "north": "true"
+        "north": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_side_r2_cutout"
+      },
+      "when": {
+        "north": "true",
+        "up": "false"
       }
     },
     {
@@ -43,7 +53,18 @@
         "y": 90
       },
       "when": {
-        "east": "true"
+        "east": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_side_r2_cutout",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "up": "false"
       }
     },
     {
@@ -52,7 +73,18 @@
         "y": 180
       },
       "when": {
-        "south": "true"
+        "south": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_side_r2_cutout",
+        "y": 180
+      },
+      "when": {
+        "south": "true",
+        "up": "false"
       }
     },
     {
@@ -61,6 +93,17 @@
         "y": 270
       },
       "when": {
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/ball_net_side_r2_cutout",
+        "y": 270
+      },
+      "when": {
+        "up": "false",
         "west": "true"
       }
     }

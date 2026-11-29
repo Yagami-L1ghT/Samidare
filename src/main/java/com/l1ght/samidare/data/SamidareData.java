@@ -3,6 +3,7 @@ package com.l1ght.samidare.data;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.FanBlock;
 import com.l1ght.samidare.block.DownpipeBlock;
+import com.l1ght.samidare.block.ConnectedPanelBlock;
 import com.l1ght.samidare.block.RoadSignBlock;
 import com.l1ght.samidare.block.GuardrailBlock;
 import com.l1ght.samidare.block.HousingGateBlock;
@@ -38,6 +39,7 @@ import com.l1ght.samidare.registry.ExportedBlocks;
 import com.l1ght.samidare.registry.SamidareContent;
 import com.l1ght.samidare.registry.TramKit;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.core.Direction;
@@ -200,12 +202,20 @@ public final class SamidareData {
                         var bin = (MultiBlock) block(name);
                         if (bin.w == 1 && bin.h == 1) continue;
                         var source = ModelAdaptations.model("block/street/" + name);
+                        if (name.equals("station_recycling_cabinet")) {
+                            var item = ModelAdaptations.modelItem(java.util.List.of(reader.load(source)),
+                                    java.util.List.of(new float[]{16, 0, 0}), 1f / 3);
+                            tasks.add(DataProvider.saveStable(cache, display(reader, item, .15f),
+                                    models.json(ModelAdaptations.model("item/" + name))));
+                        }
                         var suffixes = bin instanceof LiddedBinBlock
                                 ? java.util.Arrays.stream(LiddedBinBlock.Lid.values()).map(LiddedBinBlock.Lid::modelSuffix).toList()
                                 : java.util.List.of("", "_filled");
                         for (String suffix : suffixes) {
                             var id = source.withSuffix(suffix);
-                            addCells(tasks, cache, models, id, reader.load(id), bin.w, bin.h);
+                            var model = reader.load(id);
+                            if (name.equals("station_recycling_cabinet")) ModelAdaptations.stationCabinetCells(model);
+                            addCells(tasks, cache, models, id, model, bin.w, bin.h);
                         }
                     }
                     var refuse = reader.load(ModelAdaptations.model("block/street/garbage_station_contents"));
@@ -322,7 +332,11 @@ public final class SamidareData {
                 Block block = holder.get();
                 if (block instanceof SlabBlock) add(block, createSlabItemTable(block));
                 else if (block instanceof net.minecraft.world.level.block.DoorBlock) add(block, createDoorTable(block));
-                else dropSelf(block);
+                else if (block instanceof com.l1ght.samidare.block.RailBogeyBlock
+                        && holder.getId().getPath().endsWith("_static")) {
+                    String id = holder.getId().getPath().replace("_static", "");
+                    dropOther(block, SamidareContent.ITEMS_BY_ID.get(id).get());
+                } else dropSelf(block);
             }
         }
 
@@ -381,6 +395,18 @@ public final class SamidareData {
         for (var asset : ExportedBlocks.ALL) {
             if (!ApplianceModels.includes(asset.id())) generateAssetFixes(art, models, cache, tasks, asset);
         }
+        for (String phase : java.util.List.of("", "_open")) {
+            for (int row = 0; row < 2; row++) {
+                var source = ModelAdaptations.model("block/home/elevator_door" + phase + "_r" + row);
+                var model = art.load(source);
+                tasks.add(DataProvider.saveStable(cache, model, models.json(source.withPath("block/home/elevator_cabin" + phase + "_r" + row))));
+                var portal = ModelAdaptations.withoutElements(model.deepCopy(), name -> name.startsWith("car_")
+                        || name.equals("back_cabin") || name.startsWith("rear_grab_") || name.equals("cabin_grab_rail")
+                        || name.startsWith("control_panel") || name.startsWith("cabin_control")
+                        || name.startsWith("ceiling_light") || name.equals("return_duct"));
+                tasks.add(DataProvider.saveStable(cache, portal, models.json(source.withSuffix("_portal"))));
+            }
+        }
         for (var asset : ExportedBlocks.ALL) {
             if (ApplianceModels.includes(asset.id())) {
                 if (builtItem(asset)) {
@@ -421,6 +447,15 @@ public final class SamidareData {
                 for (String part : java.util.List.of("base", "pole", "canopy_closed")) {
                     offsets.add(new float[]{0, 16 * pieces.size(), 0});
                     pieces.add(art.load(ModelAdaptations.model(base + asset.model() + "_" + part)));
+                }
+            } else if (BusShelterBlock.moduleColumn(asset.id()) >= 0) {
+                int column = BusShelterBlock.moduleColumn(asset.id());
+                for (int row = 0; row < 3; row++) {
+                    var source = art.load(ModelAdaptations.model(base + "bus_stop_shelter_c" + column + "_r" + (row == 2 ? 1 : 0)));
+                    var piece = ModelAdaptations.shelterBay(source, column, row);
+                    tasks.add(DataProvider.saveStable(cache, piece, models.json(ModelAdaptations.model(base + asset.id() + "_r" + row))));
+                    pieces.add(piece);
+                    offsets.add(new float[]{0, 16 * row, 0});
                 }
             } else if (asset.id().equals("bus_stop_shelter")) {
                 for (int row = 0; row < 3; row++) {
@@ -486,7 +521,8 @@ public final class SamidareData {
                 for (int row = 0; row < asset.height(); row++) {
                     for (int col = 0; col < asset.width(); col++) {
                         String name = ExportedBlocks.columnModel(asset, col, row);
-                        var source = art.load(ModelAdaptations.model(base + name));
+                        String itemPart = asset.id().equals("elevator_cabin") ? "elevator_door_r" + row : name;
+                        var source = art.load(ModelAdaptations.model(base + itemPart));
                         pieces.add(deskWithGroove(name) ? ModelAdaptations.deskNoFlicker(source)
                                 : patchedFaces(name) ? ModelAdaptations.exposedFaces(source, name) : source);
                         offsets.add(new float[]{16 * col, 16 * row, 0});
@@ -542,6 +578,12 @@ public final class SamidareData {
     private static void generateAssetFixes(ModelAdaptations art, PackOutput.PathProvider models, CachedOutput cache,
             java.util.List<java.util.concurrent.CompletableFuture<?>> tasks, ExportedBlocks.Asset asset) {
         String id = asset.id(), base = "block/" + asset.family() + "/";
+        var accessory = com.l1ght.samidare.block.MountedFittingBlock.Kind.forId(id);
+        if (accessory != null) {
+            var source = ModelAdaptations.model(base + id);
+            var mounted = ModelAdaptations.mountedFitting(art.load(source), accessory.height, accessory.depth);
+            tasks.add(DataProvider.saveStable(cache, mounted, models.json(source.withSuffix("_mounted"))));
+        }
         if (id.equals("street_notice_board")) {
             for (int col = 0; col < 2; col++) {
                 var source = ModelAdaptations.model(base + ExportedBlocks.columnModel(asset, col, 0));
@@ -927,14 +969,113 @@ public final class SamidareData {
             frontItem("manhole_cover", existing(folder, "manhole_cover"));
         }
 
+        private void kerbGutter() {
+            String family = "paving";
+            var parts = getMultipartBuilder(block("kerb_gutter"));
+            var debris = List.of(Map.entry("clean", 54), Map.entry("leaf_near", 12), Map.entry("leaf_far", 11),
+                    Map.entry("leaves", 10), Map.entry("small_debris", 8), Map.entry("moss", 5));
+            var fissures = List.of(Map.entry("", 88), Map.entry("_crack", 8), Map.entry("_crack_short", 4));
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                int rotation = Shape.rotY(facing);
+                for (Props.Conn shape : Props.CONN4.getPossibleValues()) {
+                    parts.part().modelFile(existing(family, "kerb_gutter_" + shape.getSerializedName()))
+                            .rotationY(rotation).addModel().condition(HorizontalDirectionalBlock.FACING, facing)
+                            .condition(Props.CONN4, shape).end();
+                }
+                // A single weighted choice keeps fissures and litter independent at the same position.
+                var detail = parts.part();
+                boolean first = true;
+                for (var item : debris) {
+                    for (var fissure : fissures) {
+                        if (!first) detail = detail.nextModel();
+                        String name = "kerb_gutter_detail_" + item.getKey() + fissure.getKey();
+                        detail.modelFile(existing(family, name)).rotationY(rotation).weight(item.getValue() * fissure.getValue());
+                        first = false;
+                    }
+                }
+                detail.addModel().condition(HorizontalDirectionalBlock.FACING, facing).end();
+            }
+            frontItem("kerb_gutter", existing(family, "kerb_gutter_single"));
+        }
+
         private void exported(ExportedBlocks.Asset asset) {
             String id = asset.id(), family = asset.family(), model = asset.model();
+            if (block(id) instanceof com.l1ght.samidare.block.BalconyDeckBlock) {
+                compactVariants(block(id), state -> {
+                    var connection = state.getValue(Props.CONN6);
+                    String shape = connection.linear() ? connection.getSerializedName() : connection.outer() ? "outer" : "inner";
+                    return variant(model + "_" + shape + (state.getValue(com.l1ght.samidare.block.BalconyDeckBlock.FLUSH) ? "" : "_low"),
+                            CounterBlock.modelFacing(state));
+                }, name -> existing(family, name));
+                frontItem(id, existing(family, model + "_single"));
+                return;
+            }
+            if (block(id) instanceof com.l1ght.samidare.block.BalconyDeckBlock.Drain) {
+                appliance(id, family, model, state -> model
+                        + (state.getValue(com.l1ght.samidare.block.BalconyDeckBlock.FLUSH) ? "" : "_low"));
+                return;
+            }
+            if (block(id) instanceof com.l1ght.samidare.block.MountedFittingBlock) {
+                appliance(id, family, model, state -> state.getValue(com.l1ght.samidare.block.MountedFittingBlock.MOUNTED)
+                        ? model + "_mounted" : model);
+                return;
+            }
+            if (block(id) instanceof com.l1ght.samidare.block.ConcreteJoinBlock concrete) {
+                var parts = getMultipartBuilder(concrete);
+                for (Direction direction : Direction.Plane.HORIZONTAL) {
+                    int rotation = Shape.rotY(direction);
+                    parts.part().modelFile(existing(family, model)).rotationY(rotation).addModel()
+                            .condition(HorizontalDirectionalBlock.FACING, direction).end();
+                    parts.part().modelFile(existing(family, model + "_join_left")).rotationY(rotation).addModel()
+                            .condition(HorizontalDirectionalBlock.FACING, direction)
+                            .condition(Props.CONN4, Props.Conn.LEFT, Props.Conn.MIDDLE).end();
+                    parts.part().modelFile(existing(family, model + "_join_right")).rotationY(rotation).addModel()
+                            .condition(HorizontalDirectionalBlock.FACING, direction)
+                            .condition(Props.CONN4, Props.Conn.RIGHT, Props.Conn.MIDDLE).end();
+                    if (concrete.beam()) {
+                        parts.part().modelFile(existing(family, model + "_bearing")).rotationY(rotation).addModel()
+                                .condition(HorizontalDirectionalBlock.FACING, direction)
+                                .condition(com.l1ght.samidare.block.ConcreteJoinBlock.BEARING, true).end();
+                    }
+                }
+                frontItem(id, existing(family, model));
+                return;
+            }
+            if (id.startsWith("kawara_") && block(id) instanceof com.l1ght.samidare.block.RoofBlock roof) {
+                var parts = getMultipartBuilder(roof);
+                boolean ridge = com.l1ght.samidare.block.RoofBlock.ridge(id);
+                var wall = com.l1ght.samidare.block.RoofBlock.FULL_WALL;
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    for (int hip = 0; hip < (ridge ? 4 : 1); hip++) {
+                        String shape = model + switch (hip) { case 1 -> "_hip_e"; case 2 -> "_hip_w"; case 3 -> "_hip_ew"; default -> ""; };
+                        for (boolean bare : new boolean[]{false, true}) {
+                            var entry = parts.part().modelFile(existing(family, shape + (bare ? "_bare" : "")))
+                                    .rotationY(Shape.rotY(facing)).addModel().condition(HorizontalDirectionalBlock.FACING, facing)
+                                    .condition(Props.BARE, bare).condition(wall, false);
+                            if (ridge) entry.condition(com.l1ght.samidare.block.RoofBlock.HIP, hip);
+                            entry.end();
+                        }
+                        var full = parts.part().modelFile(existing(family, shape + "_bare")).rotationY(Shape.rotY(facing))
+                                .addModel().condition(HorizontalDirectionalBlock.FACING, facing).condition(wall, true);
+                        if (ridge) full.condition(com.l1ght.samidare.block.RoofBlock.HIP, hip);
+                        full.end();
+                    }
+                }
+                parts.part().modelFile(existing(family, "kawara_full_wall_" + com.l1ght.samidare.block.RoofBlock.wallHeight(id)))
+                        .addModel().condition(wall, true).end();
+                frontItem(id, existing(family, model + "_bare"));
+                return;
+            }
             if (RoadSignBlock.handles(id, family)) {
                 appliance(id, family, id, state -> RoadSignBlock.modelName(id, state.getValue(RoadSignBlock.MOUNT)));
                 return;
             }
             if (id.equals("downpipe_elbow")) {
                 appliance(id, family, id, DownpipeBlock.Elbow::model);
+                return;
+            }
+            if (id.equals("kerb_gutter")) {
+                kerbGutter();
                 return;
             }
             if (ApplianceModels.includes(id)) {
@@ -972,7 +1113,7 @@ public final class SamidareData {
                 });
                 return;
             }
-            if (id.startsWith("green_mesh_") && id.endsWith("_post")) {
+            if (asset.style() == ExportedBlocks.Style.SINGLE && id.startsWith("green_mesh_") && id.endsWith("_post")) {
                 var parts = getMultipartBuilder(block(id));
                 for (Direction facing : Direction.Plane.HORIZONTAL) {
                     parts.part().modelFile(existing(family, model)).rotationY(Shape.rotY(facing)).addModel()
@@ -997,7 +1138,11 @@ public final class SamidareData {
             }
             switch (asset.style()) {
                 case SINGLE, THIN -> {
-                    if (id.equals("retaining_wall_coping")) {
+                    if (id.equals("konbini_freezer")) {
+                        appliance(id, family, model, state -> state.getValue(BlockStateProperties.OPEN) ? model + "_open" : model);
+                    } else if (id.equals("rail_ticket_gate")) {
+                        appliance(id, family, model, state -> state.getValue(BlockStateProperties.OPEN) ? model : model + "_closed");
+                    } else if (id.equals("retaining_wall_coping")) {
                         appliance(id, family, null, state -> model + "_supported");
                         guiItem(id, worldModel(family, model + "_supported"), 12, 159,
                                 art.fit(existing(family, model).getLocation(), 12, 159));
@@ -1065,6 +1210,7 @@ public final class SamidareData {
                 }
                 case ROWS, GRID -> appliance(id, family, null, state -> {
                     int col = ((com.l1ght.samidare.block.MultiBlock) state.getBlock()).colOf(state), row = com.l1ght.samidare.block.MultiBlock.rowOf(state);
+                    if (BusShelterBlock.moduleColumn(id) >= 0) return row < 3 ? id + "_r" + row : null;
                     if (id.equals("bus_stop_shelter")) {
                         boolean tall = state.getValue(BusShelterBlock.TALL);
                         if (!tall && row > 1) return null;
@@ -1090,6 +1236,8 @@ public final class SamidareData {
                     }
                     if (id.equals("storage_cabinet") && col == 0 && row < asset.height())
                         return model + "_" + state.getValue(Props.CONN4).getSerializedName() + "_r" + row;
+                    if (id.equals("phone_booth") && row < asset.height())
+                        return model + (state.getValue(BlockStateProperties.OPEN) ? "_open" : "") + "_r" + row;
                     if (col >= asset.width() || row >= asset.height()) return null;
                     String part = ExportedBlocks.columnModel(asset, col, row);
                     return deskWithGroove(part) ? part + "_smooth_top" : part;
@@ -1107,13 +1255,15 @@ public final class SamidareData {
                         if (state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT)) name += "_lit";
                         if (hingedDoor(id) && state.getValue(BlockStateProperties.DOOR_HINGE) == DoorHingeSide.RIGHT)
                             name += "_r";
-                        if (state.getValue(BlockStateProperties.OPEN)) name += "_open";
+                        if (id.equals("door_sliding_automatic") && state.getValue(AutoDoorBlock.MOVING)) name += "_frame";
+                        else if (state.getValue(BlockStateProperties.OPEN)) name += "_open";
                         if (state.hasProperty(HousingGateBlock.GarbageStation.OPEN_EMPTY)) {
                             return name + (state.getValue(BlockStateProperties.OPEN)
                                     && state.getValue(HousingGateBlock.GarbageStation.OPEN_EMPTY) ? "_empty" : "_filled");
                         }
                         if (asset.width() == 2) name += "_c" + (id.endsWith("_double_gate") ? 1 - col : col);
                         if (asset.height() > 1) name += "_r" + row;
+                        if (id.equals("elevator_door")) return name + "_portal";
                         return net && !name.equals("green_mesh_gate_open") ? name + "_cutout" : name;
                     });
                     if (net) guiItem(id, worldModel(family, item + "_cutout"), 12, 159,
@@ -1142,7 +1292,7 @@ public final class SamidareData {
         private void exportedPanel(ExportedBlocks.Asset asset) {
             String id = asset.id(), family = asset.family();
             var parts = getMultipartBuilder(block(id));
-            boolean glass = id.equals("curtain_glass");
+            boolean glass = ConnectedPanelBlock.isGlassPanel(id);
             boolean cone = asset.style() == ExportedBlocks.Style.CONE;
             if (cone) {
                 parts.part().modelFile(existing(family, id)).addModel().end();
@@ -1155,6 +1305,25 @@ public final class SamidareData {
             }
             if (com.l1ght.samidare.block.ConnectedPanelBlock.shiftable(id, family)) {
                 shiftPanel(asset, parts);
+                return;
+            }
+            if (com.l1ght.samidare.block.MeshTerminalBlock.handles(id)) {
+                String net = id.startsWith("ball_net_") ? "ball_net" : asset.height() == 2 ? "green_mesh_tall" : "green_mesh";
+                for (int row = 0; row < asset.height(); row++) {
+                    String suffix = asset.height() == 1 ? "" : "_r" + row;
+                    for (Direction facing : Direction.Plane.HORIZONTAL) {
+                        rowCond(parts.part().modelFile(existing(family, id + "_pole" + suffix))
+                                .rotationY(Shape.rotY(facing)).addModel(), asset, row)
+                                .condition(HorizontalDirectionalBlock.FACING, facing).end();
+                    }
+                    for (Direction arm : Direction.Plane.HORIZONTAL) {
+                        rowCond(parts.part().modelFile(worldModel(family, net + "_side" + suffix + "_cutout"))
+                                .rotationY(Shape.rotY(arm)).addModel(), asset, row)
+                                .condition(GuardrailBlock.ARMS.get(arm), true).end();
+                    }
+                }
+                guiItem(id, existing(family, id + "_item"), 12, 159,
+                        art.fit(existing(family, id + "_item").getLocation(), 12, 159));
                 return;
             }
             boolean mesh = family.equals("fence");
@@ -1182,6 +1351,12 @@ public final class SamidareData {
                             if (name.equals("head_side")) builder.condition(Props.UP, false);
                             builder.end();
                         }
+                    } else if (id.equals("ball_net_single")) {
+                        var side = GuardrailBlock.ARMS.get(arm);
+                        parts.part().modelFile(worldModel(family, id + "_side_cutout")).rotationY(Shape.rotY(arm))
+                                .addModel().condition(side, true).condition(Props.UP, true).end();
+                        parts.part().modelFile(worldModel(family, "ball_net_side_r2_cutout")).rotationY(Shape.rotY(arm))
+                                .addModel().condition(side, true).condition(Props.UP, false).end();
                     } else {
                         String side = id.equals("green_mesh_fence") ? "green_mesh_side" : id + "_side" + suffix;
                         rowCond(parts.part().modelFile(worldModel(family, side + cut)).rotationY(Shape.rotY(arm)).addModel(), asset, row)
@@ -1198,7 +1373,7 @@ public final class SamidareData {
                     int count = Integer.bitCount(mask);
                     boolean line = mask == 5 || mask == 10;
                     if (mask == 0) continue;
-                    if (!line) for (String name : new String[]{"sill_post", "head_post"}) {
+                    if (!line || id.equals("curtain_wall_glass_continuous")) for (String name : new String[]{"sill_post", "head_post"}) {
                         var builder = applyMask(parts.part().modelFile(existing(family, id + "_" + name)).addModel(), mask);
                         if (name.equals("head_post")) builder.condition(Props.UP, false);
                         else builder.condition(Props.DOWN, false);
@@ -1351,7 +1526,7 @@ public final class SamidareData {
         private void wasteBins() {
             for (String id : WASTE_BINS) {
                 var bin = (MultiBlock) block(id);
-                appliance(id, "street", id, state -> {
+                appliance(id, "street", id.equals("station_recycling_cabinet") ? null : id, state -> {
                     String name = bin instanceof LiddedBinBlock ? id + state.getValue(LiddedBinBlock.LID).modelSuffix()
                             : state.getValue(OpenBinBlock.FILLED) ? id + "_filled" : id;
                     if (bin.w == 1 && bin.h == 1) return name;
@@ -1380,10 +1555,13 @@ public final class SamidareData {
                     || model.endsWith("_smooth_top") || model.endsWith("_joined_bar") || model.contains("_flush") || model.contains("_depth_")
                     || model.startsWith("garbage_station_") && (model.endsWith("_empty") || model.endsWith("_filled"))
                     || model.endsWith("_meeting_stile") || model.endsWith("_post_only")
-                    || model.startsWith("tram_station_name_sign_hanging_")
+                    || model.startsWith("tram_station_name_sign_hanging_") || model.endsWith("_portal")
+                    || model.startsWith("elevator_cabin_")
                     || model.startsWith("television_3x2_") || model.startsWith("television_wall_3x2_")
+                    || model.endsWith("_mounted") && (model.startsWith("bus_") || model.equals("konbini_facade_trim_mounted"))
                     || model.endsWith("_open") && (model.startsWith("washing_machine") || model.equals("toilet_open"))
                     || model.startsWith("bus_stop_shelter_") && model.endsWith("_tall")
+                    || BusShelterBlock.moduleColumn(model.replaceFirst("_r[0-2]$", "")) >= 0
                     || model.startsWith("bathtub_") && model.endsWith("_empty"))
                 return new ModelFile.UncheckedModelFile(modLoc("block/" + family + "/" + model));
             return existing(family, model);
@@ -1514,10 +1692,21 @@ public final class SamidareData {
             {"create.bogey.style.n700s", "N700S", "N700S", "N700S"},
             {"block.samidare.bogey_enoden", "江之电转向架", "江ノ電台車", "Enoden Bogey"},
             {"block.samidare.bogey_n700s", "N700S 转向架", "N700S台車", "N700S Bogey"},
+            {"block.samidare.bogey_enoden_static", "江之电转向架", "江ノ電台車", "Enoden Bogey"},
+            {"block.samidare.bogey_n700s_static", "N700S 转向架", "N700S台車", "N700S Bogey"},
             {"item.samidare.train_placer_enoden2000", "江之电2000型列车放置器", "江ノ電2000形車両設置ツール", "Enoden 2000 Train Placer"},
             {"item.samidare.train_placer_n700s", "N700S 列车放置器", "N700S車両設置ツール", "N700S Train Placer"},
-            {"item.samidare.train_placer.straight", "请对着直线轨道使用", "直線の線路に使ってください", "Use on a straight track"},
+            {"item.samidare.train_placer_toden", "都电8800型列车放置器", "都電8800形車両設置ツール", "Toden 8800 Train Placer"},
+            {"item.samidare.train_placer_hiroden", "广电800型列车放置器", "広電800形車両設置ツール", "Hiroden 800 Train Placer"},
+            {"item.samidare.train_placer_hankai", "阪堺モ701型列车放置器", "阪堺モ701形車両設置ツール", "Hankai Mo 701 Train Placer"},
+            {"item.samidare.train_placer_s0", "新干线0系列车放置器", "新幹線0系車両設置ツール", "Shinkansen Series 0 Train Placer"},
+            {"item.samidare.train_placer.instructions", "面对列车延伸方向，对空地顶部或直线轨道右键", "車両を伸ばす方向を向き、地面の上面か直線の線路を右クリック", "Face along the train's length and right-click open ground or straight track"},
+            {"item.samidare.train_placer.straight", "请使用水平直线轨道", "水平で直線の線路に使ってください", "Use a straight, level track"},
             {"item.samidare.train_placer.blocked", "空间不足，无法放置列车", "スペースが足りません", "Not enough space for the train"},
+            {"item.samidare.train_placer.missing", "无法读取这款列车的结构", "この車両の構造を読み込めません", "The train template could not be loaded"},
+            {"item.samidare.train_placer.step_back", "请站到列车占用范围外再放置", "車両を設置する範囲の外に出てください", "Stand clear of the train before placing it"},
+            {"item.samidare.train_placer.outside", "部分车体超出可放置范围", "車体の一部が設置可能範囲を超えています", "Part of the train is outside the area you can build in"},
+            {"item.samidare.train_placer.placed", "列车已放置", "車両を設置しました", "Train placed"},
             {"screen.samidare.sign_text", "编辑招牌文字", "看板の文字を編集", "Edit Sign Text"},
             {"shibuya_screen", "LED 拼接显示屏", "LEDビジョン", "LED Video Wall"},
             {"screen.samidare.screen", "大屏设置", "大型ビジョン設定", "Screen Settings"},
@@ -1557,6 +1746,35 @@ public final class SamidareData {
             {"tooltip.samidare.guardrail_shift", "Shift+右键：横向平移位置", "Shift+右クリック：横方向に位置をずらす", "Shift + right-click: shift position sideways"},
             {"tooltip.samidare.cone", "与路锥连杆自动连接", "コーンバーと自動接続", "Connects with cone bars automatically"},
             {"tooltip.samidare.mesh_post", "可连接围网", "フェンス網と接続可能", "Connects to mesh fences"},
+            {"tooltip.samidare.mesh_height", "在底格放置，按同系列的相邻高度接网。单格球场网叠高后只在最上层封顶",
+                "下段に設置すると、同系統の網に段ごとに接続。単段ネットは積み重ねの最上段に上桟が付きます",
+                "Place at the base. Matching mesh joins at each shared level. Stacked single panels cap the top row."},
+            {"tooltip.samidare.kawara_wall", "潜行右键依次切换裸瓦、随坡衬墙和齐平墙体",
+                "スニーク＋右クリックで瓦のみ・勾配下地・柱面揃えの壁を切り替え",
+                "Sneak and right-click to cycle bare tile, profiled backing and flush wall."},
+            {"tooltip.samidare.billboard_wall", "对准完整的墙面侧放，也可用底部支撑摆放",
+                "壁面に向けて設置。床から支えることもできます",
+                "Place against a full backing wall or on a supported base."},
+            {"tooltip.samidare.crossing_power", "默认定时运行。空手潜行右键切换定时与红石模式",
+                "初期設定は定時運転。素手でスニーク＋右クリックすると定時とレッドストーンを切り替え",
+                "Cycles automatically. Sneak and right-click with an empty hand to toggle redstone control."},
+            {"message.samidare.crossing.automatic", "道口设备：定时演示", "踏切設備：定時運転", "Crossing equipment: timed demonstration"},
+            {"message.samidare.crossing.redstone", "道口设备：红石控制", "踏切設備：レッドストーン制御", "Crossing equipment: redstone control"},
+            {"tooltip.samidare.pipe_ports", "点现有管口择向，潜行右键微调朝向",
+                "既設管の継ぎ口に向けて設置。スニーク＋右クリックで向きを調整",
+                "Place against a pipe port to align. Sneak and right-click to rotate."},
+            {"tooltip.samidare.fascia_corner", "接在门头端部。潜行右键可旋转转角",
+                "看板の端に設置。スニーク＋右クリックでコーナーを回転",
+                "Extend the fascia at either end. Sneak and right-click to rotate."},
+            {"tooltip.samidare.shelter_mount", "放在候车棚前侧。长椅、时刻表、站牌分别对准底层、中层和顶层",
+                "待合所の正面に設置。ベンチは下段、時刻表は中段、停留所標は上段に合わせます",
+                "Place in front of the shelter. Bench, timetable and sign align with the base, middle and roof rows."},
+            {"tooltip.samidare.fascia_trim", "从门头正面装入，压条会对齐下方门窗框",
+                "看板の正面から付けると、下のサッシ上端に揃います",
+                "Fit from the front of a fascia to align with the glazing below."},
+            {"tooltip.samidare.balcony_flush", "新放置时与格顶齐平，潜行右键切换安装高度",
+                "新規設置では上面揃え。スニーク＋右クリックで取付高さを切り替え",
+                "New placement aligns with the top of the block. Sneak and right-click to change the height."},
             {"tooltip.samidare.colour", "Shift+右键：切换颜色", "Shift+右クリック：色を切替", "Shift + right-click: cycle colour"},
             {"tooltip.samidare.parasol", "右键：撑开/收起", "右クリック：開く/閉じる", "Right-click: open/close"},
             {"tooltip.samidare.goods", "Shift+右键：切换陈列商品", "Shift+右クリック：陳列商品を切替", "Shift + right-click: cycle goods"},

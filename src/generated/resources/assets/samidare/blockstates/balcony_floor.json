@@ -1,122 +1,242 @@
 {
   "variants": {
-    "facing=east,shape=inner": {
+    "facing=east,flush=false,shape=inner": {
+      "model": "samidare:block/structure/balcony_floor_inner_low",
+      "y": 90
+    },
+    "facing=east,flush=false,shape=inner_flip": {
+      "model": "samidare:block/structure/balcony_floor_inner_low",
+      "y": 180
+    },
+    "facing=east,flush=false,shape=left": {
+      "model": "samidare:block/structure/balcony_floor_left_low",
+      "y": 90
+    },
+    "facing=east,flush=false,shape=middle": {
+      "model": "samidare:block/structure/balcony_floor_middle_low",
+      "y": 90
+    },
+    "facing=east,flush=false,shape=outer": {
+      "model": "samidare:block/structure/balcony_floor_outer_low",
+      "y": 90
+    },
+    "facing=east,flush=false,shape=outer_flip": {
+      "model": "samidare:block/structure/balcony_floor_outer_low"
+    },
+    "facing=east,flush=false,shape=right": {
+      "model": "samidare:block/structure/balcony_floor_right_low",
+      "y": 90
+    },
+    "facing=east,flush=false,shape=single": {
+      "model": "samidare:block/structure/balcony_floor_single_low",
+      "y": 90
+    },
+    "facing=east,flush=true,shape=inner": {
       "model": "samidare:block/structure/balcony_floor_inner",
       "y": 90
     },
-    "facing=east,shape=inner_flip": {
+    "facing=east,flush=true,shape=inner_flip": {
       "model": "samidare:block/structure/balcony_floor_inner",
       "y": 180
     },
-    "facing=east,shape=left": {
+    "facing=east,flush=true,shape=left": {
       "model": "samidare:block/structure/balcony_floor_left",
       "y": 90
     },
-    "facing=east,shape=middle": {
+    "facing=east,flush=true,shape=middle": {
       "model": "samidare:block/structure/balcony_floor_middle",
       "y": 90
     },
-    "facing=east,shape=outer": {
+    "facing=east,flush=true,shape=outer": {
       "model": "samidare:block/structure/balcony_floor_outer",
       "y": 90
     },
-    "facing=east,shape=outer_flip": {
+    "facing=east,flush=true,shape=outer_flip": {
       "model": "samidare:block/structure/balcony_floor_outer"
     },
-    "facing=east,shape=right": {
+    "facing=east,flush=true,shape=right": {
       "model": "samidare:block/structure/balcony_floor_right",
       "y": 90
     },
-    "facing=east,shape=single": {
+    "facing=east,flush=true,shape=single": {
       "model": "samidare:block/structure/balcony_floor_single",
       "y": 90
     },
-    "facing=north,shape=inner": {
+    "facing=north,flush=false,shape=inner": {
+      "model": "samidare:block/structure/balcony_floor_inner_low"
+    },
+    "facing=north,flush=false,shape=inner_flip": {
+      "model": "samidare:block/structure/balcony_floor_inner_low",
+      "y": 90
+    },
+    "facing=north,flush=false,shape=left": {
+      "model": "samidare:block/structure/balcony_floor_left_low"
+    },
+    "facing=north,flush=false,shape=middle": {
+      "model": "samidare:block/structure/balcony_floor_middle_low"
+    },
+    "facing=north,flush=false,shape=outer": {
+      "model": "samidare:block/structure/balcony_floor_outer_low"
+    },
+    "facing=north,flush=false,shape=outer_flip": {
+      "model": "samidare:block/structure/balcony_floor_outer_low",
+      "y": 270
+    },
+    "facing=north,flush=false,shape=right": {
+      "model": "samidare:block/structure/balcony_floor_right_low"
+    },
+    "facing=north,flush=false,shape=single": {
+      "model": "samidare:block/structure/balcony_floor_single_low"
+    },
+    "facing=north,flush=true,shape=inner": {
       "model": "samidare:block/structure/balcony_floor_inner"
     },
-    "facing=north,shape=inner_flip": {
+    "facing=north,flush=true,shape=inner_flip": {
       "model": "samidare:block/structure/balcony_floor_inner",
       "y": 90
     },
-    "facing=north,shape=left": {
+    "facing=north,flush=true,shape=left": {
       "model": "samidare:block/structure/balcony_floor_left"
     },
-    "facing=north,shape=middle": {
+    "facing=north,flush=true,shape=middle": {
       "model": "samidare:block/structure/balcony_floor_middle"
     },
-    "facing=north,shape=outer": {
+    "facing=north,flush=true,shape=outer": {
       "model": "samidare:block/structure/balcony_floor_outer"
     },
-    "facing=north,shape=outer_flip": {
+    "facing=north,flush=true,shape=outer_flip": {
       "model": "samidare:block/structure/balcony_floor_outer",
       "y": 270
     },
-    "facing=north,shape=right": {
+    "facing=north,flush=true,shape=right": {
       "model": "samidare:block/structure/balcony_floor_right"
     },
-    "facing=north,shape=single": {
+    "facing=north,flush=true,shape=single": {
       "model": "samidare:block/structure/balcony_floor_single"
     },
-    "facing=south,shape=inner": {
+    "facing=south,flush=false,shape=inner": {
+      "model": "samidare:block/structure/balcony_floor_inner_low",
+      "y": 180
+    },
+    "facing=south,flush=false,shape=inner_flip": {
+      "model": "samidare:block/structure/balcony_floor_inner_low",
+      "y": 270
+    },
+    "facing=south,flush=false,shape=left": {
+      "model": "samidare:block/structure/balcony_floor_left_low",
+      "y": 180
+    },
+    "facing=south,flush=false,shape=middle": {
+      "model": "samidare:block/structure/balcony_floor_middle_low",
+      "y": 180
+    },
+    "facing=south,flush=false,shape=outer": {
+      "model": "samidare:block/structure/balcony_floor_outer_low",
+      "y": 180
+    },
+    "facing=south,flush=false,shape=outer_flip": {
+      "model": "samidare:block/structure/balcony_floor_outer_low",
+      "y": 90
+    },
+    "facing=south,flush=false,shape=right": {
+      "model": "samidare:block/structure/balcony_floor_right_low",
+      "y": 180
+    },
+    "facing=south,flush=false,shape=single": {
+      "model": "samidare:block/structure/balcony_floor_single_low",
+      "y": 180
+    },
+    "facing=south,flush=true,shape=inner": {
       "model": "samidare:block/structure/balcony_floor_inner",
       "y": 180
     },
-    "facing=south,shape=inner_flip": {
+    "facing=south,flush=true,shape=inner_flip": {
       "model": "samidare:block/structure/balcony_floor_inner",
       "y": 270
     },
-    "facing=south,shape=left": {
+    "facing=south,flush=true,shape=left": {
       "model": "samidare:block/structure/balcony_floor_left",
       "y": 180
     },
-    "facing=south,shape=middle": {
+    "facing=south,flush=true,shape=middle": {
       "model": "samidare:block/structure/balcony_floor_middle",
       "y": 180
     },
-    "facing=south,shape=outer": {
+    "facing=south,flush=true,shape=outer": {
       "model": "samidare:block/structure/balcony_floor_outer",
       "y": 180
     },
-    "facing=south,shape=outer_flip": {
+    "facing=south,flush=true,shape=outer_flip": {
       "model": "samidare:block/structure/balcony_floor_outer",
       "y": 90
     },
-    "facing=south,shape=right": {
+    "facing=south,flush=true,shape=right": {
       "model": "samidare:block/structure/balcony_floor_right",
       "y": 180
     },
-    "facing=south,shape=single": {
+    "facing=south,flush=true,shape=single": {
       "model": "samidare:block/structure/balcony_floor_single",
       "y": 180
     },
-    "facing=west,shape=inner": {
+    "facing=west,flush=false,shape=inner": {
+      "model": "samidare:block/structure/balcony_floor_inner_low",
+      "y": 270
+    },
+    "facing=west,flush=false,shape=inner_flip": {
+      "model": "samidare:block/structure/balcony_floor_inner_low"
+    },
+    "facing=west,flush=false,shape=left": {
+      "model": "samidare:block/structure/balcony_floor_left_low",
+      "y": 270
+    },
+    "facing=west,flush=false,shape=middle": {
+      "model": "samidare:block/structure/balcony_floor_middle_low",
+      "y": 270
+    },
+    "facing=west,flush=false,shape=outer": {
+      "model": "samidare:block/structure/balcony_floor_outer_low",
+      "y": 270
+    },
+    "facing=west,flush=false,shape=outer_flip": {
+      "model": "samidare:block/structure/balcony_floor_outer_low",
+      "y": 180
+    },
+    "facing=west,flush=false,shape=right": {
+      "model": "samidare:block/structure/balcony_floor_right_low",
+      "y": 270
+    },
+    "facing=west,flush=false,shape=single": {
+      "model": "samidare:block/structure/balcony_floor_single_low",
+      "y": 270
+    },
+    "facing=west,flush=true,shape=inner": {
       "model": "samidare:block/structure/balcony_floor_inner",
       "y": 270
     },
-    "facing=west,shape=inner_flip": {
+    "facing=west,flush=true,shape=inner_flip": {
       "model": "samidare:block/structure/balcony_floor_inner"
     },
-    "facing=west,shape=left": {
+    "facing=west,flush=true,shape=left": {
       "model": "samidare:block/structure/balcony_floor_left",
       "y": 270
     },
-    "facing=west,shape=middle": {
+    "facing=west,flush=true,shape=middle": {
       "model": "samidare:block/structure/balcony_floor_middle",
       "y": 270
     },
-    "facing=west,shape=outer": {
+    "facing=west,flush=true,shape=outer": {
       "model": "samidare:block/structure/balcony_floor_outer",
       "y": 270
     },
-    "facing=west,shape=outer_flip": {
+    "facing=west,flush=true,shape=outer_flip": {
       "model": "samidare:block/structure/balcony_floor_outer",
       "y": 180
     },
-    "facing=west,shape=right": {
+    "facing=west,flush=true,shape=right": {
       "model": "samidare:block/structure/balcony_floor_right",
       "y": 270
     },
-    "facing=west,shape=single": {
+    "facing=west,flush=true,shape=single": {
       "model": "samidare:block/structure/balcony_floor_single",
       "y": 270
     }

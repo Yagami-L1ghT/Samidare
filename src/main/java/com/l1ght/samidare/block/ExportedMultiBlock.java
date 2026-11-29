@@ -123,6 +123,12 @@ public class ExportedMultiBlock extends MultiBlock {
 
     public static class Gate extends ExportedMultiBlock {
         private final boolean serviceDoor;
+        private ConnectedPanelBlock.Mesh mesh = ConnectedPanelBlock.Mesh.NONE;
+
+        public Gate mesh(ConnectedPanelBlock.Mesh family) {
+            this.mesh = family;
+            return this;
+        }
 
         @Override
         protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
@@ -184,12 +190,19 @@ public class ExportedMultiBlock extends MultiBlock {
             if (open && openBoxes != null) return openBoxes;
             if (!open) return new double[][]{Shape.b(0, 0, 6.3, 16, 16, 9.7)};
             if (h == 1) return new double[][]{Shape.b(-.3, 0, 6.9, 2.5, 15.8, 23.2)};
+            if (mesh != ConnectedPanelBlock.Mesh.NONE) {
+                boolean leftHinge = w == 2 && colOf(state) == 0;
+                var hinge = Shape.b(leftHinge ? 0 : 14.2, 0, 7.1, leftHinge ? 1.8 : 16, 16, 8.9);
+                var leaf = Shape.b(leftHinge ? 1.7 : 13.3, 0, 8.4, leftHinge ? 2.7 : 14.3, 15.6, 21.65);
+                return w == 1 ? new double[][]{hinge, leaf, Shape.b(0, 0, 7.1, 1.8, 16, 8.9)}
+                        : new double[][]{hinge, leaf};
+            }
             boolean west = w == 2 && colOf(state) == 0;
             return new double[][]{Shape.b(west ? 0 : 12.5, 0, 6.3, west ? 3.5 : 16, 16, 22.6)};
         }
 
-        public boolean connectsMesh(BlockState state, int height, int row, Direction side) {
-            if (serviceDoor || height != 1 && (height < h || row != MultiBlock.rowOf(state))) return false;
+        public boolean connectsMesh(BlockState state, ConnectedPanelBlock.Mesh family, Direction side) {
+            if (mesh == ConnectedPanelBlock.Mesh.NONE || family != mesh) return false;
             Direction east = state.getValue(FACING).getClockWise();
             return side == east && colOf(state) == w - 1
                     || side == east.getOpposite() && colOf(state) == 0;

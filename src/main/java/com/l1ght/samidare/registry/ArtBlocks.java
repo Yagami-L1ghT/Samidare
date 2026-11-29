@@ -47,6 +47,7 @@ public final class ArtBlocks {
             new Asset("garbage_station", "垃圾收集站", "ゴミステーション", "Garbage Station", "housing", "home", "garbage_station", Style.GATE, 1, 1, 0, new double[][]{Shape.b(0, 0, 0, 16, 16, 16)}),
             new Asset("water_meter_box", "水表箱", "量水器ボックス", "Water Meter Box", "housing", "home", "water_meter_box", Style.GATE, 1, 1, 0, new double[][]{Shape.b(0, 0, 0, 16, 16, 16)}),
             new Asset("elevator_door", "电梯门", "エレベーター扉", "Elevator Door", "housing", "home", "elevator_door", Style.GATE, 1, 2, 0, new double[][]{Shape.b(0, 0, 0, 16, 16, 2.4)}),
+            new Asset("elevator_cabin", "带门电梯轿厢", "扉付きエレベーターかご", "Elevator Cabin with Door", "housing", "home", "elevator_cabin", Style.GATE, 1, 2, 0, new double[0][]),
             new Asset("fusuma", "隔扇", "襖", "Fusuma", "housing", "home", "fusuma", Style.GATE, 1, 2, 0, new double[][]{Shape.b(0, 0, 6.6, 16, 16, 9.4)}),
             new Asset("oshiire", "壁橱", "押入れ", "Oshiire", "housing", "home", "oshiire", Style.GATE, 1, 2, 0, new double[][]{Shape.b(0, 0, 0, 16, 16, 16)}),
             new Asset("pipe_shaft_door", "管道井门", "パイプスペース扉", "Pipe Shaft Door", "housing", "home", "pipe_shaft_door", Style.GATE, 1, 2, 0, new double[][]{Shape.b(0, 0, 0, 16, 16, 16)}),

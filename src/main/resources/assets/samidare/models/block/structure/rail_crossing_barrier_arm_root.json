@@ -1,0 +1,130 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "samidare:block/structure/rail_crossing_barrier",
+    "particle": "samidare:block/structure/rail_crossing_barrier"
+  },
+  "elements": [
+    {
+      "name": "shaft_socket",
+      "from": [
+        0,
+        8.875,
+        7.125
+      ],
+      "to": [
+        1.5,
+        10.625,
+        8.875
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            0.5,
+            11.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            0.5,
+            11.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            0.5,
+            11.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            0.5,
+            11.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            0.5,
+            11.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            0.5,
+            11.5,
+            1.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "striped_beam",
+      "from": [
+        0,
+        9.125,
+        7.375
+      ],
+      "to": [
+        16,
+        10.375,
+        8.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            3.5,
+            2.5,
+            4
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            3.5,
+            2.5,
+            4
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3.5,
+            5.5,
+            4
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            3.5,
+            9.5,
+            4
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

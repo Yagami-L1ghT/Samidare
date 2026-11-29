@@ -34,14 +34,22 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
     }
 
     private static double[][] assembly(String id, boolean open, int height) {
-        if (id.equals("elevator_door")) return new double[][]{
+        if (id.equals("elevator_door") || id.equals("elevator_cabin")) {
+            var portal = new double[][]{
                 b(0, 0, 0, open ? 2.27 : 1.27, 30.54, 2.42),
                 b(open ? 13.73 : 14.73, 0, 0, 16, 30.54, 2.42),
-                open ? b(1.26, 0, 0, 14.74, .47, 2.42) : b(1.26, 0, 1.41, 14.74, 29.7, 2.42),
-                b(0, 29.7, 0, 16, 32, 2.42), b(.68, 30.27, 2.42, 15.32, 31.35, 16),
-                b(.68, .47, 2.42, 1.27, 30.54, 15.42), b(14.73, .47, 2.42, 15.32, 30.54, 15.42),
-                b(.78, 0, 15.42, 15.22, 30.54, 16), b(1.27, 0, 2.42, 14.73, .47, 15.42)
-        };
+                open ? b(1.26, 0, 0, 14.74, .47, 3.07) : b(1.26, 0, 1.41, 14.74, 29.7, 2.42),
+                b(0, 29.7, 0, 16, 32, 2.42)
+            };
+            if (id.equals("elevator_door")) return portal;
+            var cabin = Arrays.copyOf(portal, 9);
+            cabin[4] = b(.68, 30.27, 2.42, 15.32, 31.35, 16);
+            cabin[5] = b(.68, .47, 2.42, 1.27, 30.54, 15.42);
+            cabin[6] = b(14.73, .47, 2.42, 15.32, 30.54, 15.42);
+            cabin[7] = b(.78, 0, 15.42, 15.22, 30.54, 16);
+            cabin[8] = b(1.27, 0, 2.42, 14.73, .47, 15.42);
+            return cabin;
+        }
         if (id.equals("fusuma")) return open ? new double[][]{
                 b(0, 0, 6.6, 16, .54, 9.4), b(0, 30.66, 6.6, 16, 32, 9.4),
                 b(0, .40, 6.6, .41, 30.80, 9.4), b(15.59, .40, 6.6, 16, 30.80, 9.4),

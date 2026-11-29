@@ -1,123 +1,183 @@
 {
   "variants": {
-    "col=0,facing=east,open=false,row=0": {
+    "col=0,facing=east,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r0",
       "y": 90
     },
-    "col=0,facing=east,open=false,row=1": {
+    "col=0,facing=east,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r1",
       "y": 90
     },
-    "col=0,facing=east,open=true,row=0": {
+    "col=0,facing=east,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r0",
       "y": 90
     },
-    "col=0,facing=east,open=true,row=1": {
+    "col=0,facing=east,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r1",
       "y": 90
     },
-    "col=0,facing=north,open=false,row=0": {
+    "col=0,facing=east,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r0",
+      "y": 90
+    },
+    "col=0,facing=east,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r1",
+      "y": 90
+    },
+    "col=0,facing=north,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r0"
     },
-    "col=0,facing=north,open=false,row=1": {
+    "col=0,facing=north,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r1"
     },
-    "col=0,facing=north,open=true,row=0": {
+    "col=0,facing=north,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r0"
     },
-    "col=0,facing=north,open=true,row=1": {
+    "col=0,facing=north,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r1"
     },
-    "col=0,facing=south,open=false,row=0": {
+    "col=0,facing=north,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r0"
+    },
+    "col=0,facing=north,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r1"
+    },
+    "col=0,facing=south,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r0",
       "y": 180
     },
-    "col=0,facing=south,open=false,row=1": {
+    "col=0,facing=south,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r1",
       "y": 180
     },
-    "col=0,facing=south,open=true,row=0": {
+    "col=0,facing=south,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r0",
       "y": 180
     },
-    "col=0,facing=south,open=true,row=1": {
+    "col=0,facing=south,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r1",
       "y": 180
     },
-    "col=0,facing=west,open=false,row=0": {
+    "col=0,facing=south,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r0",
+      "y": 180
+    },
+    "col=0,facing=south,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r1",
+      "y": 180
+    },
+    "col=0,facing=west,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r0",
       "y": 270
     },
-    "col=0,facing=west,open=false,row=1": {
+    "col=0,facing=west,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c0_r1",
       "y": 270
     },
-    "col=0,facing=west,open=true,row=0": {
+    "col=0,facing=west,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r0",
       "y": 270
     },
-    "col=0,facing=west,open=true,row=1": {
+    "col=0,facing=west,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c0_r1",
       "y": 270
     },
-    "col=1,facing=east,open=false,row=0": {
+    "col=0,facing=west,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r0",
+      "y": 270
+    },
+    "col=0,facing=west,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c0_r1",
+      "y": 270
+    },
+    "col=1,facing=east,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r0",
       "y": 90
     },
-    "col=1,facing=east,open=false,row=1": {
+    "col=1,facing=east,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r1",
       "y": 90
     },
-    "col=1,facing=east,open=true,row=0": {
+    "col=1,facing=east,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r0",
       "y": 90
     },
-    "col=1,facing=east,open=true,row=1": {
+    "col=1,facing=east,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r1",
       "y": 90
     },
-    "col=1,facing=north,open=false,row=0": {
+    "col=1,facing=east,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r0",
+      "y": 90
+    },
+    "col=1,facing=east,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r1",
+      "y": 90
+    },
+    "col=1,facing=north,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r0"
     },
-    "col=1,facing=north,open=false,row=1": {
+    "col=1,facing=north,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r1"
     },
-    "col=1,facing=north,open=true,row=0": {
+    "col=1,facing=north,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r0"
     },
-    "col=1,facing=north,open=true,row=1": {
+    "col=1,facing=north,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r1"
     },
-    "col=1,facing=south,open=false,row=0": {
+    "col=1,facing=north,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r0"
+    },
+    "col=1,facing=north,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r1"
+    },
+    "col=1,facing=south,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r0",
       "y": 180
     },
-    "col=1,facing=south,open=false,row=1": {
+    "col=1,facing=south,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r1",
       "y": 180
     },
-    "col=1,facing=south,open=true,row=0": {
+    "col=1,facing=south,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r0",
       "y": 180
     },
-    "col=1,facing=south,open=true,row=1": {
+    "col=1,facing=south,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r1",
       "y": 180
     },
-    "col=1,facing=west,open=false,row=0": {
+    "col=1,facing=south,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r0",
+      "y": 180
+    },
+    "col=1,facing=south,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r1",
+      "y": 180
+    },
+    "col=1,facing=west,moving=false,open=false,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r0",
       "y": 270
     },
-    "col=1,facing=west,open=false,row=1": {
+    "col=1,facing=west,moving=false,open=false,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_c1_r1",
       "y": 270
     },
-    "col=1,facing=west,open=true,row=0": {
+    "col=1,facing=west,moving=false,open=true,row=0": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r0",
       "y": 270
     },
-    "col=1,facing=west,open=true,row=1": {
+    "col=1,facing=west,moving=false,open=true,row=1": {
       "model": "samidare:block/door/door_sliding_automatic_open_c1_r1",
+      "y": 270
+    },
+    "col=1,facing=west,moving=true,row=0": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r0",
+      "y": 270
+    },
+    "col=1,facing=west,moving=true,row=1": {
+      "model": "samidare:block/door/door_sliding_automatic_frame_c1_r1",
       "y": 270
     }
   }

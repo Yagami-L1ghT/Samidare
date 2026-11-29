@@ -68,13 +68,27 @@ public final class SamidareClient {
     public static void additionalModels(ModelEvent.RegisterAdditional event) {
         FanRenderer.registerModels(event);
         event.register(CrossingRenderer.ARM);
+        event.register(CrossingRenderer.ARM_ROOT);
+        event.register(CrossingRenderer.ARM_TIP);
         event.register(ParkingGateRenderer.ARM);
+        event.register(ParkingGateRenderer.ARM_ROOT);
+        event.register(ParkingGateRenderer.ARM_TIP);
         event.register(CrossingRenderer.LAMP0);
         event.register(CrossingRenderer.LAMP1);
         for (var model : RoadSignalRenderer.MODELS) event.register(model);
         for (var leaves : AutoDoorRenderer.LEAVES) {
             for (var model : leaves) event.register(model);
         }
+        for (var panels : AutoDoorRenderer.RESIDENTIAL) {
+            for (var column : panels) {
+                for (var model : column) event.register(model);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void trainModels(ModelEvent.ModifyBakingResult event) {
+        ShinkansenLighting.apply(event);
     }
 
     @SubscribeEvent

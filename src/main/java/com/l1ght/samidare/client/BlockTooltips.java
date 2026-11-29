@@ -56,6 +56,8 @@ public final class BlockTooltips {
         if (block instanceof GuardrailBlock) return List.of("connect_corner", "guardrail_shift");
         if (block instanceof ShiftPanelBlock) return List.of("connect_corner", "offset");
         if (block instanceof RailLineBlock) return List.of("connect", "offset");
+        if (block instanceof ConnectedPanelBlock && (id.startsWith("ball_net") || id.startsWith("green_mesh")))
+            return List.of("mesh_height");
         if (block instanceof ConnectedPanelBlock) return List.of(id.startsWith("traffic_cone") ? "cone" : "connect_corner");
         if (block instanceof MeshPostBlock) return List.of("mesh_post");
         if (block instanceof ParasolBlock) return List.of("parasol", "colour");
@@ -65,9 +67,12 @@ public final class BlockTooltips {
         if (block instanceof UsableFurnitureBlock.Corner) return List.of("connect_corner", "sit");
         if (block instanceof UsableFurnitureBlock.Line) return List.of("connect", "sit");
         if (block instanceof UsableFurnitureBlock.Single) return List.of("sit");
-        if (block instanceof CounterBlock) return List.of("connect_corner");
+        if (block instanceof com.l1ght.samidare.block.BalconyDeckBlock) return List.of("connect_corner", "balcony_flush");
+        if (block instanceof com.l1ght.samidare.block.BalconyDeckBlock.Drain) return List.of("balcony_flush");
+        if (block instanceof CounterBlock)
+            return id.equals("kitchen_base_cabinet") ? List.of("connect_corner", "drawer") : List.of("connect_corner");
         if (block instanceof RoofBlock.Line) return List.of("connect", "form");
-        if (block instanceof RoofBlock) return List.of("form");
+        if (block instanceof RoofBlock) return List.of(id.startsWith("kawara_") ? "kawara_wall" : "form");
         if (block instanceof SchoolGateBlock) return List.of("connect", "open_row");
         if (block instanceof DoorBlock door) return switch (door.kind) {
             case AUTO -> List.of("auto_door");
@@ -76,9 +81,12 @@ public final class BlockTooltips {
         };
         if (block instanceof ExportedMultiBlock.Lockable) return List.of("open", "lock");
         if (block instanceof ExportedMultiBlock.Lit) return List.of("open", "light");
-        if (block instanceof ExportedMultiBlock.Gate) return List.of("open");
+        if (block instanceof com.l1ght.samidare.block.konbini.ResidentialAutoDoorBlock) return List.of("auto_door");
+        if (block instanceof ExportedMultiBlock.Gate && (id.startsWith("ball_net") || id.startsWith("green_mesh")))
+            return List.of("open", "mesh_height");
+        if (block instanceof ExportedMultiBlock.Gate || block instanceof com.l1ght.samidare.block.konbini.FreezerBlock)
+            return List.of("open");
         if (block instanceof WindowBlock || block instanceof DiningTableBlock || block instanceof ConcreteJoinBlock) return List.of("connect_corner");
-        if (id.equals("kitchen_base_cabinet")) return List.of("connect", "drawer");
         if (block instanceof ConnBlock) return List.of("connect");
         if (block instanceof NoticeBoardBlock) return List.of("notice");
         if (block instanceof NorenBlock) return List.of("noren");
@@ -95,7 +103,14 @@ public final class BlockTooltips {
         if (block instanceof WritableSignBlock sign) return sign.powered ? List.of("sign_lit") : List.of("edit");
         if (block instanceof BoardBlock) return List.of("edit", "board_merge");
         if (block instanceof StandingBoardBlock || block instanceof ClassroomBoardBlock || block instanceof StationSignBlock) return List.of("edit");
-        if (block instanceof ScreenBlock || block instanceof BillboardBlock) return List.of("screen");
+        if (block instanceof BillboardBlock) return List.of("billboard_wall", "screen");
+        if (block instanceof ScreenBlock) return List.of("screen");
+        if (block instanceof com.l1ght.samidare.block.CrossingBlock) return List.of("crossing_power");
+        if (id.startsWith("downpipe_horizontal")) return List.of("pipe_ports");
+        if (id.equals("konbini_fascia_corner")) return List.of("fascia_corner");
+        if (id.equals("konbini_facade_trim")) return List.of("fascia_trim");
+        if (block instanceof com.l1ght.samidare.block.MountedFittingBlock)
+            return id.equals("bus_shelter_bench") ? List.of("shelter_mount", "sit") : List.of("shelter_mount");
         if (block instanceof ManholeBlock) return List.of("manhole");
         return List.of();
     }

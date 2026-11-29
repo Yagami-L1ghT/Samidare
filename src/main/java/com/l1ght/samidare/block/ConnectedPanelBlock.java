@@ -12,10 +12,24 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ConnectedPanelBlock extends MultiBlock {
+    public enum Mesh {
+        NONE, GREEN, BALL;
+
+        public static Mesh of(String id) {
+            if (id.startsWith("green_mesh")) return GREEN;
+            if (id.startsWith("ball_net")) return BALL;
+            return NONE;
+        }
+    }
+
+    public static boolean isGlassPanel(String id) {
+        return id.equals("curtain_glass") || id.equals("curtain_wall_glass_continuous");
+    }
+
     private final boolean glass;
     private final boolean cone;
-
     private final boolean stack;
+    private final Mesh mesh;
 
     private static final ThreadLocal<Integer> FLAGS = ThreadLocal.withInitial(() -> 0);
 
@@ -25,14 +39,16 @@ public class ConnectedPanelBlock extends MultiBlock {
     }
 
     public ConnectedPanelBlock(Properties properties, int height, boolean glass, boolean cone, double[]... boxes) {
-        this(properties, height, glass, cone, false, boxes);
+        this(properties, height, glass, cone, false, Mesh.NONE, boxes);
     }
 
-    public ConnectedPanelBlock(Properties properties, int height, boolean glass, boolean cone, boolean stack, double[]... boxes) {
+    public ConnectedPanelBlock(Properties properties, int height, boolean glass, boolean cone, boolean stack,
+            Mesh mesh, double[]... boxes) {
         super(flags(properties, glass, stack), 1, height, boxes);
         this.glass = glass;
         this.cone = cone;
         this.stack = stack;
+        this.mesh = mesh;
         var state = defaultBlockState().setValue(GuardrailBlock.POST, true);
         if (stack) state = state.setValue(Props.UP, false);
         registerDefaultState(state);
@@ -114,12 +130,15 @@ public class ConnectedPanelBlock extends MultiBlock {
             } else if (cone) {
                 linked = cone(neighbor) && (bar(state) || bar(neighbor));
             } else {
-                linked = (neighbor.is(this) && MultiBlock.rowOf(neighbor) == MultiBlock.rowOf(state)
-                        || net(state) && net(neighbor)
-                        || isLowMesh() && !stack && neighbor.getBlock() instanceof MeshPostBlock post
-                            && post.hasPort(neighbor, direction.getOpposite())
+                linked = (mesh == Mesh.NONE ? neighbor.is(this) && MultiBlock.rowOf(neighbor) == MultiBlock.rowOf(state)
+                        || neighbor.getBlock() instanceof TimberFenceGateBlock gate && gate.joins(neighbor, state, direction.getOpposite())
+                        : hasPort(state, direction) && (
+                           neighbor.getBlock() instanceof ConnectedPanelBlock panel
+                               && mesh == panel.mesh && panel.hasPort(neighbor, direction.getOpposite())
+                        || mesh == Mesh.GREEN && neighbor.getBlock() instanceof MeshPostBlock post
+                               && post.hasPort(neighbor, direction.getOpposite())
                         || neighbor.getBlock() instanceof ExportedMultiBlock.Gate gate
-                            && gate.connectsMesh(neighbor, h, MultiBlock.rowOf(state), direction.getOpposite()))
+                               && gate.connectsMesh(neighbor, mesh, direction.getOpposite())))
                         && aligned(state, neighbor, direction);
             }
             state = state.setValue(GuardrailBlock.ARMS.get(direction), linked);
@@ -134,8 +153,11 @@ public class ConnectedPanelBlock extends MultiBlock {
         boolean post;
         if (glass) post = count >= 2 && (!straight || count != 2 || Math.floorMod(base.getX() + base.getZ(), 2) == 0);
         else post = count != 2 || !straight || Math.floorMod(h == 1 ? base.getX() + base.getZ() : coordinate, spacing) == 0;
-        state = state.setValue(GuardrailBlock.POST, post);
-        if (stack) return state.setValue(Props.UP, net(changed == Direction.UP ? replacement : level.getBlockState(pos.above())));
+        state = state.setValue(GuardrailBlock.POST, post || fixedPost());
+        if (stack) {
+            BlockState above = changed == Direction.UP ? replacement : level.getBlockState(pos.above());
+            return state.setValue(Props.UP, above.getBlock() instanceof ConnectedPanelBlock panel && panel.mesh == mesh);
+        }
         if (!glass) return state;
         return state
                 .setValue(Props.UP, (changed == Direction.UP ? replacement : level.getBlockState(pos.above())).is(this))
@@ -154,13 +176,16 @@ public class ConnectedPanelBlock extends MultiBlock {
         return state.getBlock() instanceof ConnectedPanelBlock panel && panel.cone;
     }
 
-    public boolean isLowMesh() {
-        return !glass && !cone && h == 1;
+    protected boolean fixedPost() {
+        return false;
     }
 
-    private static boolean net(BlockState state) {
-        var blocks = com.l1ght.samidare.registry.SamidareContent.BLOCKS_BY_ID;
-        return state.is(blocks.get("ball_net").get()) || state.is(blocks.get("ball_net_single").get());
+    boolean hasPort(BlockState state, Direction side) {
+        return true;
+    }
+
+    boolean greenMesh() {
+        return mesh == Mesh.GREEN;
     }
 
     private static boolean bar(BlockState state) {

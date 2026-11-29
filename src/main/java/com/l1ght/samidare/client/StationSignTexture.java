@@ -71,8 +71,8 @@ final class StationSignTexture {
             ink(image, fields[0], 64, 13, 82, 17 * scale, 19, 0x101010);
             ink(image, fields[1], 49, 28, 28, 9 * scale, 10, 0x202020);
             ink(image, fields[2], 83, 28, 37, 8 * scale, 10, 0x282828);
-            ink(image, fields[key.rear ? 4 : 3], 41, 44, 36, 9 * scale, 10, 0xFFFFFF);
-            ink(image, fields[key.rear ? 3 : 4], 83, 44, 36, 9 * scale, 10, 0xFFFFFF);
+            ink(image, fields[key.rear ? 4 : 3], 41, 44, 38, 11 * scale, 12, 0xFFFFFF);
+            ink(image, fields[key.rear ? 3 : 4], 83, 44, 38, 11 * scale, 12, 0xFFFFFF);
         } finally {
             graphics.dispose();
         }
@@ -108,7 +108,7 @@ final class StationSignTexture {
         for (int row = 0; row < h; row++) {
             for (int col = 0; col < w; col++) {
                 double coverage = coverage(mask, col * dx, row * dy, (col + 1) * dx, (row + 1) * dy);
-                double alpha = Math.min(1, coverage * 1.45);
+                double alpha = Math.min(1, coverage * (color == 0xFFFFFF ? 1.8 : 1.45));
                 int px = centerX - w / 2 + col, py = centerY - h / 2 + row;
                 int background = image.getRGB(px, py);
                 int blended = 0;

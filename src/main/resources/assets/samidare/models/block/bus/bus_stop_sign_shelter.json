@@ -1,0 +1,541 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/structure/assembly_parts",
+  "particle": "samidare:block/structure/assembly_parts"
+ },
+ "elements": [
+  {
+   "name": "folded_panel_body",
+   "from": [
+    1.05,
+    2.6,
+    5.87
+   ],
+   "to": [
+    14.95,
+    9.15,
+    7.88
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.75,
+      0.5,
+      6.5,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      5.75,
+      0.5,
+      6.5,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      5.75,
+      0.5,
+      6.5,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      5.75,
+      0.5,
+      6.5,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      5.75,
+      0.5,
+      6.5,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      5.75,
+      0.5,
+      6.5,
+      1.25
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "printed_stop_insert",
+   "from": [
+    1.5,
+    3.06,
+    5.815
+   ],
+   "to": [
+    14.5,
+    8.69,
+    5.87
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.5,
+      2.25,
+      8.5,
+      4.0
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "printed_stop_insert",
+   "from": [
+    1.5,
+    3.06,
+    7.88
+   ],
+   "to": [
+    14.5,
+    8.69,
+    7.935
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      4.5,
+      2.25,
+      8.5,
+      4.0
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "suspension_pin",
+   "from": [
+    2.81,
+    9.15,
+    6.56
+   ],
+   "to": [
+    3.39,
+    16,
+    7.12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "folded_pad",
+   "from": [
+    2.18,
+    15.62,
+    5.86
+   ],
+   "to": [
+    4.02,
+    16,
+    7.82
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "anti_twist_collar",
+   "from": [
+    2.62,
+    9.15,
+    6.37
+   ],
+   "to": [
+    3.58,
+    9.83,
+    7.31
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "suspension_pin",
+   "from": [
+    12.61,
+    9.15,
+    6.56
+   ],
+   "to": [
+    13.19,
+    16,
+    7.12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      9.25,
+      0.5,
+      10.0,
+      1.25
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "folded_pad",
+   "from": [
+    11.98,
+    15.62,
+    5.86
+   ],
+   "to": [
+    13.82,
+    16,
+    7.82
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      1.25
+     ],
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "name": "anti_twist_collar",
+   "from": [
+    12.42,
+    9.15,
+    6.37
+   ],
+   "to": [
+    13.38,
+    9.83,
+    7.31
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "south": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "up": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      4.0,
+      0.5,
+      4.75,
+      1.25
+     ],
+     "texture": "#body"
+    }
+   }
+  }
+ ],
+ "ambientocclusion": false
+}

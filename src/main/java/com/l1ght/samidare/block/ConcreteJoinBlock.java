@@ -1,69 +1,72 @@
 package com.l1ght.samidare.block;
 
-import java.util.ArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class ConcreteJoinBlock extends FacingBlock {
-    public ConcreteJoinBlock(Properties properties, double[]... boxes) {
+import java.util.ArrayList;
+
+import static com.l1ght.samidare.block.Shape.b;
+
+public final class ConcreteJoinBlock extends ConnBlock {
+    public static final BooleanProperty BEARING = BooleanProperty.create("bearing");
+    private final boolean beam;
+
+    public ConcreteJoinBlock(Properties properties, boolean beam, double[]... boxes) {
         super(properties, boxes);
-    }
-
-    @Override
-    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
-        return GuardrailBlock.rotateArms(super.rotate(state, rotation), GuardrailBlock.ARMS, rotation);
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
-        return GuardrailBlock.mirrorArms(super.mirror(state, mirror), GuardrailBlock.ARMS, mirror);
+        this.beam = beam;
+        registerDefaultState(defaultBlockState().setValue(BEARING, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        GuardrailBlock.ARMS.values().forEach(builder::add);
+        builder.add(BEARING);
+    }
+
+    public boolean beam() {
+        return beam;
+    }
+
+    private static boolean column(BlockState state) {
+        return state.getBlock() instanceof Column;
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = super.getStateForPlacement(context);
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            state = link(state, side, context.getLevel().getBlockState(context.getClickedPos().relative(side)));
-        }
-        return state;
+    protected BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
+        Direction face = state.getValue(FACING);
+        boolean right = column(level.getBlockState(pos.relative(face.getClockWise())));
+        boolean left = column(level.getBlockState(pos.relative(face.getCounterClockWise())));
+        return state.setValue(Props.CONN4, Props.Conn.of(right, left))
+                .setValue(BEARING, beam && column(level.getBlockState(pos.below())));
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
-        return side.getAxis().isHorizontal() ? link(state, side, neighbor) : state;
-    }
-
-    private BlockState link(BlockState state, Direction side, BlockState neighbor) {
-        return state.setValue(GuardrailBlock.ARMS.get(side), neighbor.getBlock() instanceof ConcreteJoinBlock);
+        return side == Direction.DOWN || side.getAxis().isHorizontal() ? connect(state, level, pos) : state;
     }
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
-        VoxelShape result = super.computeShape(state);
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (!state.getValue(GuardrailBlock.ARMS.get(side)) || !column()
-                    && side.getAxis() != state.getValue(FACING).getAxis()) continue;
-            result = net.minecraft.world.phys.shapes.Shapes.or(result,
-                    Shape.of(new double[][]{Shape.b(5, boxes[0][1], 0, 11, boxes[0][4], 8)}, side, 0, 0));
-        }
-        return result.optimize();
+        var parts = new ArrayList<>(java.util.Arrays.asList(boxes));
+        Props.Conn links = state.getValue(Props.CONN4);
+        double bottom = beam ? 4.2 : 0;
+        if (links == Props.Conn.LEFT || links == Props.Conn.MIDDLE) parts.add(b(-2.1, bottom, 4.45, .18, 15.68, 11.55));
+        if (links == Props.Conn.RIGHT || links == Props.Conn.MIDDLE) parts.add(b(15.82, bottom, 4.45, 18.1, 15.68, 11.55));
+        if (state.getValue(BEARING)) parts.add(b(3.65, 0, 4.5, 12.35, 4.27, 11.5));
+        return Shape.unclipped(parts.toArray(double[][]::new), state.getValue(FACING));
     }
 
-    private boolean column() {
-        return boxes[0][0] > 0;
+    public static final class Column extends FacingBlock {
+        public Column(Properties properties, double[]... boxes) {
+            super(properties, boxes);
+        }
     }
 }

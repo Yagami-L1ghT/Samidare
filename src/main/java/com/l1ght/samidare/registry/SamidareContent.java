@@ -119,7 +119,7 @@ public final class SamidareContent {
             () -> new AutoDoorBlock(decoration()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoDoorBlockEntity>> AUTO_DOOR_BE =
             BLOCK_ENTITY_TYPES.register("auto_door", () -> BlockEntityType.Builder.of(AutoDoorBlockEntity::new,
-                    AUTO_DOOR.get()).build(null));
+                    AUTO_DOOR.get(), BLOCKS_BY_ID.get("door_sliding_automatic").get()).build(null));
 
     public static final DeferredBlock<Block> BOARD_SIGN = BLOCKS.register("shop_signboard", () -> new BoardBlock(
             decoration().lightLevel(state -> state.getValue(BoardBlock.GLOWING) ? 8 : 0), Board.Kind.SIGN));
@@ -159,6 +159,17 @@ public final class SamidareContent {
         registerExportedBlocks();
         registerBoardsAndItems();
         registerTramKit();
+        for (String id : List.of("bogey_enoden", "bogey_n700s")) {
+            var staticBogey = BLOCKS.register(id + "_static",
+                    () -> new com.l1ght.samidare.block.RailBogeyBlock(decoration().sound(SoundType.METAL), id));
+            BLOCKS_BY_ID.put(id + "_static", staticBogey);
+            if (!net.neoforged.fml.ModList.get().isLoaded("create")) {
+                var item = ITEMS.register(id, () -> new BlockItem(staticBogey.get(), new Item.Properties()));
+                ITEMS_BY_ID.put(id, item);
+                TAB_ITEMS.get("rail_trams").add(item);
+            }
+        }
+        com.l1ght.samidare.item.TrainPlacer.register();
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
@@ -291,8 +302,10 @@ public final class SamidareContent {
 
     private static void registerTramKit() {
         for (String[] door : java.util.stream.Stream.concat(java.util.Arrays.stream(TramKit.DOOR_NAMES), java.util.Arrays.stream(ShinkansenKit.DOOR_NAMES)).toList()) {
-            TRAM_DOORS.add(registerBlock(door[0], () -> new net.minecraft.world.level.block.DoorBlock(
-                    net.minecraft.world.level.block.state.properties.BlockSetType.COPPER, decoration()), "rail_trams"));
+            String id = door[0];
+            String car = id.substring(0, id.lastIndexOf("_door")).replaceFirst("_cab$", "");
+            var sill = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, car + "_side_skirt");
+            TRAM_DOORS.add(registerBlock(id, () -> new com.l1ght.samidare.block.TramDoorBlock(decoration(), sill), "rail_trams"));
         }
     }
 
@@ -317,6 +330,16 @@ public final class SamidareContent {
 
     private static Block exportedBlock(ExportedBlocks.Asset asset) {
         var properties = decoration();
+        if (asset.id().equals("balcony_floor"))
+            return new com.l1ght.samidare.block.BalconyDeckBlock(properties, asset.boxes());
+        if (asset.id().equals("balcony_floor_drain"))
+            return new com.l1ght.samidare.block.BalconyDeckBlock.Drain(properties, asset.boxes());
+        if (ExportedBlocks.concreteJoin(asset.id())) {
+            if (asset.id().startsWith("concrete_fair_faced_column"))
+                return new com.l1ght.samidare.block.ConcreteJoinBlock.Column(properties, asset.boxes());
+            return new com.l1ght.samidare.block.ConcreteJoinBlock(properties,
+                    asset.id().startsWith("concrete_fair_faced_beam"), asset.boxes());
+        }
         var appliance = ApplianceBlocks.create(asset, properties);
         if (appliance != null) return appliance;
         if (com.l1ght.samidare.block.RoadSignBlock.handles(asset.id(), asset.family())) {
@@ -328,12 +351,16 @@ public final class SamidareContent {
         String control = UsableFurnitureBlock.control(asset.id());
         if (asset.id().equals("fan_desk")) return new com.l1ght.samidare.block.FanBlock(properties, false, asset.boxes());
         if (asset.id().equals("air_conditioner_outdoor")) return new com.l1ght.samidare.block.FanBlock.Outdoor(properties);
-        if (asset.id().equals("ac_bracket") || asset.id().equals("plinth_ac"))
+        if (asset.id().equals("ac_bracket") || asset.id().equals("ac_bracket_graphite") || asset.id().equals("plinth_ac"))
             return new com.l1ght.samidare.block.AcSupportBlock(properties, asset.id().equals("plinth_ac"));
-        if (asset.id().startsWith("downpipe_") || asset.id().equals("wall_base_sleeve") || asset.id().equals("gutter_outlet"))
+        if (asset.id().equals("balcony_ac_plinth"))
+            return new com.l1ght.samidare.block.AcSupportBlock(properties, true, true);
+        if (asset.id().startsWith("downpipe_") || asset.id().startsWith("wall_base_sleeve") || asset.id().equals("gutter_outlet"))
             return com.l1ght.samidare.block.DownpipeBlock.create(properties, asset.id(), asset.boxes());
         if (asset.id().startsWith("rail_crossing_barrier") || asset.id().startsWith("rail_crossing_warning_light"))
             return new com.l1ght.samidare.block.CrossingBlock(properties, asset.id().equals("rail_crossing_barrier"), asset.boxes());
+        if (asset.id().equals("rail_ticket_gate"))
+            return new com.l1ght.samidare.block.TicketGateBlock(properties, asset.boxes());
         if (asset.id().equals("road_signal_pole")) return new com.l1ght.samidare.block.SignalMountBlock.Pole(properties);
         if (asset.id().equals("road_signal_controller"))
             return new com.l1ght.samidare.block.SignalMountBlock(properties, asset.boxes());
@@ -360,6 +387,14 @@ public final class SamidareContent {
                 ? new UsableFurnitureBlock.TallAppliance(properties, control, index -> exportedBoxes(asset, index))
                 : new UsableFurnitureBlock.Appliance(properties.lightLevel(state ->
                     control.equals("gas") && state.getValue(BlockStateProperties.LIT) ? 4 : 0), control, asset.boxes());
+        if (com.l1ght.samidare.block.MeshTerminalBlock.handles(asset.id()))
+            return new com.l1ght.samidare.block.MeshTerminalBlock(properties, asset.id(), asset.height());
+        int shelterColumn = BusShelterBlock.moduleColumn(asset.id());
+        if (shelterColumn >= 0) return new BusShelterBlock(properties, shelterColumn);
+        var accessory = com.l1ght.samidare.block.MountedFittingBlock.Kind.forId(asset.id());
+        if (accessory != null) return new com.l1ght.samidare.block.MountedFittingBlock(properties, accessory, asset.boxes());
+        if (asset.id().startsWith("konbini_fascia_"))
+            return new com.l1ght.samidare.block.WallFixtureBlock(properties, asset.id().endsWith("_corner"), asset.boxes());
         if (asset.id().startsWith("green_mesh_") && asset.id().endsWith("_post")) {
             return new MeshPostBlock(properties, asset.id(), asset.boxes());
         }
@@ -372,6 +407,8 @@ public final class SamidareContent {
             return new com.l1ght.samidare.board.WritableSignBlock(properties, run, powered, asset.boxes()[0]).plane(asset.id());
         }
         switch (asset.id()) {
+            case "phone_booth": return new com.l1ght.samidare.block.PhoneBoothBlock(properties);
+            case "konbini_freezer": return new com.l1ght.samidare.block.konbini.FreezerBlock(properties);
             case "dining_table": return new DiningTableBlock(properties);
             case "bus_stop_shelter": return new BusShelterBlock(properties);
             case "street_notice_board", "bus_stop_sign":
@@ -413,25 +450,30 @@ public final class SamidareContent {
                             asset.width(), asset.height(), index -> exportedBoxes(asset, index));
             case GATE -> {
                 yield asset.id().equals("door_lockable") ? new ExportedMultiBlock.Lockable(properties)
+                        : asset.id().equals("door_sliding_automatic")
+                        ? new com.l1ght.samidare.block.konbini.ResidentialAutoDoorBlock(properties)
                         : asset.id().equals("door_senbon_koshi") ? new ExportedMultiBlock.Lit(properties.lightLevel(state ->
                         state.getValue(BlockStateProperties.LIT) ? 12 : 0))
                         : asset.id().equals("garbage_station") ? new HousingGateBlock.GarbageStation(properties)
                         : asset.tab().equals("housing") && asset.family().equals("home")
                         ? new HousingGateBlock(properties, asset.id(), asset.height())
-                        : asset.id().equals("green_mesh_gate") ? new ExportedMultiBlock.Gate(properties, 1, 1).opened(
+                        : asset.id().equals("green_mesh_gate") ? new ExportedMultiBlock.Gate(properties, 1, 1)
+                                .mesh(ConnectedPanelBlock.Mesh.GREEN).opened(
                                 Shape.b(0, 0, 7.2, 1.6, 15.8, 8.8), Shape.b(.96, .8, 8.45, 3.08, 15.2, 21.95))
+                        : asset.family().startsWith("rail/fence_") ? new com.l1ght.samidare.block.TimberFenceGateBlock(
+                                properties, asset.id(), asset.height(), asset.boxes())
                         : asset.family().equals("door") || asset.id().equals("restaurant_service_door")
                         ? new com.l1ght.samidare.block.BuildingDoorBlock(properties, asset.width(),
                                 com.l1ght.samidare.block.BuildingDoorBlock.Kind.forId(asset.id()))
-                        : new ExportedMultiBlock.Gate(properties, asset.width(), asset.height());
+                        : new ExportedMultiBlock.Gate(properties, asset.width(), asset.height()).mesh(ConnectedPanelBlock.Mesh.of(asset.id()));
             }
             case PLANAR -> new PlanarMultiBlock(asset.id().equals("parking_bay_marking_accessible")
                     ? properties.noCollission() : properties, ExportedBlocks.footprint(asset),
                     !asset.id().startsWith("tram_grooved_rail_curve"), asset.boxes()[0]);
             case PANE -> ConnectedPanelBlock.shiftable(asset.id(), asset.family())
                     ? new com.l1ght.samidare.block.ShiftPanelBlock(properties, asset.height(), asset.boxes())
-                    : new ConnectedPanelBlock(properties, asset.height(), asset.id().equals("curtain_glass"), false,
-                            asset.id().equals("ball_net_single"), asset.boxes());
+                    : new ConnectedPanelBlock(properties, asset.height(), ConnectedPanelBlock.isGlassPanel(asset.id()), false,
+                            asset.id().equals("ball_net_single"), ConnectedPanelBlock.Mesh.of(asset.id()), asset.boxes());
             case CONE -> new ConnectedPanelBlock(properties, 1, false, true, asset.boxes());
             case PAINT -> new ColorMultiBlock(properties, 1, 1, asset.boxes());
             case RUN_GATE -> new SchoolGateBlock(properties);

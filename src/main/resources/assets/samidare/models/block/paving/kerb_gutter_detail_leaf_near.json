@@ -1,0 +1,51 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "samidare:block/paving/storm_drain",
+  "particle": "samidare:block/paving/storm_drain"
+ },
+ "elements": [
+  {
+   "name": "leaf_near",
+   "from": [
+    2.5,
+    16,
+    10.35
+   ],
+   "to": [
+    3.9,
+    16.06,
+    11.25
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      4.625,
+      8.125,
+      4.875,
+      8.375
+     ],
+     "texture": "#body"
+    },
+    "down": {
+     "uv": [
+      4.625,
+      8.125,
+      4.875,
+      8.375
+     ],
+     "texture": "#body"
+    }
+   },
+   "rotation": {
+    "origin": [
+     3.2,
+     16,
+     10.8
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  }
+ ]
+}

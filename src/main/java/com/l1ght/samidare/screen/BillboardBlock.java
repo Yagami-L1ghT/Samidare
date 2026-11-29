@@ -3,12 +3,17 @@ package com.l1ght.samidare.screen;
 import com.l1ght.samidare.block.ExportedMultiBlock;
 import java.util.function.IntFunction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -24,6 +29,7 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
             case "billboard_small" -> new Plane(13, 1.4, 1.4, 30.6, 14.6, "preset_2");
             case "billboard_medium" -> new Plane(12.5, 1.7, 3.2, 46.3, 29.8, "preset_1");
             case "billboard_large" -> new Plane(12.5, 1.9, 5.1, 62.1, 45.6, "preset_0");
+            case "public_info_screen_wall" -> new Plane(13.18, 1.5, 3, 30.5, 14, "preset_1");
             default -> null;
         };
     }
@@ -45,6 +51,51 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(BlockStateProperties.LIT);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+        Direction face = context.getClickedFace();
+        if (face.getAxis().isHorizontal() && rearSupport(context.getLevel(), context.getClickedPos(), face, null, null)) {
+            return state.setValue(FACING, face);
+        }
+        return state;
+    }
+
+    @Override
+    public boolean hasSupport(Level level, BlockPos anchor, Direction facing) {
+        return rearSupport(level, anchor, facing, null, null) || floorSupport(level, anchor, facing, null, null);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+            BlockPos pos, BlockPos neighborPos) {
+        Direction facing = state.getValue(FACING);
+        if (side != facing.getOpposite() && (side != Direction.DOWN || rowOf(state) != 0)) return state;
+        BlockPos anchor = anchorPos(state, pos);
+        return rearSupport(level, anchor, facing, neighborPos, neighbor)
+                || floorSupport(level, anchor, facing, neighborPos, neighbor) ? state : Blocks.AIR.defaultBlockState();
+    }
+
+    private boolean rearSupport(LevelAccessor level, BlockPos anchor, Direction facing, BlockPos changed, BlockState replacement) {
+        for (BlockPos cell : cells(facing, anchor)) {
+            if (!sturdy(level, cell.relative(facing.getOpposite()), facing, changed, replacement)) return false;
+        }
+        return true;
+    }
+
+    private boolean floorSupport(LevelAccessor level, BlockPos anchor, Direction facing, BlockPos changed, BlockState replacement) {
+        for (int col = 0; col < w; col++) {
+            BlockPos foot = anchor.relative(facing.getClockWise(), col).below();
+            if (!sturdy(level, foot, Direction.UP, changed, replacement)) return false;
+        }
+        return true;
+    }
+
+    private static boolean sturdy(LevelAccessor level, BlockPos pos, Direction side, BlockPos changed, BlockState replacement) {
+        return !level.hasChunkAt(pos) || (pos.equals(changed) ? replacement : level.getBlockState(pos))
+                .isFaceSturdy(level, pos, side, SupportType.CENTER);
     }
 
     @Override

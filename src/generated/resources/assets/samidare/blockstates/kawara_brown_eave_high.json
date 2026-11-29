@@ -1,34 +1,137 @@
 {
-  "variants": {
-    "bare=false,facing=east": {
-      "model": "samidare:block/structure/kawara_brown_eave_high",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high"
+      },
+      "when": {
+        "bare": "false",
+        "facing": "north",
+        "full_wall": "false"
+      }
     },
-    "bare=false,facing=north": {
-      "model": "samidare:block/structure/kawara_brown_eave_high"
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare"
+      },
+      "when": {
+        "bare": "true",
+        "facing": "north",
+        "full_wall": "false"
+      }
     },
-    "bare=false,facing=south": {
-      "model": "samidare:block/structure/kawara_brown_eave_high",
-      "y": 180
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare"
+      },
+      "when": {
+        "facing": "north",
+        "full_wall": "true"
+      }
     },
-    "bare=false,facing=west": {
-      "model": "samidare:block/structure/kawara_brown_eave_high",
-      "y": 270
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high",
+        "y": 90
+      },
+      "when": {
+        "bare": "false",
+        "facing": "east",
+        "full_wall": "false"
+      }
     },
-    "bare=true,facing=east": {
-      "model": "samidare:block/structure/kawara_brown_eave_high_bare",
-      "y": 90
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare",
+        "y": 90
+      },
+      "when": {
+        "bare": "true",
+        "facing": "east",
+        "full_wall": "false"
+      }
     },
-    "bare=true,facing=north": {
-      "model": "samidare:block/structure/kawara_brown_eave_high_bare"
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "full_wall": "true"
+      }
     },
-    "bare=true,facing=south": {
-      "model": "samidare:block/structure/kawara_brown_eave_high_bare",
-      "y": 180
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high",
+        "y": 180
+      },
+      "when": {
+        "bare": "false",
+        "facing": "south",
+        "full_wall": "false"
+      }
     },
-    "bare=true,facing=west": {
-      "model": "samidare:block/structure/kawara_brown_eave_high_bare",
-      "y": 270
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare",
+        "y": 180
+      },
+      "when": {
+        "bare": "true",
+        "facing": "south",
+        "full_wall": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "full_wall": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high",
+        "y": 270
+      },
+      "when": {
+        "bare": "false",
+        "facing": "west",
+        "full_wall": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare",
+        "y": 270
+      },
+      "when": {
+        "bare": "true",
+        "facing": "west",
+        "full_wall": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_brown_eave_high_bare",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "full_wall": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_full_wall_12"
+      },
+      "when": {
+        "full_wall": "true"
+      }
     }
-  }
+  ]
 }

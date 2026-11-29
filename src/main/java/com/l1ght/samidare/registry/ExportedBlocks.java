@@ -131,7 +131,10 @@ public final class ExportedBlocks {
                     Shape.b(3.5, 1, .4, 12.5, 14, 5.7), Shape.b(3, 0, .2, 13, 1, 6.2),
                     Shape.b(3, 14, .2, 13, 15, 6.2), Shape.b(6.05, 3, 5.7, 9.95, 4.45, 6.5),
                     Shape.b(6.05, 10.6, 5.7, 9.95, 12.05, 6.5)),
-            single("rail_crossing_alarm_box", "道口警报箱", "踏切警報箱", "Crossing Alarm Box", "rail_trams", "structure", "rail_crossing_alarm_box", Shape.b(4, 0, 6.5, 12, 16, 13.5)),
+            single("rail_crossing_alarm_box", "道口警报箱", "踏切警報箱", "Crossing Alarm Box", "rail_trams", "structure", "rail_crossing_alarm_box",
+                    Shape.b(6.5, 0, 6.5, 9.5, 16, 9.5), Shape.b(4.5, 7, 2.75, 11.5, 14.25, 6.5)),
+            single("rail_ticket_gate", "车站检票闸机", "自動改札機", "Station Ticket Gate", "rail_trams", "structure", "rail_ticket_gate",
+                    Shape.b(.25, 0, .375, 5.875, 12.75, 15.625)),
             single("road_crash_block", "混凝土防撞块", "コンクリート車止め", "Concrete Crash Block", "roads_traffic", "road", "road_crash_block", Shape.b(0, 0, 2, 16, 11.5, 14)),
             single("parking_barrier_gate", "停车场道闸", "駐車場ゲート", "Parking Barrier Gate", "roads_traffic", "road", "parking_barrier_gate", Shape.b(3, 0, 3, 13, 15, 13)),
             single("municipal_info_screen", "公共信息屏", "インフォメーションモニター", "Municipal Info Screen", "municipal", "civic", "municipal_info_screen", Shape.b(1, 0, 6, 15, 16, 12)),
@@ -170,7 +173,8 @@ public final class ExportedBlocks {
             part("kerb_gutter", "路缘排水沟", "縁石側溝", "Kerb Gutter", "roads_traffic", "paving", Style.LINE, 1, 1,
                     Shape.b(0, 0, 0, 16, 16, 16))
     );
-    public static final List<Asset> ALL = java.util.stream.Stream.of(BASE, ArtBlocks.ASSETS, StructureBlocks.ALL, TramKit.ASSETS, ShinkansenKit.ASSETS).flatMap(List::stream).toList();
+    public static final List<Asset> ALL = java.util.stream.Stream.of(BASE, ArtBlocks.ASSETS, StructureBlocks.ALL,
+            TramKit.ASSETS, ShinkansenKit.ASSETS, AssemblyAssets.ALL).flatMap(List::stream).toList();
 
     private static Asset part(String id, String zh, String ja, String en, String tab, String family, Style style,
             int width, int height, double[]... boxes) {

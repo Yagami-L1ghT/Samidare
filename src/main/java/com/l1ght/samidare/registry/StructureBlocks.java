@@ -120,14 +120,14 @@ public final class StructureBlocks {
             "wall_cornice|檐口线脚|軒蛇腹|Wall Cornice|CORNER|wall_cornice|0,0,0,16,16,12",
             "wall_belt_course|装饰腰线|胴蛇腹|Belt Course|CORNER|wall_belt_course|0,0,0.8,16,16,12",
             "floor_edge_trim|层间收边|層間見切り|Floor Edge Trim|CORNER|floor_edge_trim|0,0,2.2,16,16,12",
-            "balcony_floor|阳台底板|バルコニー床|Balcony Floor|CORNER|balcony_floor|0,0,0,16,6,16",
+            "balcony_floor|阳台底板|バルコニー床|Balcony Floor|CORNER|balcony_floor|0,12,0,16,16,16",
             "balcony_parapet|阳台栏板|バルコニー腰壁|Balcony Parapet|CORNER|balcony_parapet|0,0,0,16,14,4.8",
             "glass_guard|玻璃护栏|ガラス手すり|Glass Guard|CORNER|glass_guard|0,0,5.6,16,15.4,10.2",
             "balcony_canopy|阳台雨棚|バルコニー庇|Balcony Canopy|LINE|balcony_canopy|0,3,0,16,15.6,16",
             "glass_canopy|玻璃雨棚|ガラス庇|Glass Canopy|LINE|glass_canopy|0,4,0.4,16,15,16",
             "curtain_wall_glass|单元式玻璃幕墙|ユニット式カーテンウォール|Unitized Glass Curtain Wall|LINE|curtain_wall_glass|0,0,0,16,16,4.4",
             "balcony_side_panel|阳台侧板|バルコニー袖壁|Balcony Side Panel|SINGLE|balcony_side_panel|6,0,0,10,15.2,16",
-            "balcony_floor_drain|阳台排水口|バルコニー排水口|Balcony Floor Drain|SINGLE|balcony_floor_drain|0,0,0,16,4,16",
+            "balcony_floor_drain|阳台排水口|バルコニー排水口|Balcony Floor Drain|SINGLE|balcony_floor_drain|0,12,0,16,16,16",
             "balcony_clothes_rack|阳台晾衣架|物干し金物|Balcony Clothes Rack|SINGLE|balcony_clothes_rack|0,5,4,16,15,16",
             "balcony_storage|阳台收纳柜|ベランダ物置|Balcony Storage Cabinet|SINGLE|balcony_storage|0.6,0,3.2,15.4,14.8,16",
             "balcony_planter_rack|外挂花盆架|手すり掛けプランター|Railing Planter Rack|SINGLE|balcony_planter_rack|1,6.4,3,15,15.6,16",
@@ -197,8 +197,9 @@ public final class StructureBlocks {
             "rail_ballast_track|碎石轨道|バラスト軌道|Ballast Track|SINGLE|rail_ballast_track|0,0,0,16,8.4,16",
             "rail_crossing_panel|橡胶道口板|踏切ゴム板|Crossing Rubber Panel|SINGLE|rail_crossing_panel|0,0,0,16,8.4,16",
             "rail_crossing_pole|道口黄黑立柱|踏切警報機支柱|Crossing Signal Pole|SINGLE|rail_crossing_pole|5,0,5,11,16,11",
+            "rail_crossing_pole_segment|黄黑纯杆|踏切支柱（継ぎ足し）|Striped Crossing Pole Segment|SINGLE|rail_crossing_pole_segment|6.5,0,6.5,9.5,16,9.5",
             "rail_crossing_warning_light|道口警示灯|踏切警報機|Crossing Warning Light|SINGLE|rail_crossing_warning_light|0.5,0,3.8,15.5,16,9.6",
-            "rail_crossing_barrier|道口栏杆机|踏切遮断機|Crossing Barrier|SINGLE|rail_crossing_barrier|0.4,0,3,13,12.4,13",
+            "rail_crossing_barrier|道口栏杆机|踏切遮断機|Crossing Barrier|SINGLE|rail_crossing_barrier|3.5,0,4,12.5,1,12;4.75,1,5.25,11.25,12.5,10.75;11.25,8,6.5,13.5,11.75,9.5",
             "rail_catenary_pole|接触网柱|架線柱|Catenary Pole|SINGLE|rail_catenary_pole|4.5,0,4.5,11.5,16,11.5",
             "rail_catenary_arm|接触网支臂|架線柱ビーム|Catenary Arm|SINGLE|rail_catenary_arm|0,0,0,16,14.6,10.6",
             "rail_catenary_wire|接触网线|架線|Catenary Wire|THIN|rail_catenary_wire|0,3,7.75,16,11.25,8.25",
@@ -240,7 +241,7 @@ public final class StructureBlocks {
             "wall_base_vent|通风百叶墙脚|床下換気口|Underfloor Vent|SINGLE|wall_base_vent|0,0,0,16,16,8",
             "wall_base_lightwell|地下室采光井|ドライエリア|Basement Lightwell|SINGLE|wall_base_lightwell|0,0,0,16,16,2;0,15,2,16,16,16",
             "wall_base_hatch|墙面检修口|点検口|Access Hatch|SINGLE|wall_base_hatch|0,0,0,16,16,8",
-            "wall_base_sleeve|穿墙套管|壁貫通スリーブ|Wall Pipe Sleeve|SINGLE|wall_base_sleeve|0,0,0,16,16,8",
+            "wall_base_sleeve|穿墙套管|壁貫通スリーブ|Wall Pipe Sleeve|SINGLE|wall_base_sleeve|0,0,0,16,16,8;5.8,5.8,8,10.2,10.2,9.3;6.4,6.4,9.3,9.6,9.6,16",
             "stair_straight|直梯|直階段|Straight Stair Flight|LINE|stair_straight|0,0,0,16,4,4;0,0,4,16,8,8;0,0,8,16,12,12;0,0,12,16,16,16",
             "stair_metal|金属楼梯|鉄骨階段|Steel Stair|LINE|stair_metal|0,0,0,16,4,4;0,0,4,16,8,8;0,0,8,16,12,12;0,0,12,16,16,16",
             "stair_concrete|混凝土楼梯|RC階段|Concrete Stair|LINE|stair_concrete|0,0,0,16,4,4;0,0,4,16,8,8;0,0,8,16,12,12;0,0,12,16,16,16",
@@ -318,7 +319,8 @@ public final class StructureBlocks {
                 boxes[i] = new double[6];
                 for (int j = 0; j < 6; j++) boxes[i][j] = Double.parseDouble(v[j]);
             }
-            out.add(new ExportedBlocks.Asset(f[0], f[1], f[2], f[3], "structure_exterior", "structure", f[5],
+            String tab = f[0].startsWith("rail_") ? "rail_trams" : "structure_exterior";
+            out.add(new ExportedBlocks.Asset(f[0], f[1], f[2], f[3], tab, "structure", f[5],
                     ExportedBlocks.Style.valueOf(f[4]), 1, 1, 0, boxes));
         }
         return List.copyOf(out);

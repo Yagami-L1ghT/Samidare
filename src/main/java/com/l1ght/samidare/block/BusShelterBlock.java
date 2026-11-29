@@ -10,10 +10,25 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public final class BusShelterBlock extends ExportedMultiBlock {
     public static final BooleanProperty TALL = BooleanProperty.create("tall");
+    private final int column;
 
     public BusShelterBlock(Properties properties) {
-        super(properties, 3, 3, index -> new double[0][]);
+        this(properties, -1);
+    }
+
+    public BusShelterBlock(Properties properties, int column) {
+        super(properties, column < 0 ? 3 : 1, 3, index -> new double[0][]);
+        this.column = column;
         registerDefaultState(defaultBlockState().setValue(TALL, false));
+    }
+
+    public static int moduleColumn(String id) {
+        return switch (id) {
+            case "bus_shelter_left" -> 2;
+            case "bus_shelter_bay" -> 1;
+            case "bus_shelter_right" -> 0;
+            default -> -1;
+        };
     }
 
     @Override
@@ -30,24 +45,25 @@ public final class BusShelterBlock extends ExportedMultiBlock {
     @Override
     public List<BlockPos> cells(BlockState state, BlockPos anchor) {
         var positions = super.cells(state, anchor);
-        return state.getValue(TALL) ? positions : positions.subList(0, 6);
+        return column >= 0 || state.getValue(TALL) ? positions : positions.subList(0, 6);
     }
 
     @Override
     protected double[][] boxes(BlockState state) {
-        int row = MultiBlock.rowOf(state), col = colOf(state);
-        if (row == (state.getValue(TALL) ? 2 : 1)) {
+        int row = MultiBlock.rowOf(state), col = column >= 0 ? column : colOf(state);
+        boolean tall = column >= 0 || state.getValue(TALL);
+        if (row == (tall ? 2 : 1)) {
             var roof = Shape.b(0, 7.3, 0, 16, 11.5, 16);
-            var rear = Shape.b(0, 0, 13.3, 16, 7.3, 15.9);
+            var rear = Shape.b(0, 0, column >= 0 ? 14.2 : 13.3, 16, 7.3, 15.9);
             if (col == 1) return new double[][]{roof, rear};
-            double x = state.getValue(TALL) == (col == 0) ? .1 : 13.3;
+            double x = tall == (col == 0) ? .1 : 13.3;
             return new double[][]{roof, rear, Shape.b(x, 0, 3.6, x + 2.6, 7.4, 13.3)};
         }
-        var back = Shape.b(0, 0, 13.3, 16, 16, 15.9);
+        var back = Shape.b(0, 0, column >= 0 ? 14.2 : 13.3, 16, 16, 15.9);
         if (col == 1) return new double[][]{back};
-        double x = state.getValue(TALL) == (col == 0) ? .1 : 13.3;
+        double x = tall == (col == 0) ? .1 : 13.3;
         var side = Shape.b(x, 0, 3.6, x + 2.6, 16, 13.3);
-        return row == 0 ? new double[][]{back, side, Shape.b(0, 6.8, 9.3, 16, 7.5, 13.3)}
+        return row == 0 && column < 0 ? new double[][]{back, side, Shape.b(0, 6.8, 9.3, 16, 7.5, 13.3)}
                 : new double[][]{back, side};
     }
 }

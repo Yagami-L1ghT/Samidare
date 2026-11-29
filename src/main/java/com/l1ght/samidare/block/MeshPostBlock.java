@@ -73,9 +73,10 @@ public final class MeshPostBlock extends FacingBlock {
 
     BlockState connect(BlockState state, Direction side, BlockState neighbor) {
         return state.setValue(GuardrailBlock.ARMS.get(side), hasPort(state, side) && (
-                neighbor.getBlock() instanceof ConnectedPanelBlock panel && panel.isLowMesh()
+                neighbor.getBlock() instanceof ConnectedPanelBlock panel && panel.greenMesh() && panel.hasPort(neighbor, side.getOpposite())
                 || neighbor.getBlock() instanceof MeshPostBlock post && post.hasPort(neighbor, side.getOpposite())
-                || neighbor.getBlock() instanceof ExportedMultiBlock.Gate gate && gate.connectsMesh(neighbor, 1, 0, side.getOpposite())));
+                || neighbor.getBlock() instanceof ExportedMultiBlock.Gate gate
+                   && gate.connectsMesh(neighbor, ConnectedPanelBlock.Mesh.GREEN, side.getOpposite())));
     }
 
     @Override

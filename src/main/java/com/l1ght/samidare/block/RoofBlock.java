@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -20,18 +21,33 @@ public class RoofBlock extends FacingBlock {
             "roof_shape_light_strip");
     private static final Set<String> TILE_EAVES = Set.of("tile_eave", "tile_eave_drip");
     private static final VoxelShape TILE_EAVE_WALL = Block.box(0, 0, 0, 16, 8.85, 16);
+    private static final ThreadLocal<Boolean> KAWARA = new ThreadLocal<>();
+    public static final BooleanProperty FULL_WALL = BooleanProperty.create("full_wall");
 
     private final boolean bare, glass, oni, tileEave, placeBare;
+    private final VoxelShape fullWall;
 
     public RoofBlock(Properties p, String id, double[]... boxes) {
-        super(p, boxes);
+        super(kawaraProperties(p, id), boxes);
+        KAWARA.remove();
         bare = bare(id);
         glass = glass(id);
         boolean kawara = id.startsWith("kawara_");
         oni = kawara && id.contains("_oni_");
         tileEave = TILE_EAVES.contains(id);
         placeBare = kawara || tileEave;
-        registerDefaultState(defaultBlockState().setValue(Props.BARE, tileEave).setValue(Props.CLEAR, false));
+        fullWall = kawara ? Block.box(0, 0, 0, 16, wallHeight(id), 16) : Shapes.empty();
+        var state = defaultBlockState().setValue(Props.BARE, tileEave);
+        registerDefaultState(kawara ? state.setValue(FULL_WALL, false) : state.setValue(Props.CLEAR, false));
+    }
+
+    private static Properties kawaraProperties(Properties p, String id) {
+        KAWARA.set(id.startsWith("kawara_"));
+        return p;
+    }
+
+    public static int wallHeight(String id) {
+        return id.endsWith("_high") ? 12 : 4;
     }
 
     public static boolean bare(String id) {
@@ -73,11 +89,22 @@ public class RoofBlock extends FacingBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         super.createBlockStateDefinition(b);
-        b.add(Props.BARE, Props.CLEAR);
+        b.add(Props.BARE, Boolean.TRUE.equals(KAWARA.get()) ? FULL_WALL : Props.CLEAR);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (s.hasProperty(FULL_WALL)) {
+            if (!player.isShiftKeyDown() || !player.mayBuild()) return InteractionResult.PASS;
+            if (!level.isClientSide) {
+                boolean bare = s.getValue(Props.BARE);
+                level.setBlock(pos, s.setValue(Props.BARE, s.getValue(FULL_WALL))
+                        .setValue(FULL_WALL, !bare && !s.getValue(FULL_WALL)), UPDATE_ALL);
+                var sound = s.getSoundType(level, pos, player);
+                level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         return cycle(this, s, level, pos, player, bare, glass);
     }
 
@@ -102,6 +129,7 @@ public class RoofBlock extends FacingBlock {
     @Override
     protected VoxelShape computeShape(BlockState s) {
         VoxelShape shape = super.computeShape(s);
+        if (s.hasProperty(FULL_WALL) && s.getValue(FULL_WALL)) return Shapes.or(shape, fullWall);
         return tileEave && !s.getValue(Props.BARE) ? Shapes.or(shape, TILE_EAVE_WALL) : shape;
     }
 

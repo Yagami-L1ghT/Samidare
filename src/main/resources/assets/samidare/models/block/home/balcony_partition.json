@@ -4,7 +4,8 @@
   "textures": {
     "particle": "minecraft:block/smooth_stone",
     "housing_materials": "samidare:block/home/housing_materials",
-    "housing_corridor": "samidare:block/home/housing_corridor"
+    "housing_corridor": "samidare:block/home/housing_corridor",
+    "housing_balcony_finish": "samidare:block/home/housing_balcony_finish"
   },
   "elements": [
     {
@@ -574,12 +575,12 @@
       "faces": {
         "north": {
           "uv": [
-            3.0625,
-            6.5625,
-            3.4375,
-            6.9375
+            0.5,
+            0.5,
+            2.5,
+            2.5
           ],
-          "texture": "#housing_materials"
+          "texture": "#housing_balcony_finish"
         },
         "east": {
           "uv": [
@@ -592,12 +593,12 @@
         },
         "south": {
           "uv": [
-            3.0625,
-            6.5625,
-            3.4375,
-            6.9375
+            0.5,
+            0.5,
+            2.5,
+            2.5
           ],
-          "texture": "#housing_materials"
+          "texture": "#housing_balcony_finish"
         },
         "west": {
           "uv": [

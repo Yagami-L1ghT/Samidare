@@ -1,0 +1,163 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "body": "samidare:block/road/parking_barrier_gate_atlas",
+    "particle": "samidare:block/road/parking_barrier_gate_atlas"
+  },
+  "elements": [
+    {
+      "name": "moving_root_socket",
+      "from": [
+        0,
+        9.875,
+        7
+      ],
+      "to": [
+        2,
+        12.125,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.625,
+            3.875,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            6.625,
+            3.875,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.625,
+            3.875,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            6.625,
+            3.875,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            6.625,
+            3.875,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            6.625,
+            3.875,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "extruded_arm",
+      "from": [
+        0,
+        10.375,
+        7.25
+      ],
+      "to": [
+        16,
+        11.625,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0.5,
+            12,
+            1
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10,
+            0.5,
+            12,
+            1
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13,
+            0.5,
+            15,
+            1
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "bottom_safety_rubber",
+      "from": [
+        0,
+        10.125,
+        7.375
+      ],
+      "to": [
+        16,
+        10.375,
+        8.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.125,
+            3.875,
+            11.375,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            11.125,
+            3.875,
+            11.375,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            11.125,
+            3.875,
+            11.375,
+            4.125
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

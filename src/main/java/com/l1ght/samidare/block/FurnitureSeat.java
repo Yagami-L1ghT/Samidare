@@ -40,7 +40,7 @@ public final class FurnitureSeat extends Entity {
                     .add(-facing.getStepX() * (z - .5), height, -facing.getStepZ() * (z - .5))
                     .add(facing.getClockWise().getStepX() * lateral, 0,
                             facing.getClockWise().getStepZ() * lateral);
-            boolean occupied = !server.getEntitiesOfClass(FurnitureSeat.class, new AABB(pos),
+            boolean occupied = !server.getEntitiesOfClass(FurnitureSeat.class, new AABB(pos).inflate(1, 0, 1),
                     seat -> pos.equals(seat.support)).isEmpty();
             AABB body = player.getBoundingBox().move(location.subtract(player.position())).move(0, -.6, 0);
             body = body.setMinY(Math.max(body.minY, pos.getY() + 1));

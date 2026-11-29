@@ -1,17 +1,32 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,flush=false": {
+      "model": "samidare:block/structure/balcony_floor_drain_low",
+      "y": 90
+    },
+    "facing=east,flush=true": {
       "model": "samidare:block/structure/balcony_floor_drain",
       "y": 90
     },
-    "facing=north": {
+    "facing=north,flush=false": {
+      "model": "samidare:block/structure/balcony_floor_drain_low"
+    },
+    "facing=north,flush=true": {
       "model": "samidare:block/structure/balcony_floor_drain"
     },
-    "facing=south": {
+    "facing=south,flush=false": {
+      "model": "samidare:block/structure/balcony_floor_drain_low",
+      "y": 180
+    },
+    "facing=south,flush=true": {
       "model": "samidare:block/structure/balcony_floor_drain",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,flush=false": {
+      "model": "samidare:block/structure/balcony_floor_drain_low",
+      "y": 270
+    },
+    "facing=west,flush=true": {
       "model": "samidare:block/structure/balcony_floor_drain",
       "y": 270
     }

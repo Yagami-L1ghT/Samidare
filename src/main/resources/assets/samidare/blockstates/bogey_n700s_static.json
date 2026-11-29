@@ -1,0 +1,332 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "axis": "x",
+        "floor": "tram"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "floor": "series_0"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_series_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "floor": "n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_n700s",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "tram"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "series_0"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_series_0"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_n700s"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/car_floor_tram"
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "0",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "0",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "0",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "1",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static_ballast",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "1",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_ballast",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "1",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_ballast",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "2",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static_vanilla",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "2",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_vanilla",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "2",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_vanilla",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "3",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static_create",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "3",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_create",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "mount": "3",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_create",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "0",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "0",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "0",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "1",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static_ballast"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "1",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_ballast"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "1",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_ballast"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "2",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static_vanilla"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "2",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_vanilla"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "2",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_vanilla"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "3",
+        "floor": "none"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_static_create"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "3",
+        "floor": "tram|series_0|n700s"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_create"
+      }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "mount": "3",
+        "floor": "gangway"
+      },
+      "apply": {
+        "model": "samidare:block/bogey/n700s_bogey_underfloor_create"
+      }
+    }
+  ]
+}

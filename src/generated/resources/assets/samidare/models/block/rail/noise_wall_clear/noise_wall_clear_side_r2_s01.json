@@ -1,18 +1,89 @@
 {
   "parent": "block/block",
-  "textures": {
-    "body": "samidare:block/rail/rail",
-    "particle": "samidare:block/rail/rail"
-  },
-  "loader": "neoforge:composite",
   "children": {
+    "glass": {
+      "parent": "block/block",
+      "ambientocclusion": false,
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "east": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "south": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "up": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "west": {
+              "texture": "#noise_wall_clear_pane",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          },
+          "from": [
+            1.8499999,
+            0,
+            0
+          ],
+          "name": "panel_r",
+          "shade": false,
+          "to": [
+            2.6499996,
+            14.0,
+            8.0
+          ]
+        }
+      ],
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "noise_wall_clear_pane": "samidare:block/rail/noise_wall_clear_pane",
+        "particle": "samidare:block/rail/noise_wall_clear_pane"
+      }
+    },
     "solid": {
       "parent": "block/block",
-      "textures": {
-        "body": "samidare:block/rail/rail",
-        "particle": "samidare:block/rail/rail"
-      },
-      "render_type": "minecraft:solid",
       "elements": [
         {
           "faces": {
@@ -83,92 +154,21 @@
             8.0
           ]
         }
-      ]
-    },
-    "glass": {
-      "parent": "block/block",
-      "ambientocclusion": false,
-      "render_type": "minecraft:translucent",
+      ],
+      "render_type": "minecraft:solid",
       "textures": {
-        "noise_wall_clear_pane": "samidare:block/rail/noise_wall_clear_pane",
-        "particle": "samidare:block/rail/noise_wall_clear_pane"
-      },
-      "elements": [
-        {
-          "faces": {
-            "down": {
-              "texture": "#noise_wall_clear_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "east": {
-              "texture": "#noise_wall_clear_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "north": {
-              "texture": "#noise_wall_clear_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "south": {
-              "texture": "#noise_wall_clear_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "up": {
-              "texture": "#noise_wall_clear_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            },
-            "west": {
-              "texture": "#noise_wall_clear_pane",
-              "uv": [
-                0,
-                0,
-                16,
-                16
-              ]
-            }
-          },
-          "from": [
-            1.8499999,
-            0,
-            0
-          ],
-          "name": "panel_r",
-          "to": [
-            2.6499996,
-            14.0,
-            8.0
-          ],
-          "shade": false
-        }
-      ]
+        "body": "samidare:block/rail/rail",
+        "particle": "samidare:block/rail/rail"
+      }
     }
   },
   "item_render_order": [
     "solid",
     "glass"
-  ]
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "body": "samidare:block/rail/rail",
+    "particle": "samidare:block/rail/rail"
+  }
 }
