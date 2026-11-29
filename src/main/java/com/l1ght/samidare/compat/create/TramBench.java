@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
@@ -52,6 +53,11 @@ public class TramBench extends SeatBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return connect(super.getStateForPlacement(context).setValue(FACING, context.getHorizontalDirection().getOpposite()),
                 context.getLevel(), context.getClickedPos());
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return super.rotate(state, rotation).setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override

@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z7_r0_left.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.16977,0.0,0.0160801,0.8193474],[0.1561884,0.0,-0.0174784,0.2001966],[-0.0,0.175,-0.0,0.0]]},"textures":{"atlas4":"samidare:block/tram/n700s_cube_preview_4","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[1.5625,14.78125,2.15625,15.21875],"texture":"#atlas4","tintindex":100981}},"name":"Underbody/lower bevel"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.16977,0.0,0.0160801,0.8193474],[0.1561884,0.0,-0.0174784,0.2001966],[-0.0,0.475,-0.0,0.175]]},"textures":{"atlas2":"samidare:block/tram/n700s_cube_preview_2","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[11.28125,8.5,11.875,9.71875],"texture":"#atlas2","tintindex":100981}},"name":"Underbody/lower bevel"}]},"panel_002":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.16977,0.0730584,0.0153664,0.8200611],[0.1561884,-0.0794113,-0.0167026,0.1994209],[-0.0,0.35,-0.0069972,0.6569972]]},"textures":{"atlas3":"samidare:block/tram/n700s_cube_preview_3","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[8.34375,5.96875,8.9375,6.90625],"texture":"#atlas3","tintindex":97899}},"name":"Carriage joint \u00b7 exact stepped section/lower bevel"}]}},"item_render_order":["panel_000","panel_001","panel_002"]}

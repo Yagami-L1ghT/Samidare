@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z3_r0_single.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[2.695375,0.0,0.0,-0.8476875],[0.0,0.0,-0.02375,0.21125],[-0.0,0.6375,0.0,0.0]]},"textures":{"atlas1":"samidare:block/tram/n700s_cube_preview_1","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[4.1875,5.5,10.9375,7.125],"texture":"#atlas1","tintindex":130816}},"name":"Underbody/underplate"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[2.695375,0.0,0.0,-0.8476875],[0.0,0.0,-0.02375,0.21125],[-0.0,0.3625,0.0,0.6375]]},"textures":{"atlas3":"samidare:block/tram/n700s_cube_preview_3","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[0.0625,7.03125,6.8125,7.9375],"texture":"#atlas3","tintindex":130816}},"name":"Underbody/underplate"}]}},"item_render_order":["panel_000","panel_001"]}

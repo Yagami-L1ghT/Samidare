@@ -110,16 +110,19 @@ public final class TrainPlacer extends Item {
             }
         }
         if (!template.placeInWorld(level, origin, origin, settings, level.random, Block.UPDATE_ALL)) return fail(context, "missing");
-        if (createTrack) CreateCompat.glueTrain(level, volume);
         int mount = createTrack ? 3 : RailBogeyBlock.mountOn(state);
-        if (mount != 0) {
-            for (BlockPos cell : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
-                    bounds.maxX(), bounds.minY(), bounds.maxZ())) {
-                var part = level.getBlockState(cell);
-                if (part.getBlock() instanceof RailBogeyBlock)
-                    level.setBlock(cell, part.setValue(RailBogeyBlock.MOUNT, mount), Block.UPDATE_CLIENTS);
+        for (BlockPos cell : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
+                bounds.maxX(), bounds.minY(), bounds.maxZ())) {
+            var part = level.getBlockState(cell);
+            if (!part.hasProperty(RailBogeyBlock.FLOOR)) continue;
+            var mounted = RailBogeyBlock.matchCarFloor(part, level, cell);
+            if (mount != 0 && part.getBlock() instanceof RailBogeyBlock) {
+                mounted = mounted.setValue(RailBogeyBlock.MOUNT, mount);
             }
+            if (mounted != part) level.setBlock(cell, mounted, Block.UPDATE_CLIENTS);
+            if (createTrack) CreateCompat.initializeBogeyStyle(level, cell, mounted);
         }
+        if (createTrack) CreateCompat.glueTrain(level, volume, direction.getAxis());
         if (player != null) {
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
             player.displayClientMessage(Component.translatable(MESSAGE + "placed"), true);

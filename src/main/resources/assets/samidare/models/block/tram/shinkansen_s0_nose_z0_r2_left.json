@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_s0_nose_z0_r2_left.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_s0_nose",
-  "particle": "samidare:block/tram/shinkansen_s0_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/s0_cube_cab_0"},"loader":"neoforge:composite","children":{"part_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[-0.3690775,-0.1193973,0.0037519,0.3316656],[0.0,0.3203727,0.0050609,-0.0148675],[-0.2280442,0.1932382,-0.0060723,0.7324398]]},"textures":{"atlas7":"samidare:block/tram/s0_cube_cab_7","particle":"samidare:block/tram/s0_cube_cab_0"},"elements":[{"name":"05 · Formed ivory cladding/Cab shoulders","from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[10.5625,5.5625,11.4375,6.375],"texture":"#atlas7","tintindex":21807}}}]},"part_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[-0.2337996,-0.1261853,0.0056917,0.5827179],[0.0,0.2962574,0.0043278,-0.0849409],[-0.2638453,0.1118159,-0.0050435,0.9897304]]},"textures":{"atlas8":"samidare:block/tram/s0_cube_cab_8","particle":"samidare:block/tram/s0_cube_cab_0"},"elements":[{"name":"05 · Formed ivory cladding/Cab shoulders","from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[14.9375,0.125,15.65625,0.8125],"texture":"#atlas8","tintindex":15980}}}]},"part_002":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[-0.2866935,-0.1559619,0.0044305,0.4339249],[0.0,0.2542317,0.0058548,0.1262883],[-0.2668638,0.1675509,-0.0047597,0.9645237]]},"textures":{"atlas8":"samidare:block/tram/s0_cube_cab_8","particle":"samidare:block/tram/s0_cube_cab_0"},"elements":[{"name":"05 · Formed ivory cladding/Cab shoulders","from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[8.78125,0.125,9.59375,0.8125],"texture":"#atlas8","tintindex":29249}}}]}},"item_render_order":["part_000","part_001","part_002"]}

@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z1_r0_middle.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[2.432875,0.0,0.0,-0.7164375],[0.0,-0.01525,-0.0236461,0.2663961],[-0.0,0.1625,-0.0022191,0.0022191]]},"textures":{"atlas4":"samidare:block/tram/n700s_cube_preview_4","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[6.75,13.65625,12.84375,14.09375],"texture":"#atlas4","tintindex":130304}},"name":"Underbody/underplate"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[2.557875,0.0,0.0,-0.7789375],[0.0,-0.02625,-0.0237086,0.2512086],[-0.0,0.44375,-0.0014025,0.1639025]]},"textures":{"atlas3":"samidare:block/tram/n700s_cube_preview_3","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[9.0,0.0625,15.40625,1.1875],"texture":"#atlas3","tintindex":130560}},"name":"Underbody/underplate"}]},"panel_002":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[2.608141,0.0,0.0,-0.8040705],[0.0,-0.0092154,-0.0237435,0.2249935],[-0.0,0.39375,-0.0005557,0.6068057]]},"textures":{"atlas3":"samidare:block/tram/n700s_cube_preview_3","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[3.6875,2.59375,10.21875,3.59375],"texture":"#atlas3","tintindex":130816}},"name":"Underbody/underplate"}]}},"item_render_order":["panel_000","panel_001","panel_002"]}

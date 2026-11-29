@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z4_r3_middle.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:translucent","transform":{"matrix":[[-1.24875,0.0,-0.0,1.124375],[0.0,0.0576818,0.0221675,0.1372075],[0.0,0.15,-0.0085244,0.8585244]]},"textures":{"atlas5":"samidare:block/tram/n700s_cube_preview_5","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0.0,2.4615384615384617,0],"to":[16.0,16.0,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[0.0625,0.0625,3.1875,0.40625],"texture":"#atlas5","tintindex":56832}},"name":"Cab glazing/crown"},{"from":[0.16,0.0,0],"to":[15.84,2.4615384615384617,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[0.09375,0.40625,3.15625,0.46875],"texture":"#atlas5","tintindex":56832}},"name":"Cab glazing/crown"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:translucent","transform":{"matrix":[[1.24875,0.0,0.0,-0.124375],[0.0,0.0576818,-0.0221675,0.1622918],[-0.0,0.15,0.0085244,0.8488784]]},"textures":{"atlas5":"samidare:block/tram/n700s_cube_preview_5","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0.0,2.4615384615384617,0],"to":[16.0,16.0,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[3.3125,0.0625,6.4375,0.40625],"texture":"#atlas5","tintindex":122368}},"name":"Cab glazing/crown"},{"from":[0.16,0.0,0],"to":[15.84,2.4615384615384617,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[3.34375,0.40625,6.40625,0.46875],"texture":"#atlas5","tintindex":122368}},"name":"Cab glazing/crown"}]}},"item_render_order":["panel_000","panel_001"]}

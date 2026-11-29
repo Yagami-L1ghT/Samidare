@@ -92,6 +92,14 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 2. Put the Samidare JAR in the instance’s `mods/` directory and enter Creative mode.
 3. Find **五月雨** in the Mods menu and select a Samidare category in the Creative inventory. Create is optional for the train integration.
 
+### Run trains with Create
+
+Use the train placer on straight Create track. Link the station to the track segment immediately ahead of the first bogey, with the assembly direction pointing toward the rear of the train. Assemble at the station. Passenger doors follow each station's door-side setting when the train is stopped and close when it departs. Cab doors remain manually operated.
+
+### LabPBR materials
+
+Enable the matching LabPBR ZIP from `resourcepacks/` and turn on material reflections in a LabPBR-capable shader pack. The painted body, roof, windshield, lamp lenses, metal trim, and rubber seals use distinct roughness and reflectance.
+
 ### Build from GitHub
 
 Install JDK 21, clone this repository, and run the wrapper from the project root. The first build downloads Gradle and the compile-time dependencies.

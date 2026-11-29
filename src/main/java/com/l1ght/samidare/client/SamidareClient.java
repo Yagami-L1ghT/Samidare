@@ -22,6 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -87,8 +88,8 @@ public final class SamidareClient {
     }
 
     @SubscribeEvent
-    public static void trainModels(ModelEvent.ModifyBakingResult event) {
-        ShinkansenLighting.apply(event);
+    public static void trainColors(RegisterColorHandlersEvent.Block event) {
+        ShinkansenLighting.register(event);
     }
 
     @SubscribeEvent

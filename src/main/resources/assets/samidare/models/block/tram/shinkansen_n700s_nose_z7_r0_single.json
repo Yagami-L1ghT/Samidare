@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z7_r0_single.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[2.695375,0.0,0.0,-0.8476875],[0.0,0.0,-0.02375,0.21125],[-0.0,0.175,0.0,0.0]]},"textures":{"atlas4":"samidare:block/tram/n700s_cube_preview_4","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[0.0625,12.53125,6.8125,12.96875],"texture":"#atlas4","tintindex":130816}},"name":"Underbody/underplate"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[2.695375,0.0,0.0,-0.8476875],[0.0,0.0,-0.02375,0.21125],[-0.0,0.475,0.0,0.175]]},"textures":{"atlas2":"samidare:block/tram/n700s_cube_preview_2","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[7.0,5.8125,13.75,7.03125],"texture":"#atlas2","tintindex":130816}},"name":"Underbody/underplate"}]},"panel_002":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[3.014125,0.0,0.0,-1.0070625],[0.0,0.0,-0.02375,0.21125],[-0.0,0.35,0.0,0.65]]},"textures":{"atlas3":"samidare:block/tram/n700s_cube_preview_3","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[0.625,10.125,8.1875,11.0],"texture":"#atlas3","tintindex":130816}},"name":"Carriage joint \u00b7 exact stepped section/underplate"}]}},"item_render_order":["panel_000","panel_001","panel_002"]}

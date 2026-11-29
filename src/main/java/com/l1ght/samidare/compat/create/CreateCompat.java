@@ -5,14 +5,15 @@ import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
-import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorMovementBehaviour;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackShape;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -24,10 +25,17 @@ public final class CreateCompat {
     public static void init(IEventBus modBus) {
         SamidareBogey.init(modBus);
         modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
+            var passengerDoor = new PassengerDoorBehaviour();
+            var passengerInteraction = new PassengerDoorBehaviour.Interaction();
+            var cabInteraction = new DoorMovingInteraction();
             for (var door : SamidareContent.TRAM_DOORS) {
                 Block block = door.get();
-                MovementBehaviour.REGISTRY.register(block, new SlidingDoorMovementBehaviour());
-                MovingInteractionBehaviour.REGISTRY.register(block, new DoorMovingInteraction());
+                if (door.getId().getPath().endsWith("_cab_door")) {
+                    MovingInteractionBehaviour.REGISTRY.register(block, cabInteraction);
+                } else {
+                    MovementBehaviour.REGISTRY.register(block, passengerDoor);
+                    MovingInteractionBehaviour.REGISTRY.register(block, passengerInteraction);
+                }
             }
         }));
     }
@@ -41,8 +49,27 @@ public final class CreateCompat {
         return shape == TrackShape.ZO ? Direction.Axis.Z : shape == TrackShape.XO ? Direction.Axis.X : null;
     }
 
-    public static void glueTrain(Level level, AABB bounds) {
-        level.addFreshEntity(new SuperGlueEntity(level, bounds));
+    public static void glueTrain(Level level, AABB bounds, Direction.Axis axis) {
+        boolean alongX = axis == Direction.Axis.X;
+        double end = bounds.max(axis);
+        for (double start = bounds.min(axis); start < end; start += 15) {
+            double limit = Math.min(start + 16, end);
+            var section = alongX
+                    ? new AABB(start, bounds.minY, bounds.minZ, limit, bounds.maxY, bounds.maxZ)
+                    : new AABB(bounds.minX, bounds.minY, start, bounds.maxX, bounds.maxY, limit);
+            level.addFreshEntity(new SuperGlueEntity(level, section));
+            if (limit == end) break;
+        }
+    }
+
+    public static void initializeBogeyStyle(Level level, BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof SamidareBogey.Low) SamidareBogey.applyStyle(level, pos);
+    }
+
+    public static void refreshBogeyStyles(Level level, LevelChunk chunk) {
+        for (BlockPos pos : chunk.getBlockEntitiesPos()) {
+            initializeBogeyStyle(level, pos, chunk.getBlockState(pos));
+        }
     }
 
     public static Block bench(BlockBehaviour.Properties properties, double[]... boxes) {

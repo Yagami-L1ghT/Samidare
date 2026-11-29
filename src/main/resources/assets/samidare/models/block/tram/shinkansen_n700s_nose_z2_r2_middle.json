@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z2_r2_middle.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[-0.976625,0.0,-0.0,0.9883125],[0.0,0.0340093,0.0233924,0.0863483],[0.0,0.19375,-0.0041061,0.0041061]]},"textures":{"atlas4":"samidare:block/tram/n700s_cube_preview_4","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[6.78125,10.09375,9.25,10.59375],"texture":"#atlas4","tintindex":63232}},"name":"Crown \u00b7 cab and bonnet/crown"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[-1.026625,0.0,-0.0,1.0133125],[0.0,0.15625,0.0233162,0.1204338],[0.0,0.80625,-0.0045186,0.1982686]]},"textures":{"atlas0":"samidare:block/tram/n700s_cube_preview_0","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[9.25,0.0625,11.84375,2.125],"texture":"#atlas0","tintindex":62976}},"name":"Crown \u00b7 cab and bonnet/crown"}]}},"item_render_order":["panel_000","panel_001"]}

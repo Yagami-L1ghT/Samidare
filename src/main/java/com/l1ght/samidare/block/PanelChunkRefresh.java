@@ -2,6 +2,7 @@ package com.l1ght.samidare.block;
 
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.konbini.FasciaBlock;
+import com.l1ght.samidare.compat.create.CreateCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 
@@ -24,6 +26,7 @@ public final class PanelChunkRefresh {
     private static void refresh(ServerLevel level, LevelChunk chunk) {
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
         if (level.getChunkSource().getChunkNow(chunk.getPos().x, chunk.getPos().z) != chunk) return;
+        if (ModList.get().isLoaded("create")) CreateCompat.refreshBogeyStyles(level, chunk);
         var pos = new BlockPos.MutableBlockPos();
         var sections = chunk.getSections();
         for (int index = 0; index < sections.length; index++) {

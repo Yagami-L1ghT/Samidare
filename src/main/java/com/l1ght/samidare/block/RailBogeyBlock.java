@@ -10,6 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
@@ -59,8 +60,16 @@ public final class RailBogeyBlock extends Block {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         var support = context.getLevel().getBlockState(context.getClickedPos().below());
-        return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS, context.getHorizontalDirection().getAxis())
+        var state = defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_AXIS, context.getHorizontalDirection().getAxis())
                 .setValue(MOUNT, mountOn(support));
+        return matchCarFloor(state, context.getLevel(), context.getClickedPos());
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+                                    BlockPos pos, BlockPos neighborPos) {
+        var updated = super.updateShape(state, side, neighbor, level, pos, neighborPos);
+        return side.getAxis().isHorizontal() ? matchCarFloor(updated, level, pos) : updated;
     }
 
     public static int mountOn(BlockState support) {
@@ -74,7 +83,8 @@ public final class RailBogeyBlock extends Block {
         return state.hasProperty(FLOOR) && state.getValue(FLOOR) == Floor.NONE;
     }
 
-    static BlockState matchCarFloor(BlockState state, LevelReader level, BlockPos pos) {
+    public static BlockState matchCarFloor(BlockState state, LevelReader level, BlockPos pos) {
+        if (!needsFloor(state)) return state;
         var axis = state.getValue(BlockStateProperties.HORIZONTAL_AXIS);
         var direction = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
         var front = pos.relative(direction);
@@ -85,12 +95,24 @@ public final class RailBogeyBlock extends Block {
         var id = BuiltInRegistries.BLOCK.getKey(floorBlock);
         if (!Samidare.MOD_ID.equals(id.getNamespace())) return state;
         var floor = switch (id.getPath()) {
-            case "tram_kit_floor" -> Floor.TRAM;
+            case "tram_kit_floor" -> isEnodenGangway(level, pos, direction) ? Floor.GANGWAY : Floor.TRAM;
             case "shinkansen_s0_floor" -> Floor.SERIES_0;
             case "shinkansen_n700s_floor" -> Floor.N700S;
             default -> Floor.NONE;
         };
         return state.setValue(FLOOR, floor);
+    }
+
+    private static boolean isEnodenGangway(LevelReader level, BlockPos pos, Direction along) {
+        for (var side : new Direction[]{along.getClockWise(), along.getCounterClockWise()}) {
+            var wall = pos.relative(side).above();
+            if (!level.hasChunkAt(wall)) continue;
+            var block = BuiltInRegistries.BLOCK.getKey(level.getBlockState(wall).getBlock());
+            if (Samidare.MOD_ID.equals(block.getNamespace()) && block.getPath().equals("tram_kit_enoden2000_gangway")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

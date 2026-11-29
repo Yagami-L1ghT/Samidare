@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z4_r0_left.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.16977,0.0,0.0160801,0.8193474],[0.1561884,0.0,-0.0174784,0.2001966],[-0.0,0.225,-0.0,0.0]]},"textures":{"atlas4":"samidare:block/tram/n700s_cube_preview_4","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[11.125,9.40625,11.71875,9.96875],"texture":"#atlas4","tintindex":100981}},"name":"Underbody/lower bevel"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.16977,0.0,0.0160801,0.8193474],[0.1561884,0.0,-0.0174784,0.2001966],[-0.0,0.625,-0.0,0.225]]},"textures":{"atlas1":"samidare:block/tram/n700s_cube_preview_1","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[0.78125,12.46875,1.375,14.03125],"texture":"#atlas1","tintindex":100981}},"name":"Underbody/lower bevel"}]},"panel_002":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.16977,0.0,0.0160801,0.8193474],[0.1561884,0.0,-0.0174784,0.2001966],[-0.0,0.15,-0.0,0.85]]},"textures":{"atlas5":"samidare:block/tram/n700s_cube_preview_5","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[6.53125,0.59375,7.125,1.0],"texture":"#atlas5","tintindex":100981}},"name":"Underbody/lower bevel"}]}},"item_render_order":["panel_000","panel_001","panel_002"]}

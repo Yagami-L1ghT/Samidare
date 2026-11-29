@@ -33,6 +33,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -92,8 +93,11 @@ public final class SamidareBogey {
                 BLOCKS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)));
     }
 
-    public static void applyStyle(Level level, BlockPos pos, String key) {
-        if (level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity be) be.setBogeyStyle(STYLES.get(key));
+    public static void applyStyle(Level level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof AbstractBogeyBlockEntity be
+                && be.getBlockState().getBlock() instanceof Low bogey && be.getStyle() == AllBogeyStyles.STANDARD) {
+            be.setBogeyStyle(bogey.getDefaultStyle());
+        }
     }
 
     public static class Low extends StandardBogeyBlock {
@@ -122,13 +126,21 @@ public final class SamidareBogey {
 
         @Override
         public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-            return defaultBlockState().setValue(AXIS, ctx.getHorizontalDirection().getAxis() == Direction.Axis.X ? Direction.Axis.X : Direction.Axis.Z);
+            var state = defaultBlockState().setValue(AXIS, ctx.getHorizontalDirection().getAxis());
+            return RailBogeyBlock.matchCarFloor(state, ctx.getLevel(), ctx.getClickedPos());
+        }
+
+        @Override
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+                                      BlockPos pos, BlockPos neighborPos) {
+            var updated = super.updateShape(state, side, neighbor, level, pos, neighborPos);
+            return side.getAxis().isHorizontal() ? RailBogeyBlock.matchCarFloor(updated, level, pos) : updated;
         }
 
         @Override
         public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
             super.setPlacedBy(level, pos, state, placer, stack);
-            applyStyle(level, pos, key);
+            if (!level.isClientSide) applyStyle(level, pos);
         }
 
         @Override

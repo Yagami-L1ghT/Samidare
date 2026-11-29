@@ -1,15 +1,1 @@
-{
- "parent": "block/block",
- "ambientocclusion": false,
- "loader": "neoforge:obj",
- "model": "samidare:models/block/tram/shinkansen_n700s_nose_z2_r0_left.obj",
- "flip_v": true,
- "automatic_culling": false,
- "emissive_ambient": false,
- "shade_quads": false,
- "render_type": "minecraft:solid",
- "textures": {
-  "body": "samidare:block/tram/shinkansen_n700s_nose",
-  "particle": "samidare:block/tram/shinkansen_n700s_nose"
- }
-}
+{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/n700s_cube_preview_0"},"loader":"neoforge:composite","children":{"panel_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.0,0.012367,0.0237018,0.9326812],[0.9257562,0.0,-0.0,0.3270625],[-0.0,0.19375,-0.0015129,0.0015129]]},"textures":{"atlas4":"samidare:block/tram/n700s_cube_preview_4","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[11.84375,10.09375,14.1875,10.59375],"texture":"#atlas4","tintindex":254}},"name":"Right \u00b7 sidewall/sidewall"}]},"panel_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.1742085,0.0079285,0.0160508,0.7757597],[0.1602718,-0.008618,-0.0174465,0.2046994],[-0.0,0.19375,-0.0014328,0.0014328]]},"textures":{"atlas4":"samidare:block/tram/n700s_cube_preview_4","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[11.0625,10.71875,11.65625,11.21875],"texture":"#atlas4","tintindex":100980}},"name":"Underbody/lower bevel"}]},"panel_002":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.0,0.025,0.0237386,0.9450114],[1.1063062,0.0,-0.0,0.3270625],[-0.0,0.80625,-0.0007361,0.1944861]]},"textures":{"atlas0":"samidare:block/tram/n700s_cube_preview_0","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[11.625,4.65625,14.40625,6.6875],"texture":"#atlas0","tintindex":255}},"name":"Right \u00b7 sidewall/sidewall"}]},"panel_003":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[0.1833099,0.0114601,0.0160766,0.7881009],[0.1686451,-0.0124567,-0.0174745,0.2001928],[-0.0,0.80625,-0.0004985,0.1942485]]},"textures":{"atlas0":"samidare:block/tram/n700s_cube_preview_0","particle":"samidare:block/tram/n700s_cube_preview_0"},"elements":[{"from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[4.75,6.84375,5.375,8.875],"texture":"#atlas0","tintindex":100981}},"name":"Underbody/lower bevel"}]}},"item_render_order":["panel_000","panel_001","panel_002","panel_003"]}
