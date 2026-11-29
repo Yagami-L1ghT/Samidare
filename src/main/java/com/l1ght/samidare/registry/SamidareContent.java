@@ -433,7 +433,8 @@ public final class SamidareContent {
             case LINE -> asset.id().equals("kerb_gutter") ? new com.l1ght.samidare.block.KerbGutterBlock(properties)
                     : com.l1ght.samidare.block.RoofBlock.roof(asset.id())
                     ? new com.l1ght.samidare.block.RoofBlock.Line(properties, asset.id(), asset.boxes())
-                    : asset.id().startsWith("shinkansen_") ? new ConnBlock.Fixed(properties, asset.boxes())
+                    : asset.id().startsWith("shinkansen_") ? new ConnBlock.Fixed(properties,
+                            asset.id().endsWith("_ceiling_light"), asset.boxes())
                     : asset.family().startsWith("rail/") ? new com.l1ght.samidare.block.RailLineBlock(properties,
                             com.l1ght.samidare.block.RailLineBlock.hasSinglePost(asset.id())
                                     ? Shape.b(6.9, 0, 6.7, 9.1, asset.boxes()[0][4], 9.3) : null,

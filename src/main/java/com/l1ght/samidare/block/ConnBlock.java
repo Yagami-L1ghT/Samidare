@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ConnBlock extends FacingBlock {
     public ConnBlock(Properties p, double[]... boxes) {
@@ -52,8 +53,20 @@ public class ConnBlock extends FacingBlock {
     }
 
     public static class Fixed extends ConnBlock {
+        private final boolean unclipped;
+
         public Fixed(Properties p, double[]... boxes) {
+            this(p, false, boxes);
+        }
+
+        public Fixed(Properties p, boolean unclipped, double[]... boxes) {
             super(p, boxes);
+            this.unclipped = unclipped;
+        }
+
+        @Override
+        protected VoxelShape computeShape(BlockState state) {
+            return unclipped ? Shape.unclipped(boxes(state), state.getValue(FACING)) : super.computeShape(state);
         }
 
         @Override
