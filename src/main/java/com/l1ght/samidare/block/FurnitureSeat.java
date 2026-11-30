@@ -44,12 +44,15 @@ public final class FurnitureSeat extends Entity {
                     seat -> pos.equals(seat.support)).isEmpty();
             AABB body = player.getBoundingBox().move(location.subtract(player.position())).move(0, -.6, 0);
             body = body.setMinY(Math.max(body.minY, pos.getY() + 1));
-            if (occupied || body.minY < body.maxY && !level.noCollision(player, body)) {
+            Block support = level.getBlockState(pos).getBlock();
+            boolean blocked = body.minY < body.maxY && (CabSeat.isDriverSeat(support)
+                    ? !CabSeat.hasHeadroom(level, pos, body) : !level.noCollision(player, body));
+            if (occupied || blocked) {
                 return InteractionResult.FAIL;
             }
             FurnitureSeat seat = new FurnitureSeat(SamidareContent.FURNITURE_SEAT.get(), server);
             seat.support = pos.immutable();
-            seat.furniture = level.getBlockState(pos).getBlock();
+            seat.furniture = support;
             seat.setPos(location);
             seat.setYRot(facing.toYRot());
             if (!server.addFreshEntity(seat) || !player.startRiding(seat, true)) {
@@ -75,6 +78,13 @@ public final class FurnitureSeat extends Entity {
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         if (support != null) {
+            if (furniture != null && CabSeat.isDriverSeat(furniture)) {
+                var state = level().getBlockState(support);
+                if (state.is(furniture)) {
+                    Vec3 exit = CabSeat.findExit(level(), passenger, support, state, point -> true);
+                    if (exit != null) return exit;
+                }
+            }
             Direction front = Direction.fromYRot(getYRot());
             for (Direction side : new Direction[]{front, front.getClockWise(), front.getCounterClockWise(), front.getOpposite()}) {
                 Vec3 position = Vec3.atBottomCenterOf(support.relative(side));

@@ -91,10 +91,21 @@ public final class UsableFurnitureBlock {
 
     public static final class Line extends ConnBlock {
         private final Seat seat;
+        private final boolean unclipped;
 
         public Line(Properties properties, Seat seat, double[]... boxes) {
+            this(properties, seat, boxes, false);
+        }
+
+        public Line(Properties properties, Seat seat, double[][] boxes, boolean unclipped) {
             super(properties, boxes);
             this.seat = seat;
+            this.unclipped = unclipped;
+        }
+
+        @Override
+        protected net.minecraft.world.phys.shapes.VoxelShape computeShape(BlockState state) {
+            return unclipped ? Shape.unclipped(boxes(state), state.getValue(FACING)) : super.computeShape(state);
         }
 
         @Override

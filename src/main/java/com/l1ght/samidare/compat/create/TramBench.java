@@ -33,9 +33,11 @@ public class TramBench extends SeatBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
 
-    public TramBench(Properties properties, double[]... boxes) {
+    public TramBench(Properties properties, boolean driver, double[]... boxes) {
         super(properties, DyeColor.RED);
-        for (Direction d : Direction.Plane.HORIZONTAL) shapes.put(d, Shape.of(boxes, d, 0, 0));
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            shapes.put(d, driver ? Shape.unclipped(boxes, d) : Shape.of(boxes, d, 0, 0));
+        }
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 

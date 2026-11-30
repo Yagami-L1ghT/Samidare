@@ -1,5 +1,6 @@
 package com.l1ght.samidare.block;
 
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -10,11 +11,11 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public final class TramDoorBlock extends DoorBlock {
-    private final ResourceLocation sill;
+    private final Set<ResourceLocation> sills;
 
-    public TramDoorBlock(Properties properties, ResourceLocation sill) {
+    public TramDoorBlock(Properties properties, ResourceLocation... sills) {
         super(BlockSetType.COPPER, properties);
-        this.sill = sill;
+        this.sills = Set.of(sills);
     }
 
     @Override
@@ -22,7 +23,7 @@ public final class TramDoorBlock extends DoorBlock {
         if (state.getValue(HALF) == DoubleBlockHalf.LOWER) {
             // The car skirt includes a raised threshold rather than a full block top.
             BlockState support = level.getBlockState(pos.below());
-            if (BuiltInRegistries.BLOCK.getKey(support.getBlock()).equals(sill)) return true;
+            if (sills.contains(BuiltInRegistries.BLOCK.getKey(support.getBlock()))) return true;
         }
         return super.canSurvive(state, level, pos);
     }

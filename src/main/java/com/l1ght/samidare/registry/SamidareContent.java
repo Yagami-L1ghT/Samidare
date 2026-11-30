@@ -304,8 +304,21 @@ public final class SamidareContent {
         for (String[] door : java.util.stream.Stream.concat(java.util.Arrays.stream(TramKit.DOOR_NAMES), java.util.Arrays.stream(ShinkansenKit.DOOR_NAMES)).toList()) {
             String id = door[0];
             String car = id.substring(0, id.lastIndexOf("_door")).replaceFirst("_cab$", "");
+            String support = switch (id) {
+                case "shinkansen_s0_cab_door" -> "shinkansen_s0_nose_z4_r0";
+                case "shinkansen_n700s_cab_door" -> "shinkansen_n700s_nose_z7_r0";
+                default -> null;
+            };
             var sill = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, car + "_side_skirt");
-            TRAM_DOORS.add(registerBlock(id, () -> new com.l1ght.samidare.block.TramDoorBlock(decoration(), sill), "rail_trams"));
+            var sills = support == null ? new net.minecraft.resources.ResourceLocation[] {sill}
+                    : new net.minecraft.resources.ResourceLocation[] {sill,
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, support)};
+            TRAM_DOORS.add(registerBlock(id, () -> new com.l1ght.samidare.block.TramDoorBlock(decoration(), sills), "rail_trams"));
+        }
+        for (String[] console : ShinkansenKit.CONSOLE_NAMES) {
+            String id = console[0];
+            registerBlock(id, () -> new com.l1ght.samidare.block.CabConsoleBlock(decoration().sound(SoundType.METAL),
+                    id.equals("shinkansen_n700s_cab_console")), "rail_trams");
         }
     }
 
@@ -374,9 +387,12 @@ public final class SamidareContent {
             return new com.l1ght.samidare.block.InfoScreenBlock(properties.lightLevel(s -> 7), asset.boxes());
         if (asset.id().equals("seawall_pipe_fence")) return new com.l1ght.samidare.block.SeawallFenceBlock(properties);
         if (asset.id().equals("shower_fixture")) return new com.l1ght.samidare.block.ShowerBlock(properties, asset.boxes());
-        if (TramKit.bench(asset.id())) return net.neoforged.fml.ModList.get().isLoaded("create")
-                ? com.l1ght.samidare.compat.create.CreateCompat.bench(properties, asset.boxes())
-                : new UsableFurnitureBlock.Line(properties, new UsableFurnitureBlock.Seat(.45, .45, 0), asset.boxes());
+        if (TramKit.bench(asset.id())) {
+            boolean driver = com.l1ght.samidare.block.CabSeat.isDriverSeat(asset.id());
+            return net.neoforged.fml.ModList.get().isLoaded("create")
+                    ? com.l1ght.samidare.compat.create.CreateCompat.bench(properties, driver, asset.boxes())
+                    : new UsableFurnitureBlock.Line(properties, new UsableFurnitureBlock.Seat(.45, driver ? .5 : .45), asset.boxes(), driver);
+        }
         if (asset.light() > 0 && asset.style() == ExportedBlocks.Style.LINE) properties.lightLevel(s -> asset.light());
         if (seat != null) return switch (asset.style()) {
             case LINE -> new UsableFurnitureBlock.Line(properties, seat, asset.boxes());

@@ -1,9 +1,11 @@
 package com.l1ght.samidare.compat.create;
 
 import com.l1ght.samidare.registry.SamidareContent;
+import com.l1ght.samidare.registry.ShinkansenKit;
 import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
+import com.simibubi.create.content.contraptions.actors.trainControls.ControlsInteractionBehaviour;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import com.simibubi.create.content.trains.track.TrackShape;
@@ -24,7 +26,15 @@ public final class CreateCompat {
 
     public static void init(IEventBus modBus) {
         SamidareBogey.init(modBus);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) CabConsoleMovement.loadModels();
         modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
+            var controls = new ControlsInteractionBehaviour();
+            var movement = new CabConsoleMovement();
+            for (String[] console : ShinkansenKit.CONSOLE_NAMES) {
+                Block block = SamidareContent.BLOCKS_BY_ID.get(console[0]).get();
+                MovingInteractionBehaviour.REGISTRY.register(block, controls);
+                MovementBehaviour.REGISTRY.register(block, movement);
+            }
             var passengerDoor = new PassengerDoorBehaviour();
             var passengerInteraction = new PassengerDoorBehaviour.Interaction();
             var cabInteraction = new DoorMovingInteraction();
@@ -72,7 +82,7 @@ public final class CreateCompat {
         }
     }
 
-    public static Block bench(BlockBehaviour.Properties properties, double[]... boxes) {
-        return new TramBench(properties, boxes);
+    public static Block bench(BlockBehaviour.Properties properties, boolean driver, double[]... boxes) {
+        return new TramBench(properties, driver, boxes);
     }
 }

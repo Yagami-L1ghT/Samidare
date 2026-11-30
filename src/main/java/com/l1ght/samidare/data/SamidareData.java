@@ -269,6 +269,7 @@ public final class SamidareData {
                         }
                         for (String[] door : TramKit.DOOR_NAMES) add(block(door[0]), door[language + 1]);
                         for (String[] door : com.l1ght.samidare.registry.ShinkansenKit.DOOR_NAMES) add(block(door[0]), door[language + 1]);
+                        for (String[] console : com.l1ght.samidare.registry.ShinkansenKit.CONSOLE_NAMES) add(block(console[0]), console[language + 1]);
                         for (var asset : ExportedBlocks.ALL) {
                             add(block(asset.id()), switch (language) {
                                 case 0 -> asset.zh();
@@ -1744,6 +1745,9 @@ public final class SamidareData {
             {"tooltip.samidare.connect", "自动连接相邻同类方块", "隣接する同種ブロックと自動接続", "Auto-connects to adjacent blocks of the same type"},
             {"tooltip.samidare.connect_corner", "自动连接相邻同类方块，可转角/T字/十字", "同種と自動接続（コーナー・T字・十字対応）", "Auto-connects; supports corners, T and cross joins"},
             {"tooltip.samidare.guardrail_shift", "Shift+右键：横向平移位置", "Shift+右クリック：横方向に位置をずらす", "Shift + right-click: shift position sideways"},
+            {"tooltip.samidare.cab_console", "面向驾驶座摆放。列车经机械动力车站组装后，右键接管驾驶。",
+                "運転席に向けて設置。Createの駅で組み立てた列車を右クリックで運転できます。",
+                "Face the driver's seat. Right-click to drive after assembling the train at a Create station."},
             {"tooltip.samidare.cone", "与路锥连杆自动连接", "コーンバーと自動接続", "Connects with cone bars automatically"},
             {"tooltip.samidare.mesh_post", "可连接围网", "フェンス網と接続可能", "Connects to mesh fences"},
             {"tooltip.samidare.mesh_height", "在底格放置，按同系列的相邻高度接网。单格球场网叠高后只在最上层封顶",

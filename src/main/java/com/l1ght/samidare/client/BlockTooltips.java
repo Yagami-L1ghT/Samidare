@@ -50,6 +50,8 @@ public final class BlockTooltips {
     }
 
     private static List<String> keys(Block block, String id) {
+        if (block instanceof CabConsoleBlock) return List.of("cab_console");
+        if (CabSeat.isDriverSeat(id)) return List.of("sit");
         if (block instanceof SeawallFenceBlock) return List.of("seawall", "offset");
         if (block instanceof RampRailBlock) return List.of("ramp", "offset");
         if (block instanceof RedRailBlock) return id.equals("rail_red_straight") ? List.of("rail_corner", "offset") : List.of("offset");
