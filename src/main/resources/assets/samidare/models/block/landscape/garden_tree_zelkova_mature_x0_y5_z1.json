@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "Far side of the domed central crown",
+      "from": [
+        6,
+        0,
+        -4.5
+      ],
+      "to": [
+        23,
+        1.5,
+        9.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          14.388302,
+          -2.416532,
+          2.465611
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11.125,
+            2.375,
+            12.1875,
+            2.46875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.1875,
+            2.375,
+            14.0625,
+            2.46875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.1875,
+            2.375,
+            11.125,
+            2.46875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            2.375,
+            13.1875,
+            2.46875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.5625,
+            0.5,
+            3.625,
+            1.375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "East back leaves at a different height",
+      "from": [
+        13.5,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        9,
+        2.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.9375,
+            6.9375,
+            0.78125,
+            7.25
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3.53125,
+            6.9375,
+            3.375,
+            7.25
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            9.75,
+            5.71875,
+            9.90625,
+            5.875
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            8.75,
+            5.5,
+            8.59375,
+            5.65625
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Mid-height rear crown overlaps the lower rear fan",
+      "from": [
+        3,
+        0,
+        -2
+      ],
+      "to": [
+        15,
+        2,
+        8
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8.8,
+          -1.519587,
+          3.225072
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.75,
+            4,
+            9.5,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.25,
+            4,
+            12.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            4,
+            8.75,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.875,
+            4,
+            12.25,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.25,
+            2.375,
+            3,
+            3
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

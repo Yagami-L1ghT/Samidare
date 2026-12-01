@@ -1,0 +1,1070 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/branch_wood",
+    "body": "samidare:block/landscape/branch_wood",
+    "fitting_body": "samidare:block/landscape/garden_materials"
+  },
+  "elements": [
+    {
+      "name": "Trunk · central grain",
+      "from": [
+        6.25,
+        0,
+        5.25
+      ],
+      "to": [
+        9.75,
+        16,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            1.125,
+            2.9375,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.625,
+            1.125,
+            3.3125,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.5625,
+            1.125,
+            3,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.6875,
+            1.125,
+            3.375,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            6.75,
+            6.625,
+            7.1875,
+            7.3125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Trunk · recessed corner",
+      "from": [
+        5.25,
+        0,
+        6.25
+      ],
+      "to": [
+        6.25,
+        16,
+        9.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            1.125,
+            2.625,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.5625,
+            1.125,
+            2.6875,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.6875,
+            1.125,
+            3.125,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            6.9375,
+            6.75,
+            7.0625,
+            7.1875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Trunk · recessed corner",
+      "from": [
+        9.75,
+        0,
+        6.25
+      ],
+      "to": [
+        10.75,
+        16,
+        9.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            1.125,
+            2.625,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.625,
+            1.125,
+            3.0625,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.5625,
+            1.125,
+            2.6875,
+            3.125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            6.9375,
+            6.75,
+            7.0625,
+            7.1875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Root flare toward the path",
+      "from": [
+        7.625,
+        1.291817,
+        4.5
+      ],
+      "to": [
+        8.875,
+        2.541817,
+        8.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.25,
+          1.916817,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1,
+            4.78125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.6875,
+            1,
+            4.84375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.5,
+            2.65625,
+            1
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.71875,
+            1
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Root flare in the soil",
+      "from": [
+        4,
+        1.387488,
+        7.725
+      ],
+      "to": [
+        8.25,
+        2.637488,
+        8.975
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          7.75,
+          2.012488,
+          8.35
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            4.5,
+            1.03125,
+            4.65625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            4.5625,
+            1.03125,
+            4.71875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            4.5,
+            1.03125,
+            4.65625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            4.5625,
+            1.03125,
+            4.71875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear buttress",
+      "from": [
+        7.375,
+        1.884976,
+        7.9
+      ],
+      "to": [
+        8.625,
+        3.134976,
+        13.45
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          2.509976,
+          8.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1.19375,
+            4.78125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.6875,
+            1.19375,
+            4.84375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.5,
+            2.65625,
+            1.19375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.71875,
+            1.19375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Root breaks the straight edge of the base",
+      "from": [
+        7.6,
+        1.636232,
+        8.025
+      ],
+      "to": [
+        12.5,
+        2.886232,
+        9.275
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.1,
+          2.261232,
+          8.65
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            4.5,
+            1.1125,
+            4.65625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            4.5625,
+            1.1125,
+            4.71875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            6.875,
+            6.875,
+            7.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            4.5,
+            1.1125,
+            4.65625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            4.5625,
+            1.1125,
+            4.71875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Low swelling of the mature base",
+      "from": [
+        4.75,
+        0,
+        7.55
+      ],
+      "to": [
+        6.43,
+        3.75,
+        9.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            0.5,
+            2.71,
+            0.96875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.625,
+            0.5,
+            2.925,
+            0.96875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.7725,
+            0.96875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.6875,
+            0.5,
+            2.9875,
+            0.96875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            6.875,
+            6.8125,
+            7.085,
+            7.1125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Pressure-treated stake",
+      "from": [
+        2.88,
+        0,
+        8.24
+      ],
+      "to": [
+        3.8,
+        14.33,
+        9.16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            4.75,
+            5.25,
+            5.75,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            1.75,
+            5.25,
+            2.75,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized stake stop",
+      "from": [
+        2.83,
+        0.91,
+        8.19
+      ],
+      "to": [
+        3.85,
+        1.4,
+        9.21
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            6.25,
+            4.25,
+            7.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            3.25,
+            4.25,
+            4.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Through bolt at cross-brace",
+      "from": [
+        3.17,
+        11.65,
+        7.87
+      ],
+      "to": [
+        3.51,
+        11.99,
+        8.04
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            6.25,
+            4.25,
+            7.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            3.25,
+            4.25,
+            4.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Pressure-treated stake",
+      "from": [
+        12.2,
+        0,
+        8.24
+      ],
+      "to": [
+        13.12,
+        14.33,
+        9.16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            4.75,
+            5.25,
+            5.75,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            1.75,
+            5.25,
+            2.75,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized stake stop",
+      "from": [
+        12.15,
+        0.91,
+        8.19
+      ],
+      "to": [
+        13.17,
+        1.4,
+        9.21
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            6.25,
+            4.25,
+            7.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            3.25,
+            4.25,
+            4.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Through bolt at cross-brace",
+      "from": [
+        12.49,
+        11.65,
+        7.87
+      ],
+      "to": [
+        12.83,
+        11.99,
+        8.04
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            4.25,
+            5.75,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            6.25,
+            4.25,
+            7.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            3.25,
+            4.25,
+            4.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Cross brace behind trunk",
+      "from": [
+        3.02,
+        11.35,
+        8.04
+      ],
+      "to": [
+        12.98,
+        12.32,
+        8.53
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            3.25,
+            5.25,
+            4.25,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            4.75,
+            5.25,
+            5.75,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            1.75,
+            5.25,
+            2.75,
+            5.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Fabric tree tie",
+      "from": [
+        6.48,
+        11.48,
+        6.44
+      ],
+      "to": [
+        9.52,
+        12.02,
+        8.07
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.25,
+            4.25,
+            10.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            9.25,
+            4.25,
+            10.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            9.25,
+            4.25,
+            10.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    }
+  ]
+}

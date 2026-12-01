@@ -1,0 +1,85 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/torii/vermilion",
+    "body": "samidare:block/torii/vermilion"
+  },
+  "elements": [
+    {
+      "name": "Kasagi · principal lintel",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2.11,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12.591837,
+            2.25,
+            13.408163,
+            2.448682
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.25,
+            2.363946,
+            3.75,
+            2.636054
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Weathering cap",
+      "from": [
+        0,
+        2.11,
+        0
+      ],
+      "to": [
+        16,
+        5.05,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5.03588,
+            4.25,
+            5.77662,
+            4.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.65625,
+            4.313272,
+            4.15625,
+            4.436728
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.65625,
+            4.313272,
+            6.15625,
+            4.436728
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

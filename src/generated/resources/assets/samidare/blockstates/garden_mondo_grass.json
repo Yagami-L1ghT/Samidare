@@ -1,0 +1,73 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass",
+          "weight": 21
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_v1",
+          "weight": 16
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_v2",
+          "weight": 18
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_v3",
+          "weight": 16
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_v4",
+          "weight": 15
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_v5",
+          "weight": 14
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_edge_0",
+          "weight": 5
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_edge_1",
+          "weight": 4
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_edge_2",
+          "weight": 3
+        }
+      ],
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_edge_1",
+          "weight": 4,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_edge_2",
+          "weight": 3,
+          "y": 90
+        },
+        {
+          "model": "samidare:block/landscape/garden_mondo_grass_edge_0",
+          "weight": 5,
+          "y": 90
+        }
+      ],
+      "when": {
+        "south": "true"
+      }
+    }
+  ]
+}

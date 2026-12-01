@@ -1,5 +1,9 @@
 package com.l1ght.samidare.data;
 
+import com.l1ght.samidare.block.AeroAquariumBlock;
+import com.l1ght.samidare.block.AeroBarBlock;
+import com.l1ght.samidare.block.AeroChairBlock;
+import com.l1ght.samidare.block.AeroJellyGlassBlock;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.FanBlock;
 import com.l1ght.samidare.block.DownpipeBlock;
@@ -34,14 +38,21 @@ import com.l1ght.samidare.block.konbini.WindowBlock;
 import com.l1ght.samidare.board.BoardBlock;
 import com.l1ght.samidare.board.ClassroomBoardBlock;
 import com.l1ght.samidare.block.Shape;
+import com.l1ght.samidare.block.GardenPlantBlock;
+import com.l1ght.samidare.block.GardenPlanterBlock;
+import com.l1ght.samidare.block.GroundLitterBlock;
+import com.l1ght.samidare.block.ParkAssemblyBlock;
 import com.l1ght.samidare.registry.FloorMaterials;
 import com.l1ght.samidare.registry.ExportedBlocks;
+import com.l1ght.samidare.registry.GardenPlants;
+import com.l1ght.samidare.registry.ParkAssets;
 import com.l1ght.samidare.registry.SamidareContent;
 import com.l1ght.samidare.registry.TramKit;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.IntFunction;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.DataProvider;
@@ -55,6 +66,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -277,6 +289,29 @@ public final class SamidareData {
                                 default -> asset.en();
                             });
                         }
+                        for (var tree : com.l1ght.samidare.registry.GardenTrees.ALL) {
+                            add(block(tree.id()), switch (language) {
+                                case 0 -> tree.zh();
+                                case 1 -> tree.ja();
+                                default -> tree.en();
+                            });
+                        }
+                        for (var plant : GardenPlants.ALL) {
+                            add(block(plant.id()), switch (language) {
+                                case 0 -> plant.zh();
+                                case 1 -> plant.ja();
+                                default -> plant.en();
+                            });
+                        }
+                        for (var fitting : ParkAssets.FITTINGS) add(block(fitting.id()), fitting.name().localized(language));
+                        for (var assembly : ParkAssets.ASSEMBLIES) add(block(assembly.id()), assembly.name().localized(language));
+                        for (var material : GroundLitterBlock.Material.values()) {
+                            add(block(material.id()), switch (language) {
+                                case 0 -> material.zh;
+                                case 1 -> material.ja;
+                                default -> material.en;
+                            });
+                        }
                     }
                 });
             }
@@ -314,6 +349,9 @@ public final class SamidareData {
 
     private static net.minecraft.tags.TagKey<Block> mineTag(String id) {
         String base = id.replaceFirst("_(slab|stairs|wall|plate|column|coping|skirting|end)$", "");
+        if (id.startsWith("ground_litter_")) return null;
+        if (id.startsWith("garden_tree_") && !id.equals("garden_tree_pit_open") || id.startsWith("garden_edging_sleeper_")
+                || id.startsWith("torii_") && !id.contains("_stone_")) return BlockTags.MINEABLE_WITH_AXE;
         if (FloorMaterials.wood(base) || AXE.contains(id) || id.endsWith("_wood") || id.startsWith("blackboard_") || id.startsWith("classroom_blackboard"))
             return BlockTags.MINEABLE_WITH_AXE;
         if (base.startsWith("gravel_") || base.startsWith("pebble_")) return BlockTags.MINEABLE_WITH_SHOVEL;
@@ -768,6 +806,15 @@ public final class SamidareData {
         protected void registerStatesAndModels() {
             for (String[] mat : FloorMaterials.ALL) floor(mat[0]);
             for (var asset : ExportedBlocks.ALL) exported(asset);
+            for (var tree : com.l1ght.samidare.registry.GardenTrees.ALL) {
+                var block = (com.l1ght.samidare.block.GardenTreeBlock) block(tree.id());
+                getVariantBuilder(block).forAllStates(state ->
+                        configured(existing("landscape", block.model(state)), 0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
+                frontItem(tree.id(), existing("landscape", tree.id() + "_item"));
+            }
+            for (var plant : GardenPlants.ALL) gardenPlant(plant);
+            parkFittings();
+            heiseiFuturism();
             for (var door : SamidareContent.TRAM_DOORS) {
                 String id = door.getId().getPath(), key = id.substring(id.startsWith("tram_kit_") ? 9 : 11, id.length() - 5);
                 doorBlockWithRenderType((net.minecraft.world.level.block.DoorBlock) door.get(), "tram/" + id,
@@ -968,6 +1015,81 @@ public final class SamidareData {
             }
             frontItem("storm_drain_inlet", existing(folder, "storm_drain_inlet"));
             frontItem("manhole_cover", existing(folder, "manhole_cover"));
+        }
+
+        private static final int[] GROWTH_WEIGHTS = GardenPlants.GROWTH_WEIGHTS.stream().mapToInt(Integer::intValue).toArray();
+
+        private <T> ConfiguredModel.Builder<T> growthModels(ConfiguredModel.Builder<T> builder,
+                IntFunction<String> model, int rotation, int... weights) {
+            for (int i = 0; i < weights.length; i++) {
+                if (i > 0) builder = builder.nextModel();
+                builder.modelFile(existing("landscape", model.apply(i))).rotationY(rotation).weight(weights[i]);
+            }
+            return builder;
+        }
+
+        private void gardenPlant(GardenPlants.Spec spec) {
+            String id = spec.id();
+            Block plant = block(id);
+            String item = id;
+            IntFunction<String> growth = i -> i == 0 ? id : id + "_v" + i;
+            switch (spec.kind()) {
+                case CLUMP -> getVariantBuilder(plant).partialState().addModels(
+                        growthModels(ConfiguredModel.builder(), growth, 0, GROWTH_WEIGHTS).build());
+                case GROUNDCOVER -> {
+                    var parts = getMultipartBuilder(plant);
+                    growthModels(parts.part(), growth, 0, GROWTH_WEIGHTS).addModel().end();
+                    growthModels(parts.part(), i -> id + "_edge_" + i, 0, 5, 4, 3)
+                            .addModel().condition(GardenPlantBlock.Groundcover.EAST, true).end();
+                    growthModels(parts.part(), i -> id + "_edge_" + (i + 1) % 3, 90, 4, 3, 5)
+                            .addModel().condition(GardenPlantBlock.Groundcover.SOUTH, true).end();
+                }
+                case WALL_VINE -> getVariantBuilder(plant).forAllStates(state -> {
+                    int yaw = Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING));
+                    int selected = state.getValue(GardenPlantBlock.WallVine.GROWTH);
+                    return selected == 0
+                            ? growthModels(ConfiguredModel.builder(), growth, yaw, GROWTH_WEIGHTS).build()
+                            : configured(existing("landscape", growth.apply(selected - 1)), 0, yaw);
+                });
+                case TRELLIS -> getVariantBuilder(plant).forAllStates(state ->
+                        growthModels(ConfiguredModel.builder(), growth, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING)),
+                                GROWTH_WEIGHTS).build());
+                case HEDGE -> {
+                    item += "_single";
+                    getVariantBuilder(plant).forAllStates(state -> {
+                        Props.Conn form = state.getValue(Props.CONN4);
+                        String suffix = switch (form) {
+                            case LEFT, RIGHT -> "_end";
+                            case MIDDLE -> "_middle";
+                            default -> "_single";
+                        };
+                        int yaw = Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING));
+                        if (form == Props.Conn.RIGHT) yaw = (yaw + 180) % 360;
+                        return configured(existing("landscape", id + suffix), 0, yaw);
+                    });
+                }
+                case STONE -> simpleBlock(plant, existing("landscape", id));
+            }
+            frontItem(id, existing("landscape", item));
+        }
+
+        private void parkFittings() {
+            for (var fitting : ParkAssets.FITTINGS) {
+                String id = fitting.id();
+                facingArt("landscape", id, state -> state.getBlock() instanceof GardenPlanterBlock planter
+                        ? id + planter.modelSuffix(state) : id);
+            }
+            for (var assembly : ParkAssets.ASSEMBLIES) {
+                var assemblyBlock = (ParkAssemblyBlock) block(assembly.id());
+                getVariantBuilder(assemblyBlock).forAllStates(state -> configured(existing(assembly.folder(), assemblyBlock.model(state)),
+                        0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
+                frontItem(assembly.id(), existing(assembly.folder(), assembly.inventoryModel()));
+            }
+            for (var material : GroundLitterBlock.Material.values()) {
+                var model = existing("ground_litter", material.model + "_layer_1");
+                simpleBlock(block(material.id()), model);
+                guiItem(material.id(), model, 50, 225, art.fit(model.getLocation(), 50, 225));
+            }
         }
 
         private void kerbGutter() {
@@ -1575,9 +1697,81 @@ public final class SamidareData {
             return existing("rail_red", name);
         }
 
+        private void heiseiFuturism() {
+            String folder = "heisei_futurism/cube";
+            for (String id : java.util.List.of("aero_bubble_chair", "aero_drop_chair")) {
+                var chair = (AeroChairBlock) block(id);
+                getVariantBuilder(chair).forAllStates(state -> {
+                    String model = id + state.getValue(Props.AERO_COLOR).suffix(chair.defaultColor());
+                    return configured(existing(folder, model), 0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING)));
+                });
+                frontItem(id, existing(folder, id));
+            }
+            jellyPartition(folder);
+            frontItem("aero_jelly_glass", existing(folder, "aero_jelly_glass_panel"));
+            for (String id : SamidareContent.AURORA_GLASS) {
+                var pane = getMultipartBuilder(block(id));
+                pane.part().modelFile(existing(folder, id + "_post")).addModel().end();
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    for (boolean joined : new boolean[]{false, true}) {
+                        var model = existing(folder, id + (joined ? "_side" : "_end"));
+                        pane.part().modelFile(model).rotationY(Shape.rotY(side)).addModel()
+                                .condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), joined).end();
+                    }
+                }
+                frontItem(id, existing(folder, id + "_item"));
+            }
+            for (String id : List.of("aero_bar", "aero_bar_corner")) {
+                var bar = (AeroBarBlock) block(id);
+                facingArt(folder, id, bar::model);
+            }
+            var aquarium = (AeroAquariumBlock) block("aero_aquarium");
+            facingArt(folder, "aero_aquarium", aquarium::model);
+            facingArt(folder, "aero_jellyfish_lamp", state -> state.getValue(BlockStateProperties.LIT)
+                    ? "aero_jellyfish_lamp" : "aero_jellyfish_lamp_off");
+            facingArt(folder, "aero_soda_glass", state -> "aero_soda_glass");
+            for (String id : List.of("aero_jelly_glass_brick", "aero_microcement")) {
+                var model = existing(folder, id);
+                simpleBlock(block(id), model);
+                frontItem(id, model);
+            }
+            for (String id : SamidareContent.AERO_RIBBON_TILES) facingArt(folder, id, state -> id);
+        }
+
+        private void jellyPartition(String folder) {
+            var parts = getMultipartBuilder(block("aero_jelly_glass"));
+            String partition = folder + "/jelly_partition";
+            for (Props.AeroColor color : Props.AeroColor.values()) {
+                String suffix = color.suffix(Props.AeroColor.BLUE);
+                for (Direction facing : List.of(Direction.NORTH, Direction.EAST)) {
+                    int yaw = Shape.rotY(facing);
+                    parts.part().modelFile(existing(partition, "body" + suffix)).rotationY(yaw).addModel()
+                            .condition(Props.AERO_COLOR, color)
+                            .condition(HorizontalDirectionalBlock.FACING, facing, facing.getOpposite()).end();
+                    for (boolean joined : new boolean[]{false, true}) {
+                        String joinSuffix = joined ? "_joint" : "";
+                        parts.part().modelFile(existing(partition, "top" + joinSuffix + suffix)).rotationY(yaw).addModel()
+                                .condition(Props.AERO_COLOR, color).condition(AeroJellyGlassBlock.UP, joined)
+                                .condition(HorizontalDirectionalBlock.FACING, facing, facing.getOpposite()).end();
+                        parts.part().modelFile(existing(partition, "bottom" + joinSuffix + suffix)).rotationY(yaw).addModel()
+                                .condition(Props.AERO_COLOR, color).condition(AeroJellyGlassBlock.DOWN, joined)
+                                .condition(HorizontalDirectionalBlock.FACING, facing, facing.getOpposite()).end();
+                    }
+                }
+            }
+        }
+
+        private void facingArt(String folder, String id, Function<BlockState, String> modelName) {
+            Block target = block(id);
+            getVariantBuilder(target).forAllStates(state -> configured(existing(folder, modelName.apply(state)),
+                    0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
+            frontItem(id, existing(folder, modelName.apply(target.defaultBlockState())));
+        }
+
         private void frontItem(String id, ModelFile model) {
-            float pitch = id.startsWith("paving_") ? 30 : 12;
-            float yaw = id.startsWith("paving_") ? 225 : 159;
+            boolean paving = id.startsWith("paving_") || id.startsWith("aero_ribbon_") || id.equals("aero_microcement");
+            float pitch = paving ? 30 : 12;
+            float yaw = paving ? 225 : 159;
             guiItem(id, model, pitch, yaw, art.fit(model.getLocation(), pitch, yaw));
         }
 
@@ -1665,22 +1859,42 @@ public final class SamidareData {
             {"whiteboard_wall_panel", "贴墙白板", "壁掛け白板パネル", "Wall Whiteboard Panel"},
             {"blackboard_standing", "立式黑板", "スタンド黒板", "Standing Blackboard"},
             {"whiteboard_standing", "立式白板", "スタンド白板", "Standing Whiteboard"},
-            {"tab/building_materials", "五月雨-建筑材料", "五月雨-建材", "五月雨-Building Materials"},
-            {"tab/structure_exterior", "五月雨-结构外立面", "五月雨-構造・外装", "五月雨-Structure and Exterior"},
-            {"tab/housing", "五月雨-住宅公寓", "五月雨-住宅", "五月雨-Housing"},
-            {"tab/furniture", "五月雨-家具生活", "五月雨-家具", "五月雨-Furniture"},
-            {"tab/kitchen_bath_appliances", "五月雨-厨卫电器", "五月雨-キッチン・水回り", "五月雨-Kitchen and Bath"},
-            {"tab/electronics", "五月雨-数码设备", "五月雨-電子機器", "五月雨-Electronics"},
-            {"tab/rail_trams", "五月雨-轨道电车", "五月雨-路面電車", "五月雨-Trams"},
-            {"tab/parks_sports", "五月雨-公园体育", "五月雨-公園・スポーツ", "五月雨-Parks and Sports"},
-            {"tab/medical_safety", "五月雨-医院警消", "五月雨-医療・警察・消防", "五月雨-Medical and Public Safety"},
-            {"tab/interior_finishes", "五月雨-室内装修", "五月雨-内装", "五月雨-Interior Finishes"},
-            {"tab/lighting_electrical", "五月雨-灯具电气", "五月雨-照明・電気", "五月雨-Lighting and Electrical"},
-            {"tab/roads_traffic", "五月雨-道路交通", "五月雨-道路交通", "五月雨-Roads and Traffic"},
-            {"tab/municipal", "五月雨-市政公用", "五月雨-公共設備", "五月雨-Municipal"},
-            {"tab/commerce", "五月雨-商业服务", "五月雨-商業施設", "五月雨-Commerce"},
-            {"tab/schools", "五月雨-学校校园", "五月雨-学校", "五月雨-Schools"},
-            {"tab/signage", "五月雨-标识文字", "五月雨-看板・文字", "五月雨-Signage"},
+            {"tab/building_materials", "五月雨 - 建筑材料", "五月雨 - 建材", "Samidare - Building Materials"},
+            {"tab/structure_exterior", "五月雨 - 结构外立面", "五月雨 - 構造・外装", "Samidare - Structure and Exterior"},
+            {"tab/housing", "五月雨 - 住宅公寓", "五月雨 - 住宅", "Samidare - Housing"},
+            {"tab/furniture", "五月雨 - 家具生活", "五月雨 - 家具", "Samidare - Furniture"},
+            {"tab/kitchen_bath_appliances", "五月雨 - 厨卫电器", "五月雨 - キッチン・水回り", "Samidare - Kitchen and Bath"},
+            {"tab/electronics", "五月雨 - 数码设备", "五月雨 - 電子機器", "Samidare - Electronics"},
+            {"tab/rail_trams", "五月雨 - 轨道电车", "五月雨 - 路面電車", "Samidare - Trams"},
+            {"tab/parks_sports", "五月雨 - 公园体育", "五月雨 - 公園・スポーツ", "Samidare - Parks and Sports"},
+            {"tab/medical_safety", "五月雨 - 医院警消", "五月雨 - 医療・警察・消防", "Samidare - Medical and Public Safety"},
+            {"tab/interior_finishes", "五月雨 - 室内装修", "五月雨 - 内装", "Samidare - Interior Finishes"},
+            {"tab/lighting_electrical", "五月雨 - 灯具电气", "五月雨 - 照明・電気", "Samidare - Lighting and Electrical"},
+            {"tab/roads_traffic", "五月雨 - 道路交通", "五月雨 - 道路交通", "Samidare - Roads and Traffic"},
+            {"tab/municipal", "五月雨 - 市政公用", "五月雨 - 公共設備", "Samidare - Municipal"},
+            {"tab/industrial", "五月雨 - 工业工务", "五月雨 - 工事・工業", "Samidare - Industry and Works"},
+            {"tab/commerce", "五月雨 - 商业服务", "五月雨 - 商業施設", "Samidare - Commerce"},
+            {"tab/schools", "五月雨 - 学校校园", "五月雨 - 学校", "Samidare - Schools"},
+            {"tab/signage", "五月雨 - 标识文字", "五月雨 - 看板・文字", "Samidare - Signage"},
+            {"tab/heisei_futurism", "五月雨 - 平成近未来", "五月雨 - 平成の近未来", "Samidare - Heisei Futurism"},
+            {"aero_bubble_chair", "气泡椅", "バブルチェア", "Bubble Chair"},
+            {"aero_drop_chair", "水滴椅", "ウォータードロップチェア", "Water Drop Chair"},
+            {"aero_jelly_glass", "果冻玻璃隔断", "ジェリーガラス間仕切り", "Jelly Glass Partition"},
+            {"aero_aurora_glass", "虹彩极光玻璃板", "虹色オーロラガラス板", "Rainbow Aurora Glass Pane"},
+            {"aero_aurora_glass_blue_lavender", "青蓝淡紫极光玻璃板", "青紫オーロラガラス板", "Cyan–Lavender Aurora Glass Pane"},
+            {"aero_bar", "水景吧台", "アクアカウンター", "Aqua Bar Counter"},
+            {"aero_bar_corner", "水景吧台转角", "アクアカウンターのコーナー", "Aqua Bar Counter Corner"},
+            {"aero_jellyfish_lamp", "水母灯", "クラゲランプ", "Jellyfish Lamp"},
+            {"aero_aquarium", "桌面鱼缸", "卓上水槽", "Tabletop Aquarium"},
+            {"aero_soda_glass", "蓝汽水杯", "ブルーソーダグラス", "Blue Soda Glass"},
+            {"aero_jelly_glass_brick", "果冻玻璃砖", "ジェリーガラスブロック", "Jelly Glass Brick"},
+            {"aero_microcement", "微水泥地砖", "マイクロセメントタイル", "Microcement Tile"},
+            {"aero_ribbon_straight", "流线地砖（直线）", "流水ラインタイル（直線）", "Ribbon Floor Tile (Straight)"},
+            {"aero_ribbon_end", "流线地砖（收尾）", "流水ラインタイル（端部）", "Ribbon Floor Tile (End)"},
+            {"aero_ribbon_arc_00", "流线地砖（弧线左上）", "流水ラインタイル（曲線・左上）", "Ribbon Floor Tile (Curve Top Left)"},
+            {"aero_ribbon_arc_01", "流线地砖（弧线右上）", "流水ラインタイル（曲線・右上）", "Ribbon Floor Tile (Curve Top Right)"},
+            {"aero_ribbon_arc_10", "流线地砖（弧线左下）", "流水ラインタイル（曲線・左下）", "Ribbon Floor Tile (Curve Bottom Left)"},
+            {"aero_ribbon_arc_11", "流线地砖（弧线右下）", "流水ラインタイル（曲線・右下）", "Ribbon Floor Tile (Curve Bottom Right)"},
             {"samidare.board.not_rect", "板面必须组成完整矩形。", "板面を長方形にしてください。", "The board must form a complete rectangle."},
             {"samidare.board.even", "两格高的招牌须为偶数列。", "高さ2の看板は偶数列が必要です。", "Two-high signs need an even number of columns."},
             {"samidare.board.too_long", "文字超过板面限制。", "板面の文字数制限を超えています。", "The text exceeds the board limit."},
@@ -1743,6 +1957,19 @@ public final class SamidareData {
             {"tooltip.samidare.ramp", "放在台阶上自动识别坡道起止段", "階段上で勾配の始点・終点を自動判定", "Detects ramp start and end on stairs automatically"},
             {"tooltip.samidare.rail_corner", "可与末端栏杆自动组成内/外转角", "端部手すりと自動で内外コーナーを形成", "Forms inner/outer corners with end rails automatically"},
             {"tooltip.samidare.connect", "自动连接相邻同类方块", "隣接する同種ブロックと自動接続", "Auto-connects to adjacent blocks of the same type"},
+            {"tooltip.samidare.aero_bar_join", "从吧台端面续接，直段自动收边", "カウンターの端面から延長すると直線部分の端が自動で整う", "Extend from a counter end face to join and cap straight sections automatically"},
+            {"tooltip.samidare.aero_jelly_join", "并排和叠高都会自动接合，支持混色", "横並び・縦積みで自動接続。色違いも接続可能", "Joins side by side and when stacked. Colours can be mixed"},
+            {"tooltip.samidare.aero_aurora_join", "玻璃板自动连接，同款的渐变延续到叠层和转角", "ガラス板は自動でつながり、同色の縦積みや角でもグラデーションが続く", "Panes connect automatically. Matching colours form a continuous gradient across stacks and corners"},
+            {"tooltip.samidare.wall_vine_growth", "空手 Shift＋右键切换本段的六种长势", "素手で Shift＋右クリックして6種類の生え方を切替", "Sneak and right-click with an empty hand to cycle six growth patterns"},
+            {"tooltip.samidare.aero_aquarium_contents", "空手右键循环切换有鱼、有水和空缸", "素手で右クリックして魚入り・水入り・空を切替", "Right-click with an empty hand to cycle fish, water and empty states"},
+            {"tooltip.samidare.aero_ribbon_arc", "四片保持同朝向，按左上、右上、左下、右下拼成 2×2 弧线", "4 枚を同じ向きにそろえ、左上・右上・左下・右下の 2×2 に並べる", "Place all four pieces facing the same way in their 2×2 positions"},
+            {"tooltip.samidare.garden_planter", "空手 Shift+右键切换空盆、带土和预植", "素手で Shift＋右クリックして空・土入り・植栽済みを切替", "Sneak and right-click with an empty hand to cycle empty, soil and planted"},
+            {"tooltip.samidare.garden_tree_fit", "右键树干底部装配。空手 Shift+右键拆下", "幹の根元を右クリックして装着。素手で Shift＋右クリックして外す", "Right-click the base of a trunk to fit this piece. Sneak and right-click with an empty hand to remove it"},
+            {"tooltip.samidare.torii_beam", "接在梁端会继承截面，空手 Shift+右键切换下贯和上梁", "横木の端から置くと断面を継承。素手で Shift＋右クリックして貫と笠木を切替", "Extend from a beam end to match its profile. Sneak and right-click with an empty hand to switch the beam"},
+            {"tooltip.samidare.torii_tip", "从对应横梁端面放置，自动调整外挑方向", "横木の端面から設置すると、張り出す向きを自動で合わせる", "Place against a matching beam end to face outward automatically"},
+            {"tooltip.samidare.mesh_snap", "从网栏端面续接，可换色混搭", "端面から続けて設置。異なる色も組み合わせ可能", "Extend from the fence end. Both colours can be joined"},
+            {"tooltip.samidare.ground_litter", "同格可混叠四层，空手 Shift+右键取下最上层", "同じマスに4層まで混ぜて重ね、素手で Shift＋右クリックして上から取り除く", "Mix up to four layers in one block. Sneak and right-click with an empty hand to remove the top layer"},
+            {"samidare.park.no_room", "这段横梁周围没有足够空间切换截面。", "横木の断面を切り替えるための空きがありません。", "There is not enough room to switch this beam's profile."},
             {"tooltip.samidare.connect_corner", "自动连接相邻同类方块，可转角/T字/十字", "同種と自動接続（コーナー・T字・十字対応）", "Auto-connects; supports corners, T and cross joins"},
             {"tooltip.samidare.guardrail_shift", "Shift+右键：横向平移位置", "Shift+右クリック：横方向に位置をずらす", "Shift + right-click: shift position sideways"},
             {"tooltip.samidare.cab_console", "面向驾驶座摆放。列车经机械动力车站组装后，右键接管驾驶。",

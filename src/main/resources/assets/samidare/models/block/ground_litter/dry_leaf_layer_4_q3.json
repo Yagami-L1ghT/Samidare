@@ -1,0 +1,43 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "18": "samidare:block/ground_litter/dry_leaf_layer_4",
+    "particle": "samidare:block/ground_litter/dry_leaf_layer_4"
+  },
+  "elements": [
+    {
+      "name": "Ground layer · 4",
+      "from": [
+        8,
+        0.135,
+        8
+      ],
+      "to": [
+        16,
+        0.135,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8.0,
+            8.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#18"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            16.0,
+            16.0,
+            8.0
+          ],
+          "texture": "#18"
+        }
+      }
+    }
+  ]
+}

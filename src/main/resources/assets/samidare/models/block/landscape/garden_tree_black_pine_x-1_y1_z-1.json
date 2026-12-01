@@ -1,0 +1,70 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "Low pad advances in front of the branch",
+      "from": [
+        8.5,
+        4,
+        14
+      ],
+      "to": [
+        15.5,
+        7,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            8.25,
+            7.4375,
+            8.4375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            8.6875,
+            8.25,
+            8.8125,
+            8.4375
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            8.8125,
+            8.25,
+            8.6875,
+            8.4375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.625,
+            5.5,
+            13.0625,
+            5.625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            11.625,
+            5.75,
+            11.1875,
+            5.875
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

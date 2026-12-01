@@ -50,11 +50,13 @@ These two screenshots use an optional LabPBR resource pack and shaders to show t
 | **Structures and exteriors** | Exposed concrete columns, beams, and walls, curtain walls, roof tiles, louvers, sills, drainage fittings, and AC supports. Stone, tile, and timber collections include trim and other matching pieces. |
 | **Schools, clinics, and civic spaces** | School gates, desks and chairs, editable classroom boards, clinic seating, notice boards, public information displays, benches, and sports fencing. |
 | **Tram stops and station plazas** | Grooved rails, raised ballast track, platform paving, freestanding and hanging station signs, shelters, ticket gates, static train sets, bogeys, and carbody components. |
+| **Parks, gardens, and shrines** | Modular planters, tree pits and supports, vines, and multiblock landscape trees. Mix fallen petals and leaves along paths, and build shrine approaches with small or large torii in vermilion and stone. |
+| **Construction sites and Heisei Futurism** | Green or orange-and-black construction mesh with matching corners and braces. The Heisei Futurism tab includes aurora panes, jelly glass, aquariums, jellyfish lamps, and polished flooring. |
 
 <details>
-<summary><strong>Browse all 16 Creative tabs</strong></summary>
+<summary><strong>Browse all 18 Creative tabs</strong></summary>
 
-Each tab starts with “五月雨-”.
+Each English tab starts with “Samidare - ”.
 
 | Use | Tabs |
 | --- | --- |
@@ -62,6 +64,7 @@ Each tab starts with “五月雨-”.
 | Shops and homes | Commerce, Housing, Furniture, Kitchen and Bath |
 | Transport and streets | Roads and Traffic, Trams, Municipal, Signage |
 | Public spaces and equipment | Schools, Medical and Public Safety, Parks and Sports, Electronics |
+| Construction and themed builds | Industry and Works, Heisei Futurism |
 
 </details>
 
@@ -73,7 +76,7 @@ Each tab starts with “五月雨-”.
 
 ## Placement and controls
 
-Find Samidare blocks in the **Creative inventory** under tabs beginning with “五月雨-”. Items for multi-block objects, such as a standing board or a large door, place the whole object when there is enough room.
+Find Samidare blocks in the **Creative inventory** under tabs beginning with “Samidare - ”. Items for multi-block objects, such as a standing board or a large door, place the whole object when there is enough room.
 
 | Fixture | How to use it |
 | --- | --- |

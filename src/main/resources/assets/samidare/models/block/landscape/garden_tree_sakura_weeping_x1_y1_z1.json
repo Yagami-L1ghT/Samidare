@@ -1,0 +1,86 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "1": "samidare:block/landscape/foliage_and_flowers",
+    "2": "samidare:block/landscape/tree_crowns",
+    "particle": "samidare:block/landscape/tree_crowns"
+  },
+  "elements": [
+    {
+      "name": "Right arch · tier 2",
+      "from": [
+        0,
+        15.385,
+        0
+      ],
+      "to": [
+        5.2496,
+        16,
+        1.24
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            6.156535,
+            8.135076,
+            6.25
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            8.614028,
+            6.156535,
+            9.26,
+            6.25
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            8.614028,
+            5.5,
+            9.26,
+            5.590051
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "Spray crossing at branch",
+      "from": [
+        1.775,
+        8.36,
+        0
+      ],
+      "to": [
+        1.775,
+        16,
+        0.975
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            14.75,
+            0.400167,
+            14.601145,
+            1.25
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            14.601145,
+            0.400167,
+            14.75,
+            1.25
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "3": "samidare:block/landscape/tree_foliage",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Upper trunk through the lowest fork",
+      "from": [
+        6.125,
+        0,
+        0
+      ],
+      "to": [
+        9.875,
+        5.205952,
+        0.380618
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.625,
+            0.5,
+            2.672577,
+            1.150744
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            2.5625,
+            0.5,
+            3.03125,
+            1.150744
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.108673,
+            0.5,
+            3.15625,
+            1.150744
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            6.75,
+            7.171173,
+            7.21875,
+            7.21875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Rear branch breaks the regular taper",
+      "from": [
+        7.05,
+        4.255952,
+        -1.994382
+      ],
+      "to": [
+        8.95,
+        6.155952,
+        12.505618
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          8,
+          5.205952,
+          -1.494382
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            6.875,
+            7.1125,
+            7.1125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            2.3125,
+            4.8625
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6.875,
+            7.1125,
+            7.1125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.6875,
+            2.3125,
+            4.925
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.5,
+            2.7375,
+            2.3125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.8,
+            2.3125
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Foliage starts lower down along the rear fan",
+      "from": [
+        3,
+        13,
+        5.5
+      ],
+      "to": [
+        12,
+        19,
+        13.5
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          7.5,
+          15.855447,
+          9.255113
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.6875,
+            5.5,
+            4.25,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            6.8125,
+            5.5,
+            7.3125,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            4.25,
+            5.5,
+            3.6875,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            7.3125,
+            5.5,
+            6.8125,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            5.3125,
+            4,
+            5.875,
+            4.5
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            4.3125,
+            4,
+            3.75,
+            4.5
+          ],
+          "texture": "#3"
+        }
+      }
+    }
+  ]
+}

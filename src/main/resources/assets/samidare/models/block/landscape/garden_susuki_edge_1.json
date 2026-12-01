@@ -1,0 +1,164 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "17": "samidare:block/landscape/grass_stems",
+    "19": "samidare:block/landscape/wild_shoots_shade",
+    "particle": "samidare:block/landscape/grass_stems"
+  },
+  "elements": [
+    {
+      "name": "Rooted crown among the grass blades",
+      "from": [
+        13.54,
+        0,
+        9.89
+      ],
+      "to": [
+        14.16,
+        0.65,
+        10.51
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            1.155,
+            1.1625
+          ],
+          "texture": "#17"
+        },
+        "east": {
+          "uv": [
+            1.25,
+            1,
+            1.405,
+            1.1625
+          ],
+          "texture": "#17"
+        },
+        "south": {
+          "uv": [
+            1.125,
+            1,
+            1.28,
+            1.1625
+          ],
+          "texture": "#17"
+        },
+        "west": {
+          "uv": [
+            1.375,
+            1,
+            1.53,
+            1.1625
+          ],
+          "texture": "#17"
+        },
+        "up": {
+          "uv": [
+            11.875,
+            1.875,
+            12.03,
+            2.03
+          ],
+          "texture": "#17"
+        },
+        "down": {
+          "uv": [
+            11.875,
+            1.875,
+            12.03,
+            2.03
+          ],
+          "texture": "#17"
+        }
+      }
+    },
+    {
+      "name": "Arching susuki blades at the base",
+      "from": [
+        8.35,
+        0.275,
+        10.2
+      ],
+      "to": [
+        19.85,
+        6.275,
+        10.2
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          13.85,
+          0.4,
+          10.2
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            1,
+            6.125,
+            2.5
+          ],
+          "texture": "#19"
+        },
+        "south": {
+          "uv": [
+            6.125,
+            1,
+            9,
+            2.5
+          ],
+          "texture": "#19"
+        }
+      }
+    },
+    {
+      "name": "Arching susuki blades at the base",
+      "from": [
+        13.85,
+        0.275,
+        5.7
+      ],
+      "to": [
+        13.85,
+        6.275,
+        14.7
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          13.85,
+          0.4,
+          10.2
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            13.25,
+            1,
+            11,
+            2.5
+          ],
+          "texture": "#19"
+        },
+        "west": {
+          "uv": [
+            11,
+            1,
+            13.25,
+            2.5
+          ],
+          "texture": "#19"
+        }
+      }
+    }
+  ]
+}

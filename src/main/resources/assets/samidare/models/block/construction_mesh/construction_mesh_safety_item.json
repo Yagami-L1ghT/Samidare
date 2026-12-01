@@ -1,0 +1,4162 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/construction_mesh/yellow_black",
+    "body": "samidare:block/construction_mesh/yellow_black"
+  },
+  "elements": [
+    {
+      "name": "Powder-coated round tube · north",
+      "from": [
+        0.224731,
+        0.725,
+        3.77
+      ],
+      "to": [
+        0.415269,
+        8.0,
+        3.77
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · north chamfer",
+      "from": [
+        0.224731,
+        0.725,
+        3.77
+      ],
+      "to": [
+        0.415269,
+        8.0,
+        3.77
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south",
+      "from": [
+        0.224731,
+        0.725,
+        4.23
+      ],
+      "to": [
+        0.415269,
+        8.0,
+        4.23
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south chamfer",
+      "from": [
+        0.224731,
+        0.725,
+        4.23
+      ],
+      "to": [
+        0.415269,
+        8.0,
+        4.23
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east",
+      "from": [
+        0.55,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        0.55,
+        8.0,
+        4.095269
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east chamfer",
+      "from": [
+        0.55,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        0.55,
+        8.0,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west",
+      "from": [
+        0.09,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        0.09,
+        8.0,
+        4.095269
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west chamfer",
+      "from": [
+        0.09,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        0.09,
+        8.0,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Grounded ballast",
+      "from": [
+        0.045,
+        0.0,
+        2.62
+      ],
+      "to": [
+        1.025,
+        0.24,
+        5.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.25,
+            5.5,
+            13,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Ballast grip ledge",
+      "from": [
+        0.115,
+        0.24,
+        2.73
+      ],
+      "to": [
+        0.955,
+        0.415,
+        5.27
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.25,
+            5.5,
+            13,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized sleeve into ballast",
+      "from": [
+        0.235,
+        0.415,
+        3.69
+      ],
+      "to": [
+        0.835,
+        0.845,
+        4.31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Socket bridge under post",
+      "from": [
+        0.105,
+        0.67,
+        3.755
+      ],
+      "to": [
+        0.535,
+        0.815,
+        4.225
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · north chamfer",
+      "from": [
+        15.584731,
+        0.725,
+        3.77
+      ],
+      "to": [
+        15.775269,
+        8.0,
+        3.77
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south chamfer",
+      "from": [
+        15.584731,
+        0.725,
+        4.23
+      ],
+      "to": [
+        15.775269,
+        8.0,
+        4.23
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east chamfer",
+      "from": [
+        15.91,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        15.91,
+        8.0,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west chamfer",
+      "from": [
+        15.45,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        15.45,
+        8.0,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Central welded tube",
+      "from": [
+        0.52,
+        5.84,
+        3.725
+      ],
+      "to": [
+        8.0,
+        6.115,
+        4.245
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.375,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            2.625,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower welded tube",
+      "from": [
+        0.52,
+        0.995,
+        3.755
+      ],
+      "to": [
+        8.0,
+        1.31,
+        4.235
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.375,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            2.625,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        0.52,
+        6.06,
+        4.015
+      ],
+      "to": [
+        8.0,
+        8.0,
+        4.015
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            2.5,
+            4.37,
+            2.985
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.37,
+            2.5,
+            2.5,
+            2.985
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Folded lower steel sheet",
+      "from": [
+        0.52,
+        1.25,
+        3.76
+      ],
+      "to": [
+        8.0,
+        5.935,
+        3.93
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            5.5,
+            4.5,
+            6.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.63,
+            5.5,
+            7.5,
+            6.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.375,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            2.625,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear return fold",
+      "from": [
+        0.52,
+        5.68,
+        3.92
+      ],
+      "to": [
+        8.0,
+        5.89,
+        4.14
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.375,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            2.625,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear bottom return fold",
+      "from": [
+        0.52,
+        1.28,
+        3.92
+      ],
+      "to": [
+        8.0,
+        1.48,
+        4.155
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.375,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            2.625,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized rail behind lower panel",
+      "from": [
+        0.52,
+        1.285,
+        4.245
+      ],
+      "to": [
+        8.0,
+        1.61,
+        4.555
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.75,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            5.75,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            10.875,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            5.75,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        0.975,
+        1.5,
+        3.715
+      ],
+      "to": [
+        1.125,
+        1.65,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        0.955,
+        1.49,
+        3.93
+      ],
+      "to": [
+        1.145,
+        1.66,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        0.975,
+        5.405,
+        3.715
+      ],
+      "to": [
+        1.125,
+        5.555,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        0.955,
+        5.395,
+        3.93
+      ],
+      "to": [
+        1.145,
+        5.565,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        0.645,
+        1.355,
+        4.07
+      ],
+      "to": [
+        0.875,
+        1.52,
+        4.355
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        7.885,
+        1.355,
+        4.07
+      ],
+      "to": [
+        8.0,
+        1.52,
+        4.355
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.875,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            10.875,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            10.875,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            10.875,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        0.0,
+        2.63,
+        4.17
+      ],
+      "to": [
+        0.5,
+        2.96,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tube clip screw",
+      "from": [
+        0.225,
+        2.715,
+        4.615
+      ],
+      "to": [
+        0.415,
+        2.87,
+        4.735
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        0.0,
+        7.95,
+        4.17
+      ],
+      "to": [
+        0.5,
+        8.0,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · north",
+      "from": [
+        15.584731,
+        0.725,
+        3.77
+      ],
+      "to": [
+        15.775269,
+        8.0,
+        3.77
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south",
+      "from": [
+        15.584731,
+        0.725,
+        4.23
+      ],
+      "to": [
+        15.775269,
+        8.0,
+        4.23
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east",
+      "from": [
+        15.91,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        15.91,
+        8.0,
+        4.095269
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west",
+      "from": [
+        15.45,
+        0.725,
+        3.904731
+      ],
+      "to": [
+        15.45,
+        8.0,
+        4.095269
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            1.442971,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Grounded ballast",
+      "from": [
+        14.975,
+        0.0,
+        2.62
+      ],
+      "to": [
+        15.955,
+        0.24,
+        5.38
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.25,
+            5.5,
+            13,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Ballast grip ledge",
+      "from": [
+        15.045,
+        0.24,
+        2.73
+      ],
+      "to": [
+        15.885,
+        0.415,
+        5.27
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.25,
+            5.5,
+            13,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized sleeve into ballast",
+      "from": [
+        15.165,
+        0.415,
+        3.69
+      ],
+      "to": [
+        15.765,
+        0.845,
+        4.31
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Socket bridge under post",
+      "from": [
+        15.465,
+        0.67,
+        3.755
+      ],
+      "to": [
+        15.895,
+        0.815,
+        4.225
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Central welded tube",
+      "from": [
+        8.0,
+        5.84,
+        3.725
+      ],
+      "to": [
+        15.48,
+        6.115,
+        4.245
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14.375,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.625,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower welded tube",
+      "from": [
+        8.0,
+        0.995,
+        3.755
+      ],
+      "to": [
+        15.48,
+        1.31,
+        4.235
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14.375,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.625,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        8.0,
+        6.06,
+        4.015
+      ],
+      "to": [
+        15.48,
+        8.0,
+        4.015
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.63,
+            2.5,
+            2.5,
+            2.985
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            2.5,
+            0.63,
+            2.985
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Folded lower steel sheet",
+      "from": [
+        8.0,
+        1.25,
+        3.76
+      ],
+      "to": [
+        15.48,
+        5.935,
+        3.93
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            5.5,
+            2.5,
+            6.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            5.5,
+            9.37,
+            6.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14.375,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.625,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear return fold",
+      "from": [
+        8.0,
+        5.68,
+        3.92
+      ],
+      "to": [
+        15.48,
+        5.89,
+        4.14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14.375,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.625,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear bottom return fold",
+      "from": [
+        8.0,
+        1.28,
+        3.92
+      ],
+      "to": [
+        15.48,
+        1.48,
+        4.155
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14.375,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.625,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized rail behind lower panel",
+      "from": [
+        8.0,
+        1.285,
+        4.245
+      ],
+      "to": [
+        15.48,
+        1.61,
+        4.555
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            5.75,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.75,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.875,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.75,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        14.875,
+        1.5,
+        3.715
+      ],
+      "to": [
+        15.025,
+        1.65,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        14.855,
+        1.49,
+        3.93
+      ],
+      "to": [
+        15.045,
+        1.66,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        14.875,
+        5.405,
+        3.715
+      ],
+      "to": [
+        15.025,
+        5.555,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        14.855,
+        5.395,
+        3.93
+      ],
+      "to": [
+        15.045,
+        5.565,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        8.0,
+        1.355,
+        4.07
+      ],
+      "to": [
+        8.115,
+        1.52,
+        4.355
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            10.875,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.875,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.875,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.875,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        15.125,
+        1.355,
+        4.07
+      ],
+      "to": [
+        15.355,
+        1.52,
+        4.355
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        15.5,
+        2.63,
+        4.17
+      ],
+      "to": [
+        16.0,
+        2.96,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tube clip screw",
+      "from": [
+        15.585,
+        2.715,
+        4.615
+      ],
+      "to": [
+        15.775,
+        2.87,
+        4.735
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        15.5,
+        7.95,
+        4.17
+      ],
+      "to": [
+        16.0,
+        8.0,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            2.19697,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · north",
+      "from": [
+        0.224731,
+        8.0,
+        3.77
+      ],
+      "to": [
+        0.415269,
+        14.49,
+        3.77
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · north chamfer",
+      "from": [
+        0.224731,
+        8.0,
+        3.77
+      ],
+      "to": [
+        0.415269,
+        14.49,
+        3.77
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south",
+      "from": [
+        0.224731,
+        8.0,
+        4.23
+      ],
+      "to": [
+        0.415269,
+        14.49,
+        4.23
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south chamfer",
+      "from": [
+        0.224731,
+        8.0,
+        4.23
+      ],
+      "to": [
+        0.415269,
+        14.49,
+        4.23
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east",
+      "from": [
+        0.55,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        0.55,
+        14.49,
+        4.095269
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east chamfer",
+      "from": [
+        0.55,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        0.55,
+        14.49,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west",
+      "from": [
+        0.09,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        0.09,
+        14.49,
+        4.095269
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west chamfer",
+      "from": [
+        0.09,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        0.09,
+        14.49,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          0.32,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Sealed tube tip",
+      "from": [
+        0.1575,
+        14.465,
+        3.8375
+      ],
+      "to": [
+        0.4825,
+        14.565,
+        4.1625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · north chamfer",
+      "from": [
+        15.584731,
+        8.0,
+        3.77
+      ],
+      "to": [
+        15.775269,
+        14.49,
+        3.77
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south chamfer",
+      "from": [
+        15.584731,
+        8.0,
+        4.23
+      ],
+      "to": [
+        15.775269,
+        14.49,
+        4.23
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east chamfer",
+      "from": [
+        15.91,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        15.91,
+        14.49,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west chamfer",
+      "from": [
+        15.45,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        15.45,
+        14.49,
+        4.095269
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          15.68,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Upper welded tube",
+      "from": [
+        0.52,
+        14.01,
+        3.76
+      ],
+      "to": [
+        8.0,
+        14.38,
+        4.24
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.375,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            2.625,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        0.52,
+        8.0,
+        4.015
+      ],
+      "to": [
+        8.0,
+        14.135,
+        4.015
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            0.96625,
+            4.37,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.37,
+            0.96625,
+            2.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        0.0,
+        8.0,
+        4.17
+      ],
+      "to": [
+        0.5,
+        8.28,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tube clip screw",
+      "from": [
+        0.225,
+        8.035,
+        4.615
+      ],
+      "to": [
+        0.415,
+        8.19,
+        4.735
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        0.0,
+        13.385,
+        4.17
+      ],
+      "to": [
+        0.5,
+        13.715,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tube clip screw",
+      "from": [
+        0.225,
+        13.47,
+        4.615
+      ],
+      "to": [
+        0.415,
+        13.625,
+        4.735
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · north",
+      "from": [
+        15.584731,
+        8.0,
+        3.77
+      ],
+      "to": [
+        15.775269,
+        14.49,
+        3.77
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · south",
+      "from": [
+        15.584731,
+        8.0,
+        4.23
+      ],
+      "to": [
+        15.775269,
+        14.49,
+        4.23
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · east",
+      "from": [
+        15.91,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        15.91,
+        14.49,
+        4.095269
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Powder-coated round tube · west",
+      "from": [
+        15.45,
+        8.0,
+        3.904731
+      ],
+      "to": [
+        15.45,
+        14.49,
+        4.095269
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            1.442971
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Sealed tube tip",
+      "from": [
+        15.5175,
+        14.465,
+        3.8375
+      ],
+      "to": [
+        15.8425,
+        14.565,
+        4.1625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Upper welded tube",
+      "from": [
+        8.0,
+        14.01,
+        3.76
+      ],
+      "to": [
+        15.48,
+        14.38,
+        4.24
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.25,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.25,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14.375,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.625,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        8.0,
+        8.0,
+        4.015
+      ],
+      "to": [
+        15.48,
+        14.135,
+        4.015
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.63,
+            0.96625,
+            2.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            0.96625,
+            0.63,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        15.5,
+        8.0,
+        4.17
+      ],
+      "to": [
+        16.0,
+        8.28,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.19697
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tube clip screw",
+      "from": [
+        15.585,
+        8.035,
+        4.615
+      ],
+      "to": [
+        15.775,
+        8.19,
+        4.735
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear galvanized clip",
+      "from": [
+        15.5,
+        13.385,
+        4.17
+      ],
+      "to": [
+        16.0,
+        13.715,
+        4.625
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tube clip screw",
+      "from": [
+        15.585,
+        13.47,
+        4.615
+      ],
+      "to": [
+        15.775,
+        13.625,
+        4.735
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

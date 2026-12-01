@@ -1,0 +1,227 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "3": "samidare:block/landscape/tree_foliage",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "West tips narrow away from the tree",
+      "from": [
+        9.036797,
+        7.632216,
+        13.739277
+      ],
+      "to": [
+        19.286797,
+        8.782216,
+        14.889277
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          18.786797,
+          8.207216,
+          14.314277
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            6.5,
+            1.78125,
+            6.64375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14.875,
+            6.875,
+            15.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            6.5625,
+            1.78125,
+            6.70625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14.875,
+            6.875,
+            15.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            6.5,
+            1.78125,
+            6.64375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            6.5625,
+            1.78125,
+            6.70625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Outer west leaf mass",
+      "from": [
+        4,
+        12.5,
+        7
+      ],
+      "to": [
+        21,
+        16,
+        21
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          12.542505,
+          16.601507,
+          14.064277
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11.125,
+            2.65625,
+            12.1875,
+            2.875
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            13.1875,
+            2.65625,
+            14.0625,
+            2.875
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            12.1875,
+            2.65625,
+            11.125,
+            2.875
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            2.65625,
+            13.1875,
+            2.875
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            1.5625,
+            0.5,
+            0.5,
+            1.375
+          ],
+          "texture": "#3"
+        }
+      }
+    },
+    {
+      "name": "Young tips between the upper west boughs",
+      "from": [
+        8.5,
+        12,
+        10.5
+      ],
+      "to": [
+        19.5,
+        16,
+        19.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          13.843393,
+          15.050619,
+          15.064277
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5.625,
+            2.6875,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            5.25,
+            5.625,
+            5.8125,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            2.6875,
+            5.625,
+            2,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            5.8125,
+            5.625,
+            5.25,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            8.4375,
+            2.375,
+            7.75,
+            2.9375
+          ],
+          "texture": "#3"
+        }
+      }
+    }
+  ]
+}

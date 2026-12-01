@@ -1,0 +1,3583 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/construction_mesh/yellow_black",
+    "body": "samidare:block/construction_mesh/yellow_black"
+  },
+  "elements": [
+    {
+      "name": "Grounded ballast",
+      "from": [
+        3.51,
+        0.0,
+        2.38
+      ],
+      "to": [
+        4.49,
+        0.24,
+        6.18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.25,
+            5.5,
+            13,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Ballast grip ledge",
+      "from": [
+        3.58,
+        0.24,
+        2.49
+      ],
+      "to": [
+        4.42,
+        0.415,
+        6.07
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.75,
+            1.25,
+            8.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.25,
+            5.5,
+            13,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized sleeve into ballast",
+      "from": [
+        3.7,
+        0.415,
+        3.97
+      ],
+      "to": [
+        4.3,
+        0.845,
+        4.59
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · north",
+      "from": [
+        3.887127,
+        0.725,
+        3.7275
+      ],
+      "to": [
+        4.112873,
+        8.0,
+        3.7275
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · north chamfer",
+      "from": [
+        3.887127,
+        0.725,
+        3.7275
+      ],
+      "to": [
+        4.112873,
+        8.0,
+        3.7275
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · south",
+      "from": [
+        3.887127,
+        0.725,
+        4.2725
+      ],
+      "to": [
+        4.112873,
+        8.0,
+        4.2725
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · south chamfer",
+      "from": [
+        3.887127,
+        0.725,
+        4.2725
+      ],
+      "to": [
+        4.112873,
+        8.0,
+        4.2725
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · east",
+      "from": [
+        4.2725,
+        0.725,
+        3.887127
+      ],
+      "to": [
+        4.2725,
+        8.0,
+        4.112873
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · east chamfer",
+      "from": [
+        4.2725,
+        0.725,
+        3.887127
+      ],
+      "to": [
+        4.2725,
+        8.0,
+        4.112873
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · west",
+      "from": [
+        3.7275,
+        0.725,
+        3.887127
+      ],
+      "to": [
+        3.7275,
+        8.0,
+        4.112873
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · west chamfer",
+      "from": [
+        3.7275,
+        0.725,
+        3.887127
+      ],
+      "to": [
+        3.7275,
+        8.0,
+        4.112873
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            5.5,
+            1.455492,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Steel standard collar",
+      "from": [
+        3.63,
+        1.605,
+        3.615
+      ],
+      "to": [
+        4.37,
+        1.945,
+        4.385
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Protective bolt cap",
+      "from": [
+        3.89,
+        1.6425,
+        3.445
+      ],
+      "to": [
+        4.11,
+        1.89,
+        3.615
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Steel standard collar",
+      "from": [
+        3.63,
+        7.215,
+        3.615
+      ],
+      "to": [
+        4.37,
+        7.555,
+        4.385
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Protective bolt cap",
+      "from": [
+        3.89,
+        7.2525,
+        3.445
+      ],
+      "to": [
+        4.11,
+        7.5,
+        3.615
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Central welded tube",
+      "from": [
+        0.0,
+        5.84,
+        3.725
+      ],
+      "to": [
+        3.765,
+        6.115,
+        4.245
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower welded tube",
+      "from": [
+        0.0,
+        0.995,
+        3.755
+      ],
+      "to": [
+        3.765,
+        1.31,
+        4.235
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        0.0,
+        6.06,
+        4.015
+      ],
+      "to": [
+        3.765,
+        8.0,
+        4.015
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.55875,
+            2.5,
+            4.5,
+            2.985
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            2.5,
+            3.55875,
+            2.985
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Folded lower steel sheet",
+      "from": [
+        0.0,
+        1.25,
+        3.76
+      ],
+      "to": [
+        3.765,
+        5.935,
+        3.93
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.55875,
+            0.5,
+            12.5,
+            1.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            5.5,
+            6.44125,
+            6.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear return fold",
+      "from": [
+        0.0,
+        5.68,
+        3.92
+      ],
+      "to": [
+        3.765,
+        5.89,
+        4.14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear bottom return fold",
+      "from": [
+        0.0,
+        1.28,
+        3.92
+      ],
+      "to": [
+        3.765,
+        1.48,
+        4.155
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized rail behind lower panel",
+      "from": [
+        0.0,
+        1.285,
+        4.245
+      ],
+      "to": [
+        3.765,
+        1.61,
+        4.555
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        0.455,
+        1.5,
+        3.715
+      ],
+      "to": [
+        0.605,
+        1.65,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        0.435,
+        1.49,
+        3.93
+      ],
+      "to": [
+        0.625,
+        1.66,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        0.455,
+        5.405,
+        3.715
+      ],
+      "to": [
+        0.605,
+        5.555,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        0.435,
+        5.395,
+        3.93
+      ],
+      "to": [
+        0.625,
+        5.565,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        3.16,
+        1.5,
+        3.715
+      ],
+      "to": [
+        3.31,
+        1.65,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        3.14,
+        1.49,
+        3.93
+      ],
+      "to": [
+        3.33,
+        1.66,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        3.16,
+        5.405,
+        3.715
+      ],
+      "to": [
+        3.31,
+        5.555,
+        3.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        3.14,
+        5.395,
+        3.93
+      ],
+      "to": [
+        3.33,
+        5.565,
+        4.035
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        0.125,
+        1.355,
+        4.07
+      ],
+      "to": [
+        0.355,
+        1.52,
+        4.355
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        1.7675,
+        1.355,
+        4.07
+      ],
+      "to": [
+        1.9975,
+        1.52,
+        4.355
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        3.41,
+        1.355,
+        4.07
+      ],
+      "to": [
+        3.64,
+        1.52,
+        4.355
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Central welded tube",
+      "from": [
+        3.755,
+        5.84,
+        4.235
+      ],
+      "to": [
+        4.275,
+        6.115,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower welded tube",
+      "from": [
+        3.765,
+        0.995,
+        4.235
+      ],
+      "to": [
+        4.245,
+        1.31,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        3.985,
+        6.06,
+        4.235
+      ],
+      "to": [
+        3.985,
+        8.0,
+        8.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.5,
+            2.5,
+            3.44125,
+            2.985
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3.44125,
+            2.5,
+            2.5,
+            2.985
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Folded lower steel sheet",
+      "from": [
+        4.07,
+        1.25,
+        4.235
+      ],
+      "to": [
+        4.24,
+        5.935,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            0.5,
+            11.44125,
+            1.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            6.55875,
+            5.5,
+            7.5,
+            6.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear return fold",
+      "from": [
+        3.86,
+        5.68,
+        4.235
+      ],
+      "to": [
+        4.08,
+        5.89,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear bottom return fold",
+      "from": [
+        3.845,
+        1.28,
+        4.235
+      ],
+      "to": [
+        4.08,
+        1.48,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized rail behind lower panel",
+      "from": [
+        3.445,
+        1.285,
+        4.235
+      ],
+      "to": [
+        3.755,
+        1.61,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            2.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        4.24,
+        1.5,
+        4.69
+      ],
+      "to": [
+        4.285,
+        1.65,
+        4.84
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        3.965,
+        1.49,
+        4.67
+      ],
+      "to": [
+        4.07,
+        1.66,
+        4.86
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        4.24,
+        5.405,
+        4.69
+      ],
+      "to": [
+        4.285,
+        5.555,
+        4.84
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        3.965,
+        5.395,
+        4.67
+      ],
+      "to": [
+        4.07,
+        5.565,
+        4.86
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        4.24,
+        1.5,
+        7.395
+      ],
+      "to": [
+        4.285,
+        1.65,
+        7.545
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        3.965,
+        1.49,
+        7.375
+      ],
+      "to": [
+        4.07,
+        1.66,
+        7.565
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower sheet rivet",
+      "from": [
+        4.24,
+        5.405,
+        7.395
+      ],
+      "to": [
+        4.285,
+        5.555,
+        7.545
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear press-fit fastener",
+      "from": [
+        3.965,
+        5.395,
+        7.375
+      ],
+      "to": [
+        4.07,
+        5.565,
+        7.565
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        3.645,
+        1.355,
+        4.36
+      ],
+      "to": [
+        3.93,
+        1.52,
+        4.59
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        3.645,
+        1.355,
+        6.0025
+      ],
+      "to": [
+        3.93,
+        1.52,
+        6.2325
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear stiffener welded to lower return",
+      "from": [
+        3.645,
+        1.355,
+        7.645
+      ],
+      "to": [
+        3.93,
+        1.52,
+        7.875
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · north",
+      "from": [
+        3.887127,
+        8.0,
+        3.7275
+      ],
+      "to": [
+        4.112873,
+        14.655,
+        3.7275
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · north chamfer",
+      "from": [
+        3.887127,
+        8.0,
+        3.7275
+      ],
+      "to": [
+        4.112873,
+        14.655,
+        3.7275
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · south",
+      "from": [
+        3.887127,
+        8.0,
+        4.2725
+      ],
+      "to": [
+        4.112873,
+        14.655,
+        4.2725
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · south chamfer",
+      "from": [
+        3.887127,
+        8.0,
+        4.2725
+      ],
+      "to": [
+        4.112873,
+        14.655,
+        4.2725
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "south": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · east",
+      "from": [
+        4.2725,
+        8.0,
+        3.887127
+      ],
+      "to": [
+        4.2725,
+        14.655,
+        4.112873
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · east chamfer",
+      "from": [
+        4.2725,
+        8.0,
+        3.887127
+      ],
+      "to": [
+        4.2725,
+        14.655,
+        4.112873
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · west",
+      "from": [
+        3.7275,
+        8.0,
+        3.887127
+      ],
+      "to": [
+        3.7275,
+        14.655,
+        4.112873
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Galvanized scaffold standard · west chamfer",
+      "from": [
+        3.7275,
+        8.0,
+        3.887127
+      ],
+      "to": [
+        3.7275,
+        14.655,
+        4.112873
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          4.0,
+          0.725,
+          4.0
+        ]
+      },
+      "faces": {
+        "west": {
+          "uv": [
+            5.5,
+            0.5,
+            6,
+            1.455492
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Scaffold pin cap",
+      "from": [
+        3.785,
+        14.63,
+        3.785
+      ],
+      "to": [
+        4.215,
+        14.78,
+        4.215
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Steel standard collar",
+      "from": [
+        3.63,
+        13.55,
+        3.615
+      ],
+      "to": [
+        4.37,
+        13.89,
+        4.385
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            5.5,
+            11.25,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Protective bolt cap",
+      "from": [
+        3.89,
+        13.5875,
+        3.445
+      ],
+      "to": [
+        4.11,
+        13.835,
+        3.615
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Upper welded tube",
+      "from": [
+        0.0,
+        14.01,
+        3.76
+      ],
+      "to": [
+        3.765,
+        14.38,
+        4.24
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        0.0,
+        8.0,
+        4.015
+      ],
+      "to": [
+        3.765,
+        14.135,
+        4.015
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.55875,
+            0.96625,
+            4.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.96625,
+            3.55875,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Upper welded tube",
+      "from": [
+        3.76,
+        14.01,
+        4.235
+      ],
+      "to": [
+        4.24,
+        14.38,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            7.5,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            14,
+            5.5,
+            14.75,
+            6.5
+          ],
+          "rotation": 90,
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            7.75,
+            3,
+            8.75
+          ],
+          "rotation": 270,
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Tensioned diamond wire",
+      "from": [
+        3.985,
+        8.0,
+        4.235
+      ],
+      "to": [
+        3.985,
+        14.135,
+        8.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.5,
+            0.96625,
+            3.44125,
+            2.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3.44125,
+            0.96625,
+            2.5,
+            2.5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

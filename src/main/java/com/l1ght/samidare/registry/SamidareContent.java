@@ -1,6 +1,11 @@
 package com.l1ght.samidare.registry;
 
 import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.block.AeroAquariumBlock;
+import com.l1ght.samidare.block.AeroBarBlock;
+import com.l1ght.samidare.block.AeroChairBlock;
+import com.l1ght.samidare.block.AeroJellyGlassBlock;
+import com.l1ght.samidare.block.AuroraPaneBlock;
 import com.l1ght.samidare.block.ColorMultiBlock;
 import com.l1ght.samidare.block.ApplianceBlocks;
 import com.l1ght.samidare.block.BathtubBlock;
@@ -17,6 +22,9 @@ import com.l1ght.samidare.block.ConnectedPanelBlock;
 import com.l1ght.samidare.block.ConnBlock;
 import com.l1ght.samidare.block.ExportedMultiBlock;
 import com.l1ght.samidare.block.FacingBlock;
+import com.l1ght.samidare.block.GardenPlanterBlock;
+import com.l1ght.samidare.block.GardenTreeBlock;
+import com.l1ght.samidare.block.GroundLitterBlock;
 import com.l1ght.samidare.block.GuardrailBlock;
 import com.l1ght.samidare.block.HousingGateBlock;
 import com.l1ght.samidare.block.LiddedBinBlock;
@@ -25,6 +33,7 @@ import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.block.ManholeBlock;
 import com.l1ght.samidare.block.MultiBlockItem;
 import com.l1ght.samidare.block.NoticeBoardBlock;
+import com.l1ght.samidare.block.ParkAssemblyBlock;
 import com.l1ght.samidare.block.PlanarMultiBlock;
 import com.l1ght.samidare.block.PoweredDecorationBlock;
 import com.l1ght.samidare.block.SchoolGateBlock;
@@ -67,6 +76,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -78,6 +88,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class SamidareContent {
+    public static final List<String> AERO_RIBBON_TILES = List.of("aero_ribbon_straight", "aero_ribbon_end",
+            "aero_ribbon_arc_00", "aero_ribbon_arc_01", "aero_ribbon_arc_10", "aero_ribbon_arc_11");
+    public static final List<String> AURORA_GLASS = List.of("aero_aurora_glass", "aero_aurora_glass_blue_lavender");
+
     private static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.ENTITY_TYPE, Samidare.MOD_ID);
     public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<FurnitureSeat>> FURNITURE_SEAT =
@@ -90,6 +104,11 @@ public final class SamidareContent {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Samidare.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Samidare.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Samidare.MOD_ID);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GroundLitterBlock.Entity>> GROUND_LITTER_BE =
+            BLOCK_ENTITY_TYPES.register("ground_litter", () -> BlockEntityType.Builder.of(GroundLitterBlock.Entity::new,
+                    java.util.Arrays.stream(GroundLitterBlock.Material.values())
+                            .map(material -> SamidareContent.BLOCKS_BY_ID.get(material.id()).get())
+                            .toArray(Block[]::new)).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.FanBlock.RotorEntity>> FAN_BE =
             BLOCK_ENTITY_TYPES.register("fan_rotor", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.FanBlock.RotorEntity::new,
                     SamidareContent.BLOCKS_BY_ID.get("fan_desk").get(), SamidareContent.BLOCKS_BY_ID.get("air_conditioner_outdoor").get(),
@@ -157,6 +176,11 @@ public final class SamidareContent {
         registerFloors();
         registerStreetAndRetail();
         registerExportedBlocks();
+        registerPark();
+        registerHeiseiFuturism();
+        for (var plant : GardenPlants.ALL) {
+            registerBlock(plant.id(), () -> plant.create(decoration()), "parks_sports");
+        }
         registerBoardsAndItems();
         registerTramKit();
         for (String id : List.of("bogey_enoden", "bogey_n700s")) {
@@ -181,7 +205,7 @@ public final class SamidareContent {
         net.minecraft.resources.ResourceLocation previous = null;
         for (String id : new String[]{"building_materials", "structure_exterior", "interior_finishes", "housing",
                 "furniture", "kitchen_bath_appliances", "electronics", "lighting_electrical", "roads_traffic",
-                "rail_trams", "municipal", "parks_sports", "commerce", "schools", "medical_safety", "signage"}) {
+                "rail_trams", "municipal", "parks_sports", "industrial", "commerce", "schools", "medical_safety", "signage", "heisei_futurism"}) {
             TAB_ITEMS.put(id, new ArrayList<>());
             var before = previous;
             previous = TABS.register("tab_" + id, () -> {
@@ -224,6 +248,30 @@ public final class SamidareContent {
             addItem(id + "_skirting", skirting, FloorMaterials.tab(id));
             DeferredBlock<FloorShapeBlock> end = BLOCKS.register(id + "_end", () -> new FloorShapeBlock(materialProperties(id), false, FloorShapeBlock.END));
             addItem(id + "_end", end, FloorMaterials.tab(id));
+        }
+    }
+
+    private static void registerHeiseiFuturism() {
+        String tab = "heisei_futurism";
+        registerBlock("aero_bubble_chair", () -> new AeroChairBlock(decoration().sound(SoundType.WOOD), true), tab);
+        registerBlock("aero_drop_chair", () -> new AeroChairBlock(decoration().sound(SoundType.WOOD), false), tab);
+        registerBlock("aero_jelly_glass", () -> new AeroJellyGlassBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
+        for (String id : AURORA_GLASS) {
+            registerBlock(id, () -> new AuroraPaneBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
+        }
+        registerBlock("aero_bar", () -> new AeroBarBlock.Straight(decoration()), tab);
+        registerBlock("aero_bar_corner", () -> new AeroBarBlock.Corner(decoration()), tab);
+        registerBlock("aero_jellyfish_lamp", () -> new PoweredDecorationBlock(
+                decoration().strength(.3f).sound(SoundType.GLASS)
+                        .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 10 : 0),
+                Shape.b(2.5, 0, 2.5, 13.5, 2.22, 13.5), Shape.b(3, 2.22, 3.85, 13, 14.22, 12.15)), tab);
+        registerBlock("aero_aquarium", () -> new AeroAquariumBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
+        registerBlock("aero_soda_glass", () -> new FacingBlock(decoration().noCollission().strength(.1f).sound(SoundType.GLASS),
+                Shape.b(6.25, 0, 6.25, 9.75, 4.5, 9.75), Shape.b(7.5, 4.5, 7.3, 10.3, 5.8, 8.2)), tab);
+        registerBlock("aero_jelly_glass_brick", () -> new TransparentBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
+        registerBlock("aero_microcement", () -> new Block(common()), tab);
+        for (String id : AERO_RIBBON_TILES) {
+            registerBlock(id, () -> new FacingBlock(common(), Shape.b(0, 0, 0, 16, 16, 16)), tab);
         }
     }
 
@@ -332,6 +380,36 @@ public final class SamidareContent {
                 default -> registerBlock(asset.id(), () -> exportedBlock(asset), asset.tab());
             }
         }
+    }
+
+    private static void registerPark() {
+        var parts = GardenTrees.loadParts();
+        for (var tree : GardenTrees.ALL) {
+            var layout = java.util.Objects.requireNonNull(parts.get(tree.id()), tree.id());
+            registerBlock(tree.id(), () -> new GardenTreeBlock(decoration().sound(SoundType.WOOD), layout), "parks_sports");
+        }
+        for (var fitting : ParkAssets.FITTINGS) {
+            registerBlock(fitting.id(), () -> gardenFitting(fitting), "parks_sports");
+        }
+        for (var assembly : ParkAssets.ASSEMBLIES) {
+            registerBlock(assembly.id(), () -> new ParkAssemblyBlock(decoration().sound(assembly.grounded()
+                    ? SoundType.METAL : assembly.id().contains("_stone_") ? SoundType.STONE : SoundType.WOOD), assembly),
+                    assembly.grounded() ? "industrial" : "parks_sports");
+        }
+        for (var material : GroundLitterBlock.Material.values()) {
+            registerBlock(material.id(), () -> new GroundLitterBlock(decoration().mapColor(MapColor.PLANT)
+                    .sound(SoundType.GRASS).instabreak().noCollission()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), material), "parks_sports");
+        }
+    }
+
+    private static Block gardenFitting(ParkAssets.Fitting fitting) {
+        String id = fitting.id();
+        var properties = decoration();
+        if (id.contains("sleeper") || id.startsWith("garden_tree_support")) properties.sound(SoundType.WOOD);
+        if (id.equals("garden_planting_soil")) properties.mapColor(MapColor.DIRT).sound(SoundType.GRAVEL);
+        if (fitting.planter()) return new GardenPlanterBlock(properties, fitting.boxes(), id.startsWith("garden_pot_") ? 4.96 : 5.08);
+        return new FacingBlock(properties, fitting.boxes());
     }
 
     private static final java.util.Set<String> SOLID = java.util.Set.of("roof_flat",
@@ -538,8 +616,11 @@ public final class SamidareContent {
 
     private static <T extends Block> void addItem(String id, DeferredBlock<T> block, String tab) {
         BLOCKS_BY_ID.put(id, block);
-        DeferredItem<BlockItem> item = ITEMS.register(id, () -> block.get() instanceof MultiBlock multi
-                ? new MultiBlockItem(multi) : new BlockItem(block.get(), new Item.Properties()));
+        DeferredItem<BlockItem> item = ITEMS.register(id, () -> switch (block.get()) {
+            case MultiBlock multi -> new MultiBlockItem(multi);
+            case GroundLitterBlock litter -> new GroundLitterBlock.LitterItem(litter);
+            default -> new BlockItem(block.get(), new Item.Properties());
+        });
         ITEMS_BY_ID.put(id, item);
         TAB_ITEMS.get(tab).add(item);
     }

@@ -1,0 +1,307 @@
+{
+  "loader": "neoforge:composite",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "samidare:block/heisei_futurism/cube/fixtures"
+  },
+  "children": {
+    "solid": {
+      "ambientocclusion": false,
+      "render_type": "minecraft:solid",
+      "textures": {
+        "particle": "samidare:block/heisei_futurism/cube/fixtures",
+        "fixtures": "samidare:block/heisei_futurism/cube/fixtures"
+      },
+      "elements": [
+        {
+          "name": "Lemon slice on rim",
+          "from": [
+            8.9,
+            3.63,
+            7.34
+          ],
+          "to": [
+            10.08,
+            5.4,
+            7.98
+          ],
+          "rotation": {
+            "angle": 22.5,
+            "axis": "z",
+            "origin": [
+              9.55,
+              4.15,
+              7.62
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                7.5,
+                7.5,
+                7.875,
+                7.875
+              ],
+              "texture": "#fixtures"
+            },
+            "east": {
+              "uv": [
+                7.5,
+                7.5,
+                7.875,
+                7.875
+              ],
+              "texture": "#fixtures"
+            },
+            "south": {
+              "uv": [
+                7.5,
+                7.5,
+                7.875,
+                7.875
+              ],
+              "texture": "#fixtures"
+            },
+            "west": {
+              "uv": [
+                7.5,
+                7.5,
+                7.875,
+                7.875
+              ],
+              "texture": "#fixtures"
+            },
+            "up": {
+              "uv": [
+                7.5,
+                7.5,
+                7.875,
+                7.875
+              ],
+              "texture": "#fixtures"
+            },
+            "down": {
+              "uv": [
+                7.5,
+                7.5,
+                7.875,
+                7.875
+              ],
+              "texture": "#fixtures"
+            }
+          }
+        },
+        {
+          "name": "White stirrer",
+          "from": [
+            7.66,
+            2.44,
+            7.6
+          ],
+          "to": [
+            7.95,
+            5.78,
+            7.88
+          ],
+          "rotation": {
+            "angle": -22.5,
+            "axis": "z",
+            "origin": [
+              7.8,
+              3.25,
+              7.74
+            ]
+          },
+          "faces": {
+            "north": {
+              "uv": [
+                2.5,
+                3,
+                2.53625,
+                3.4175
+              ],
+              "texture": "#fixtures"
+            },
+            "east": {
+              "uv": [
+                2.5,
+                3,
+                2.535,
+                3.4175
+              ],
+              "texture": "#fixtures"
+            },
+            "south": {
+              "uv": [
+                2.5,
+                3,
+                2.53625,
+                3.4175
+              ],
+              "texture": "#fixtures"
+            },
+            "west": {
+              "uv": [
+                2.5,
+                3,
+                2.535,
+                3.4175
+              ],
+              "texture": "#fixtures"
+            },
+            "up": {
+              "uv": [
+                2.5,
+                3,
+                2.53625,
+                3.035
+              ],
+              "texture": "#fixtures"
+            },
+            "down": {
+              "uv": [
+                2.5,
+                3,
+                2.53625,
+                3.035
+              ],
+              "texture": "#fixtures"
+            }
+          }
+        }
+      ]
+    },
+    "glass": {
+      "ambientocclusion": false,
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "particle": "samidare:block/heisei_futurism/cube/fixtures",
+        "glazing": "samidare:block/heisei_futurism/cube/glazing"
+      },
+      "elements": [
+        {
+          "name": "Soda glass walls",
+          "from": [
+            6.25,
+            0,
+            6.25
+          ],
+          "to": [
+            9.75,
+            4.5,
+            9.75
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                0.5,
+                0.5,
+                2.5,
+                2.5
+              ],
+              "texture": "#glazing"
+            },
+            "east": {
+              "uv": [
+                0.5,
+                0.5,
+                2.5,
+                2.5
+              ],
+              "texture": "#glazing"
+            },
+            "south": {
+              "uv": [
+                0.5,
+                0.5,
+                2.5,
+                2.5
+              ],
+              "texture": "#glazing"
+            },
+            "west": {
+              "uv": [
+                0.5,
+                0.5,
+                2.5,
+                2.5
+              ],
+              "texture": "#glazing"
+            },
+            "down": {
+              "uv": [
+                0.5,
+                0.5,
+                2.5,
+                2.5
+              ],
+              "texture": "#glazing"
+            }
+          },
+          "shade": false
+        },
+        {
+          "name": "Blue soda fill",
+          "from": [
+            6.49,
+            0.24,
+            6.49
+          ],
+          "to": [
+            9.51,
+            3.47,
+            9.51
+          ],
+          "faces": {
+            "north": {
+              "uv": [
+                12.5,
+                0.5,
+                13,
+                1.125
+              ],
+              "texture": "#glazing"
+            },
+            "east": {
+              "uv": [
+                12.5,
+                0.5,
+                13,
+                1.125
+              ],
+              "texture": "#glazing"
+            },
+            "south": {
+              "uv": [
+                12.5,
+                0.5,
+                13,
+                1.125
+              ],
+              "texture": "#glazing"
+            },
+            "west": {
+              "uv": [
+                12.5,
+                0.5,
+                13,
+                1.125
+              ],
+              "texture": "#glazing"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                0.5,
+                2.5,
+                2.5
+              ],
+              "texture": "#glazing"
+            }
+          },
+          "shade": false
+        }
+      ]
+    }
+  }
+}

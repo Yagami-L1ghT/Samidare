@@ -1,0 +1,44 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "samidare:block/heisei_futurism/cube/fixtures",
+    "aurora": "samidare:block/heisei_futurism/cube/aurora"
+  },
+  "elements": [
+    {
+      "name": "Through-colored aurora glass",
+      "from": [
+        0,
+        0,
+        7.92
+      ],
+      "to": [
+        16,
+        16,
+        8.08
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            5,
+            9
+          ],
+          "texture": "#aurora"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            5,
+            9
+          ],
+          "texture": "#aurora"
+        }
+      },
+      "shade": false
+    }
+  ]
+}

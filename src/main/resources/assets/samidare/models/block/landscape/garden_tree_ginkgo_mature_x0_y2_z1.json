@@ -1,0 +1,61 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/branch_wood",
+    "body": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Upper trunk through the lowest fork",
+      "from": [
+        6.125,
+        2.705952,
+        0
+      ],
+      "to": [
+        9.875,
+        16,
+        0.380618
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.625,
+            1.150744,
+            2.672577,
+            2.8125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.5625,
+            1.150744,
+            3.03125,
+            2.8125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3.108673,
+            1.150744,
+            3.15625,
+            2.8125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            6.75,
+            6.75,
+            7.21875,
+            6.797577
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

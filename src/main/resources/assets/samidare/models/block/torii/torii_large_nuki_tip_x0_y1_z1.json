@@ -1,0 +1,223 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/torii/vermilion",
+    "body": "samidare:block/torii/vermilion"
+  },
+  "elements": [
+    {
+      "name": "Nuki · hewn front and back faces",
+      "from": [
+        0,
+        10.775,
+        0.86
+      ],
+      "to": [
+        16,
+        16,
+        15.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.125,
+            3.389531,
+            14.625,
+            3.552812
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            13.125,
+            3.389531,
+            13.625,
+            3.552812
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · end-grain centers and broad bearing surfaces",
+      "from": [
+        0,
+        10.04,
+        1.595
+      ],
+      "to": [
+        16,
+        16,
+        14.405
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            12.625,
+            0.25,
+            13.125,
+            0.650313
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · north up chamfer",
+      "from": [
+        0,
+        21.2,
+        0.555553
+      ],
+      "to": [
+        16,
+        21.2,
+        1.595
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          0,
+          21.2,
+          1.595
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            2.657812,
+            2.25,
+            3.157812,
+            2.28125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · north down chamfer",
+      "from": [
+        0,
+        10.04,
+        0.555553
+      ],
+      "to": [
+        16,
+        10.04,
+        1.595
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          0,
+          10.04,
+          1.595
+        ]
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            13.032813,
+            0.25,
+            13.532813,
+            0.28125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · south up chamfer",
+      "from": [
+        0,
+        21.2,
+        14.405
+      ],
+      "to": [
+        16,
+        21.2,
+        15.444447
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          0,
+          21.2,
+          14.405
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            2.25,
+            2.25,
+            2.75,
+            2.28125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · south down chamfer",
+      "from": [
+        0,
+        10.04,
+        14.405
+      ],
+      "to": [
+        16,
+        10.04,
+        15.444447
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          0,
+          10.04,
+          14.405
+        ]
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            12.625,
+            0.25,
+            13.125,
+            0.28125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · closed chamfered end grain",
+      "from": [
+        0,
+        10.04,
+        0.86
+      ],
+      "to": [
+        16,
+        16,
+        15.14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            15.125,
+            3.424731,
+            15.5625,
+            3.625
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

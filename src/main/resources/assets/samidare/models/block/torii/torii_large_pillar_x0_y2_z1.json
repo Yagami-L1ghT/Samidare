@@ -1,0 +1,58 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/torii/vermilion",
+    "body": "samidare:block/torii/vermilion"
+  },
+  "elements": [
+    {
+      "name": "Straight octagonal pillar · west",
+      "from": [
+        13.5,
+        0,
+        3.650758
+      ],
+      "to": [
+        13.5,
+        16,
+        12.349242
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1.6875,
+            0.25,
+            1.959328,
+            0.75
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Straight octagonal pillar · up end grain",
+      "from": [
+        13.5,
+        16,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9.46875,
+            0.328125,
+            9.546875,
+            0.828125
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

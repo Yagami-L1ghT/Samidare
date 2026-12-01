@@ -1,0 +1,475 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape_samples/vegetation",
+    "body": "samidare:block/landscape_samples/vegetation"
+  },
+  "elements": [
+    {
+      "name": "Rear upswept bough",
+      "from": [
+        7.75,
+        13.705952,
+        -1.644382
+      ],
+      "to": [
+        8.75,
+        14.705952,
+        5.355618
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.25,
+          14.205952,
+          -1.144382
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1.375,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.5,
+            1.375,
+            4.625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.6875,
+            1.375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.625,
+            0.5,
+            0.75,
+            1.375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear bough turns down",
+      "from": [
+        8,
+        16.443394,
+        4.360835
+      ],
+      "to": [
+        8.5,
+        16.943394,
+        8.360835
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8.25,
+          16.693394,
+          4.860835
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1,
+            4.6875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.5,
+            1,
+            4.5625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.625,
+            1
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.625,
+            0.5,
+            0.6875,
+            1
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Light secondary fork across the rear crown",
+      "from": [
+        7.75,
+        16.443394,
+        4.610835
+      ],
+      "to": [
+        13.75,
+        16.943394,
+        5.110835
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8.25,
+          16.693394,
+          4.860835
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            4.5,
+            1.25,
+            4.5625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            4.5625,
+            1.25,
+            4.625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            4.5625,
+            1.25,
+            4.625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            4.625,
+            1.25,
+            4.6875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Upper crown around the leader",
+      "from": [
+        3,
+        13,
+        0
+      ],
+      "to": [
+        13,
+        16,
+        2
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.875,
+            6.125,
+            8,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6.125,
+            6.25,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            8,
+            6.125,
+            7.875,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            11.125,
+            4.5,
+            10.5,
+            4.625
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Narrow rear leaf cluster",
+      "from": [
+        4,
+        15,
+        1
+      ],
+      "to": [
+        12,
+        16,
+        8
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          7.75,
+          17.443394,
+          4.860835
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            6.1875,
+            12.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.625,
+            6.1875,
+            14.0625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.625,
+            6.1875,
+            12.125,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            6.1875,
+            13.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.4375,
+            6,
+            1.9375,
+            6.4375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Blossoms along the low side of the rear crown",
+      "from": [
+        10,
+        13,
+        2
+      ],
+      "to": [
+        18,
+        16,
+        9
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          13.831337,
+          15.338635,
+          5.610835
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            6.0625,
+            12.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.625,
+            6.0625,
+            14.0625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.625,
+            6.0625,
+            12.125,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            6.0625,
+            13.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.4375,
+            6,
+            1.9375,
+            6.4375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Rear pendant leaves",
+      "from": [
+        8.25,
+        7,
+        4.835709
+      ],
+      "to": [
+        8.25,
+        15,
+        11.835709
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          8.25,
+          14.218521,
+          7.335709
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0.9375,
+            6,
+            0.5,
+            6.5
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            6,
+            0.9375,
+            6.5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

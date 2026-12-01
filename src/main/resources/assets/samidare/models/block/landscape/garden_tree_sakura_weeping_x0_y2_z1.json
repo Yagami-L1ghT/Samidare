@@ -1,0 +1,199 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape_samples/vegetation",
+    "body": "samidare:block/landscape_samples/vegetation"
+  },
+  "elements": [
+    {
+      "name": "Upper crown around the leader",
+      "from": [
+        3,
+        0,
+        0
+      ],
+      "to": [
+        13,
+        2,
+        2
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.875,
+            6,
+            8,
+            6.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6,
+            6.25,
+            6.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            8,
+            6,
+            7.875,
+            6.125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            4.875,
+            12.75,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Narrow rear leaf cluster",
+      "from": [
+        4,
+        0,
+        1
+      ],
+      "to": [
+        12,
+        3,
+        8
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          7.75,
+          1.443394,
+          4.860835
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            6,
+            12.625,
+            6.1875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.625,
+            6,
+            14.0625,
+            6.1875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.625,
+            6,
+            12.125,
+            6.1875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            6,
+            13.625,
+            6.1875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.4375,
+            6,
+            3.9375,
+            6.4375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Blossoms along the low side of the rear crown",
+      "from": [
+        10,
+        0,
+        2
+      ],
+      "to": [
+        18,
+        1,
+        9
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          13.831337,
+          -0.661365,
+          5.610835
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            6,
+            12.625,
+            6.0625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.625,
+            6,
+            14.0625,
+            6.0625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.625,
+            6,
+            12.125,
+            6.0625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            6,
+            13.625,
+            6.0625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.4375,
+            6,
+            3.9375,
+            6.4375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

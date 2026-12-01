@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/deciduous",
+    "body": "samidare:block/landscape/deciduous"
+  },
+  "elements": [
+    {
+      "name": "Full shoulder over the front branch",
+      "from": [
+        7.5,
+        0,
+        9
+      ],
+      "to": [
+        17.5,
+        3,
+        18
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          12.641086,
+          0.319863,
+          13.513068
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            3.875,
+            1.125,
+            4.0625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            3.875,
+            2.6875,
+            4.0625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            1.125,
+            3.875,
+            0.5,
+            4.0625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.6875,
+            3.875,
+            2.125,
+            4.0625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13.375,
+            0.5,
+            14,
+            1.0625
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

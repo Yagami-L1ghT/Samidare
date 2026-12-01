@@ -1,0 +1,167 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "3": "samidare:block/landscape/tree_foliage",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Lower fan becomes thick toward the back",
+      "from": [
+        12.464845,
+        -2.408893,
+        -1.994382
+      ],
+      "to": [
+        13.614845,
+        -1.258893,
+        10.505618
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          13.039845,
+          -1.833893,
+          -1.494382
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            6.875,
+            7.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            2.0625,
+            4.76875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6.875,
+            7.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.6875,
+            2.0625,
+            4.83125
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.5,
+            2.64375,
+            2.0625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.70625,
+            2.0625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "West rear secondary fan at low level",
+      "from": [
+        6.5,
+        1,
+        6
+      ],
+      "to": [
+        18.5,
+        8,
+        16
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          12.389845,
+          4.258308,
+          11.092173
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.75,
+            4,
+            9.5,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            12.25,
+            4,
+            12.875,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            4,
+            8.75,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            12.875,
+            4,
+            12.25,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            2.25,
+            2.375,
+            3,
+            3
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            1.25,
+            2.375,
+            0.5,
+            3
+          ],
+          "texture": "#3"
+        }
+      }
+    }
+  ]
+}

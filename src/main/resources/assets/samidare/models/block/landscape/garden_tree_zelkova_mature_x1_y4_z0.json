@@ -1,0 +1,148 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "East central leafy volume",
+      "from": [
+        8.5,
+        0,
+        6.5
+      ],
+      "to": [
+        22.5,
+        2,
+        18.5
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          15.32031,
+          -1.295393,
+          12.527994
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            4,
+            7.75,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            4,
+            11.25,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.75,
+            4,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            11.25,
+            4,
+            10.5,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.375,
+            0.5,
+            11.25,
+            1.25
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Interior high branch has view of the sky",
+      "from": [
+        0,
+        0.5,
+        5
+      ],
+      "to": [
+        5,
+        6.5,
+        14
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          -0.711698,
+          3.367856,
+          9.65
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5.5,
+            2.3125,
+            5.875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.25,
+            5.5,
+            5.8125,
+            5.875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.3125,
+            5.5,
+            2,
+            5.875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            9.8125,
+            2.375,
+            10.125,
+            2.9375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            8.0625,
+            2.375,
+            7.75,
+            2.9375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

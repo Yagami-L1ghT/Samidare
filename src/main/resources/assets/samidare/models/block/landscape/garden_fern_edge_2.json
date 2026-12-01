@@ -1,0 +1,206 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "4": "samidare:block/landscape/plant_sprays",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Fern basal crown in the soil",
+      "from": [
+        14,
+        0,
+        7.85
+      ],
+      "to": [
+        15,
+        0.55,
+        8.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            0.5,
+            8.625,
+            0.56875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            8.625,
+            0.5,
+            8.75,
+            0.56875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.5625,
+            0.5,
+            8.6875,
+            0.56875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            8.6875,
+            0.5,
+            8.8125,
+            0.56875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.9375,
+            6.9375,
+            13.0625,
+            7.0625
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12.9375,
+            6.9375,
+            13.0625,
+            7.0625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Connected fern frond 1",
+      "from": [
+        11.65,
+        0.225,
+        8.38
+      ],
+      "to": [
+        17.65,
+        7.225,
+        8.38
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          14.65,
+          0.35,
+          8.38
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.25,
+            1,
+            4.75,
+            2.75
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            4.75,
+            1,
+            6.25,
+            2.75
+          ],
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "name": "Connected fern frond 3",
+      "from": [
+        14.36,
+        0.225,
+        5.08
+      ],
+      "to": [
+        14.36,
+        7.225,
+        11.08
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          14.36,
+          0.35,
+          8.08
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            6.25,
+            1,
+            4.75,
+            2.75
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            1,
+            6.25,
+            2.75
+          ],
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "name": "Connected fern frond 5",
+      "from": [
+        14.69,
+        0.225,
+        5.54
+      ],
+      "to": [
+        14.69,
+        7.225,
+        11.54
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          14.69,
+          0.35,
+          8.54
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            6.25,
+            1,
+            4.75,
+            2.75
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            4.75,
+            1,
+            6.25,
+            2.75
+          ],
+          "texture": "#4"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/ground_litter/ginkgo_layer_1",
+    "1": "samidare:block/ground_litter/ginkgo_curl",
+    "particle": "samidare:block/ground_litter/ginkgo_layer_1"
+  },
+  "elements": [
+    {
+      "name": "Ground layer · 1",
+      "from": [
+        0,
+        0.036,
+        0
+      ],
+      "to": [
+        16,
+        0.036,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Leaf 1 · ground contact",
+      "from": [
+        4.25,
+        0.053,
+        4.74125
+      ],
+      "to": [
+        5.4,
+        0.053,
+        5.1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            1.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            0
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "Leaf 1 · curled blade",
+      "from": [
+        4.25,
+        0.053,
+        5.1
+      ],
+      "to": [
+        5.4,
+        0.053,
+        5.56125
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          4.25,
+          0.053,
+          5.1
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            4
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            4,
+            1.75
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

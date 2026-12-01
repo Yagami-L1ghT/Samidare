@@ -1,0 +1,158 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "3": "samidare:block/landscape/tree_foliage",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Open back of narrow crown",
+      "from": [
+        7.6,
+        -0.617927,
+        -2.277065
+      ],
+      "to": [
+        8.4,
+        0.182073,
+        4.372935
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          8,
+          -0.217927,
+          -1.877065
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.9375,
+            6.9375,
+            7.0375,
+            7.0375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1.33125,
+            4.725
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.9375,
+            6.9375,
+            7.0375,
+            7.0375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.6875,
+            1.33125,
+            4.7875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.5,
+            2.6,
+            1.33125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.6625,
+            1.33125
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Rear leaves behind the leader",
+      "from": [
+        4.5,
+        2,
+        0.5
+      ],
+      "to": [
+        11.5,
+        7,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            6.9375,
+            0.9375,
+            7.25
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            3.375,
+            6.9375,
+            3.75,
+            7.25
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            0.9375,
+            6.9375,
+            0.5,
+            7.25
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            3.75,
+            6.9375,
+            3.375,
+            7.25
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            9.75,
+            5.5,
+            10.1875,
+            5.875
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            8.75,
+            5.5,
+            8.3125,
+            5.875
+          ],
+          "texture": "#3"
+        }
+      }
+    }
+  ]
+}

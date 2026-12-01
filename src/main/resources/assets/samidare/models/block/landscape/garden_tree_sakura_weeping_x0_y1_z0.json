@@ -1,0 +1,823 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape_samples/vegetation",
+    "body": "samidare:block/landscape_samples/vegetation"
+  },
+  "elements": [
+    {
+      "name": "High fork leans toward the rear",
+      "from": [
+        7.25,
+        -2,
+        7.35
+      ],
+      "to": [
+        9.25,
+        15.5,
+        9.35
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8.25,
+          -1.5,
+          8.35
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.75,
+            2.6875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            0.875,
+            2.6875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.8125,
+            2.6875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            0.75,
+            2.6875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13.875,
+            4.625,
+            14.125,
+            4.875
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            13.875,
+            4.625,
+            14.125,
+            4.875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Upper crown around the leader",
+      "from": [
+        3,
+        13,
+        10
+      ],
+      "to": [
+        13,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.25,
+            6.125,
+            6.875,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            8,
+            6.125,
+            8.375,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            8.375,
+            6.125,
+            8,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            11.125,
+            4.625,
+            10.5,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Low west fork",
+      "from": [
+        7.25,
+        -3,
+        7.25
+      ],
+      "to": [
+        8.75,
+        9,
+        8.75
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          8,
+          -2.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.6875,
+            2
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            0.8125,
+            2
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.75,
+            2
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            0.6875,
+            2
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13.875,
+            4.625,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            13.875,
+            4.625,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Blossoms follow the climbing west branch",
+      "from": [
+        -3,
+        9,
+        5
+      ],
+      "to": [
+        5,
+        13,
+        12
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          0.673174,
+          10.902275,
+          8.7
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            6,
+            12.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.625,
+            6,
+            14.0625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.625,
+            6,
+            12.125,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            6,
+            13.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.4375,
+            6,
+            3.9375,
+            6.4375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.4375,
+            6,
+            1.9375,
+            6.4375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Open east fork",
+      "from": [
+        7.7,
+        1,
+        8.6
+      ],
+      "to": [
+        9.2,
+        12.5,
+        10.1
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          8.45,
+          1.5,
+          9.35
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.6875,
+            1.9375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            0.8125,
+            1.9375
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.75,
+            1.9375
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            0.6875,
+            1.9375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13.875,
+            4.625,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            13.875,
+            4.625,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Inner east shoulder",
+      "from": [
+        11,
+        13,
+        6
+      ],
+      "to": [
+        16,
+        17,
+        13
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          15.456967,
+          14.562283,
+          9.85
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.3125,
+            6,
+            12.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.625,
+            6,
+            12.3125,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            6,
+            13.625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            3.4375,
+            6,
+            3.75,
+            6.4375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.4375,
+            6,
+            2.125,
+            6.4375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Short foreground fork",
+      "from": [
+        7.5,
+        2.5,
+        8.9
+      ],
+      "to": [
+        8.5,
+        10,
+        9.9
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          8,
+          3,
+          9.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.625,
+            1.4375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            0.75,
+            1.4375
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.6875,
+            1.4375
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            0.5,
+            0.625,
+            1.4375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Crest toward the path",
+      "from": [
+        7.5,
+        7.449747,
+        -0.549747
+      ],
+      "to": [
+        8.5,
+        8.449747,
+        4.950253
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          7.949747,
+          4.450253
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1.1875,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14.0625,
+            4.8125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.5,
+            1.1875,
+            4.625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.6875,
+            1.1875
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.625,
+            0.5,
+            0.75,
+            1.1875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Upper fork reaches toward the path",
+      "from": [
+        8,
+        10.814762,
+        7.054495
+      ],
+      "to": [
+        8.5,
+        11.314762,
+        14.054495
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8.25,
+          11.064762,
+          13.554495
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1.375,
+            4.6875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            13.9375,
+            4.6875,
+            14,
+            4.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.5,
+            1.375,
+            4.5625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.625,
+            1.375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.625,
+            0.5,
+            0.6875,
+            1.375
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Central spring growth above the foreground fork",
+      "from": [
+        5,
+        7,
+        2
+      ],
+      "to": [
+        11,
+        11,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0625,
+            6,
+            15.4375,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            1.8125,
+            7.5,
+            2.125,
+            7.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            15.4375,
+            6,
+            15.0625,
+            6.25
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.125,
+            7.5,
+            1.8125,
+            7.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.75,
+            6,
+            11.125,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            9.75,
+            6,
+            9.375,
+            6.3125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Blossoms across the front of the crown",
+      "from": [
+        3,
+        12,
+        4
+      ],
+      "to": [
+        13,
+        17,
+        12
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          7.5,
+          14.552204,
+          8.049278
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.25,
+            6,
+            6.875,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7.875,
+            6,
+            8.375,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6,
+            6.25,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            8.375,
+            6,
+            7.875,
+            6.3125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            4.5,
+            12.75,
+            5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            11.125,
+            4.5,
+            10.5,
+            5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

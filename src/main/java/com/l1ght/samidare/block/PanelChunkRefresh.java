@@ -63,11 +63,11 @@ public final class PanelChunkRefresh {
 
     private static boolean needsNeighborRefresh(BlockState state) {
         return state.getBlock() instanceof ConnectedPanelBlock || state.getBlock() instanceof MeshPostBlock
-                || RailBogeyBlock.needsFloor(state);
+                || state.getBlock() instanceof AuroraPaneBlock || RailBogeyBlock.needsFloor(state);
     }
 
     private static boolean needsRefresh(BlockState state) {
-        return needsNeighborRefresh(state) || state.getBlock() instanceof FasciaBlock;
+        return needsNeighborRefresh(state) || state.getBlock() instanceof FasciaBlock || state.getBlock() instanceof AeroJellyGlassBlock;
     }
 
     static void refreshPlacement(ServerLevel level, java.util.List<BlockPos> positions) {
@@ -88,6 +88,10 @@ public final class PanelChunkRefresh {
             after = panel.connect(before, level, pos);
         } else if (before.getBlock() instanceof FasciaBlock fascia) {
             after = fascia.connect(before, level, pos);
+        } else if (before.getBlock() instanceof AeroJellyGlassBlock glass) {
+            after = glass.refreshStack(level, pos, before);
+        } else if (before.getBlock() instanceof AuroraPaneBlock pane) {
+            after = pane.refreshConnections(before, level, pos);
         } else if (before.getBlock() instanceof MeshPostBlock post) {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos neighbor = pos.relative(side);

@@ -1,0 +1,217 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/branch_wood",
+    "body": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Upper trunk through the lowest fork",
+      "from": [
+        6.125,
+        2.705952,
+        12.630618
+      ],
+      "to": [
+        9.875,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            1.150744,
+            2.96875,
+            2.8125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.672577,
+            1.150744,
+            3.09375,
+            2.8125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.6875,
+            1.150744,
+            3.108673,
+            2.8125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            6.75,
+            6.797577,
+            7.21875,
+            7.21875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Long bare lower west bough",
+      "from": [
+        -7.5,
+        1.830952,
+        13.130618
+      ],
+      "to": [
+        8.5,
+        4.580952,
+        15.880618
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          8,
+          3.205952,
+          14.505618
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            4.5,
+            2.5,
+            4.84375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            6.8125,
+            6.8125,
+            7.15625,
+            7.15625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            4.5625,
+            2.5,
+            4.90625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            6.8125,
+            6.8125,
+            7.15625,
+            7.15625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            4.5,
+            2.5,
+            4.84375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            4.5625,
+            2.5,
+            4.90625
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Lower north-facing branch grows past the bole",
+      "from": [
+        6.975,
+        7.220952,
+        -1.994382
+      ],
+      "to": [
+        9.025,
+        9.270952,
+        15.005618
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8,
+          8.245952,
+          14.505618
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.8125,
+            6.8125,
+            7.06875,
+            7.06875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            2.625,
+            4.88125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            6.8125,
+            6.8125,
+            7.06875,
+            7.06875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.6875,
+            2.625,
+            4.94375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.5,
+            2.75625,
+            2.625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.81875,
+            2.625
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

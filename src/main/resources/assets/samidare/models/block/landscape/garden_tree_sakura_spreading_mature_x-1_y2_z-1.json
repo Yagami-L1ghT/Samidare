@@ -1,0 +1,88 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/deciduous",
+    "body": "samidare:block/landscape/deciduous"
+  },
+  "elements": [
+    {
+      "name": "West foreground half-hidden by long bough",
+      "from": [
+        3.5,
+        13,
+        8
+      ],
+      "to": [
+        13.5,
+        18,
+        17
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8.73823,
+          15.471767,
+          12.375385
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            3.875,
+            1.125,
+            4.1875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            3.875,
+            2.6875,
+            4.1875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            1.125,
+            3.875,
+            0.5,
+            4.1875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            2.6875,
+            3.875,
+            2.125,
+            4.1875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13.375,
+            0.5,
+            14,
+            1.0625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.375,
+            0.5,
+            11.75,
+            1.0625
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

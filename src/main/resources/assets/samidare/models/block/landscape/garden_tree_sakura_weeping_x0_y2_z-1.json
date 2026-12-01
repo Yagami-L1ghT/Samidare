@@ -1,0 +1,43 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/foliage_and_flowers",
+    "body": "samidare:block/landscape/foliage_and_flowers"
+  },
+  "elements": [
+    {
+      "name": "Spray crossing at branch",
+      "from": [
+        3.8,
+        0,
+        14.2
+      ],
+      "to": [
+        3.8,
+        0.1,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            14.014706,
+            0.25,
+            13.75,
+            0.258403
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            13.75,
+            0.25,
+            14.014706,
+            0.258403
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

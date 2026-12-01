@@ -1,0 +1,84 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "samidare:block/heisei_futurism/cube/aurora",
+    "glass": "samidare:block/heisei_futurism/cube/aurora"
+  },
+  "elements": [
+    {
+      "name": "Aurora glass pane",
+      "from": [
+        0,
+        0,
+        7
+      ],
+      "to": [
+        16,
+        16,
+        9
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            1.0,
+            5.0,
+            9.0
+          ],
+          "texture": "#glass"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            1.0,
+            5.0,
+            9.0
+          ],
+          "texture": "#glass"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            1.0,
+            5.0,
+            9.0
+          ],
+          "texture": "#glass",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            1.0,
+            1.0,
+            5.0,
+            9.0
+          ],
+          "texture": "#glass",
+          "cullface": "east"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            1.0,
+            5.0,
+            1.125
+          ],
+          "texture": "#glass",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            8.875,
+            5.0,
+            9.0
+          ],
+          "texture": "#glass",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

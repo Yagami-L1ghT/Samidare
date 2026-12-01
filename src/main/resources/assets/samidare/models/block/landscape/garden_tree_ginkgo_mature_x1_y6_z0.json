@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "Last fan below the apex",
+      "from": [
+        0,
+        9,
+        6
+      ],
+      "to": [
+        1,
+        13,
+        10
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          -1.744382,
+          11.043977,
+          7.882683
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            14.0625,
+            6.9375,
+            14.125,
+            7.1875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.75,
+            8.25,
+            6,
+            8.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            14.125,
+            6.9375,
+            14.0625,
+            7.1875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.0625,
+            8.25,
+            2.125,
+            8.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            8.25,
+            0.5,
+            8.5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

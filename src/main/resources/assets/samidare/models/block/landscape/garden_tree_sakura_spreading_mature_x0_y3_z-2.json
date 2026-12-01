@@ -1,0 +1,88 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/deciduous",
+    "body": "samidare:block/landscape/deciduous"
+  },
+  "elements": [
+    {
+      "name": "Front lip just above the approach",
+      "from": [
+        -3.5,
+        5,
+        9
+      ],
+      "to": [
+        13.5,
+        13,
+        23
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          4.848698,
+          8.952359,
+          15.952634
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            2.375,
+            1.5625,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.5625,
+            2.375,
+            3.4375,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            1.5625,
+            2.375,
+            0.5,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3.4375,
+            2.375,
+            2.5625,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.5625,
+            0.5,
+            3.625,
+            1.375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            1.5625,
+            0.5,
+            0.5,
+            1.375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

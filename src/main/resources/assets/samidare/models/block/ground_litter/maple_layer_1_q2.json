@@ -1,0 +1,43 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "7": "samidare:block/ground_litter/maple_layer_1",
+    "particle": "samidare:block/ground_litter/maple_layer_1"
+  },
+  "elements": [
+    {
+      "name": "Ground layer · 1",
+      "from": [
+        0,
+        0.036,
+        8
+      ],
+      "to": [
+        8,
+        0.036,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            16.0
+          ],
+          "texture": "#7"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            16.0,
+            8.0,
+            8.0
+          ],
+          "texture": "#7"
+        }
+      }
+    }
+  ]
+}

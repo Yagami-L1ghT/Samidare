@@ -1,0 +1,85 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/ground_litter/sakura_curl",
+    "body": "samidare:block/ground_litter/sakura_curl"
+  },
+  "elements": [
+    {
+      "name": "Leaf 1 · ground contact",
+      "from": [
+        6.9,
+        0.123,
+        0.48125
+      ],
+      "to": [
+        9.05,
+        0.123,
+        1.75
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            1.75
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            0
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Leaf 1 · curled blade",
+      "from": [
+        6.9,
+        0.123,
+        1.75
+      ],
+      "to": [
+        9.05,
+        0.123,
+        3.38125
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          6.9,
+          0.123,
+          1.75
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            4
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            4,
+            1.75
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "Rear pad at a distinct height",
+      "from": [
+        0,
+        0,
+        14.5
+      ],
+      "to": [
+        1,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.9375,
+            6.9375,
+            11,
+            7.0625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.96875,
+            6.9375,
+            13.0625,
+            7.0625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.6875,
+            4,
+            2.75,
+            4.09375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

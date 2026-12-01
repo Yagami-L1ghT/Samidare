@@ -1,0 +1,121 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_crowns",
+    "body": "samidare:block/landscape/tree_crowns"
+  },
+  "elements": [
+    {
+      "name": "Uneven lower right crown · leaf block at bough",
+      "from": [
+        0,
+        0,
+        5.11255
+      ],
+      "to": [
+        1.334,
+        4.0475,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.630197,
+            1.087872
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.505503,
+            0.5,
+            1.5,
+            1.087872
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            5.369803,
+            0.5,
+            5.5,
+            1.494497
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Uneven lower right crown · offset new growth",
+      "from": [
+        0,
+        0.52,
+        6.29965
+      ],
+      "to": [
+        1.443,
+        4.94,
+        15.13695
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          -1.936,
+          2.73,
+          10.7183
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            0.5,
+            2.713525,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            0.5,
+            3.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.713525,
+            0.5,
+            2.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            7.286475,
+            0.5,
+            7.5,
+            1.5
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            7.286475,
+            1.5,
+            7.5,
+            0.5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

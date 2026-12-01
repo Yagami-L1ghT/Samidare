@@ -1,0 +1,158 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "3": "samidare:block/landscape/tree_foliage",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Strong rear fan",
+      "from": [
+        7.425,
+        -1.469553,
+        7.905113
+      ],
+      "to": [
+        8.575,
+        -0.319553,
+        19.405113
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          8,
+          -0.894553,
+          8.405113
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            6.875,
+            7.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            4.625,
+            1.9375,
+            4.76875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.875,
+            6.875,
+            7.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            4.6875,
+            1.9375,
+            4.83125
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            0.5,
+            2.64375,
+            1.9375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            2.5625,
+            0.5,
+            2.70625,
+            1.9375
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Mid-height rear crown overlaps the lower rear fan",
+      "from": [
+        3,
+        11,
+        -2
+      ],
+      "to": [
+        15,
+        16,
+        8
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8.8,
+          14.480413,
+          3.225072
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.75,
+            4.125,
+            9.5,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            12.25,
+            4.125,
+            12.875,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            4.125,
+            8.75,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "west": {
+          "uv": [
+            12.875,
+            4.125,
+            12.25,
+            4.4375
+          ],
+          "texture": "#3"
+        },
+        "down": {
+          "uv": [
+            1.25,
+            2.375,
+            0.5,
+            3
+          ],
+          "texture": "#3"
+        }
+      }
+    }
+  ]
+}

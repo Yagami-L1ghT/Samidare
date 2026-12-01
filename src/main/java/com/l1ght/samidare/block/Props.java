@@ -48,6 +48,14 @@ public final class Props {
 
     public enum Paint implements Named { RED, TEAL, BLUE, WHITE, GREY }
 
+    public enum AeroColor implements Named {
+        BLUE, LIME, MINT, LAVENDER, CORAL, PEARL;
+
+        public String suffix(AeroColor defaultColor) {
+            return this == defaultColor ? "" : "_" + getSerializedName();
+        }
+    }
+
     public enum Swing implements Named { CLOSED, OPEN_IN, OPEN_OUT }
 
     public enum Hang implements Named {
@@ -63,6 +71,7 @@ public final class Props {
     public static final EnumProperty<Offset> OFFSET = EnumProperty.create("offset", Offset.class);
     public static final EnumProperty<Goods> GOODS = EnumProperty.create("goods", Goods.class);
     public static final EnumProperty<Paint> COLOR = EnumProperty.create("color", Paint.class);
+    public static final EnumProperty<AeroColor> AERO_COLOR = EnumProperty.create("color", AeroColor.class);
     public static final EnumProperty<Swing> SWING = EnumProperty.create("swing", Swing.class);
     public static final EnumProperty<Hang> HANG = EnumProperty.create("hang", Hang.class);
     public static final IntegerProperty COL = IntegerProperty.create("col", 0, 2);

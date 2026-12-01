@@ -1,0 +1,158 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "1": "samidare:block/landscape/deciduous",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Rear side twig reaches west",
+      "from": [
+        -3.25,
+        10.562939,
+        0.881687
+      ],
+      "to": [
+        8.5,
+        11.612939,
+        1.931687
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          8,
+          11.087939,
+          1.406687
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            13.96875,
+            0.63125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.875,
+            6.875,
+            5.00625,
+            7.00625
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5625,
+            13.96875,
+            0.69375
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.875,
+            6.875,
+            5.00625,
+            7.00625
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            13.96875,
+            0.63125
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5625,
+            13.96875,
+            0.69375
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Far rear crown edge",
+      "from": [
+        0,
+        8.5,
+        -4
+      ],
+      "to": [
+        17,
+        16,
+        10
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8.55,
+          12.587939,
+          2.906687
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            2.40625,
+            1.5625,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2.5625,
+            2.40625,
+            3.4375,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1.5625,
+            2.40625,
+            0.5,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            3.4375,
+            2.40625,
+            2.5625,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            1.5625,
+            0.5,
+            0.5,
+            1.375
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

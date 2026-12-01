@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "Raised crown lobe toward east",
+      "from": [
+        -5,
+        0,
+        -2.5
+      ],
+      "to": [
+        9,
+        2,
+        9.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          2.226272,
+          -1.36028,
+          3.742142
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            4,
+            7.75,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            4,
+            11.25,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            7.75,
+            4,
+            6.875,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            11.25,
+            4,
+            10.5,
+            4.125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.375,
+            0.5,
+            11.25,
+            1.25
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

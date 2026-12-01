@@ -1,0 +1,61 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "Toward the foreground fork beneath the crest",
+      "from": [
+        9,
+        8,
+        15.5
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.25,
+            5.5,
+            2.6875,
+            5.875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.8125,
+            5.5,
+            5.78125,
+            5.875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            9.4375,
+            2.375,
+            9.875,
+            2.40625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            8.4375,
+            2.90625,
+            8,
+            2.9375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

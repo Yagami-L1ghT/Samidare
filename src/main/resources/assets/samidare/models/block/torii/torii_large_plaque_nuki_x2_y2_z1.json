@@ -1,0 +1,91 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/torii/vermilion",
+    "body": "samidare:block/torii/vermilion"
+  },
+  "elements": [
+    {
+      "name": "Nuki · hewn front and back faces",
+      "from": [
+        0,
+        0,
+        0.86
+      ],
+      "to": [
+        16,
+        4.465,
+        15.14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.125,
+            3.25,
+            13.625,
+            3.389531
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            14.125,
+            3.25,
+            14.625,
+            3.389531
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · end-grain centers and broad bearing surfaces",
+      "from": [
+        0,
+        0,
+        1.595
+      ],
+      "to": [
+        16,
+        5.2,
+        14.405
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.25,
+            2.25,
+            3.75,
+            2.650313
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Nuki · closed chamfered end grain",
+      "from": [
+        0,
+        0,
+        0.86
+      ],
+      "to": [
+        16,
+        5.2,
+        15.14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.125,
+            3.25,
+            15.5625,
+            3.424731
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/torii/vermilion",
+    "body": "samidare:block/torii/vermilion"
+  },
+  "elements": [
+    {
+      "name": "Post into shimaki · south",
+      "from": [
+        3.650758,
+        0,
+        2.5
+      ],
+      "to": [
+        12.349242,
+        6.2,
+        2.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1.59375,
+            1.05625,
+            1.865578,
+            1.25
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Shimaki · lower lintel",
+      "from": [
+        0,
+        6.2,
+        0
+      ],
+      "to": [
+        16,
+        12.8,
+        3.46
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            8.75,
+            3.25,
+            9.25,
+            3.45625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            10.75,
+            3.67452,
+            11.25,
+            3.75
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            6.75,
+            3.25,
+            7.25,
+            3.32548
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Kasagi · principal lintel",
+      "from": [
+        0,
+        12.8,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        6.7
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.75,
+            2.315937,
+            1.25,
+            2.415938
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            13.125,
+            0.25,
+            13.625,
+            0.363946
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

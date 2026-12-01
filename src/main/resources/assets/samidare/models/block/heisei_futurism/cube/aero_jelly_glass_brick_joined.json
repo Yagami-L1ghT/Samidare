@@ -1,0 +1,24 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "samidare:block/heisei_futurism/cube/jelly_blue",
+    "glass": "samidare:block/heisei_futurism/cube/jelly_blue"
+  },
+  "elements": [
+    {
+      "name": "Joined jelly glass brick",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [1, 1, 5, 5], "texture": "#glass", "cullface": "north" },
+        "south": { "uv": [1, 1, 5, 5], "texture": "#glass", "cullface": "south" },
+        "west": { "uv": [1, 1, 5, 5], "texture": "#glass", "cullface": "west" },
+        "east": { "uv": [1, 1, 5, 5], "texture": "#glass", "cullface": "east" },
+        "up": { "uv": [1, 1, 5, 1.125], "texture": "#glass", "cullface": "up" },
+        "down": { "uv": [1, 4.875, 5, 5], "texture": "#glass", "cullface": "down" }
+      }
+    }
+  ]
+}

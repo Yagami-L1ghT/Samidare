@@ -1,0 +1,121 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "East side reaches its widest extent",
+      "from": [
+        5,
+        0,
+        9
+      ],
+      "to": [
+        20,
+        4.5,
+        22
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          12.591883,
+          -0.152165,
+          15.355618
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2.375,
+            4.9375,
+            2.65625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.9375,
+            2.375,
+            6.75,
+            2.65625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.9375,
+            2.375,
+            4,
+            2.65625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            6.75,
+            2.375,
+            5.9375,
+            2.65625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            6.5625,
+            0.5,
+            7.5,
+            1.3125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "East foreground fan is divided by air",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        8.5,
+        1,
+        6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6.8125,
+            5.5,
+            7.1875,
+            5.5625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.21875,
+            5.5,
+            3.6875,
+            5.5625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            5.34375,
+            4.125,
+            5.875,
+            4.5
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

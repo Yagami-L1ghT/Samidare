@@ -1,0 +1,167 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "1": "samidare:block/landscape/deciduous",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Sunward shoot between two boughs",
+      "from": [
+        7.575,
+        -2.719048,
+        14.230618
+      ],
+      "to": [
+        8.425,
+        4.705952,
+        15.080618
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          -2.294048,
+          14.655618
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.60625,
+            1.428125
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            0.73125,
+            1.428125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.66875,
+            1.428125
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0.6875,
+            0.5,
+            0.79375,
+            1.428125
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            4.9375,
+            6.9375,
+            5.04375,
+            7.04375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            4.9375,
+            6.9375,
+            5.04375,
+            7.04375
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Small crest between the outer spans",
+      "from": [
+        2.5,
+        2,
+        8
+      ],
+      "to": [
+        12.5,
+        7,
+        17
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          7.25,
+          4.673109,
+          12.476834
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            3.875,
+            1.125,
+            4.1875
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            3.875,
+            2.6875,
+            4.1875
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1.125,
+            3.875,
+            0.5,
+            4.1875
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2.6875,
+            3.875,
+            2.125,
+            4.1875
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            13.375,
+            0.5,
+            14,
+            1.0625
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            12.375,
+            0.5,
+            11.75,
+            1.0625
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
+}

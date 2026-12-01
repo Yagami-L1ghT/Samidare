@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "Rear crown lifts at its tip",
+      "from": [
+        0,
+        13.5,
+        -5.5
+      ],
+      "to": [
+        17,
+        16,
+        8.5
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8.5,
+          17.578276,
+          1.319486
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            11.125,
+            2.71875,
+            12.1875,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            13.1875,
+            2.71875,
+            14.0625,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.1875,
+            2.71875,
+            11.125,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            14.0625,
+            2.71875,
+            13.1875,
+            2.875
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            1.5625,
+            0.5,
+            0.5,
+            1.375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

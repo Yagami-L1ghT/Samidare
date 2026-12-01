@@ -1,0 +1,61 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape_samples/vegetation",
+    "body": "samidare:block/landscape_samples/vegetation"
+  },
+  "elements": [
+    {
+      "name": "Upper crown around the leader",
+      "from": [
+        3,
+        0,
+        10
+      ],
+      "to": [
+        13,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.25,
+            6,
+            6.875,
+            6.125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            8,
+            6,
+            8.375,
+            6.125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            8.375,
+            6,
+            8,
+            6.125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.125,
+            4.5,
+            12.75,
+            4.875
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

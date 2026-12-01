@@ -1,0 +1,194 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "8": "samidare:block/ground_litter/maple_curl",
+    "9": "samidare:block/ground_litter/maple_layer_2",
+    "particle": "samidare:block/ground_litter/maple_layer_2"
+  },
+  "elements": [
+    {
+      "name": "Ground layer · 2",
+      "from": [
+        0,
+        0.066,
+        0
+      ],
+      "to": [
+        16,
+        0.066,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#9"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#9"
+        }
+      }
+    },
+    {
+      "name": "Leaf 1 · ground contact",
+      "from": [
+        10.12,
+        0.083,
+        3.3575
+      ],
+      "to": [
+        12.07,
+        0.083,
+        3.9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            1.75
+          ],
+          "texture": "#8"
+        },
+        "down": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            0
+          ],
+          "texture": "#8"
+        }
+      }
+    },
+    {
+      "name": "Leaf 1 · curled blade",
+      "from": [
+        10.12,
+        0.083,
+        3.9
+      ],
+      "to": [
+        12.07,
+        0.083,
+        4.5975
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.12,
+          0.083,
+          3.9
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            4
+          ],
+          "texture": "#8"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            4,
+            1.75
+          ],
+          "texture": "#8"
+        }
+      }
+    },
+    {
+      "name": "Leaf 2 · ground contact",
+      "from": [
+        4.55,
+        0.083,
+        10.25375
+      ],
+      "to": [
+        6.1,
+        0.083,
+        10.7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            1.75
+          ],
+          "texture": "#8"
+        },
+        "down": {
+          "uv": [
+            4,
+            1.75,
+            8,
+            0
+          ],
+          "texture": "#8"
+        }
+      }
+    },
+    {
+      "name": "Leaf 2 · curled blade",
+      "from": [
+        4.55,
+        0.083,
+        10.7
+      ],
+      "to": [
+        6.1,
+        0.083,
+        11.27375
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          4.55,
+          0.083,
+          10.7
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            1.75,
+            8,
+            4
+          ],
+          "texture": "#8"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            8,
+            1.75
+          ],
+          "texture": "#8"
+        }
+      }
+    }
+  ]
+}

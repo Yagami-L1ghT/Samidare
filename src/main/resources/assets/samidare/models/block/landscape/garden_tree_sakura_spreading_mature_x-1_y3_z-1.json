@@ -1,0 +1,201 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "samidare:block/landscape/branch_wood",
+    "1": "samidare:block/landscape/deciduous",
+    "4": "samidare:block/landscape/plant_sprays",
+    "particle": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "Front skirt on the west side",
+      "from": [
+        8.948698,
+        7.527359,
+        0.277634
+      ],
+      "to": [
+        20.948698,
+        8.677359,
+        1.427634
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          20.448698,
+          8.102359,
+          0.852634
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            14,
+            0.64375
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            4.875,
+            6.875,
+            5.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5625,
+            14,
+            0.70625
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4.875,
+            6.875,
+            5.01875,
+            7.01875
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            14,
+            0.64375
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5625,
+            14,
+            0.70625
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Front west separate blossom shelf",
+      "from": [
+        2.5,
+        10.5,
+        -5
+      ],
+      "to": [
+        15.5,
+        16,
+        6
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          9.174083,
+          13.453219,
+          0.352634
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            2.40625,
+            8.375,
+            2.75
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            9.375,
+            2.40625,
+            10.0625,
+            2.75
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            8.375,
+            2.40625,
+            7.5625,
+            2.75
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            10.0625,
+            2.40625,
+            9.375,
+            2.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            5.4375,
+            0.5,
+            4.625,
+            1.1875
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "Short blossom apron above the footpath",
+      "from": [
+        6.824083,
+        6.753219,
+        0.852634
+      ],
+      "to": [
+        12.824083,
+        12.753219,
+        0.852634
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          9.824083,
+          12.503219,
+          0.852634
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.875,
+            8.625,
+            4.125,
+            9.375
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            4.125,
+            8.625,
+            4.875,
+            9.375
+          ],
+          "texture": "#4"
+        }
+      }
+    }
+  ]
+}

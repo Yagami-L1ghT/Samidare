@@ -1,0 +1,52 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "East foreground fan is divided by air",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        8.5,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.6875,
+            5.5,
+            4.21875,
+            5.5625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            7.1875,
+            5.5,
+            7.3125,
+            5.5625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            5.34375,
+            4,
+            5.875,
+            4.125
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

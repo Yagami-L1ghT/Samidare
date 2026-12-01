@@ -1,0 +1,52 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape_samples/vegetation",
+    "body": "samidare:block/landscape_samples/vegetation"
+  },
+  "elements": [
+    {
+      "name": "Longest west pendant leaves",
+      "from": [
+        0.733231,
+        13,
+        8
+      ],
+      "to": [
+        7.733231,
+        16,
+        8
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          4.233231,
+          24.711208,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10.5625,
+            1.0625,
+            10.125,
+            1.25
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            10.125,
+            1.0625,
+            10.5625,
+            1.25
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

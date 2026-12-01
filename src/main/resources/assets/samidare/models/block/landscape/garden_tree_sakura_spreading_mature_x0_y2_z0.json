@@ -1,0 +1,166 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/branch_wood",
+    "body": "samidare:block/landscape/branch_wood"
+  },
+  "elements": [
+    {
+      "name": "High central cherry leader",
+      "from": [
+        0.127065,
+        1.282073,
+        6.25
+      ],
+      "to": [
+        3.627065,
+        17.782073,
+        9.75
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          1.877065,
+          1.782073,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.9375,
+            2.5625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            1.0625,
+            2.5625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            1,
+            2.5625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.6875,
+            0.5,
+            1.125,
+            2.5625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4.75,
+            6.75,
+            5.1875,
+            7.1875
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            4.75,
+            6.75,
+            5.1875,
+            7.1875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Front scaffold grows separately below the leader",
+      "from": [
+        3.323698,
+        6.865543,
+        -7.75
+      ],
+      "to": [
+        5.573698,
+        9.115543,
+        8.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          4.448698,
+          7.990543,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.8125,
+            6.8125,
+            5.09375,
+            7.09375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.625,
+            14.53125,
+            0.90625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.8125,
+            6.8125,
+            5.09375,
+            7.09375
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.6875,
+            14.53125,
+            0.96875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            0.78125,
+            2.53125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.84375,
+            2.53125
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

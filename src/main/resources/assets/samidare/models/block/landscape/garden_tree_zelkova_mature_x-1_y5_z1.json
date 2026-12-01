@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/tree_foliage",
+    "body": "samidare:block/landscape/tree_foliage"
+  },
+  "elements": [
+    {
+      "name": "High back canopy sweeps to the west",
+      "from": [
+        9,
+        0,
+        9.5
+      ],
+      "to": [
+        20,
+        4,
+        18.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          14.295049,
+          0.918311,
+          13.775335
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            5.5,
+            2.6875,
+            5.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            5.25,
+            5.5,
+            5.8125,
+            5.75
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            2.6875,
+            5.5,
+            2,
+            5.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            5.8125,
+            5.5,
+            5.25,
+            5.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            9.4375,
+            2.375,
+            10.125,
+            2.9375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

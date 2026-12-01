@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/deciduous",
+    "body": "samidare:block/landscape/deciduous"
+  },
+  "elements": [
+    {
+      "name": "Far rear crown edge",
+      "from": [
+        0,
+        0,
+        -4
+      ],
+      "to": [
+        17,
+        0.5,
+        10
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8.55,
+          -3.412061,
+          2.906687
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            2.375,
+            1.5625,
+            2.40625
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.5625,
+            2.375,
+            3.4375,
+            2.40625
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            1.5625,
+            2.375,
+            0.5,
+            2.40625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            3.4375,
+            2.375,
+            2.5625,
+            2.40625
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            2.5625,
+            0.5,
+            3.625,
+            1.375
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

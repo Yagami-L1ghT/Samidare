@@ -67,6 +67,8 @@ public final class SamidareClient {
 
     @SubscribeEvent
     public static void additionalModels(ModelEvent.RegisterAdditional event) {
+        AeroGlassModel.registerModels(event);
+        GroundLitterModel.registerModels(event);
         FanRenderer.registerModels(event);
         event.register(CrossingRenderer.ARM);
         event.register(CrossingRenderer.ARM_ROOT);
@@ -94,6 +96,9 @@ public final class SamidareClient {
 
     @SubscribeEvent
     public static void floorModels(ModelEvent.ModifyBakingResult event) {
+        AeroGlassModel.wrap(event);
+        GroundLitterModel.wrap(event);
+        GardenPlantModel.wrap(event);
         Map<String, TextureAtlasSprite[]> materials = new HashMap<>();
         for (String[] material : FloorMaterials.ALL) {
             TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];

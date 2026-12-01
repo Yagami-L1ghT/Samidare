@@ -1,0 +1,251 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "1": "samidare:block/landscape/deciduous",
+    "4": "samidare:block/landscape/plant_sprays",
+    "particle": "samidare:block/landscape/deciduous"
+  },
+  "elements": [
+    {
+      "name": "West outer blossoms",
+      "from": [
+        2.5,
+        15.5,
+        0.5
+      ],
+      "to": [
+        19.5,
+        16,
+        14.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          10.94161,
+          19.278905,
+          7.4
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            2.84375,
+            1.5625,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2.5625,
+            2.84375,
+            3.4375,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1.5625,
+            2.84375,
+            0.5,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            3.4375,
+            2.84375,
+            2.5625,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            1.5625,
+            0.5,
+            0.5,
+            1.375
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "West crown just above its inner fork",
+      "from": [
+        11.5,
+        14,
+        1.5
+      ],
+      "to": [
+        16,
+        16,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.28125,
+            2.75,
+            1.5625,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1.5625,
+            2.75,
+            1.28125,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            3.4375,
+            2.75,
+            2.5625,
+            2.875
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            1.5625,
+            0.5,
+            1.28125,
+            1.375
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "Small near-west apron",
+      "from": [
+        10,
+        13,
+        4
+      ],
+      "to": [
+        17,
+        17,
+        10
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          13.689736,
+          14.90445,
+          6.85
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            9.5625,
+            3.875,
+            10,
+            4.125
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            12.4375,
+            3.875,
+            12.8125,
+            4.125
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            10,
+            3.875,
+            9.5625,
+            4.125
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            12.8125,
+            3.875,
+            12.4375,
+            4.125
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            2.375,
+            12.9375,
+            2.75
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            2.375,
+            11.0625,
+            2.75
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "name": "Fringe off the exposed west twig",
+      "from": [
+        6.79161,
+        12.428905,
+        5
+      ],
+      "to": [
+        6.79161,
+        16,
+        11
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          6.79161,
+          18.178905,
+          8
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            4.875,
+            8.928613,
+            4.125,
+            9.375
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            4.125,
+            8.928613,
+            4.875,
+            9.375
+          ],
+          "texture": "#4"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/deciduous",
+    "body": "samidare:block/landscape/deciduous"
+  },
+  "elements": [
+    {
+      "name": "East shoulder above the lower canopy",
+      "from": [
+        0,
+        0.5,
+        4
+      ],
+      "to": [
+        8,
+        5.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            3.875,
+            1,
+            4.1875
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            2.125,
+            3.875,
+            2.6875,
+            4.1875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            1,
+            3.875,
+            0.5,
+            4.1875
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            13.5,
+            0.5,
+            14,
+            1.0625
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.25,
+            0.5,
+            11.75,
+            1.0625
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}

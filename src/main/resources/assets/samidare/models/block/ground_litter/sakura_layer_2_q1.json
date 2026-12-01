@@ -1,0 +1,43 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "23": "samidare:block/ground_litter/sakura_layer_2",
+    "particle": "samidare:block/ground_litter/sakura_layer_2"
+  },
+  "elements": [
+    {
+      "name": "Ground layer · 2",
+      "from": [
+        8,
+        0.066,
+        0
+      ],
+      "to": [
+        16,
+        0.066,
+        8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            8.0
+          ],
+          "texture": "#23"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            16.0,
+            0.0
+          ],
+          "texture": "#23"
+        }
+      }
+    }
+  ]
+}

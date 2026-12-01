@@ -1,0 +1,641 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/branch_wood",
+    "body": "samidare:block/landscape/branch_wood",
+    "fitting_body": "samidare:block/landscape/garden_materials"
+  },
+  "elements": [
+    {
+      "name": "Trunk · central grain",
+      "from": [
+        7,
+        0,
+        6.5
+      ],
+      "to": [
+        9,
+        15,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.75,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            1,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.8125,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.6875,
+            0.5,
+            1.0625,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4.875,
+            6.8125,
+            5.125,
+            7.1875
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            4.875,
+            6.8125,
+            5.125,
+            7.1875
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Trunk · recessed corner",
+      "from": [
+        6.5,
+        0,
+        7
+      ],
+      "to": [
+        7,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.5625,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.625,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            0.6875,
+            0.5,
+            0.9375,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4.9375,
+            6.875,
+            5,
+            7.125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            4.9375,
+            6.875,
+            5,
+            7.125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Trunk · recessed corner",
+      "from": [
+        9,
+        0,
+        7
+      ],
+      "to": [
+        9.5,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            0.5625,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            0.625,
+            0.5,
+            0.875,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.625,
+            2.375
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            4.9375,
+            6.875,
+            5,
+            7.125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            4.9375,
+            6.875,
+            5,
+            7.125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Root flare toward the path",
+      "from": [
+        7.875,
+        0.832493,
+        5.75
+      ],
+      "to": [
+        8.625,
+        1.582493,
+        8.375
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.25,
+          1.207493,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4.9375,
+            6.9375,
+            5.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0.625,
+            12.828125,
+            0.71875
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            4.9375,
+            6.9375,
+            5.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0.6875,
+            12.828125,
+            0.78125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            0.5,
+            0.59375,
+            0.828125
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            0.5625,
+            0.5,
+            0.65625,
+            0.828125
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Root flare in the soil",
+      "from": [
+        5.25,
+        0.928163,
+        7.975
+      ],
+      "to": [
+        8.125,
+        1.678163,
+        8.725
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          7.75,
+          1.303163,
+          8.35
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.5,
+            0.5,
+            12.859375,
+            0.59375
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            4.9375,
+            6.9375,
+            5.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "south": {
+          "uv": [
+            12.5,
+            0.5625,
+            12.859375,
+            0.65625
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            4.9375,
+            6.9375,
+            5.03125,
+            7.03125
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            12.5,
+            0.5,
+            12.859375,
+            0.59375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            0.5625,
+            12.859375,
+            0.65625
+          ],
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "name": "Bamboo prop meeting the weave",
+      "from": [
+        3.825,
+        0,
+        8.565
+      ],
+      "to": [
+        4.435,
+        7.9,
+        9.175
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [
+          4.13,
+          0,
+          8.87
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            3.25,
+            3.25,
+            4.25,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            0.25,
+            3.25,
+            1.25,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Bamboo prop meeting the weave",
+      "from": [
+        11.565,
+        0,
+        8.565
+      ],
+      "to": [
+        12.175,
+        7.9,
+        9.175
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          11.87,
+          0,
+          8.87
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            3.25,
+            3.25,
+            4.25,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            0.25,
+            3.25,
+            1.25,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Bamboo prop meeting the weave",
+      "from": [
+        7.695,
+        0,
+        11.615
+      ],
+      "to": [
+        8.305,
+        7.9,
+        12.225
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          0,
+          11.92
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            1.75,
+            3.25,
+            2.75,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "up": {
+          "uv": [
+            3.25,
+            3.25,
+            4.25,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "down": {
+          "uv": [
+            0.25,
+            3.25,
+            1.25,
+            3.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    },
+    {
+      "name": "Woven binding at the trunk",
+      "from": [
+        6.55,
+        6.92,
+        6.58
+      ],
+      "to": [
+        9.45,
+        7.64,
+        9.42
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.25,
+            4.25,
+            10.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "east": {
+          "uv": [
+            9.25,
+            4.25,
+            10.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "south": {
+          "uv": [
+            9.25,
+            4.25,
+            10.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        },
+        "west": {
+          "uv": [
+            9.25,
+            4.25,
+            10.25,
+            4.75
+          ],
+          "texture": "#fitting_body"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "15": "samidare:block/ground_litter/dry_leaf_curl",
+    "17": "samidare:block/ground_litter/dry_leaf_layer_3",
+    "particle": "samidare:block/ground_litter/dry_leaf_layer_3"
+  },
+  "elements": [
+    {
+      "name": "Ground layer · 3",
+      "from": [
+        0,
+        0.097,
+        0
+      ],
+      "to": [
+        16,
+        0.097,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#17"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#17"
+        }
+      }
+    },
+    {
+      "name": "Leaf 1 · ground contact",
+      "from": [
+        5.8,
+        0.114,
+        4.05875
+      ],
+      "to": [
+        8.42,
+        0.114,
+        5.03
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            1.75
+          ],
+          "texture": "#15"
+        },
+        "down": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            0
+          ],
+          "texture": "#15"
+        }
+      }
+    },
+    {
+      "name": "Leaf 1 · curled blade",
+      "from": [
+        5.8,
+        0.114,
+        5.03
+      ],
+      "to": [
+        8.42,
+        0.114,
+        6.27875
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          5.8,
+          0.114,
+          5.03
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            1.75,
+            4,
+            4
+          ],
+          "texture": "#15"
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            4,
+            1.75
+          ],
+          "texture": "#15"
+        }
+      }
+    },
+    {
+      "name": "Leaf 2 · ground contact",
+      "from": [
+        9.45,
+        0.114,
+        8.7775
+      ],
+      "to": [
+        11.75,
+        0.114,
+        9.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            0,
+            8,
+            1.75
+          ],
+          "texture": "#15"
+        },
+        "down": {
+          "uv": [
+            4,
+            1.75,
+            8,
+            0
+          ],
+          "texture": "#15"
+        }
+      }
+    },
+    {
+      "name": "Leaf 2 · curled blade",
+      "from": [
+        9.45,
+        0.114,
+        9.6
+      ],
+      "to": [
+        11.75,
+        0.114,
+        10.6575
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          9.45,
+          0.114,
+          9.6
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            1.75,
+            8,
+            4
+          ],
+          "texture": "#15"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            8,
+            1.75
+          ],
+          "texture": "#15"
+        }
+      }
+    },
+    {
+      "name": "Leaf 3 · ground contact",
+      "from": [
+        3,
+        0.114,
+        10.728125
+      ],
+      "to": [
+        4.6,
+        0.114,
+        11.45
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            0,
+            12,
+            1.75
+          ],
+          "texture": "#15"
+        },
+        "down": {
+          "uv": [
+            8,
+            1.75,
+            12,
+            0
+          ],
+          "texture": "#15"
+        }
+      }
+    },
+    {
+      "name": "Leaf 3 · curled blade",
+      "from": [
+        3,
+        0.114,
+        11.45
+      ],
+      "to": [
+        4.6,
+        0.114,
+        12.378125
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          3,
+          0.114,
+          11.45
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            1.75,
+            12,
+            4
+          ],
+          "texture": "#15"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            12,
+            1.75
+          ],
+          "texture": "#15"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "samidare:block/landscape/deciduous",
+    "body": "samidare:block/landscape/deciduous"
+  },
+  "elements": [
+    {
+      "name": "Sunlit east fork toward the path",
+      "from": [
+        -4.5,
+        12.5,
+        9
+      ],
+      "to": [
+        8.5,
+        18.5,
+        16
+      ],
+      "rotation": {
+        "angle": 22.5,
+        "axis": "z",
+        "origin": [
+          1.963777,
+          15.627761,
+          14.261205
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7.5625,
+            2.375,
+            8.375,
+            2.75
+          ],
+          "texture": "#body"
+        },
+        "east": {
+          "uv": [
+            9.625,
+            2.375,
+            10.0625,
+            2.75
+          ],
+          "texture": "#body"
+        },
+        "west": {
+          "uv": [
+            10.0625,
+            2.375,
+            9.625,
+            2.75
+          ],
+          "texture": "#body"
+        },
+        "up": {
+          "uv": [
+            6.4375,
+            0.5,
+            7.25,
+            0.9375
+          ],
+          "texture": "#body"
+        },
+        "down": {
+          "uv": [
+            5.4375,
+            0.75,
+            4.625,
+            1.1875
+          ],
+          "texture": "#body"
+        }
+      }
+    }
+  ]
+}
