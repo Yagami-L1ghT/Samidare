@@ -72,7 +72,11 @@ public final class MusicSound extends AbstractSoundInstance {
 
     boolean online() { return track.online(); }
 
-    @Override public CompletableFuture<AudioStream> getStream(SoundBufferLibrary library, Sound sound, boolean loop) {
+    @Override public CompletableFuture<AudioStream> getAudioStream(SoundBufferLibrary library, net.minecraft.resources.ResourceLocation path, boolean repeat) {
+        return getStream(library, getSound(), repeat).thenApply(decoded -> new PlaybackStream(decoded, this));
+    }
+
+    private CompletableFuture<AudioStream> getStream(SoundBufferLibrary library, Sound sound, boolean loop) {
         if (canceled) return CompletableFuture.failedFuture(new IOException("Canceled"));
         CompletableFuture<AudioStream> result;
         if (track.online()) {
@@ -159,7 +163,7 @@ public final class MusicSound extends AbstractSoundInstance {
         catch (IOException ignored) {}
     }
 
-    static void attach(SoundInstance instance, Channel channel) {
+    public static void attach(SoundInstance instance, Channel channel) {
         if (instance instanceof MusicSound player) {
             player.started = true;
             if (player.canceled) channel.stop();

@@ -25,9 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import com.l1ght.samidare.platform.Messages;
 
 public final class TerminalNetwork {
     public enum Status { COMPLETE, UNAVAILABLE, DISABLED, FUNDS, SPACE, CLOSED }
@@ -122,13 +120,13 @@ public final class TerminalNetwork {
 
     private TerminalNetwork() {}
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("3");
+    public static void register(Messages event) {
+        var registrar = event;
         registrar.playToClient(Open.TYPE, Open.CODEC, (data, context) -> {
-            if (FMLEnvironment.dist.isClient()) com.l1ght.samidare.client.terminal.TerminalClient.open(data);
+            if (com.l1ght.samidare.platform.Messages.client()) com.l1ght.samidare.client.terminal.TerminalClient.open(data);
         });
         registrar.playToClient(Receipt.TYPE, Receipt.CODEC, (data, context) -> {
-            if (FMLEnvironment.dist.isClient()) com.l1ght.samidare.client.terminal.TerminalClient.receipt(data);
+            if (com.l1ght.samidare.platform.Messages.client()) com.l1ght.samidare.client.terminal.TerminalClient.receipt(data);
         });
         registrar.playToServer(Order.TYPE, Order.CODEC, (data, context) -> {
             if (context.player() instanceof ServerPlayer player) order(player, data);
@@ -140,7 +138,7 @@ public final class TerminalNetwork {
             if (context.player() instanceof ServerPlayer player) stopGuide(player, data);
         });
         registrar.playToClient(GuideReply.TYPE, GuideReply.CODEC, (data, context) -> {
-            if (FMLEnvironment.dist.isClient()) com.l1ght.samidare.client.terminal.TerminalClient.guideReply(data);
+            if (com.l1ght.samidare.platform.Messages.client()) com.l1ght.samidare.client.terminal.TerminalClient.guideReply(data);
         });
     }
 
@@ -150,7 +148,7 @@ public final class TerminalNetwork {
                 player.getRandom().nextLong(), TerminalSettings.copperEnabled(player.serverLevel().getServer()), loadGuide(player));
         if (!available(player, data)) return;
         SESSIONS.put(player, new Session(data, player.serverLevel()));
-        PacketDistributor.sendToPlayer(player, data);
+        Messages.sendToPlayer(player, data);
     }
 
     private static boolean available(ServerPlayer player, Open data) {
@@ -175,7 +173,7 @@ public final class TerminalNetwork {
                 if (result == Status.COMPLETE) player.inventoryMenu.broadcastChanges();
             }
         }
-        PacketDistributor.sendToPlayer(player, new Receipt(order.session, order.sequence, result));
+        Messages.sendToPlayer(player, new Receipt(order.session, order.sequence, result));
     }
 
     private static boolean active(ServerPlayer player, Session session, long token) {
@@ -184,7 +182,7 @@ public final class TerminalNetwork {
     }
 
     private static Guide loadGuide(ServerPlayer player) {
-        var data = player.getPersistentData();
+        var data = ((com.l1ght.samidare.platform.PlayerGuide) player).samidare$guideData();
         boolean legacy = !data.contains(BUILD_GUIDE);
         var saved = data.getCompound(legacy ? RAMP_GUIDE : BUILD_GUIDE);
         if (!saved.getString("dimension").equals(player.serverLevel().dimension().location().toString())) return null;
@@ -215,8 +213,8 @@ public final class TerminalNetwork {
         saved.putString("example", request.example);
         saved.putString("direction", request.direction.getSerializedName());
         saved.putLong("origin", origin.asLong());
-        player.getPersistentData().remove(RAMP_GUIDE);
-        player.getPersistentData().put(BUILD_GUIDE, saved);
+        ((com.l1ght.samidare.platform.PlayerGuide) player).samidare$guideData().remove(RAMP_GUIDE);
+        ((com.l1ght.samidare.platform.PlayerGuide) player).samidare$guideData().put(BUILD_GUIDE, saved);
         reply(player, request.session, GuideStatus.STARTED, new Guide(request.example, origin, request.direction));
     }
 
@@ -225,13 +223,13 @@ public final class TerminalNetwork {
             reply(player, request.session, GuideStatus.CLOSED, null);
             return;
         }
-        player.getPersistentData().remove(RAMP_GUIDE);
-        player.getPersistentData().remove(BUILD_GUIDE);
+        ((com.l1ght.samidare.platform.PlayerGuide) player).samidare$guideData().remove(RAMP_GUIDE);
+        ((com.l1ght.samidare.platform.PlayerGuide) player).samidare$guideData().remove(BUILD_GUIDE);
         reply(player, request.session, GuideStatus.STOPPED, null);
     }
 
     private static void reply(ServerPlayer player, long session, GuideStatus status, Guide guide) {
-        PacketDistributor.sendToPlayer(player, new GuideReply(session, status, guide));
+        Messages.sendToPlayer(player, new GuideReply(session, status, guide));
     }
 
     private static Status exchange(Inventory inventory, Order order, boolean copperEnabled) {

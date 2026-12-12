@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client.terminal;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.client.terminal.mixin.TerminalFontAccess;
 import com.l1ght.samidare.terminal.BuildExamples;
 import com.l1ght.samidare.terminal.TerminalNetwork;
@@ -22,7 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 import org.joml.Vector2f;
 import org.lwjgl.glfw.GLFW;
 
@@ -71,7 +72,7 @@ final class TerminalScreen extends Screen {
     Terminals.Device device() { return open.device(); }
     long session() { return open.session(); }
     BlockPos desk() { return open.desk(); }
-    void drawDesk(Direction facing, float deskHeight, net.neoforged.neoforge.client.event.RenderLevelStageEvent event) {
+    void drawDesk(Direction facing, float deskHeight, net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event) {
         glass.drawDesk(desk(), facing, deskHeight, event);
     }
 
@@ -741,7 +742,7 @@ final class TerminalScreen extends Screen {
             confirming = false;
             pending = true;
             message = t("processing");
-            PacketDistributor.sendToServer(new TerminalNetwork.Order(open.session(), ++sequence,
+            Messages.sendToServer(new TerminalNetwork.Order(open.session(), ++sequence,
                     copper ? "" : chosen.id(), qty(), copper, copper ? null : chosen.goods()));
         }
         dirty = true;

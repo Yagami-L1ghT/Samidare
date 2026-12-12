@@ -1044,7 +1044,6 @@ public final class StreetBlock extends MultiBlock {
         return collisionShapes.computeIfAbsent(shape, key -> reflectShape(key, Shape.unclipped(collision, key.getValue(FACING))));
     }
 
-    @Override
     public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, net.minecraft.world.entity.LivingEntity entity) {
         return id.equals("commercial_service_access_block") || id.startsWith("scaffold_ladder_")
                 || id.startsWith("scaffold_walk_plank_hatch_") && form(state).equals("hatch_open");
@@ -1112,7 +1111,7 @@ public final class StreetBlock extends MultiBlock {
             if (spec.mount().equals("yard_gate") || id.endsWith("_entry") || id.equals("commercial_chamfer_door")) {
                 playDoor(level, pos, target.equals("open"), id.equals("apartment_cedar_entry") || id.equals("retail_wood_entry"));
             } else {
-                var sound = next.getSoundType(level, pos, player);
+                var sound = next.getSoundType();
                 level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, .6f, 1.1f);
             }
         }

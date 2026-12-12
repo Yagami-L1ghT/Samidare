@@ -1,5 +1,7 @@
 package com.l1ght.samidare.block;
 
+import com.l1ght.samidare.platform.Entries;
+import com.l1ght.samidare.platform.Entries.Ref;
 import com.l1ght.samidare.Samidare;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -25,35 +27,14 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.extensions.IBlockExtension;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class BasinWater extends Fluid {
-    private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, Samidare.MOD_ID);
-    private static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(
-            NeoForgeRegistries.Keys.FLUID_TYPES, Samidare.MOD_ID);
-    public static final DeferredHolder<FluidType, FluidType> TYPE =
-            TYPES.register("basin_water", () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("block.minecraft.water").canPushEntity(false).canSwim(false).canDrown(false)));
-    public static final DeferredHolder<Fluid, BasinWater> WATER = FLUIDS.register("basin_water", BasinWater::new);
+    private static final Entries<Fluid> FLUIDS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.FLUID);
+    public static final Ref<BasinWater> WATER = FLUIDS.register("basin_water", BasinWater::new);
     private static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final EnumProperty<Basin> BASIN = EnumProperty.create("basin", Basin.class);
 
-    public interface Fixture extends IBlockExtension {
-        @Override
-        default boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
-                boolean willHarvest, FluidState fluid) {
-            if (fluid.getType() != WATER.get()) {
-                return IBlockExtension.super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
-            }
-            return level.setBlock(pos, Blocks.AIR.defaultBlockState(),
-                    level.isClientSide ? Block.UPDATE_ALL_IMMEDIATE : Block.UPDATE_ALL);
-        }
-    }
+    public interface Fixture {}
 
     public record Surface(double x0, double y, double z0, double x1, double z1, int xOffset, int totalWidth) {}
 
@@ -93,9 +74,8 @@ public final class BasinWater extends Fluid {
         }
     }
 
-    public static void register(IEventBus bus) {
-        TYPES.register(bus);
-        FLUIDS.register(bus);
+    public static void register() {
+        FLUIDS.publish();
     }
 
     public static FluidState state(Basin basin, Direction facing) {
@@ -115,10 +95,7 @@ public final class BasinWater extends Fluid {
         builder.add(BASIN, FACING);
     }
 
-    @Override
-    public FluidType getFluidType() {
-        return TYPE.get();
-    }
+
 
     @Override
     public Item getBucket() {
@@ -157,8 +134,7 @@ public final class BasinWater extends Fluid {
 
     @Override
     protected BlockState createLegacyBlock(FluidState state) {
-        // Iris reads the vanilla material from this state. Generic block removal leaves only a shallow, transient flow.
-        return Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 7);
+        return Blocks.AIR.defaultBlockState();
     }
 
     @Override

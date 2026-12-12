@@ -75,10 +75,7 @@ public class ManholeBlock extends DrainBlock {
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
 
-    @Override
-    public boolean isLadder(BlockState s, net.minecraft.world.level.LevelReader l, BlockPos p, net.minecraft.world.entity.LivingEntity e) {
-        return true;
-    }
+
 
     @Override
     protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {

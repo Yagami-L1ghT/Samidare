@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.RoofBlock;
 import com.l1ght.samidare.shrine.ShrineRoofBlock;
 import com.l1ght.samidare.urban.UrbanCell;
@@ -22,11 +23,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 /** Projects the block below's surface onto the existing roof backing. */
 public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
@@ -51,12 +47,10 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     }
 
     private static boolean hasWall(BlockAndTintGetter level, BlockPos pos, BlockState state) {
-        return switch (state.getBlock()) {
-            case RoofBlock roof -> roof.hasBacking(state);
-            case RoofBlock.Line roof -> roof.hasBacking(state);
-            case ShrineRoofBlock roof -> state.getValue(ShrineRoofBlock.FULL_WALL);
-            default -> state.hasBlockEntity() && level.getBlockEntity(pos) instanceof UrbanCell city && city.hasRoofBacking();
-        };
+        if (state.getBlock() instanceof RoofBlock roof) return roof.hasBacking(state);
+        if (state.getBlock() instanceof RoofBlock.Line roof) return roof.hasBacking(state);
+        if (state.getBlock() instanceof ShrineRoofBlock) return state.getValue(ShrineRoofBlock.FULL_WALL);
+        return state.hasBlockEntity() && level.getBlockEntity(pos) instanceof UrbanCell city && city.hasRoofBacking();
     }
 
     @Override
@@ -124,19 +118,19 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         if (material.getRenderShape() != RenderShape.MODEL) return null;
         Minecraft mc = Minecraft.getInstance();
         BakedModel model = mc.getBlockRenderer().getBlockModel(material);
-        ModelData supportData = model.getModelData(level, materialPos, material, level.getModelData(materialPos));
+        ModelData supportData = LayeredModel.data(model, level, materialPos, material, ModelData.EMPTY);
         RandomSource random = RandomSource.create(material.getSeed(materialPos));
-        if (!model.getRenderTypes(material, random, supportData).contains(RenderType.solid())) return null;
+        if (!LayeredModel.layers(model, material, random, supportData).contains(RenderType.solid())) return null;
 
         Surface[] surfaces = new Surface[Direction.values().length];
         random.setSeed(material.getSeed(materialPos));
         var colors = mc.getBlockColors();
-        for (BakedQuad quad : model.getQuads(material, null, random, supportData, RenderType.solid())) {
+        for (BakedQuad quad : LayeredModel.quads(model, material, null, random, supportData, RenderType.solid())) {
             offer(surfaces, quad, quad.isTinted() ? colors.getColor(material, level, materialPos, quad.getTintIndex()) : -1);
         }
         for (Direction side : Direction.values()) {
             random.setSeed(material.getSeed(materialPos));
-            for (BakedQuad quad : model.getQuads(material, side, random, supportData, RenderType.solid())) {
+            for (BakedQuad quad : LayeredModel.quads(model, material, side, random, supportData, RenderType.solid())) {
                 offer(surfaces, quad, quad.isTinted() ? colors.getColor(material, level, materialPos, quad.getTintIndex()) : -1);
             }
         }
@@ -284,7 +278,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
                 vs[at + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(v);
                 vs[at + IQuadTransformer.COLOR] = color;
             }
-            return new BakedQuad(vs, -1, direction, sprite, original.isShade(), original.hasAmbientOcclusion());
+            return new MeshQuad(vs, -1, direction, sprite, original.isShade(), MeshQuad.ambient(original));
         }
 
         boolean isAtBoundary(BakedQuad quad) {

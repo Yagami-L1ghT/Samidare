@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,10 +13,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<Integer> SAMPLE = new ModelProperty<>();
@@ -65,12 +62,6 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public BakedModel applyTransform(net.minecraft.world.item.ItemDisplayContext context, com.mojang.blaze3d.vertex.PoseStack pose, boolean leftHand) {
-        super.applyTransform(context, pose, leftHand);
-        return this;
-    }
-
-    @Override
     public List<BakedModel> getRenderPasses(net.minecraft.world.item.ItemStack stack, boolean fabulous) {
         return List.of(this);
     }
@@ -99,14 +90,14 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
             vertices[offset + IQuadTransformer.UV0] = Float.floatToRawIntBits(sprite.getU(u / 4f));
             vertices[offset + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(sprite.getV(v / 4f));
         }
-        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), sprite, quad.isShade(), quad.hasAmbientOcclusion());
+        return new MeshQuad(vertices, quad.getTintIndex(), quad.getDirection(), sprite, quad.isShade(), MeshQuad.ambient(quad));
     }
 
     private static boolean[] compatibleEdges(TextureAtlasSprite[] sprites) {
         boolean[] match = {true, true, true};
         for (int variant = 1; variant < match.length; variant++) {
-            var base = sprites[0].contents().getOriginalImage();
-            var alternate = sprites[variant].contents().getOriginalImage();
+            var base = sprites[0].contents().originalImage;
+            var alternate = sprites[variant].contents().originalImage;
             int width = base.getWidth(), height = base.getHeight();
             if (width != alternate.getWidth() || height != alternate.getHeight() || width % 4 != 0 || height % 4 != 0) {
                 match[variant] = false;

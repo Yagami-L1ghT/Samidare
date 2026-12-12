@@ -45,6 +45,10 @@ public final class EmaWallBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (tag.contains("Occupied")) {
+            occupied = tag.getInt("Occupied") & VALID_SLOTS;
+            return;
+        }
         items.clear();
         ContainerHelper.loadAllItems(tag, items, registries);
         occupied = 0;
@@ -72,18 +76,12 @@ public final class EmaWallBlockEntity extends BlockEntity {
         return tag;
     }
 
-    @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        occupied = tag.getInt("Occupied") & VALID_SLOTS;
-    }
+
 
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
-        handleUpdateTag(packet.getTag(), registries);
-    }
+
 }

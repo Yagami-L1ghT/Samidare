@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.board.WritableSignBlock;
 import com.mojang.math.Transformation;
@@ -15,11 +16,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.QuadTransformers;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.joml.Vector3f;
 
 final class NameplateMountModel extends BakedModelWrapper<BakedModel> {

@@ -88,7 +88,8 @@ final class TerminalCatalog {
         }
     }
 
-    static final class Languages extends SimplePreparableReloadListener<Map<String, String>> {
+    static final class Languages extends SimplePreparableReloadListener<Map<String, String>> implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {
+        @Override public net.minecraft.resources.ResourceLocation getFabricId() { return Terminals.id("terminal_index"); }
         @Override protected Map<String, String> prepare(ResourceManager resources, ProfilerFiller profiler) {
             return translations(resources);
         }

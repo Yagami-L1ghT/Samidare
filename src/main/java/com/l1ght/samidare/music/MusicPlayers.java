@@ -1,5 +1,6 @@
 package com.l1ght.samidare.music;
 
+import com.l1ght.samidare.platform.Entries.Ref;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.List;
@@ -13,16 +14,13 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
 
 public final class MusicPlayers {
     public static final String MP3_ID = "portable_mp3";
     public static final String DECK_ID = "vinyl_turntable";
-    public static DeferredItem<Item> mp3;
-    public static DeferredBlock<TurntableBlock> deck;
-    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TurntableBlock.Deck>> deckType;
+    public static Ref<Item> mp3;
+    public static Ref<TurntableBlock> deck;
+    public static Ref<BlockEntityType<TurntableBlock.Deck>> deckType;
 
     private MusicPlayers() {}
 

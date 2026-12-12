@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.block.konbini.AutoDoorBlock;
@@ -18,8 +19,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity> {
     static final ModelResourceLocation[][] LEAVES = new ModelResourceLocation[AutoDoorBlock.Pair.values().length][2];
@@ -31,7 +30,7 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         for (int panel = 0; panel < 2; panel++) {
             for (int col = 0; col < 2; col++) {
                 for (int row = 0; row < 2; row++) {
-                    RESIDENTIAL[panel][col][row] = ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
+                    RESIDENTIAL[panel][col][row] = ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath(
                             Samidare.MOD_ID, "block/door/door_sliding_automatic_travel_" + panel + "_c" + col + "_r" + row));
                 }
             }
@@ -88,10 +87,10 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
             pose.pushPose();
             pose.translate(0, row, 0);
             random.setSeed(42);
-            for (var layer : model.getRenderTypes(state, random, ModelData.EMPTY)) {
+            for (var layer : LayeredModel.layers(model, state, random, ModelData.EMPTY)) {
                 var consumer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-                blocks.getModelRenderer().renderModel(pose.last(), consumer, state, model,
-                        1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+                blocks.getModelRenderer().renderModel(pose.last(), consumer, state, LayeredModel.pass(model, ModelData.EMPTY, layer),
+                        1, 1, 1, light, overlay);
             }
             pose.popPose();
         }
@@ -99,13 +98,10 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
     }
 
     @Override
-    public AABB getRenderBoundingBox(AutoDoorBlockEntity door) {
-        var pos = door.getBlockPos();
-        return new AABB(pos).inflate(1, 0, 1).expandTowards(0, 1, 0);
-    }
+    public boolean shouldRenderOffScreen(AutoDoorBlockEntity door) { return true; }
 
     private static ModelResourceLocation leaf(AutoDoorBlock.Pair pair, int row) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+        return ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
                 "block/konbini/konbini_auto_door" + pair.suffix() + "_leaf_cell_0_" + row));
     }
 }

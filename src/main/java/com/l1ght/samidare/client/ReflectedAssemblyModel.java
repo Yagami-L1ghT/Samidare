@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.MultiBlock;
 import java.util.Collections;
@@ -16,11 +17,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 /** Mirrors an individual cell in the same local plane used by MultiBlock's footprint. */
 final class ReflectedAssemblyModel extends BakedModelWrapper<BakedModel> {
@@ -76,8 +72,8 @@ final class ReflectedAssemblyModel extends BakedModelWrapper<BakedModel> {
                 vertices[dst + IQuadTransformer.NORMAL] = (packed & ~(0xff << normalShift))
                         | ((-component & 0xff) << normalShift);
             }
-            return new BakedQuad(vertices, source.getTintIndex(), reflect(source.getDirection()), source.getSprite(),
-                    source.isShade(), source.hasAmbientOcclusion());
+            return new MeshQuad(vertices, source.getTintIndex(), reflect(source.getDirection()), source.getSprite(),
+                    source.isShade(), MeshQuad.ambient(source));
         });
     }
 
@@ -88,16 +84,16 @@ final class ReflectedAssemblyModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
-        return originalModel.getQuads(originalState, reflect(side), random, data, type).stream().map(this::reflect).toList();
+        return LayeredModel.quads(originalModel, originalState, reflect(side), random, data, type).stream().map(this::reflect).toList();
     }
 
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData incoming) {
-        return originalModel.getModelData(level, pos, originalState, incoming);
+        return LayeredModel.data(originalModel, level, pos, originalState, incoming);
     }
 
     @Override
     public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
-        return originalModel.getRenderTypes(originalState, random, data);
+        return LayeredModel.layers(originalModel, originalState, random, data);
     }
 }

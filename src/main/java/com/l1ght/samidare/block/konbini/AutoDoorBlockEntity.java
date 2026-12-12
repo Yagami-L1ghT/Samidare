@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-public final class AutoDoorBlockEntity extends BlockEntity {
+public final class AutoDoorBlockEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     static final int TRAVEL_TICKS = 8;
     private static final int HOLD_TICKS = 18;
 
@@ -54,7 +54,6 @@ public final class AutoDoorBlockEntity extends BlockEntity {
 
     @Override
     public void onLoad() {
-        super.onLoad();
         if (level instanceof net.minecraft.server.level.ServerLevel server) {
             AutoDoorBlock.register(server, worldPosition);
             if (getBlockState().getValue(BlockStateProperties.OPEN)) {

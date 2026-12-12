@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class WritableSignBlockEntity extends BlockEntity {
+public class WritableSignBlockEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     public String text = "";
     public int color = Board.PALETTE[10];
     public boolean glowing;
@@ -40,7 +40,6 @@ public class WritableSignBlockEntity extends BlockEntity {
 
     @Override
     public void onLoad() {
-        super.onLoad();
         if (level != null && !level.isClientSide && !text.isEmpty()
                 && getBlockState().getBlock() instanceof WritableSignBlock sign && sign.run != WritableSignBlock.Run.NONE) {
             level.scheduleTick(worldPosition, sign, 1);

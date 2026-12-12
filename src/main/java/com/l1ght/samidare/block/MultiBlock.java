@@ -25,7 +25,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.BooleanOp;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public class MultiBlock extends FacingBlock {
     public final int w, h;
@@ -43,13 +42,20 @@ public class MultiBlock extends FacingBlock {
         return false;
     }
 
-    public static void allowPruning(PlayerInteractEvent.RightClickBlock event) {
-        if (!event.getEntity().isShiftKeyDown() || !event.getItemStack().is(net.minecraft.world.item.Items.SHEARS)
-                || event.getUseBlock() != net.neoforged.neoforge.common.util.TriState.DEFAULT) return;
-        var state = event.getLevel().getBlockState(event.getPos());
-        if (state.getBlock() instanceof MultiBlock assembly && assembly.canPrune(state)) {
-            event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
+    public static net.minecraft.world.InteractionResult sneakUse(net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.level.Level level, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        var pos = hit.getBlockPos();
+        var stack = player.getItemInHand(hand);
+        if (player.isSpectator() || !player.isShiftKeyDown() || !level.mayInteract(player, pos)
+                || !level.getWorldBorder().isWithinBounds(pos)) return net.minecraft.world.InteractionResult.PASS;
+        var state = level.getBlockState(pos);
+        if (state.getBlock() instanceof MultiBlock assembly && stack.is(net.minecraft.world.item.Items.SHEARS) && assembly.canPrune(state)
+                || state.getBlock() instanceof com.l1ght.samidare.shrine.ShrineRoofBlock roof && stack.is(roof.asItem())
+                || state.getBlock() instanceof com.l1ght.samidare.shrine.EmaWallBlock wall && wall.mounted(state, level, player, hit)) {
+            var result = state.useItemOn(stack, level, player, hand, hit);
+            if (result.consumesAction()) return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
         }
+        return net.minecraft.world.InteractionResult.PASS;
     }
 
     @Override
@@ -91,7 +97,7 @@ public class MultiBlock extends FacingBlock {
     }
 
     protected MultiBlock(Properties p, int w, int h, Property<?>[] extra, double[]... boxes) {
-        super(layout(p, w, h, extra), boxes);
+        super(layout(p, w, h, extra).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK), boxes);
         CONSTRUCTING.remove();
         this.w = w;
         this.h = h;
@@ -313,10 +319,7 @@ public class MultiBlock extends FacingBlock {
         return Shape.of(boxes(s), s.getValue(FACING), -16 * colOf(s), 16 * rowOf(s));
     }
 
-    @Override
-    public net.minecraft.world.level.material.PushReaction getPistonPushReaction(BlockState state) {
-        return net.minecraft.world.level.material.PushReaction.BLOCK;
-    }
+
 
     @Override
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {

@@ -1,21 +1,21 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 final class ShinkansenLighting {
     private ShinkansenLighting() {}
 
-    static void register(RegisterColorHandlersEvent.Block event) {
+    static void register() {
         Block[] blocks = SamidareContent.BLOCKS_BY_ID.entrySet().stream()
                 .filter(entry -> usesCurvedFaces(entry.getKey()))
                 .map(entry -> entry.getValue().get())
                 .toArray(Block[]::new);
 
-        event.register((state, level, pos, index) -> {
+        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register((state, level, pos, index) -> {
             if (level == null || index < 0) return -1;
             int x = index & 255;
             int y = (index >> 8) & 255;

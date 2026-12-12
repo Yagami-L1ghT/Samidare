@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client.terminal;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.AeroBarBlock;
 import com.l1ght.samidare.block.AeroJellyGlassBlock;
 import com.l1ght.samidare.block.Conn;
@@ -52,7 +53,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
@@ -88,7 +88,7 @@ final class TerminalPreview {
         @Override public int getMinBuildHeight() { return -64; }
         @Override public LevelLightEngine getLightEngine() { return Minecraft.getInstance().level.getLightEngine(); }
         @Override public int getBrightness(LightLayer light, BlockPos pos) {
-            return light == LightLayer.SKY ? 15 : getBlockState(pos).getLightEmission(this, pos);
+            return light == LightLayer.SKY ? 15 : getBlockState(pos).getLightEmission();
         }
         @Override public int getRawBrightness(BlockPos pos, int darken) { return 15 - darken; }
         @Override public float getShade(Direction face, boolean shade) {
@@ -121,10 +121,10 @@ final class TerminalPreview {
             var point = new Vector3f();
             var random = RandomSource.create();
             var sides = Direction.values();
-            for (var pass : state == null ? model.getRenderPasses(stack, false) : List.of(model)) {
+            for (var pass : List.of(model)) {
                 for (int side = 0; side <= sides.length; side++) {
                     random.setSeed(42);
-                    for (var quad : pass.getQuads(state, side == sides.length ? null : sides[side], random, ModelData.EMPTY, null)) {
+                    for (var quad : LayeredModel.quads(pass, state, side == sides.length ? null : sides[side], random, ModelData.EMPTY, null)) {
                         var vertices = quad.getVertices();
                         for (int i = 0; i < vertices.length; i += vertices.length / 4) {
                             point.set(Float.intBitsToFloat(vertices[i]), Float.intBitsToFloat(vertices[i + 1]),
@@ -293,13 +293,14 @@ final class TerminalPreview {
         if (state.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL) return;
         var dispatcher = Minecraft.getInstance().getBlockRenderer();
         var model = dispatcher.getBlockModel(state);
-        var modelData = model.getModelData(scene, pos, state, ModelData.EMPTY);
+        var modelData = LayeredModel.data(model, scene, pos, state, ModelData.EMPTY);
         pose.pushPose();
         pose.translate(pos.getX(), pos.getY(), pos.getZ());
         random.setSeed(state.getSeed(pos));
-        for (RenderType layer : model.getRenderTypes(state, random, modelData)) {
+        for (RenderType layer : LayeredModel.layers(model, state, random, modelData)) {
             var type = layer == RenderType.translucent() ? RenderType.translucentMovingBlock() : layer;
-            dispatcher.renderBatched(state, pos, scene, pose, buffers.getBuffer(type), true, random, modelData, layer);
+            dispatcher.getModelRenderer().tesselateBlock(scene, LayeredModel.pass(model, modelData, layer), state, pos,
+                    pose, buffers.getBuffer(type), true, random, state.getSeed(pos), net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
         }
         pose.popPose();
     }

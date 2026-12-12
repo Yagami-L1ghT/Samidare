@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 
 public final class SignTextClient {
     public static void open(SignTextPackets.Open payload) {
@@ -56,7 +56,7 @@ public final class SignTextClient {
                 @Override protected void applyValue() { size = .3f + .7f * (float) value; }
             });
             addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
-                PacketDistributor.sendToServer(new SignTextPackets.Edit(payload.pos(), text, color, glowing, size));
+                Messages.sendToServer(new SignTextPackets.Edit(payload.pos(), text, color, glowing, size));
                 onClose();
             }).bounds(left, top + 133, panel / 2 - 4, 20).build());
             addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())

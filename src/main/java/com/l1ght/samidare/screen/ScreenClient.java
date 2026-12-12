@@ -22,7 +22,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
@@ -101,7 +101,7 @@ public final class ScreenClient {
             if (last == null || now - last > 30000) {
                 REQUESTED.put(key.hash(), now);
                 while (REQUESTED.size() > 96) REQUESTED.pollFirstEntry();
-                PacketDistributor.sendToServer(new ScreenPackets.Request(key.hash()));
+                Messages.sendToServer(new ScreenPackets.Request(key.hash()));
             }
             return null;
         }
@@ -198,7 +198,7 @@ public final class ScreenClient {
         for (int i = 0; i < count; i++) {
             int offset = i * ScreenPackets.UP_CHUNK;
             byte[] part = java.util.Arrays.copyOfRange(data, offset, Math.min(data.length, offset + ScreenPackets.UP_CHUNK));
-            PacketDistributor.sendToServer(new ScreenPackets.Chunk(hash, data.length, i, part));
+            Messages.sendToServer(new ScreenPackets.Chunk(hash, data.length, i, part));
         }
     }
 
@@ -298,7 +298,7 @@ public final class ScreenClient {
                 image = ScreenImages.hash(data);
                 upload(data, image);
             }
-            PacketDistributor.sendToServer(new ScreenPackets.Apply(payload.pos(), image, precision, fit, lit));
+            Messages.sendToServer(new ScreenPackets.Apply(payload.pos(), image, precision, fit, lit));
             onClose();
         }
 

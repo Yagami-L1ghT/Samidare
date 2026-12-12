@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.CrossingBlock;
 import com.l1ght.samidare.block.Shape;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,8 +17,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity> {
     static final ModelResourceLocation ARM = model("rail_crossing_barrier_arm"),
@@ -31,7 +30,7 @@ final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity
     }
 
     private static ModelResourceLocation model(String id) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/structure/" + id));
+        return ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/structure/" + id));
     }
 
     @Override
@@ -66,14 +65,12 @@ final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity
 
     private void draw(BakedModel model, BlockState state, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         random.setSeed(42);
-        for (var layer : model.getRenderTypes(state, random, ModelData.EMPTY)) {
+        for (var layer : LayeredModel.layers(model, state, random, ModelData.EMPTY)) {
             var consumers = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, model, 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
         }
     }
 
     @Override
-    public AABB getRenderBoundingBox(CrossingBlock.Entity entity) {
-        return new AABB(entity.getBlockPos()).inflate(CrossingBlock.ARM_BLOCKS + 1);
-    }
+    public boolean shouldRenderOffScreen(CrossingBlock.Entity entity) { return true; }
 }

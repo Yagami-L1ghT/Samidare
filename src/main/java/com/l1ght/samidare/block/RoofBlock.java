@@ -118,9 +118,8 @@ public class RoofBlock extends FacingBlock {
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult hit,
-            net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
-        var stack = super.getCloneItemStack(state, hit, level, pos, player);
+    public net.minecraft.world.item.ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+        var stack = super.getCloneItemStack(level, pos, state);
         keepWall(state, stack);
         return stack;
     }
@@ -159,7 +158,7 @@ public class RoofBlock extends FacingBlock {
         if (!player.isShiftKeyDown() || !player.mayBuild()) return InteractionResult.PASS;
         if (!level.isClientSide) {
             level.setBlock(pos, next(s, bare, glass), UPDATE_ALL);
-            level.playSound(null, pos, block.getSoundType(s, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+            level.playSound(null, pos, s.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -178,7 +177,7 @@ public class RoofBlock extends FacingBlock {
                 boolean bare = s.getValue(Props.BARE);
                 level.setBlock(pos, s.setValue(Props.BARE, s.getValue(FULL_WALL))
                         .setValue(FULL_WALL, !bare && !s.getValue(FULL_WALL)), UPDATE_ALL);
-                var sound = s.getSoundType(level, pos, player);
+                var sound = s.getSoundType();
                 level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, 1, 1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);

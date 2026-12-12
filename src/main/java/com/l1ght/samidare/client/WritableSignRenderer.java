@@ -84,16 +84,5 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
     }
 
     @Override
-    public AABB getRenderBoundingBox(WritableSignBlockEntity sign) {
-        var pos = sign.getBlockPos();
-        var state = sign.getBlockState();
-        if (!(state.getBlock() instanceof WritableSignBlock block) || sign.getLevel() == null)
-            return new AABB(pos);
-        if (block.run == WritableSignBlock.Run.NONE) {
-            var front = state.getValue(HorizontalDirectionalBlock.FACING);
-            return block.mountInset(sign.getLevel(), pos, state) == 0 ? new AABB(pos)
-                    : new AABB(pos).minmax(new AABB(pos.relative(front.getOpposite())));
-        }
-        return new AABB(pos).minmax(new AABB(pos.relative(block.forward(state), block.length(sign.getLevel(), pos, state) - 1)));
-    }
+    public boolean shouldRenderOffScreen(WritableSignBlockEntity sign) { return true; }
 }

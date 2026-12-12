@@ -428,15 +428,11 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
         return CityFixtureUses.use(this, state, level, pos, player, hit);
     }
 
-    @Override
-    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity entity) {
+    public boolean isNursingBed(BlockState state) {
         return spec.id().equals("hospital_nursing_bed") && part(state) == 1;
     }
 
-    @Override
-    public Direction getBedDirection(BlockState state, LevelReader level, BlockPos pos) {
-        return state.getValue(FACING).getOpposite();
-    }
+
 
     void writePose(ServerLevel level, BlockPos anchor, BlockState state, String pose) {
         for (BlockPos p : cells(state, anchor)) {
@@ -516,7 +512,6 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
         return spec.needsEntity() && part(state) == footprint(state).root() ? new CityFixtureEntity(pos, state) : null;
     }
 
-    @Override
     public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity) {
         Vec3 p = CityFixtures.local(entity.position(), anchorPos(state, pos), state.getValue(FACING));
         return switch (spec.id()) {

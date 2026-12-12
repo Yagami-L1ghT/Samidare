@@ -1,8 +1,9 @@
 package com.l1ght.samidare.client;
 
-import static net.neoforged.neoforge.client.model.IQuadTransformer.POSITION;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.STRIDE;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.UV0;
+import com.l1ght.samidare.client.model.*;
+import static com.l1ght.samidare.client.model.IQuadTransformer.POSITION;
+import static com.l1ght.samidare.client.model.IQuadTransformer.STRIDE;
+import static com.l1ght.samidare.client.model.IQuadTransformer.UV0;
 
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.AuroraPaneBlock;
@@ -22,14 +23,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<GlassSurface> SURFACE = new ModelProperty<>();
-    private static final ModelResourceLocation JOINED_BRICK = ModelResourceLocation.standalone(
+    private static final ModelResourceLocation JOINED_BRICK = ModelEvent.standalone(
             ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
                     "block/heisei_futurism/cube/aero_jelly_glass_brick_joined"));
 
@@ -53,7 +50,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
     static void wrap(ModelEvent.ModifyBakingResult event) {
         BakedModel joinedBrick = event.getModels().get(JOINED_BRICK);
         List<BakedQuad> north = joinedBrick == null ? List.of()
-                : joinedBrick.getQuads(null, Direction.NORTH, RandomSource.create(0), ModelData.EMPTY, null);
+                : LayeredModel.quads(joinedBrick, null, Direction.NORTH, RandomSource.create(0), ModelData.EMPTY, null);
         event.getModels().replaceAll((id, model) -> {
             if (!id.id().getNamespace().equals(Samidare.MOD_ID) || id.variant().equals("inventory")) return model;
             String name = id.id().getPath();
@@ -140,7 +137,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
         GlassSurface surface = data.get(SURFACE);
         if (surface == null) return super.getQuads(state, side, random, data, type);
         BakedModel model = joinedBrick == null ? originalModel : joinedBrick;
-        List<BakedQuad> quads = model.getQuads(state, side, random, data, type);
+        List<BakedQuad> quads = LayeredModel.quads(model, state, side, random, data, type);
         if (quads.isEmpty()) return quads;
         BlockState stacked = side == Direction.UP ? surface.above() : side == Direction.DOWN ? surface.below() : null;
         var result = new ArrayList<BakedQuad>(quads.size());
@@ -206,7 +203,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
             float v = Mth.lerp(color, upper, lower);
             vertices[i + UV0 + 1] = Float.floatToRawIntBits(v);
         }
-        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(),
-                quad.isShade(), quad.hasAmbientOcclusion());
+        return new MeshQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(),
+                quad.isShade(), MeshQuad.ambient(quad));
     }
 }

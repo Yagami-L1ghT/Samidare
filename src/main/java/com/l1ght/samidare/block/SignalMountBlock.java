@@ -56,7 +56,7 @@ public class SignalMountBlock extends FacingBlock {
             BlockState pole = SamidareContent.BLOCKS_BY_ID.get("road_signal_pole").get().defaultBlockState()
                     .setValue(FACING, state.getValue(FACING));
             level.setBlockAndUpdate(pos, pole);
-            var sound = pole.getSoundType(level, pos, player);
+            var sound = pole.getSoundType();
             level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

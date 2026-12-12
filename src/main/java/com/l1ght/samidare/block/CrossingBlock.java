@@ -95,7 +95,7 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
         return new Entity(pos, state);
     }
 
-    public static final class Entity extends BlockEntity {
+    public static final class Entity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
         private float from;
         private long start;
         private boolean automatic = true;
@@ -112,7 +112,6 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
 
         @Override
         public void onLoad() {
-            super.onLoad();
             if (level != null && !level.isClientSide) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
         }
 

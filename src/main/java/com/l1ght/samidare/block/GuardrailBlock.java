@@ -127,7 +127,7 @@ public class GuardrailBlock extends FacingBlock {
             int step = first.getAxisDirection().getStep(), v = s.getValue(axis) - 1;
             int next = v == 0 ? step : v == step ? -step : 0;
             l.setBlock(p, connect(s.setValue(axis, next + 1), l, p), 3);
-            l.playSound(null, p, getSoundType(s, l, p, pl).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+            l.playSound(null, p, s.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
         return InteractionResult.sidedSuccess(l.isClientSide);
     }

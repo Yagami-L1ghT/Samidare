@@ -45,13 +45,12 @@ public final class UrbanBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new UrbanCell(pos, state); }
 
-    @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack pickPart(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
         if (level.getBlockEntity(pos) instanceof UrbanCell cell) {
             var selected = cell.selected(target.getLocation());
             if (selected != null) return item(selected.recipe());
         }
-        return super.getCloneItemStack(state, target, level, pos, player);
+        return super.getCloneItemStack(level, pos, state);
     }
 
     static ItemStack item(String recipe) {
@@ -107,16 +106,15 @@ public final class UrbanBlock extends BaseEntityBlock {
         if (!attached.isEmpty() && level instanceof ServerLevel server) UrbanPlacement.clearRemovedCell(server, pos, attached);
     }
 
-    @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean harvest, FluidState fluid) {
+    public boolean allowBreak(BlockState state, Level level, BlockPos pos, Player player, boolean harvest) {
         if (!(level instanceof ServerLevel server) || !(server.getBlockEntity(pos) instanceof UrbanCell cell)) {
-            return super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
+            return true;
         }
         var hit = player.pick(player.blockInteractionRange(), 1.0f, false);
         var selected = cell.selected(hit.getLocation());
-        if (selected == null) return super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
+        if (selected == null) return true;
         UrbanPlacement.remove(server, selected, pos, !player.isCreative() && harvest);
-        return server.getBlockState(pos).isAir();
+        return false;
     }
 
     public static final class ModuleItem extends BlockItem {

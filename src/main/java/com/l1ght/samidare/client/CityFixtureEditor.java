@@ -10,7 +10,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 
 public final class CityFixtureEditor extends Screen {
     private final CityFixturePackets.EditData data;
@@ -59,7 +59,7 @@ public final class CityFixtureEditor extends Screen {
     }
 
     private void send(List<String> values) {
-        PacketDistributor.sendToServer(new CityFixturePackets.Save(
+        Messages.sendToServer(new CityFixturePackets.Save(
                 new CityFixturePackets.EditData(data.pos(), data.blockId(), data.instance(), data.revision(), values)));
         onClose();
     }

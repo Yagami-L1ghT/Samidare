@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client.music;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.music.MusicPlayers;
 import com.l1ght.samidare.music.TurntableBlock;
@@ -20,9 +21,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlock.Deck> {
     private static final ModelResourceLocation ARM = model("arm");
@@ -41,7 +39,7 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
     public TurntableRenderer(BlockEntityRendererProvider.Context ctx) { blocks = ctx.getBlockRenderDispatcher(); }
 
     private static ModelResourceLocation model(String part) {
-        return ModelResourceLocation.standalone(MusicPlayers.id("block/music/vinyl_turntable_" + part));
+        return ModelEvent.standalone(MusicPlayers.id("block/music/vinyl_turntable_" + part));
     }
 
     public static void registerModels(ModelEvent.RegisterAdditional event) {
@@ -86,9 +84,9 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
     private void renderPart(BlockState state, ModelResourceLocation id, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         var model = Minecraft.getInstance().getModelManager().getModel(id);
         random.setSeed(42);
-        for (var layer : model.getRenderTypes(state, random, ModelData.EMPTY)) {
+        for (var layer : LayeredModel.layers(model, state, random, ModelData.EMPTY)) {
             var buffer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), buffer, state, model, 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+            blocks.getModelRenderer().renderModel(pose.last(), buffer, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
         }
     }
 

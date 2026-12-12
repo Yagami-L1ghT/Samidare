@@ -19,8 +19,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.TriState;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public final class EmaWallBlock extends MultiBlock implements EntityBlock {
     private static final double[] X = {6.4, 12.88, 20.05, 27.95, 35.12, 41.6};
@@ -83,15 +81,10 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
         return level.hasChunkAt(anchor) && level.getBlockEntity(anchor) instanceof EmaWallBlockEntity wall ? wall : null;
     }
 
-    public static void allowSneakRemoval(PlayerInteractEvent.RightClickBlock event) {
-        Player player = event.getEntity();
-        Level level = event.getLevel();
-        if (!player.isShiftKeyDown() || event.getUseBlock() != TriState.DEFAULT) return;
-        BlockState state = level.getBlockState(event.getPos());
-        if (!(state.getBlock() instanceof EmaWallBlock block)) return;
-        int slot = block.slotAt(state, player, event.getHitVec());
-        EmaWallBlockEntity wall = block.wall(level, state, event.getPos());
-        if (slot >= 0 && wall != null && (wall.occupied() & 1 << slot) != 0) event.setUseBlock(TriState.TRUE);
+    public boolean mounted(BlockState state, Level level, Player player, BlockHitResult hit) {
+        int slot = slotAt(state, player, hit);
+        EmaWallBlockEntity data = wall(level, state, hit.getBlockPos());
+        return slot >= 0 && data != null && (data.occupied() & 1 << slot) != 0;
     }
 
     @Override

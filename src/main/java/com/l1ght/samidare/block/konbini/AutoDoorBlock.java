@@ -30,12 +30,7 @@ import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     public enum Pair implements Props.Named {
         SINGLE(0), NEGATIVE(-1), POSITIVE(1);
@@ -129,9 +124,8 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
         };
     }
 
-    @SubscribeEvent
-    public static void detectPlayers(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || !player.isAlive()
+    public static void detectPlayers(ServerPlayer player) {
+        if (player.isSpectator() || !player.isAlive()
                 || (player.tickCount & 3) != 0) return;
         ServerLevel level = player.serverLevel();
         var doors = DOORS.get(level);
@@ -178,11 +172,9 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
         if (doors != null && doors.remove(pos) && doors.isEmpty()) columns.remove(key);
     }
 
-    @SubscribeEvent
-    public static void unload(ChunkEvent.Unload event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
+    public static void unload(ServerLevel level, net.minecraft.world.level.chunk.LevelChunk chunk) {
         var cols = DOORS.get(level);
-        if (cols != null) cols.remove(event.getChunk().getPos().toLong());
+        if (cols != null) cols.remove(chunk.getPos().toLong());
     }
 
     private BlockPos activate(ServerLevel level, BlockPos pos, BlockState state) {

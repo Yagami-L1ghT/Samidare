@@ -14,9 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import com.l1ght.samidare.platform.Messages;
 
 public final class ShrinePackets {
     public enum Mode { EDIT_WISH, READ_WISH, READ_FORTUNE }
@@ -40,10 +38,10 @@ public final class ShrinePackets {
         @Override public Type<Write> type() { return TYPE; }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+    public static void register(Messages event) {
+        var registrar = event;
         registrar.playToClient(Open.TYPE, Open.CODEC, (value, context) -> {
-            if (FMLEnvironment.dist.isClient()) ShrineNoteScreen.open(value);
+            if (com.l1ght.samidare.platform.Messages.client()) ShrineNoteScreen.open(value);
         });
         registrar.playToServer(Write.TYPE, Write.CODEC, (value, context) -> {
             if (context.player() instanceof ServerPlayer player) write(player, value);
@@ -58,15 +56,15 @@ public final class ShrinePackets {
         synchronized (WRITING) {
             WRITING.put(player, new Writing(token, hand, held));
         }
-        PacketDistributor.sendToPlayer(player, new Open(Mode.EDIT_WISH, token, "", wish == null ? "" : wish.text()));
+        Messages.sendToPlayer(player, new Open(Mode.EDIT_WISH, token, "", wish == null ? "" : wish.text()));
     }
 
     public static void readWish(ServerPlayer player, ShrineItems.Wish wish) {
-        PacketDistributor.sendToPlayer(player, new Open(Mode.READ_WISH, NO_TOKEN, wish.author(), wish.text()));
+        Messages.sendToPlayer(player, new Open(Mode.READ_WISH, NO_TOKEN, wish.author(), wish.text()));
     }
 
     public static void readFortune(ServerPlayer player, ShrineItems.Grade grade) {
-        PacketDistributor.sendToPlayer(player, new Open(Mode.READ_FORTUNE, NO_TOKEN, grade.id(), ""));
+        Messages.sendToPlayer(player, new Open(Mode.READ_FORTUNE, NO_TOKEN, grade.id(), ""));
     }
 
     private static void write(ServerPlayer player, Write payload) {

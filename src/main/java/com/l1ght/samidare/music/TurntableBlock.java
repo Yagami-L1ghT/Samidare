@@ -177,7 +177,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
         for (int n = 1; n <= 3; ++n) lines.add(Component.translatable("samidare.music.deck.tip." + n).withStyle(ChatFormatting.GRAY));
     }
 
-    public static final class Deck extends BlockEntity {
+    public static final class Deck extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
         private ItemStack disc = ItemStack.EMPTY;
         private boolean lowered;
         private long downSince;
@@ -255,7 +255,6 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
 
         @Override
         public void onLoad() {
-            super.onLoad();
             if (level != null && level.isClientSide) observe.accept(this);
             else if (level != null && lowered) level.scheduleTick(worldPosition, getBlockState().getBlock(), Math.max(1, duration - elapsed()));
         }

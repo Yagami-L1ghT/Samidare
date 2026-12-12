@@ -101,7 +101,7 @@ public class ShiftPanelBlock extends ConnectedPanelBlock {
                 BlockState member = level.getBlockState(cell);
                 if (member.is(this)) level.setBlock(cell, connect(member.setValue(axis, next), level, cell), UPDATE_ALL);
             }
-            level.playSound(null, pos, getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+            level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

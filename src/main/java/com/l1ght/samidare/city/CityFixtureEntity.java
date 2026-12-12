@@ -137,6 +137,7 @@ public final class CityFixtureEntity extends BlockEntity {
         previousPose = tag.getString("previous_pose");
         transitionStart = tag.getLong("transition_start");
         if (tag.contains("seats")) seats = tag.getInt("seats");
+        refreshClient();
     }
 
     @Override
@@ -151,10 +152,8 @@ public final class CityFixtureEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet,
-            HolderLookup.Provider lookup) {
-        super.onDataPacket(connection, packet, lookup);
+    private void refreshClient() {
+        if (level == null || !level.isClientSide) return;
         if (level == null || !(getBlockState().getBlock() instanceof CityFixtureBlock block) || !block.spec().editable()) return;
         for (BlockPos pos : block.cells(getBlockState(), worldPosition)) {
             BlockState state = level.getBlockState(pos);

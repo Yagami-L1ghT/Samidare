@@ -11,9 +11,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.fml.loading.FMLEnvironment;
+import com.l1ght.samidare.platform.Messages;
 
 public final class BoardPackets {
     public record Edit(BlockPos pos, String text, int color, boolean bg, boolean glowing, float size) implements CustomPacketPayload {
@@ -37,13 +35,13 @@ public final class BoardPackets {
 
     private record Target(Board.Kind kind, Board.Rect rect, BoardBlockEntity entity) {}
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("2");
+    public static void register(Messages event) {
+        var registrar = event;
         registrar.playToServer(Edit.TYPE, Edit.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) apply(player, payload);
         });
         registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> {
-            if (FMLEnvironment.dist.isClient()) BoardClient.open(payload);
+            if (com.l1ght.samidare.platform.Messages.client()) BoardClient.open(payload);
         });
     }
 
@@ -60,7 +58,7 @@ public final class BoardPackets {
         if (target.kind == Board.Kind.STATION) {
             text = String.join("\n", StationNames.fields(text, entity.getBlockState().getValue(ClassroomBoardBlock.EDITED)));
         }
-        PacketDistributor.sendToPlayer(player, new Open(pos, target.kind, target.rect.w(), target.rect.h(),
+        Messages.sendToPlayer(player, new Open(pos, target.kind, target.rect.w(), target.rect.h(),
                 clip(text), entity.color, entity.bg, entity.glowing, entity.size));
     }
 

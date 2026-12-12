@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.RoadSignalBlock;
 import com.l1ght.samidare.block.Shape;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,8 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 import java.util.List;
 
@@ -36,7 +35,7 @@ final class RoadSignalRenderer implements BlockEntityRenderer<RoadSignalBlock.En
     }
 
     private static ModelResourceLocation model(String id) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/road/" + id));
+        return ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/road/" + id));
     }
 
     @Override
@@ -62,14 +61,12 @@ final class RoadSignalRenderer implements BlockEntityRenderer<RoadSignalBlock.En
 
     private void draw(BakedModel model, BlockState state, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         random.setSeed(42);
-        for (var layer : model.getRenderTypes(state, random, ModelData.EMPTY)) {
+        for (var layer : LayeredModel.layers(model, state, random, ModelData.EMPTY)) {
             var consumers = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, model, 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
         }
     }
 
     @Override
-    public AABB getRenderBoundingBox(RoadSignalBlock.Entity entity) {
-        return new AABB(entity.getBlockPos());
-    }
+    public boolean shouldRenderOffScreen(RoadSignalBlock.Entity entity) { return true; }
 }

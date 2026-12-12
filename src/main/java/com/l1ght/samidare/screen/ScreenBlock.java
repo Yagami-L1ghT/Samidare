@@ -27,11 +27,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-@EventBusSubscriber(modid = "samidare")
 public class ScreenBlock extends FacingBlock implements EntityBlock {
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN, LIT = BlockStateProperties.LIT;
     public static final BooleanProperty CW = BooleanProperty.create("cw"), CCW = BooleanProperty.create("ccw");
@@ -201,9 +197,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
         DIRTY.computeIfAbsent(world, ignored -> new LinkedHashSet<>()).add(pos.immutable());
     }
 
-    @SubscribeEvent
-    public static void processLayouts(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel world)) return;
+    public static void processLayouts(ServerLevel world) {
         var dirty = DIRTY.get(world);
         if (dirty == null) return;
         // Merge same-sheet work for an entire tick, and spread bulk placements across ticks.

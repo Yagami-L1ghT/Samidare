@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class ScreenBlockEntity extends BlockEntity {
+public class ScreenBlockEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     public static final int[] PRECISIONS = {8, 16, 32, 64};
     public String image = "";
     public int precision = 32, fit, u, v, w, h;
@@ -21,7 +21,6 @@ public class ScreenBlockEntity extends BlockEntity {
 
     @Override
     public void onLoad() {
-        super.onLoad();
         // Recheck connections crossing chunk boundaries, not every update in a large saved wall.
         if (level instanceof net.minecraft.server.level.ServerLevel server && getBlockState().getBlock() instanceof ScreenBlock
                 && ((worldPosition.getX() & 15) % 15 == 0 || (worldPosition.getZ() & 15) % 15 == 0)) {

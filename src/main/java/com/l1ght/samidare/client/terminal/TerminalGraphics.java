@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client.terminal;
 
+import com.l1ght.samidare.client.model.*;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.l1ght.samidare.terminal.Terminals;
@@ -61,7 +62,7 @@ final class TerminalGraphics implements AutoCloseable {
     static Geometry geometry(Terminals.Device device) { return DEVICES.get(device); }
 
     static ModelResourceLocation model(String id) {
-        return ModelResourceLocation.standalone(Terminals.id("block/terminal/" + id));
+        return ModelEvent.standalone(Terminals.id("block/terminal/" + id));
     }
 
     private static Map<Terminals.Device, Geometry> loadGeometry() {
@@ -183,10 +184,10 @@ final class TerminalGraphics implements AutoCloseable {
                 .translate(-h[0] / 16, -h[1] / 16, -h[2] / 16);
     }
 
-    void drawDesk(BlockPos pos, Direction facing, float deskHeight, net.neoforged.neoforge.client.event.RenderLevelStageEvent event) {
-        var local = deskGeometry(pos, facing, event.getCamera().getPosition(), deskHeight);
-        var view = new Matrix4f(event.getModelViewMatrix()).mul(local);
-        var projection = event.getProjectionMatrix();
+    void drawDesk(BlockPos pos, Direction facing, float deskHeight, net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event) {
+        var local = deskGeometry(pos, facing, event.camera().getPosition(), deskHeight);
+        var view = new Matrix4f(event.positionMatrix()).mul(local);
+        var projection = event.projectionMatrix();
         deskInverse = new Matrix4f(projection).mul(view).invert();
         if (target == null) return;
         var model = RenderSystem.getModelViewStack();

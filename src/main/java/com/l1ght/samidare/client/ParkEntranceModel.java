@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.google.gson.Gson;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.ParkAccessRailBlock;
@@ -28,27 +29,17 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
-import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.joml.Vector3f;
 
 /** The connected parts share their authored UVs in world and item models. */
-final class ParkEntranceModel implements BakedModel {
+final class ParkEntranceModel implements LayeredModel {
     private static final Gson JSON = new Gson();
-    static final IGeometryLoader<Source> LOADER = (json, deserializer) -> JSON.fromJson(json, Source.class);
     private static final ModelProperty<List<BakedQuad>> GEOMETRY = new ModelProperty<>();
     private static final String[] SIDES = {"north", "east", "south", "west"};
     private static final String[] CORNERS = {"ne", "se", "sw", "nw"};
 
-    record Source(String kind, int textureCount, Map<String,float[][]> parts, int[] leaves, int[] inner)
-            implements IUnbakedGeometry<Source> {
-        @Override
-        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
+    record Source(String kind, int textureCount, Map<String,float[][]> parts, int[] leaves, int[] inner) {
+        public BakedModel bake(net.minecraft.client.renderer.block.model.BlockModel context, ModelBaker baker,
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var tiles = new TextureAtlasSprite[textureCount];
             for (int i = 0; i < tiles.length; i++) tiles[i] = sprites.apply(context.getMaterial("tile" + i));
@@ -167,7 +158,7 @@ final class ParkEntranceModel implements BakedModel {
                 if (normal.lengthSquared() < 1e-12f) continue;
             }
             normal.normalize();
-            var baker = new QuadBakingVertexConsumer();
+            var baker = new MeshBuilder4();
             baker.setSprite(sprite);
             baker.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
             baker.setTintIndex(-1);
@@ -176,11 +167,11 @@ final class ParkEntranceModel implements BakedModel {
             for (int i = 0; i < points.length; i++) {
                 int index = 6 + (key.mirror() ? (4 - i) % 4 : i) * 5;
                 var point = points[i];
-                baker.addVertex(point.x, point.y, point.z).setColor(255,255,255,255)
+                baker.point(point.x, point.y, point.z).setColor(255,255,255,255)
                         .setUv(sprite.getU(quad[index]), sprite.getV(quad[index + 1]))
                         .setUv2(0,0).setNormal(normal.x, normal.y, normal.z);
             }
-            out.add(baker.bakeQuad());
+            out.add(baker.finish());
         }
         return List.copyOf(out);
     }

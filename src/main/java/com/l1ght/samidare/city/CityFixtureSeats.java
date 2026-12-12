@@ -91,7 +91,7 @@ public final class CityFixtureSeats {
 
     public static Vec3 sleepingPosition(Level level, BlockPos head, LivingEntity entity) {
         var state = level.getBlockState(head);
-        if (!(state.getBlock() instanceof CityFixtureBlock block) || !block.isBed(state, level, head, entity)) return null;
+        if (!(state.getBlock() instanceof CityFixtureBlock block) || !block.isNursingBed(state)) return null;
         var front = state.getValue(CityFixtureBlock.FACING);
         var anchor = block.anchorPos(state, head);
         var surface = block.spec().pivot(block.pose(state), "lying_center");

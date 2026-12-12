@@ -122,7 +122,7 @@ public final class RailBogeyBlock extends Block {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult hit, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
         return new ItemStack(SamidareContent.ITEMS_BY_ID.get(item).get());
     }
 

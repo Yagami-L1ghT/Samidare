@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 
 public final class BoardClient {
     public static void open(BoardPackets.Open payload) {
@@ -90,7 +90,7 @@ public final class BoardClient {
             });
             addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
                 String content = stationNames == null ? text : String.join("\n", stationNames);
-                PacketDistributor.sendToServer(new BoardPackets.Edit(payload.pos(), content, color, background, glowing, size));
+                Messages.sendToServer(new BoardPackets.Edit(payload.pos(), content, color, background, glowing, size));
                 onClose();
             }).bounds(left, controls + 27, panel / 2 - 4, 20).build());
             addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())

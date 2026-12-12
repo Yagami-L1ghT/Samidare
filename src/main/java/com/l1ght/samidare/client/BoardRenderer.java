@@ -93,20 +93,5 @@ public final class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity
     }
 
     @Override
-    public AABB getRenderBoundingBox(BoardBlockEntity board) {
-        var pos = board.getBlockPos();
-        var state = board.getBlockState();
-        if (state.getBlock() instanceof StationSignBlock) {
-            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
-            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise()).above()));
-        }
-        if (state.getBlock() instanceof ClassroomBoardBlock) {
-            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
-            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise(), 2).above()));
-        }
-        boolean standing = state.getBlock() instanceof StandingBoardBlock;
-        var right = Board.right(state.getValue(HorizontalDirectionalBlock.FACING));
-        var last = pos.relative(right, Math.max(0, board.w - 1)).above(standing ? 2 : 0).below(standing ? 0 : Math.max(0, board.h - 1));
-        return new AABB(pos).minmax(new AABB(last));
-    }
+    public boolean shouldRenderOffScreen(BoardBlockEntity board) { return true; }
 }

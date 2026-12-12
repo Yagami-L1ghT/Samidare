@@ -102,11 +102,5 @@ final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoard
     }
 
     @Override
-    public AABB getRenderBoundingBox(DirectionBoardBlock.Entity sign) {
-        var pos = sign.getBlockPos();
-        var state = sign.getBlockState();
-        if (!(state.getBlock() instanceof DirectionBoardBlock block)) return new AABB(pos);
-        var right = state.getValue(DirectionBoardBlock.FACING).getCounterClockWise();
-        return new AABB(pos).minmax(new AABB(pos.relative(right, block.w - 1).above(block.h - 1)));
-    }
+    public boolean shouldRenderOffScreen(DirectionBoardBlock.Entity sign) { return true; }
 }

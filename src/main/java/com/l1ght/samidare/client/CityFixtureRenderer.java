@@ -173,11 +173,5 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
     }
 
     @Override
-    public AABB getRenderBoundingBox(CityFixtureEntity data) {
-        var state = data.getBlockState();
-        if (!(state.getBlock() instanceof CityFixtureBlock block)) return new AABB(data.getBlockPos());
-        AABB bounds = new AABB(data.getBlockPos());
-        for (var cell : block.cells(state, data.getBlockPos())) bounds = bounds.minmax(new AABB(cell));
-        return bounds.inflate(.25);
-    }
+    public boolean shouldRenderOffScreen(CityFixtureEntity data) { return true; }
 }

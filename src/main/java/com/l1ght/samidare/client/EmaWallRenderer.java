@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.shrine.EmaWallBlock;
@@ -16,9 +17,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
     private static final ModelResourceLocation[] PLAQUES = {
@@ -31,7 +29,7 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
     }
 
     private static ModelResourceLocation plaque(String tone) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
+        return ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath(
                 Samidare.MOD_ID, "block/shrine/ema_hanging_" + tone));
     }
 
@@ -67,16 +65,12 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
             pose.mulPose(Axis.ZP.rotationDegrees(roll));
             pose.translate(-.5, -.5 - EmaWallBlock.CORD_Y / 16, -.5);
             blocks.getModelRenderer().renderModel(pose.last(), consumer, state, manager.getModel(PLAQUES[variant]),
-                    1, 1, 1, localLight, overlay, ModelData.EMPTY, RenderType.solid());
+                    1, 1, 1, localLight, overlay);
             pose.popPose();
         }
         pose.popPose();
     }
 
     @Override
-    public AABB getRenderBoundingBox(EmaWallBlockEntity wall) {
-        var pos = wall.getBlockPos();
-        var facing = wall.getBlockState().getValue(EmaWallBlock.FACING);
-        return new AABB(pos).minmax(new AABB(pos.relative(facing.getCounterClockWise(), 2).above(2)));
-    }
+    public boolean shouldRenderOffScreen(EmaWallBlockEntity wall) { return true; }
 }

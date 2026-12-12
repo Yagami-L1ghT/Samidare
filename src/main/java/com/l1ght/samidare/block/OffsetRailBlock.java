@@ -50,7 +50,7 @@ public abstract class OffsetRailBlock extends FacingBlock {
         if (!level.isClientSide) {
             BlockState shifted = state.setValue(Props.OFFSET, state.getValue(Props.OFFSET).next());
             level.setBlock(pos, updateOffset(shifted, level, pos), UPDATE_ALL);
-            level.playSound(null, pos, getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+            level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

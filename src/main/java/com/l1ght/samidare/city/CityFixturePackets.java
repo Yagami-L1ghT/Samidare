@@ -11,9 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import com.l1ght.samidare.platform.Messages;
 
 public final class CityFixturePackets {
     private static final int MAX_FIELDS = 6;
@@ -36,10 +34,10 @@ public final class CityFixturePackets {
         @Override public Type<Save> type() { return TYPE; }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+    public static void register(Messages event) {
+        var registrar = event;
         registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> {
-            if (FMLEnvironment.dist.isClient()) CityFixtureEditor.open(payload.data);
+            if (com.l1ght.samidare.platform.Messages.client()) CityFixtureEditor.open(payload.data);
         });
         registrar.playToServer(Save.TYPE, Save.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) save(player, payload.data);
@@ -107,7 +105,7 @@ public final class CityFixturePackets {
         var block = (CityFixtureBlock) state.getBlock();
         String id = block.spec().id();
         List<String> values = data.hasCustomText() ? data.text() : defaults(id, block.pose(state));
-        PacketDistributor.sendToPlayer(player, new Open(new EditData(pos, id, data.instance(), data.revision(), values)));
+        Messages.sendToPlayer(player, new Open(new EditData(pos, id, data.instance(), data.revision(), values)));
     }
 
     static void save(ServerPlayer player, EditData request) {

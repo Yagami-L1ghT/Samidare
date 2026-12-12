@@ -15,12 +15,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /** Remember just the unloaded cells of dismantled assemblies, not all assemblies in the world. */
-@EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class MultiBlockCleanup extends SavedData {
     private static final String FILE = "samidare_assembly_cleanup";
     private static final Factory<MultiBlockCleanup> FACTORY =
@@ -48,9 +44,7 @@ public final class MultiBlockCleanup extends SavedData {
         data.reconcile(level, chunk.toLong());
     }
 
-    @SubscribeEvent
-    public static void retryLoadedChunks(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
+    public static void retryLoadedChunks(ServerLevel level) {
         var data = level.getDataStorage().get(FACTORY, FILE);
         if (data == null || data.pending.isEmpty()) return;
         // Load events can precede publication of the FULL chunk. Retain the journal

@@ -303,12 +303,10 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
             mound = new Mound(stack, validSurface(surface) ? surface : FULL_SURFACE);
             Level level = getLevel();
             if (level == null || !level.isClientSide) return;
-            requestModelDataUpdate();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), UPDATE_CLIENTS);
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos pos = worldPosition.relative(side);
                 if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof Entity edge)) continue;
-                edge.requestModelDataUpdate();
                 level.sendBlockUpdated(pos, edge.getBlockState(), edge.getBlockState(), UPDATE_CLIENTS);
             }
         }

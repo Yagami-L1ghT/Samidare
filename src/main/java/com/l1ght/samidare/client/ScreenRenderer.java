@@ -61,8 +61,5 @@ public final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEnti
     }
 
     @Override
-    public AABB getRenderBoundingBox(ScreenBlockEntity screen) {
-        var box = new AABB(screen.getBlockPos());
-        return screen.getBlockState().getBlock() instanceof BillboardBlock ? box.inflate(4) : box;
-    }
+    public boolean shouldRenderOffScreen(ScreenBlockEntity screen) { return true; }
 }

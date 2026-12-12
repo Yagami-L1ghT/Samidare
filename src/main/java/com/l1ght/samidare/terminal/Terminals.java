@@ -1,5 +1,6 @@
 package com.l1ght.samidare.terminal;
 
+import com.l1ght.samidare.platform.Entries.Ref;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.registry.SamidareContent;
@@ -28,8 +29,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
 
 public final class Terminals {
     public enum Device { TABLET, PHONE, LAPTOP }
@@ -38,10 +37,10 @@ public final class Terminals {
     public static final String TABLET_ID = "build_tablet";
     public static final String PHONE_ID = "build_flip_phone";
     public static final String LAPTOP_ID = "build_laptop";
-    public static DeferredItem<Item> coin;
-    public static DeferredItem<Handheld> tablet;
-    public static DeferredItem<Handheld> phone;
-    public static DeferredBlock<Laptop> laptop;
+    public static Ref<Item> coin;
+    public static Ref<Handheld> tablet;
+    public static Ref<Handheld> phone;
+    public static Ref<Laptop> laptop;
 
     private Terminals() {}
 
@@ -53,7 +52,7 @@ public final class Terminals {
                 () -> new Laptop(BlockBehaviour.Properties.of().strength(0.8f).dynamicShape().noOcclusion().sound(SoundType.METAL)), "electronics");
     }
 
-    private static <T extends Item> DeferredItem<T> item(String id, Supplier<T> factory) {
+    private static <T extends Item> Ref<T> item(String id, Supplier<T> factory) {
         var item = SamidareContent.ITEMS.register(id, factory);
         SamidareContent.ITEMS_BY_ID.put(id, item);
         SamidareContent.TAB_ITEMS.get("electronics").add(item);

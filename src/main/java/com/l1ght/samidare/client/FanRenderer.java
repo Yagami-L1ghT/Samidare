@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.FanBlock;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Shape;
@@ -17,8 +18,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
     private record Rotor(ModelResourceLocation model, double x, double y, int degreesPerTick) {}
@@ -37,11 +36,11 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
     }
 
     private static Rotor rotor(String id, double x, double y, int speed) {
-        var location = ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/appliance/" + id + "_rotor"));
+        var location = ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/appliance/" + id + "_rotor"));
         return new Rotor(location, x / 16, y / 16, speed);
     }
 
-    static void registerModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event) {
+    static void registerModels(ModelEvent.RegisterAdditional event) {
         ROTORS.values().forEach(rotor -> event.register(rotor.model()));
     }
 
@@ -64,17 +63,14 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
         pose.mulPose(Axis.ZP.rotationDegrees(angle));
         pose.translate(-entry.x(), -entry.y(), 0);
         random.setSeed(42);
-        for (var layer : rotor.getRenderTypes(state, random, ModelData.EMPTY)) {
+        for (var layer : LayeredModel.layers(rotor, state, random, ModelData.EMPTY)) {
             var consumers = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, rotor, 1, 1, 1,
-                    light, overlay, ModelData.EMPTY, layer);
+            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, LayeredModel.pass(rotor, ModelData.EMPTY, layer), 1, 1, 1,
+                    light, overlay);
         }
         pose.popPose();
     }
 
     @Override
-    public AABB getRenderBoundingBox(FanBlock.RotorEntity entity) {
-        return BlockEntityRenderer.super.getRenderBoundingBox(entity)
-                .move(0, FanBlock.Outdoor.verticalOffset(entity.getBlockState()), 0);
-    }
+    public boolean shouldRenderOffScreen(FanBlock.RotorEntity entity) { return true; }
 }

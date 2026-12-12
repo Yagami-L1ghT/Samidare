@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModList;
 
 /** No NetMusic dependency on the dedicated or client classpath unless the optional mod is loaded. */
 public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation sound, URI remote, int length,
@@ -37,7 +36,7 @@ public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation
         }
         if (!MusicSettings.external(level)) return Optional.empty();
         if ("netmusic".equals(id.getNamespace())) {
-            return MusicSettings.netMusic(level) && ModList.get().isLoaded("netmusic")
+            return MusicSettings.netMusic(level) && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("netmusic")
                     ? NetDisc.read(id, stack) : Optional.empty();
         }
         return MusicSources.read(id, stack).flatMap(source -> {

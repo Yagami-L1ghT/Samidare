@@ -98,14 +98,13 @@ public class FanBlock extends UsableFurnitureBlock.Appliance implements EntityBl
         }
     }
 
-    public static final class RotorEntity extends BlockEntity {
+    public static final class RotorEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
         public RotorEntity(BlockPos pos, BlockState state) {
             super(SamidareContent.FAN_BE.get(), pos, state);
         }
 
         @Override
         public void onLoad() {
-            super.onLoad();
             if (level instanceof ServerLevel server && getBlockState().getBlock() instanceof Outdoor outdoor) {
                 server.scheduleTick(worldPosition, outdoor, 1);
             }

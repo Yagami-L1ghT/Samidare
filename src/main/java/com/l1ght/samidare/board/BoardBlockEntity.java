@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BoardBlockEntity extends BlockEntity {
+public class BoardBlockEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     public String text = "";
     public int color = Board.PALETTE[0];
     public boolean bg = true;
@@ -30,7 +30,6 @@ public class BoardBlockEntity extends BlockEntity {
 
     @Override
     public void onLoad() {
-        super.onLoad();
         if (level != null && !level.isClientSide && getBlockState().getBlock() instanceof StationSignBlock station) {
             level.scheduleTick(worldPosition, station, 1);
         }

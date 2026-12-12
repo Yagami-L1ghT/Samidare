@@ -1,5 +1,7 @@
 package com.l1ght.samidare.registry;
 
+import com.l1ght.samidare.platform.Entries;
+import com.l1ght.samidare.platform.Entries.Ref;
 import com.google.gson.Gson;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.FacingBlock;
@@ -28,11 +30,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ShrineContent {
     public static final String EMA_WALL = "shrine_ema_wall";
@@ -91,32 +88,29 @@ public final class ShrineContent {
     private static final Assets ASSETS = load();
     public static final List<Fixture> FIXTURES = ASSETS.fixtures();
     public static final Map<String, ParkAssets.Label> TEXT = ASSETS.text();
-    private static final DeferredRegister.DataComponents COMPONENTS =
-            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Samidare.MOD_ID);
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ShrineItems.Wish>> WISH =
-            COMPONENTS.registerComponentType("ema_wish", builder -> builder.persistent(ShrineItems.Wish.CODEC)
-                    .networkSynchronized(ShrineItems.Wish.STREAM_CODEC));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmaWallBlockEntity>> EMA_WALL_BE =
+    private static final Entries<DataComponentType<?>> COMPONENTS =
+            new Entries<>(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE);
+    public static final Ref<DataComponentType<ShrineItems.Wish>> WISH =
+            COMPONENTS.register("ema_wish", () -> DataComponentType.<ShrineItems.Wish>builder().persistent(ShrineItems.Wish.CODEC)
+                    .networkSynchronized(ShrineItems.Wish.STREAM_CODEC).build());
+    public static final Ref<BlockEntityType<EmaWallBlockEntity>> EMA_WALL_BE =
             SamidareContent.BLOCK_ENTITY_TYPES.register("shrine_ema_wall", () -> BlockEntityType.Builder.of(
                     EmaWallBlockEntity::new, SamidareContent.BLOCKS_BY_ID.get(EMA_WALL).get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FortuneRackEntity>> FORTUNE_RACK_BE =
+    public static final Ref<BlockEntityType<FortuneRackEntity>> FORTUNE_RACK_BE =
             SamidareContent.BLOCK_ENTITY_TYPES.register(FORTUNE_RACK, () -> BlockEntityType.Builder.of(
                     FortuneRackEntity::new, SamidareContent.BLOCKS_BY_ID.get(FORTUNE_RACK).get()).build(null));
-    public static final DeferredItem<ShrineItems.Ema> EMA = item("shrine_ema", ShrineItems.Ema::new);
-    public static final DeferredItem<Item> COIN = item("shrine_copper_coin", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> INCENSE = item("shrine_incense", () -> new Item(new Item.Properties()));
+    public static final Ref<ShrineItems.Ema> EMA = item("shrine_ema", ShrineItems.Ema::new);
+    public static final Ref<Item> COIN = item("shrine_copper_coin", () -> new Item(new Item.Properties()));
+    public static final Ref<Item> INCENSE = item("shrine_incense", () -> new Item(new Item.Properties()));
 
-    public static void register(IEventBus modBus) {
+    public static void register() {
         for (var fixture : FIXTURES) SamidareContent.registerBlock(fixture.id(), fixture::create, TAB);
         for (var grade : ShrineItems.Grade.values()) item(grade.id(), () -> new ShrineItems.Omikuji(grade));
-        COMPONENTS.register(modBus);
-        modBus.addListener(ShrinePackets::register);
-        NeoForge.EVENT_BUS.addListener(EmaWallBlock::allowSneakRemoval);
-        NeoForge.EVENT_BUS.addListener(ShrineRoofBlock::allowSneakToggle);
+        COMPONENTS.publish();
     }
 
-    private static <T extends Item> DeferredItem<T> item(String id, Supplier<T> factory) {
-        DeferredItem<T> item = SamidareContent.ITEMS.register(id, factory);
+    private static <T extends Item> Ref<T> item(String id, Supplier<T> factory) {
+        Ref<T> item = SamidareContent.ITEMS.register(id, factory);
         SamidareContent.ITEMS_BY_ID.put(id, item);
         SamidareContent.TAB_ITEMS.get(TAB).add(item);
         return item;
