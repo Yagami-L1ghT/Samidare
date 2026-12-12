@@ -70,14 +70,14 @@ public final class RampRailBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         if (side == Direction.DOWN || side.getAxis().isHorizontal()) level.scheduleTick(pos, this, 1);
         return state;
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
         super.onPlace(state, level, pos, old, moved);
         if (!level.isClientSide && (!old.is(this) || old.getValue(FACING) != state.getValue(FACING))) {
             level.scheduleTick(pos, this, 1);
@@ -87,7 +87,7 @@ public final class RampRailBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         super.onRemove(state, level, pos, next, moved);
         if (!level.isClientSide && !next.is(this)) refreshLower(level, pos, state.getValue(FACING));
     }
@@ -101,7 +101,7 @@ public final class RampRailBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         BlockState resolved = layout(state, level, pos);
         if (resolved != state) {
             level.setBlock(pos, resolved, UPDATE_CLIENTS);
@@ -158,12 +158,12 @@ public final class RampRailBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return outlines.computeIfAbsent(state, key -> railShape(key, 4));
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return super.getShape(state, level, pos, context);
     }
 

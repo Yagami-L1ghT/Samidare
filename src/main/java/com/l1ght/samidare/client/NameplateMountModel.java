@@ -32,8 +32,8 @@ final class NameplateMountModel extends BakedModelWrapper<BakedModel> {
     }
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
-        event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals(Samidare.MOD_ID)
-                && id.id().getPath().startsWith("nameplate_") && !id.variant().equals("inventory")
+        event.getModels().replaceAll((id, model) -> id.getNamespace().equals(Samidare.MOD_ID)
+                && id.getPath().startsWith("nameplate_") && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory"))
                 ? new NameplateMountModel(model) : model);
     }
 

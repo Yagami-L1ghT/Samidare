@@ -69,7 +69,7 @@ public class CoolerBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         BlockState r = super.updateShape(s, d, n, l, p, np);
         return r.is(this) && d.getAxis().isHorizontal() ? connect(r, l, p) : r;
     }

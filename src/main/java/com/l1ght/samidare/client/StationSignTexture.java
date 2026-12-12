@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 final class StationSignTexture {
-    private static final ResourceLocation PAPER = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation PAPER = new ResourceLocation(
             "samidare", "textures/block/tram/station_sign_paper.png");
     private static final int WIDTH = 124, HEIGHT = 52;
     private static final int CACHE_LIMIT = 128;
@@ -54,10 +54,10 @@ final class StationSignTexture {
             vertex(out, pose, right, 27f / 16, z, 1, 0, normal, light);
         }
         while (TEXTURES.size() > CACHE_LIMIT) {
-            var oldest = TEXTURES.pollFirstEntry();
+            var oldest = TEXTURES.remove(TEXTURES.keySet().iterator().next());
             var manager = Minecraft.getInstance().getTextureManager();
             // The earlier sign may still be in the current render buffer.
-            Minecraft.getInstance().tell(() -> manager.release(oldest.getValue()));
+            Minecraft.getInstance().tell(() -> manager.release(oldest));
         }
     }
 
@@ -83,7 +83,7 @@ final class StationSignTexture {
                 pixels.setPixelRGBA(x, y, 0xFF000000 | (rgb & 0xFF) << 16 | rgb & 0xFF00 | rgb >>> 16 & 0xFF);
             }
         }
-        var id = ResourceLocation.fromNamespaceAndPath("samidare", "station_sign/" + nextId++);
+        var id = new ResourceLocation("samidare", "station_sign/" + nextId++);
         Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(pixels));
         return id;
     }
@@ -135,8 +135,8 @@ final class StationSignTexture {
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z,
             float u, float v, int normal, int light) {
-        out.addVertex(pose, x, y, z).setColor(255, 255, 255, 255).setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 0, normal);
+        out.vertex(pose.pose(), x, y, z).color(255, 255, 255, 255).uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose.normal(), 0, 0, normal).endVertex();
     }
 
     private record Key(String text, int percent, boolean rear) {}

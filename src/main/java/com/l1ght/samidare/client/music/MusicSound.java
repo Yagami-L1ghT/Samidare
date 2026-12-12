@@ -56,13 +56,13 @@ public final class MusicSound extends AbstractSoundInstance {
     @Override public WeighedSoundEvents resolve(SoundManager manager) {
         if (track.online()) {
             var event = new WeighedSoundEvents(location, null);
-            sound = new Sound(location, ConstantFloat.of(1f), ConstantFloat.of(1f), 1, Sound.Type.FILE, true, false, 20);
+            sound = new Sound(location.toString(), ConstantFloat.of(1f), ConstantFloat.of(1f), 1, Sound.Type.FILE, true, false, 20);
             event.addSound(sound);
             return event;
         }
         var event = super.resolve(manager);
         if (event != null && sound != SoundManager.EMPTY_SOUND && sound != SoundManager.INTENTIONALLY_EMPTY_SOUND && !sound.shouldStream()) {
-            sound = new Sound(sound.getLocation(), sound.getVolume(), sound.getPitch(), sound.getWeight(),
+            sound = new Sound(sound.getLocation().toString(), sound.getVolume(), sound.getPitch(), sound.getWeight(),
                     Sound.Type.FILE, true, false, sound.getAttenuationDistance());
         }
         return event;

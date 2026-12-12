@@ -15,20 +15,19 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.l1ght.samidare.platform.StreamCodec;
+import com.l1ght.samidare.platform.Message;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import com.l1ght.samidare.platform.Messages;
 
 public final class ScreenPackets {
     public static final int UP_CHUNK = 30000, DOWN_CHUNK = 512 * 1024;
 
-    public record Open(BlockPos pos, String image, int precision, int fit, boolean lit, int width, int height, boolean complete) implements CustomPacketPayload {
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_open"));
+    public record Open(BlockPos pos, String image, int precision, int fit, boolean lit, int width, int height, boolean complete) implements Message {
+        public static final Type<Open> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "screen_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.image, 64).writeVarInt(value.precision).writeVarInt(value.fit).writeBoolean(value.lit)
                 .writeVarInt(value.width).writeVarInt(value.height).writeBoolean(value.complete),
@@ -37,16 +36,16 @@ public final class ScreenPackets {
         @Override public Type<Open> type() { return TYPE; }
     }
 
-    public record Apply(BlockPos pos, String image, int precision, int fit, boolean lit) implements CustomPacketPayload {
-        public static final Type<Apply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_apply"));
+    public record Apply(BlockPos pos, String image, int precision, int fit, boolean lit) implements Message {
+        public static final Type<Apply> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "screen_apply"));
         public static final StreamCodec<FriendlyByteBuf, Apply> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.image, 64).writeVarInt(value.precision).writeVarInt(value.fit).writeBoolean(value.lit),
                 buf -> new Apply(buf.readBlockPos(), buf.readUtf(64), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
         @Override public Type<Apply> type() { return TYPE; }
     }
 
-    public record Chunk(String hash, int total, int index, byte[] data) implements CustomPacketPayload {
-        public static final Type<Chunk> UP = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_upload"));
+    public record Chunk(String hash, int total, int index, byte[] data) implements Message {
+        public static final Type<Chunk> UP = new Type<>(new ResourceLocation(Samidare.MOD_ID, "screen_upload"));
         static StreamCodec<FriendlyByteBuf, Chunk> codec(int limit) {
             return StreamCodec.of((buf, value) -> buf.writeUtf(value.hash, 64).writeVarInt(value.total).writeVarInt(value.index).writeByteArray(value.data),
                     buf -> new Chunk(buf.readUtf(64), buf.readVarInt(), buf.readVarInt(), buf.readByteArray(limit)));
@@ -54,16 +53,16 @@ public final class ScreenPackets {
         @Override public Type<Chunk> type() { return UP; }
     }
 
-    public record Down(Chunk chunk) implements CustomPacketPayload {
+    public record Down(Chunk chunk) implements Message {
         public static final StreamCodec<FriendlyByteBuf, Down> CODEC = StreamCodec.of((buf, value) -> Chunk.codec(DOWN_CHUNK).encode(buf, value.chunk),
                 buf -> new Down(Chunk.codec(DOWN_CHUNK).decode(buf)));
         @Override public Type<Down> type() { return DOWN_TYPE; }
     }
 
-    public static final CustomPacketPayload.Type<Down> DOWN_TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_download"));
+    public static final Message.Type<Down> DOWN_TYPE = new Message.Type<>(new ResourceLocation(Samidare.MOD_ID, "screen_download"));
 
-    public record Request(String hash) implements CustomPacketPayload {
-        public static final Type<Request> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_request"));
+    public record Request(String hash) implements Message {
+        public static final Type<Request> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "screen_request"));
         public static final StreamCodec<FriendlyByteBuf, Request> CODEC = StreamCodec.of((buf, value) -> buf.writeUtf(value.hash, 64),
                 buf -> new Request(buf.readUtf(64)));
         @Override public Type<Request> type() { return TYPE; }
@@ -108,21 +107,21 @@ public final class ScreenPackets {
         }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
-        registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> {
+    public static void register(Messages event) {
+        var registrar = event;
+        registrar.playToClient(Open.TYPE, Open.class, Open.CODEC, (payload, context) -> {
             if (FMLEnvironment.dist.isClient()) ScreenClient.open(payload);
         });
-        registrar.playToClient(DOWN_TYPE, Down.CODEC, (payload, context) -> {
+        registrar.playToClient(DOWN_TYPE, Down.class, Down.CODEC, (payload, context) -> {
             if (FMLEnvironment.dist.isClient()) ScreenClient.receive(payload.chunk);
         });
-        registrar.playToServer(Chunk.UP, Chunk.codec(UP_CHUNK), (payload, context) -> {
+        registrar.playToServer(Chunk.UP, Chunk.class, Chunk.codec(UP_CHUNK), (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) upload(player, payload);
         });
-        registrar.playToServer(Apply.TYPE, Apply.CODEC, (payload, context) -> {
+        registrar.playToServer(Apply.TYPE, Apply.class, Apply.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) apply(player, payload);
         });
-        registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
+        registrar.playToServer(Request.TYPE, Request.class, Request.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) request(player, payload.hash);
         });
     }
@@ -133,7 +132,7 @@ public final class ScreenPackets {
         if (level.getBlockState(pos).getBlock() instanceof BillboardBlock board) {
             var anchor = board.anchorPos(level.getBlockState(pos), pos);
             if (!(level.getBlockEntity(anchor) instanceof ScreenBlockEntity screen)) return;
-            PacketDistributor.sendToPlayer(player, new Open(pos, screen.image, screen.precision, screen.fit,
+            Messages.sendToPlayer(player, new Open(pos, screen.image, screen.precision, screen.fit,
                     level.getBlockState(anchor).getValue(ScreenBlock.LIT), board.w, board.h, board.isComplete(level, level.getBlockState(anchor), anchor)));
             return;
         }
@@ -141,7 +140,7 @@ public final class ScreenPackets {
         var layout = block.layout(level, pos);
         var source = block.source(level, layout);
         if (source == null) return;
-        PacketDistributor.sendToPlayer(player, new Open(pos, source.image, source.precision, source.fit,
+        Messages.sendToPlayer(player, new Open(pos, source.image, source.precision, source.fit,
                 level.getBlockState(source.getBlockPos()).getValue(ScreenBlock.LIT), layout.width(), layout.height(), layout.complete()));
     }
 
@@ -258,7 +257,7 @@ public final class ScreenPackets {
         for (int i = 0; i < count; i++) {
             int offset = i * DOWN_CHUNK;
             byte[] part = java.util.Arrays.copyOfRange(data, offset, Math.min(data.length, offset + DOWN_CHUNK));
-            PacketDistributor.sendToPlayer(player, new Down(new Chunk(hash, -data.length, i, part)));
+            Messages.sendToPlayer(player, new Down(new Chunk(hash, -data.length, i, part)));
         }
     }
 

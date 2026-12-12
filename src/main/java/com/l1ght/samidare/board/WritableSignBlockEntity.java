@@ -47,8 +47,8 @@ public class WritableSignBlockEntity extends BlockEntity {
         }
     }
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putString("text", text);
         tag.putInt("color", color);
         tag.putBoolean("glowing", glowing);
@@ -56,17 +56,17 @@ public class WritableSignBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         text = SignTextPackets.clip(tag.getString("text"));
         color = tag.contains("color") ? tag.getInt("color") : Board.PALETTE[10];
         glowing = tag.getBoolean("glowing");
-        size = tag.contains("size") ? Math.clamp(tag.getFloat("size"), .3f, 1f) : .8f;
+        size = tag.contains("size") ? net.minecraft.util.Mth.clamp(tag.getFloat("size"), .3f, 1f) : .8f;
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

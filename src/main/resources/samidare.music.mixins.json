@@ -2,7 +2,15 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.l1ght.samidare.client.music.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["SoundBridge$Manager", "SoundBridge$Engine", "SoundBridge$Resume", "Mp3ItemRenderMixin", "Mp3GlyphAccess"],
-  "injectors": {"defaultRequire": 1}
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "SoundBridge$Manager",
+    "SoundBridge$Engine",
+    "SoundBridge$Resume",
+    "Mp3ItemRenderMixin",
+    "Mp3GlyphAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

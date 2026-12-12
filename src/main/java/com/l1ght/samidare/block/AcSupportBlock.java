@@ -62,7 +62,7 @@ public final class AcSupportBlock extends FacingBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape base = super.getShape(state, level, pos, context);
         if (!isPlinth()) return base;
         BlockPos upper = pos.above();
@@ -76,7 +76,7 @@ public final class AcSupportBlock extends FacingBlock {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return super.getShape(state, level, pos, context);
     }
 
@@ -85,6 +85,6 @@ public final class AcSupportBlock extends FacingBlock {
         if (!isPlinth() || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         BlockPos upper = pos.above();
         BlockState above = level.getBlockState(upper);
-        return FanBlock.Outdoor.onPlinth(above) ? above.useWithoutItem(level, player, hit.withPosition(upper)) : InteractionResult.PASS;
+        return FanBlock.Outdoor.onPlinth(above) ? above.use(level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit.withPosition(upper)) : InteractionResult.PASS;
     }
 }

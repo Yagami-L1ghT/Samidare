@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -21,7 +20,7 @@ import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
-    private record Rotor(ModelResourceLocation model, double x, double y, int degreesPerTick) {}
+    private record Rotor(net.minecraft.resources.ResourceLocation model, double x, double y, int degreesPerTick) {}
     private static final Map<String, Rotor> ROTORS = Map.of(
             "fan_desk", rotor("fan_desk", 8, 10.4, 24),
             "fan_floor", rotor("fan_floor", 8, 11.13, 24),
@@ -37,7 +36,7 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
     }
 
     private static Rotor rotor(String id, double x, double y, int speed) {
-        var location = ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/appliance/" + id + "_rotor"));
+        var location = (new ResourceLocation("samidare", "block/appliance/" + id + "_rotor"));
         return new Rotor(location, x / 16, y / 16, speed);
     }
 

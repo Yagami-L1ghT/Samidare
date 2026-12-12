@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,7 +19,7 @@ import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity> {
-    static final ModelResourceLocation ARM = model("rail_crossing_barrier_arm"),
+    static final net.minecraft.resources.ResourceLocation ARM = model("rail_crossing_barrier_arm"),
             ARM_ROOT = model("rail_crossing_barrier_arm_root"), ARM_TIP = model("rail_crossing_barrier_arm_tip"),
             LAMP0 = model("rail_crossing_warning_light_lamp0"), LAMP1 = model("rail_crossing_warning_light_lamp1");
     private final net.minecraft.client.renderer.block.BlockRenderDispatcher blocks;
@@ -30,8 +29,8 @@ final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity
         blocks = context.getBlockRenderDispatcher();
     }
 
-    private static ModelResourceLocation model(String id) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/structure/" + id));
+    private static net.minecraft.resources.ResourceLocation model(String id) {
+        return (new ResourceLocation("samidare", "block/structure/" + id));
     }
 
     @Override
@@ -60,7 +59,7 @@ final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity
         pose.popPose();
     }
 
-    private static BakedModel get(ModelResourceLocation location) {
+    private static BakedModel get(net.minecraft.resources.ResourceLocation location) {
         return Minecraft.getInstance().getModelManager().getModel(location);
     }
 

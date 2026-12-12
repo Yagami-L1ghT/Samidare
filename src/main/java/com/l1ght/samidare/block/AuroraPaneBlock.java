@@ -20,7 +20,7 @@ public final class AuroraPaneBlock extends IronBarsBlock {
     }
 
     @Override
-    protected boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
+    public boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
         // The baked model hides only the parts of a stacked pane that actually touch.
         if (side.getAxis().isVertical()) return false;
         if (neighbor.getBlock() instanceof AuroraPaneBlock) {

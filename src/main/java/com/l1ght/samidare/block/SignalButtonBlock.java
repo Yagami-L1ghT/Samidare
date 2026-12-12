@@ -36,10 +36,10 @@ public class SignalButtonBlock extends SignalMountBlock {
     }
 
     @Override
-    protected boolean isSignalSource(BlockState state) { return true; }
+    public boolean isSignalSource(BlockState state) { return true; }
 
     @Override
-    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
+    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
         return state.getValue(POWERED) ? 15 : 0;
     }
 
@@ -59,7 +59,7 @@ public class SignalButtonBlock extends SignalMountBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
         if (!latched && state.getValue(POWERED)) {
             level.setBlock(pos, state.setValue(POWERED, false), UPDATE_ALL);
             level.updateNeighborsAt(pos, this);

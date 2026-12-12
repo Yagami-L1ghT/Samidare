@@ -64,10 +64,10 @@ public final class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity
             var matrix = pose.last().pose();
             var vertices = buffers.getBuffer(RenderType.debugQuads());
             int color = 0xFF000000 | board.color;
-            vertices.addVertex(matrix, 0, 0, 0).setColor(color);
-            vertices.addVertex(matrix, 0, board.h, 0).setColor(color);
-            vertices.addVertex(matrix, board.w, board.h, 0).setColor(color);
-            vertices.addVertex(matrix, board.w, 0, 0).setColor(color);
+            vertices.vertex(matrix, 0, 0, 0).color(color).endVertex();
+            vertices.vertex(matrix, 0, board.h, 0).color(color).endVertex();
+            vertices.vertex(matrix, board.w, board.h, 0).color(color).endVertex();
+            vertices.vertex(matrix, board.w, 0, 0).color(color).endVertex();
         }
         int[] characters = board.text.codePoints().toArray();
         for (int index = 0; index < characters.length && index < board.w / board.h; index++) {

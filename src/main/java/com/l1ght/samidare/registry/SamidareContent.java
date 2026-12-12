@@ -98,7 +98,7 @@ public final class SamidareContent {
                     .<FurnitureSeat>of(FurnitureSeat::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(.1f, .1f).noSave().noSummon().clientTrackingRange(4).build("samidare:furniture_seat"));
     public static final net.minecraft.resources.ResourceLocation SHELF_GOODS =
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "shelf_goods");
+            new net.minecraft.resources.ResourceLocation(Samidare.MOD_ID, "shelf_goods");
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Samidare.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Samidare.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Samidare.MOD_ID);
@@ -222,7 +222,7 @@ public final class SamidareContent {
             var staticBogey = BLOCKS.register(id + "_static",
                     () -> new com.l1ght.samidare.block.RailBogeyBlock(decoration().sound(SoundType.METAL), id));
             BLOCKS_BY_ID.put(id + "_static", staticBogey);
-            if (!net.neoforged.fml.ModList.get().isLoaded("create")) {
+            {
                 var item = ITEMS.register(id, () -> new BlockItem(staticBogey.get(), new Item.Properties()));
                 ITEMS_BY_ID.put(id, item);
                 TAB_ITEMS.get("rail_trams").add(item);
@@ -257,7 +257,7 @@ public final class SamidareContent {
             var before = previous;
             previous = TABS.register("tab_" + id, () -> {
                 var builder = CreativeModeTab.builder().title(Component.translatable("itemGroup.samidare." + id))
-                        .icon(() -> new ItemStack(TAB_ITEMS.get(id).getFirst().get()))
+                        .icon(() -> new ItemStack(TAB_ITEMS.get(id).get(0).get()))
                         .displayItems((parameters, output) -> TAB_ITEMS.get(id).forEach(item -> {
                             if (com.l1ght.samidare.urban.StreetKit.legacyItem(item.getId().getPath())) return;
                             // Shelf stock is changed on the placed shelf, not bought as separate items.
@@ -311,7 +311,7 @@ public final class SamidareContent {
         registerBlock("aero_aquarium", () -> new AeroAquariumBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
         registerBlock("aero_soda_glass", () -> new FacingBlock(decoration().noCollission().strength(.1f).sound(SoundType.GLASS),
                 Shape.b(6.25, 0, 6.25, 9.75, 4.5, 9.75), Shape.b(7.5, 4.5, 7.3, 10.3, 5.8, 8.2)), tab);
-        registerBlock("aero_jelly_glass_brick", () -> new TransparentBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
+        registerBlock("aero_jelly_glass_brick", () -> new TransparentBlock(decoration().strength(.3f).sound(SoundType.GLASS)) {}, tab);
         registerBlock("aero_microcement", () -> new Block(common()), tab);
         for (String id : AERO_RIBBON_TILES) {
             registerBlock(id, () -> new FacingBlock(common(), Shape.b(0, 0, 0, 16, 16, 16)), tab);
@@ -400,10 +400,10 @@ public final class SamidareContent {
                 case "shinkansen_n700s_cab_door" -> "shinkansen_n700s_nose_z7_r0";
                 default -> null;
             };
-            var sill = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, car + "_side_skirt");
+            var sill = new net.minecraft.resources.ResourceLocation(Samidare.MOD_ID, car + "_side_skirt");
             var sills = support == null ? new net.minecraft.resources.ResourceLocation[] {sill}
                     : new net.minecraft.resources.ResourceLocation[] {sill,
-                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, support)};
+                        new net.minecraft.resources.ResourceLocation(Samidare.MOD_ID, support)};
             TRAM_DOORS.add(registerBlock(id, () -> new com.l1ght.samidare.block.TramDoorBlock(decoration(), sills), "rail_trams"));
         }
         for (String[] console : ShinkansenKit.CONSOLE_NAMES) {
@@ -510,9 +510,7 @@ public final class SamidareContent {
         if (asset.id().equals("shower_fixture")) return new com.l1ght.samidare.block.ShowerBlock(properties, asset.boxes());
         if (TramKit.bench(asset.id())) {
             boolean driver = com.l1ght.samidare.block.CabSeat.isDriverSeat(asset.id());
-            return net.neoforged.fml.ModList.get().isLoaded("create")
-                    ? com.l1ght.samidare.compat.create.CreateCompat.bench(properties, driver, asset.boxes())
-                    : new UsableFurnitureBlock.Line(properties, new UsableFurnitureBlock.Seat(.45, driver ? .5 : .45), asset.boxes(), driver);
+            return new UsableFurnitureBlock.Line(properties, new UsableFurnitureBlock.Seat(.45, driver ? .5 : .45), asset.boxes(), driver);
         }
         if (asset.light() > 0 && asset.style() == ExportedBlocks.Style.LINE) properties.lightLevel(s -> asset.light());
         if (seat != null) return switch (asset.style()) {
@@ -674,12 +672,13 @@ public final class SamidareContent {
 
     private static <T extends Block> void addItem(String id, DeferredBlock<T> block, String tab) {
         BLOCKS_BY_ID.put(id, block);
-        DeferredItem<BlockItem> item = ITEMS.register(id, () -> switch (block.get()) {
-            case com.l1ght.samidare.urban.StreetBlock street -> street.createItem();
-            case MultiBlock multi -> new MultiBlockItem(multi);
-            case GroundLitterBlock litter -> new GroundLitterBlock.LitterItem(litter);
-            case com.l1ght.samidare.block.ParkAccessRailBlock rail -> new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);
-            default -> new BlockItem(block.get(), new Item.Properties());
+        DeferredItem<BlockItem> item = ITEMS.register(id, () -> {
+            Block value = block.get();
+            if (value instanceof com.l1ght.samidare.urban.StreetBlock street) return street.createItem();
+            if (value instanceof MultiBlock multi) return new MultiBlockItem(multi);
+            if (value instanceof GroundLitterBlock litter) return new GroundLitterBlock.LitterItem(litter);
+            if (value instanceof com.l1ght.samidare.block.ParkAccessRailBlock rail) return new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);
+            return new BlockItem(value, new Item.Properties());
         });
         ITEMS_BY_ID.put(id, item);
         if (tab != null) TAB_ITEMS.get(tab).add(item);

@@ -29,7 +29,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -60,8 +59,8 @@ final class TerminalGraphics implements AutoCloseable {
 
     static Geometry geometry(Terminals.Device device) { return DEVICES.get(device); }
 
-    static ModelResourceLocation model(String id) {
-        return ModelResourceLocation.standalone(Terminals.id("block/terminal/" + id));
+    static net.minecraft.resources.ResourceLocation model(String id) {
+        return (Terminals.id("block/terminal/" + id));
     }
 
     private static Map<Terminals.Device, Geometry> loadGeometry() {
@@ -95,7 +94,9 @@ final class TerminalGraphics implements AutoCloseable {
         var projection = new Matrix4f(RenderSystem.getProjectionMatrix());
         var sorter = RenderSystem.getVertexSorting();
         var modelView = RenderSystem.getModelViewStack();
-        modelView.pushMatrix().translation(0, 0, -3000);
+        modelView.pushPose();
+        modelView.setIdentity();
+        modelView.translate(0, 0, -3000);
         try {
             target.clear(Minecraft.ON_OSX);
             target.bindWrite(true);
@@ -109,7 +110,7 @@ final class TerminalGraphics implements AutoCloseable {
             GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR_MIPMAP_LINEAR);
             GL30.glGenerateMipmap(GL11.GL_TEXTURE_2D);
         } finally {
-            modelView.popMatrix();
+            modelView.popPose();
             RenderSystem.applyModelViewMatrix();
             RenderSystem.setProjectionMatrix(projection, sorter);
             GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, drawFramebuffer);
@@ -185,20 +186,21 @@ final class TerminalGraphics implements AutoCloseable {
 
     void drawDesk(BlockPos pos, Direction facing, float deskHeight, net.neoforged.neoforge.client.event.RenderLevelStageEvent event) {
         var local = deskGeometry(pos, facing, event.getCamera().getPosition(), deskHeight);
-        var view = new Matrix4f(event.getModelViewMatrix()).mul(local);
+        var view = new Matrix4f(event.getPoseStack().last().pose()).mul(local);
         var projection = event.getProjectionMatrix();
         deskInverse = new Matrix4f(projection).mul(view).invert();
         if (target == null) return;
         var model = RenderSystem.getModelViewStack();
         var priorProjection = new Matrix4f(RenderSystem.getProjectionMatrix());
         var sorter = RenderSystem.getVertexSorting();
-        model.pushMatrix().identity();
+        model.pushPose();
+        model.setIdentity();
         try {
             RenderSystem.applyModelViewMatrix();
             RenderSystem.setProjectionMatrix(projection, VertexSorting.DISTANCE_TO_ORIGIN);
             drawTexture(target.getColorTextureId(), view, geometry.panel);
         } finally {
-            model.popMatrix();
+            model.popPose();
             RenderSystem.applyModelViewMatrix();
             RenderSystem.setProjectionMatrix(priorProjection, sorter);
         }
@@ -248,7 +250,7 @@ final class TerminalGraphics implements AutoCloseable {
 
     private static void drawHardware(Minecraft mc, MultiBufferSource buffers, String model, Matrix4f transform) {
         var pose = new PoseStack();
-        pose.mulPose(transform);
+        pose.mulPoseMatrix(transform);
         var baked = mc.getModelManager().getModel(model(model));
         var layer = RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS);
         mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer), null,
@@ -269,7 +271,7 @@ final class TerminalGraphics implements AutoCloseable {
     private void grip(Minecraft mc, PlayerRenderer renderer, MultiBufferSource buffers, HumanoidArm arm, float x, float y) {
         float side = arm == HumanoidArm.RIGHT ? 1 : -1;
         var pose = new PoseStack();
-        pose.mulPose(new Matrix4f(frame).translate(x / 16, y / 16, 8.12f / 16)
+        pose.mulPoseMatrix(new Matrix4f(frame).translate(x / 16, y / 16, 8.12f / 16)
                 .rotateZ(side * 24 * Mth.DEG_TO_RAD).rotateX(-32 * Mth.DEG_TO_RAD)
                 .scale(.48f, .67f, .48f).translate(side * 6 / 16, -.72f, 0));
         if (arm == HumanoidArm.RIGHT) renderer.renderRightHand(pose, buffers, LightTexture.FULL_BRIGHT, mc.player);
@@ -285,12 +287,13 @@ final class TerminalGraphics implements AutoCloseable {
         try {
             RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
             RenderSystem.setShaderTexture(0, tex);
-            var mesh = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-            mesh.addVertex(vertex(matrix, r[0], r[3], r[4])).setUv(0, 1).setColor(-1);
-            mesh.addVertex(vertex(matrix, r[0], r[1], r[4])).setUv(0, 0).setColor(-1);
-            mesh.addVertex(vertex(matrix, r[2], r[1], r[4])).setUv(1, 0).setColor(-1);
-            mesh.addVertex(vertex(matrix, r[2], r[3], r[4])).setUv(1, 1).setColor(-1);
-            BufferUploader.drawWithShader(mesh.buildOrThrow());
+            var mesh = Tesselator.getInstance().getBuilder();
+            mesh.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+            vertex(mesh, matrix, r[0], r[3], r[4]).uv(0, 1).color(-1).endVertex();
+            vertex(mesh, matrix, r[0], r[1], r[4]).uv(0, 0).color(-1).endVertex();
+            vertex(mesh, matrix, r[2], r[1], r[4]).uv(1, 0).color(-1).endVertex();
+            vertex(mesh, matrix, r[2], r[3], r[4]).uv(1, 1).color(-1).endVertex();
+            BufferUploader.drawWithShader(mesh.end());
         } finally {
             RenderSystem.setShaderTexture(0, priorTexture);
             RenderSystem.setShader(() -> priorShader);
@@ -304,18 +307,23 @@ final class TerminalGraphics implements AutoCloseable {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        var mesh = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        mesh.addVertex(vertex(frame, r[0], r[3], r[4])).setColor(color);
-        mesh.addVertex(vertex(frame, r[0], r[3] - .16f, r[4])).setColor(color);
-        mesh.addVertex(vertex(frame, r[2], r[3] - .16f, r[4])).setColor(color);
-        mesh.addVertex(vertex(frame, r[2], r[3], r[4])).setColor(color);
-        BufferUploader.drawWithShader(mesh.buildOrThrow());
+        var mesh = Tesselator.getInstance().getBuilder();
+        mesh.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        vertex(mesh, frame, r[0], r[3], r[4]).color(color).endVertex();
+        vertex(mesh, frame, r[0], r[3] - .16f, r[4]).color(color).endVertex();
+        vertex(mesh, frame, r[2], r[3] - .16f, r[4]).color(color).endVertex();
+        vertex(mesh, frame, r[2], r[3], r[4]).color(color).endVertex();
+        BufferUploader.drawWithShader(mesh.end());
         RenderSystem.disableBlend();
         RenderSystem.enableCull();
     }
 
     private static Vector3f vertex(Matrix4f m, float x, float y, float z) {
         return m.transformPosition(new Vector3f(x / 16, y / 16, z / 16));
+    }
+
+    private static com.mojang.blaze3d.vertex.VertexConsumer vertex(com.mojang.blaze3d.vertex.VertexConsumer out, Matrix4f m, float x, float y, float z) {
+        return out.vertex(m, x / 16, y / 16, z / 16);
     }
 
     @Override public void close() {

@@ -45,18 +45,16 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
         REVISION.incrementAndGet();
-        event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals("samidare")
-                && !id.variant().equals("inventory") && RoofBlock.inheritsWall(id.id().getPath())
+        event.getModels().replaceAll((id, model) -> id.getNamespace().equals("samidare")
+                && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")) && RoofBlock.inheritsWall(id.getPath())
                 ? new RoofWallModel(model) : model);
     }
 
     private static boolean hasWall(BlockAndTintGetter level, BlockPos pos, BlockState state) {
-        return switch (state.getBlock()) {
-            case RoofBlock roof -> roof.hasBacking(state);
-            case RoofBlock.Line roof -> roof.hasBacking(state);
-            case ShrineRoofBlock roof -> state.getValue(ShrineRoofBlock.FULL_WALL);
-            default -> state.hasBlockEntity() && level.getBlockEntity(pos) instanceof UrbanCell city && city.hasRoofBacking();
-        };
+        if (state.getBlock() instanceof RoofBlock roof) return roof.hasBacking(state);
+        if (state.getBlock() instanceof RoofBlock.Line roof) return roof.hasBacking(state);
+        if (state.getBlock() instanceof ShrineRoofBlock) return state.getValue(ShrineRoofBlock.FULL_WALL);
+        return state.hasBlockEntity() && level.getBlockEntity(pos) instanceof UrbanCell city && city.hasRoofBacking();
     }
 
     @Override
@@ -89,7 +87,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         final var surfaces = hit == null ? Optional.ofNullable(readSurfaces(level, materialPos, material)) : hit;
         // The next block in this column, above or below, reuses the actual backing instead of walking it again.
         stack.forEach(at -> resolved.put(at, surfaces));
-        while (resolved.size() > 2048) resolved.pollFirstEntry();
+        while (resolved.size() > 2048) resolved.remove(resolved.keySet().iterator().next());
         return withSurfaces(base, surfaces.orElse(null));
     }
 
@@ -124,7 +122,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         if (material.getRenderShape() != RenderShape.MODEL) return null;
         Minecraft mc = Minecraft.getInstance();
         BakedModel model = mc.getBlockRenderer().getBlockModel(material);
-        ModelData supportData = model.getModelData(level, materialPos, material, level.getModelData(materialPos));
+        ModelData supportData = model.getModelData(level, materialPos, material, ModelData.EMPTY);
         RandomSource random = RandomSource.create(material.getSeed(materialPos));
         if (!model.getRenderTypes(material, random, supportData).contains(RenderType.solid())) return null;
 
@@ -278,8 +276,8 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
             for (int i = 0; i < 4; i++) {
                 int at = i * IQuadTransformer.STRIDE;
                 float x = read(vs, at + horizontal), y = read(vs, at + vertical);
-                float u = Math.clamp(u0 + ux * x + uy * y, minU, maxU);
-                float v = Math.clamp(v0 + vx * x + vy * y, minV, maxV);
+                float u = net.minecraft.util.Mth.clamp(u0 + ux * x + uy * y, minU, maxU);
+                float v = net.minecraft.util.Mth.clamp(v0 + vx * x + vy * y, minV, maxV);
                 vs[at + IQuadTransformer.UV0] = Float.floatToRawIntBits(u);
                 vs[at + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(v);
                 vs[at + IQuadTransformer.COLOR] = color;

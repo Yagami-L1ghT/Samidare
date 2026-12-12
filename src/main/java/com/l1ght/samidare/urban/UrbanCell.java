@@ -44,7 +44,7 @@ public final class UrbanCell extends BlockEntity {
 
     UrbanParts.Placement selected(Vec3 worldPoint) {
         var parts = parts();
-        if (parts.size() == 1) return parts.getFirst();
+        if (parts.size() == 1) return parts.get(0);
         Vec3 point = worldPoint.subtract(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
         UrbanParts.Placement best = null;
         double distance = Double.POSITIVE_INFINITY;
@@ -98,8 +98,8 @@ public final class UrbanCell extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.saveAdditional(tag, lookup);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         var save = new ListTag();
         for (var part : parts()) {
             var entry = new CompoundTag();
@@ -112,8 +112,8 @@ public final class UrbanCell extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.loadAdditional(tag, lookup);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         var values = new ArrayList<UrbanParts.Placement>();
         var save = tag.getList("modules", Tag.TAG_COMPOUND);
         for (int i = 0; i < save.size(); i++) {
@@ -128,8 +128,8 @@ public final class UrbanCell extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
-        return saveWithoutMetadata(lookup);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override
@@ -138,8 +138,8 @@ public final class UrbanCell extends BlockEntity {
     }
 
     @Override
-    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider lookup) {
-        super.onDataPacket(connection, packet, lookup);
+    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
+        super.onDataPacket(connection, packet);
         requestModelDataUpdate();
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }

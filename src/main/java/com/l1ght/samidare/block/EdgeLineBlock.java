@@ -76,7 +76,7 @@ public class EdgeLineBlock extends ConnBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         if (mirror == Mirror.NONE) return out;
         return out.setValue(conn(), switch (state.getValue(conn())) {
@@ -112,7 +112,7 @@ public class EdgeLineBlock extends ConnBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                 LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
             return connect(state, level, pos);
         }

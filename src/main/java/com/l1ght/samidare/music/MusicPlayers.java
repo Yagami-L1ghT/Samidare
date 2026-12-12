@@ -27,13 +27,13 @@ public final class MusicPlayers {
     private MusicPlayers() {}
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path);
+        return new ResourceLocation(Samidare.MOD_ID, path);
     }
 
     public static void register() {
         mp3 = SamidareContent.ITEMS.register(MP3_ID, () -> new Item(new Item.Properties().stacksTo(1)) {
             @Override
-            public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
+            public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level context, List<Component> lines, TooltipFlag flags) {
                 for (int n = 1; n <= 3; ++n) lines.add(Component.translatable("samidare.music.mp3.tip." + n).withStyle(ChatFormatting.GRAY));
             }
         });

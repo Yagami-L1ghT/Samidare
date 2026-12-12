@@ -99,7 +99,7 @@ public abstract class AeroBarBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                 BlockPos pos, BlockPos neighborPos) {
             return side.getAxis().isHorizontal() ? connect(state, level, pos) : state;
         }
@@ -162,7 +162,7 @@ public abstract class AeroBarBlock extends FacingBlock {
         }
 
         @Override
-        protected boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
+        public boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
             return connects(state, neighbor, side) || super.skipRendering(state, neighbor, side);
         }
 

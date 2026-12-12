@@ -38,7 +38,11 @@ public final class BasinWater extends Fluid {
             NeoForgeRegistries.Keys.FLUID_TYPES, Samidare.MOD_ID);
     public static final DeferredHolder<FluidType, FluidType> TYPE =
             TYPES.register("basin_water", () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("block.minecraft.water").canPushEntity(false).canSwim(false).canDrown(false)));
+                    .descriptionId("block.minecraft.water").canPushEntity(false).canSwim(false).canDrown(false)) {
+                @Override public void initializeClient(java.util.function.Consumer<net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions> out) {
+                    out.accept(new com.l1ght.samidare.client.BasinWaterRenderer());
+                }
+            });
     public static final DeferredHolder<Fluid, BasinWater> WATER = FLUIDS.register("basin_water", BasinWater::new);
     private static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final EnumProperty<Basin> BASIN = EnumProperty.create("basin", Basin.class);
@@ -152,7 +156,7 @@ public final class BasinWater extends Fluid {
 
     @Override
     public float getOwnHeight(FluidState state) {
-        return (float) (basin(state).surfaces().getFirst().y() / 16);
+        return (float) (basin(state).surfaces().get(0).y() / 16);
     }
 
     @Override

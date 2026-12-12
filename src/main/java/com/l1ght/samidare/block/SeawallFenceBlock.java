@@ -102,7 +102,7 @@ public final class SeawallFenceBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         if (side == Direction.UP) return state;
         BlockState next = layout(state, level, pos);
@@ -117,19 +117,19 @@ public final class SeawallFenceBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
         super.onPlace(state, level, pos, old, moved);
         if (!level.isClientSide && !old.is(this)) refresh(level, pos);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         super.onRemove(state, level, pos, next, moved);
         if (!level.isClientSide && !next.is(this)) refresh(level, pos);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         BlockState next = layout(state, level, pos);
         if (next != state) level.setBlock(pos, next, UPDATE_ALL);
     }

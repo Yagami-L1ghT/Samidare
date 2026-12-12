@@ -15,7 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
@@ -46,7 +46,7 @@ public final class ShrineRitualBlock extends FacingBlock {
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (kind == Kind.BELL || !stack.is(ShrineContent.COIN.get())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
-            stack.consume(1, player);
+            if (!player.getAbilities().instabuild) stack.shrink(1);
             if (kind == Kind.FORTUNE) {
                 player.getInventory().placeItemBackInInventory(ShrineItems.Grade.draw(level.random).stack());
                 level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, .8f, 1.08f);
@@ -94,7 +94,7 @@ public final class ShrineRitualBlock extends FacingBlock {
             if (!level.isClientSide && !state.getValue(LIT)) {
                 level.setBlock(pos, state.setValue(LIT, true), UPDATE_ALL);
                 level.scheduleTick(pos, this, 20 * 90);
-                stack.consume(1, player);
+                if (!player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, .45f, 1.18f);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -115,7 +115,7 @@ public final class ShrineRitualBlock extends FacingBlock {
         }
 
         @Override
-        protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
             if (kind == Kind.INCENSE && state.getValue(LIT)) level.setBlock(pos, state.setValue(LIT, false), UPDATE_ALL);
         }
 
@@ -142,7 +142,7 @@ public final class ShrineRitualBlock extends FacingBlock {
         }
 
         @Override
-        protected FluidState getFluidState(BlockState state) {
+        public FluidState getFluidState(BlockState state) {
             return state.getValue(FILLED) ? BasinWater.state(BasinWater.Basin.SHRINE_CHOZU, state.getValue(FACING)) : super.getFluidState(state);
         }
 
@@ -194,7 +194,7 @@ public final class ShrineRitualBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+        public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
             if (mirror == net.minecraft.world.level.block.Mirror.NONE) return state;
             return super.mirror(state, mirror).setValue(Props.CONN4, switch (state.getValue(Props.CONN4)) {
                 case LEFT -> Props.Conn.RIGHT;
@@ -227,7 +227,7 @@ public final class ShrineRitualBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                                          BlockPos pos, BlockPos neighborPos) {
             return connect(state, level, pos);
         }
@@ -261,12 +261,13 @@ public final class ShrineRitualBlock extends FacingBlock {
                     || !level.mayInteract(player, pos)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (level instanceof ServerLevel server) {
                 int ties = state.getValue(TIES);
+                var rack = ties == 4 ? null : storage(server, pos);
                 if (ties == 4) {
                     player.displayClientMessage(Component.translatable("message.samidare.shrine.rack_full"), true);
-                } else if (storage(server, pos) instanceof FortuneRackEntity rack
+                } else if (rack != null
                         && server.setBlock(pos, state.setValue(TIES, ties + 1), UPDATE_ALL)) {
                     rack.tie(player.getUUID(), stack);
-                    stack.consume(1, player);
+                    if (!player.getAbilities().instabuild) stack.shrink(1);
                     level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, .75f, 1.16f);
                 }
             }
@@ -308,7 +309,7 @@ public final class ShrineRitualBlock extends FacingBlock {
         }
 
         @Override
-        protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
             if (!level.isClientSide && !replacement.is(this) && level.getBlockEntity(pos) instanceof FortuneRackEntity rack) {
                 for (var slip : rack.slips()) popResource(level, pos, slip.item().copy());
             }

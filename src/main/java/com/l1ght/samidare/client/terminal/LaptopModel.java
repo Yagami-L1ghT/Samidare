@@ -29,7 +29,7 @@ final class LaptopModel extends BakedModelWrapper<BakedModel> {
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
         event.getModels().replaceAll((id, model) ->
-                id.id().equals(Terminals.id(Terminals.LAPTOP_ID)) && !id.variant().equals("inventory") ? new LaptopModel(model) : model);
+                id.getNamespace().equals("samidare") && id.getPath().equals(Terminals.LAPTOP_ID) && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")) ? new LaptopModel(model) : model);
     }
 
     @Override

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Minecraft Java 1.21.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 21 &nbsp;·&nbsp; <code>samidare</code>
+  <strong>Minecraft Java 1.20.4</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
 </p>
 
 Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. Build a row of shops from concrete, curtain walls, and roof tiles. Lay out an intersection with tactile paving, curbs, and traffic lights. Outfit the shops and tram stops with their own fixtures, signs, and interiors.
@@ -83,7 +83,7 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 | **Station signs and boards** | Right-click with an empty hand to edit. A station sign has five fields for kana, kanji, romanization, and the neighboring stations on the left and right. |
 | **Nameplates, storefront signs, and displays** | Edit text on nameplates and toggle lighting on supported signs. Assemble Shibuya display panels into a full rectangle that can wrap around an outside corner. Sneak and right-click with an empty hand to import a PNG or JPEG up to **2 MiB**. Set the pixel density and illumination, then choose stretch, fill, or original aspect ratio. |
 | **Traffic signs and signal equipment** | Sneak and right-click a hanging sign with an empty hand to cycle four mounting depths. Place it directly against the side of a signal pole or streetlight pole to mount it there. Signal controllers, push buttons, and pedestrian heads share the signal pole profile. |
-| **Trains and level crossings** | Pick a train placer from the Samidare Trams tab. Face along the train's length and right-click open ground or straight, level track. Crossing lights and barriers run in a synchronized cycle by default. Sneak and right-click with an empty hand to switch to redstone control. Right-click ticket gates with an empty hand to open or close them. |
+| **Trains and level crossings** | Pick a train placer from the Samidare Trams tab. Face along the train's length and right-click open ground. Crossing lights and barriers run in a synchronized cycle by default. Sneak and right-click with an empty hand to switch to redstone control. Right-click ticket gates with an empty hand to open or close them. |
 | **Shop and household fixtures** | Convenience-store automatic doors open as you approach. Sneak and right-click with an empty hand to change a vending machine’s color or switch an outdoor AC fan. Other appliances have controls suited to their fixtures. |
 | **Furniture and street fixtures** | Sit on supported seats. Openable trash cans have closed, open-empty, and open-filled appearances. |
 
@@ -91,15 +91,9 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 
 ### Install the mod
 
-1. Set up a **Minecraft Java 1.21.1** instance with **NeoForge** and **Java 21**.
-2. Put the Samidare JAR in the instance’s `mods/` directory and enter Creative mode.
-3. Find **五月雨** in the Mods menu and select a Samidare category in the Creative inventory. Create is optional for the train integration.
-
-### Run trains with Create
-
-Use the train placer on straight Create track. Link the station to the track segment immediately ahead of the first bogey, with the assembly direction pointing toward the rear of the train. Assemble at the station. Passenger doors follow each station's door-side setting when the train is stopped and close when it departs. Cab doors remain manually operated.
-
-The Series 0 and N700S train placers include their matching driving consoles. Once the train is assembled, right-click the console with an empty hand to take control. On an existing train, fit the matching console in front of the driver's seat with its control panel facing the seat.
+1. Install **Minecraft Java 1.20.4**, **Java 17** and **NeoForge 20.4.253**.
+2. Put `samidare-0.1.5-neoforge-1.20.4.jar` in `mods/`. For multiplayer, install the same build on the server and all clients.
+3. Enter Creative mode and open a Samidare tab in the inventory. This branch provides static trains, without Create train controls.
 
 ### LabPBR materials
 
@@ -107,7 +101,7 @@ Enable the matching LabPBR ZIP from `resourcepacks/` and turn on material reflec
 
 ### Build from GitHub
 
-Install JDK 21, clone this repository, and run the wrapper from the project root. The first build downloads Gradle and the compile-time dependencies.
+Install JDK 21 (Gradle) + JDK 17 (Minecraft), check out `neoforge-1.20.4`, and run the wrapper from the repository root:
 
 ```powershell
 .\gradlew.bat build
@@ -117,11 +111,11 @@ Install JDK 21, clone this repository, and run the wrapper from the project root
 ./gradlew build
 ```
 
-The JAR is written to `build/libs/`. Use `runClient` for a development client and `runData` to regenerate blockstates, translations, and related data.
+The release file is `build/libs/samidare-0.1.5-neoforge-1.20.4.jar`. Use `runClient` for the development client.
 
 | Path | Contents |
 | --- | --- |
-| `src/main/java` | Block behavior, interaction, rendering, and data generation |
+| `src/main/java` | Block behavior, interaction, and rendering |
 | `src/main/resources` | Hand-authored runtime models, textures, structures, and the mod icon |
 | `src/generated/resources` | Generated blockstates, derived models, item models, translations, and loot tables |
 | `gradle/wrapper` | Gradle Wrapper pinned to the project’s build version |

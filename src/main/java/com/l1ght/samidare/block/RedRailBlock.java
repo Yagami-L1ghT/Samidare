@@ -49,13 +49,13 @@ public class RedRailBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return side.getAxis().isHorizontal() ? connect(state, level, pos) : state;
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         if (mirror == net.minecraft.world.level.block.Mirror.NONE) return out;
         return out.setValue(Props.CONN6, switch (state.getValue(Props.CONN6)) {

@@ -65,7 +65,7 @@ public final class Terminals {
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("samidare", path);
+        return new ResourceLocation("samidare", path);
     }
 
     public static void translations(int language, BiConsumer<String, String> add) {
@@ -158,17 +158,17 @@ public final class Terminals {
         }
 
         @Override
-        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return super.getShape(state, level, pos, context).move(0, offset(state, level, pos), 0);
         }
 
         @Override
-        protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
             return top(level, pos, state.getValue(FACING)) > 0;
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                 net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos adjacent) {
             if (side == Direction.DOWN && !canSurvive(state, level, pos)) return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
             return state;

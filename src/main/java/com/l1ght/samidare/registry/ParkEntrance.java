@@ -47,7 +47,7 @@ public final class ParkEntrance {
     }
 
     public static void translations(int language, BiConsumer<String, String> add) {
-        for (List<String> entry : TEXT) add.accept("block.samidare." + entry.getFirst(), entry.get(language + 1));
+        for (List<String> entry : TEXT) add.accept("block.samidare." + entry.get(0), entry.get(language + 1));
         add.accept("tooltip.samidare.park_access_handrail", switch (language) {
             case 0 -> "对准坡道或平台的边缘放置。空手潜行右键：平地扶手换边，坡道上的扶手取下。";
             case 1 -> "坂路や踊り場の端を狙って設置。素手でスニーク右クリック：平地の手すりは位置を変更、坂路では取外し。";

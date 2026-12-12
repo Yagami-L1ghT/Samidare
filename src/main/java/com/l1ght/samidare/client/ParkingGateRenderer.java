@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,11 +17,11 @@ import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 final class ParkingGateRenderer implements BlockEntityRenderer<ParkingGateBlock.Entity> {
-    static final ModelResourceLocation ARM = armModel(""), ARM_ROOT = armModel("_root"), ARM_TIP = armModel("_tip");
+    static final net.minecraft.resources.ResourceLocation ARM = armModel(""), ARM_ROOT = armModel("_root"), ARM_TIP = armModel("_tip");
 
-    private static ModelResourceLocation armModel(String suffix) {
-        return ModelResourceLocation.standalone(
-                ResourceLocation.fromNamespaceAndPath("samidare", "block/road/parking_barrier_gate_arm" + suffix));
+    private static net.minecraft.resources.ResourceLocation armModel(String suffix) {
+        return (
+                new ResourceLocation("samidare", "block/road/parking_barrier_gate_arm" + suffix));
     }
     private final net.minecraft.client.renderer.block.BlockRenderDispatcher blocks;
     private final RandomSource random = RandomSource.create();

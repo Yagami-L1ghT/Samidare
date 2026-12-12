@@ -123,7 +123,7 @@ public class ShrineBoundaryBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return level.hasChunkAt(neighborPos) ? connectSide(state, side, neighbor) : state;
     }
@@ -158,12 +158,12 @@ public class ShrineBoundaryBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         if (form == Form.CORNER && mirror != Mirror.NONE) {
             return state.setValue(FACING, mirror.mirror(state.getValue(FACING).getCounterClockWise()).getOpposite());
         }
@@ -225,12 +225,12 @@ public class ShrineBoundaryBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState rotate(BlockState state, Rotation rotation) {
+        public BlockState rotate(BlockState state, Rotation rotation) {
             return GuardrailBlock.rotateArms(super.rotate(state, rotation), GuardrailBlock.ARMS, rotation);
         }
 
         @Override
-        protected BlockState mirror(BlockState state, Mirror mirror) {
+        public BlockState mirror(BlockState state, Mirror mirror) {
             // The column is symmetrical; its arm directions are in world coordinates.
             return GuardrailBlock.mirrorArms(state.setValue(FACING, mirror.mirror(state.getValue(FACING))),
                     GuardrailBlock.ARMS, mirror);

@@ -46,7 +46,7 @@ public final class ResizedSignBlock extends ExportedMultiBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         if (state.getValue(LARGE) || w == 1 || mirror == net.minecraft.world.level.block.Mirror.NONE) {
             return super.mirror(state, mirror);
         }
@@ -64,7 +64,7 @@ public final class ResizedSignBlock extends ExportedMultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (!state.getValue(LARGE) && colOf(state) == 1 && MultiBlock.rowOf(state) == 0
                 && direction == Direction.DOWN

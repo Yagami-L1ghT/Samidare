@@ -93,9 +93,9 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
             float u = cell + (axis == Direction.Axis.X ? z : x);
             if (flip) u = 4f - u;
             float v = axis == Direction.Axis.Y ? posZ + z : 4f - (posY + y);
-            u = Math.clamp(u, uMin, uMin + 1f);
+            u = net.minecraft.util.Mth.clamp(u, uMin, uMin + 1f);
             float vMin = axis == Direction.Axis.Y ? posZ : 3f - posY;
-            v = Math.clamp(v, vMin, vMin + 1f);
+            v = net.minecraft.util.Mth.clamp(v, vMin, vMin + 1f);
             vertices[offset + IQuadTransformer.UV0] = Float.floatToRawIntBits(sprite.getU(u / 4f));
             vertices[offset + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(sprite.getV(v / 4f));
         }

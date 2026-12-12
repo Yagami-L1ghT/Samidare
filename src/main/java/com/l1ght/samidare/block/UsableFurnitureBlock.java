@@ -168,7 +168,7 @@ public final class UsableFurnitureBlock {
         }
 
         @Override
-        protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        public void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
             if (state.getValue(BlockStateProperties.LIT)) {
                 level.setBlock(pos, state.setValue(BlockStateProperties.LIT, false), UPDATE_ALL);
             }

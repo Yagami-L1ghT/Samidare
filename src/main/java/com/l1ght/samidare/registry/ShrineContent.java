@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -91,11 +90,6 @@ public final class ShrineContent {
     private static final Assets ASSETS = load();
     public static final List<Fixture> FIXTURES = ASSETS.fixtures();
     public static final Map<String, ParkAssets.Label> TEXT = ASSETS.text();
-    private static final DeferredRegister.DataComponents COMPONENTS =
-            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Samidare.MOD_ID);
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ShrineItems.Wish>> WISH =
-            COMPONENTS.registerComponentType("ema_wish", builder -> builder.persistent(ShrineItems.Wish.CODEC)
-                    .networkSynchronized(ShrineItems.Wish.STREAM_CODEC));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmaWallBlockEntity>> EMA_WALL_BE =
             SamidareContent.BLOCK_ENTITY_TYPES.register("shrine_ema_wall", () -> BlockEntityType.Builder.of(
                     EmaWallBlockEntity::new, SamidareContent.BLOCKS_BY_ID.get(EMA_WALL).get()).build(null));
@@ -109,8 +103,6 @@ public final class ShrineContent {
     public static void register(IEventBus modBus) {
         for (var fixture : FIXTURES) SamidareContent.registerBlock(fixture.id(), fixture::create, TAB);
         for (var grade : ShrineItems.Grade.values()) item(grade.id(), () -> new ShrineItems.Omikuji(grade));
-        COMPONENTS.register(modBus);
-        modBus.addListener(ShrinePackets::register);
         NeoForge.EVENT_BUS.addListener(EmaWallBlock::allowSneakRemoval);
         NeoForge.EVENT_BUS.addListener(ShrineRoofBlock::allowSneakToggle);
     }

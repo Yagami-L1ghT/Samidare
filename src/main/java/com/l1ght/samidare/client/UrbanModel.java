@@ -59,7 +59,7 @@ final class UrbanModel implements BakedModel {
     record Source(String family) implements IUnbakedGeometry<Source> {
         @Override
         public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
-                               ModelState state, ItemOverrides overrides) {
+                               ModelState state, ItemOverrides overrides, net.minecraft.resources.ResourceLocation modelLocation) {
             var geometry = com.l1ght.samidare.urban.StreetKit.blocks().containsKey(family) ? Assets.STREET : Assets.GEOMETRY;
             var pages = new TextureAtlasSprite[geometry.atlases().length];
             for (int i = 0; i < pages.length; i++) pages[i] = sprites.apply(context.getMaterial("page" + i));
@@ -206,7 +206,7 @@ final class UrbanModel implements BakedModel {
         var pieces = data.get(UrbanCell.GEOMETRY);
         if (pieces == null || pieces.isEmpty()) return List.of();
         int index = layer == null ? -1 : WORLD.indexOf(layer);
-        if (pieces.size() == 1) return RoofWallModel.inheritGeneral(bake(pieces.getFirst()).at(index), data, side);
+        if (pieces.size() == 1) return RoofWallModel.inheritGeneral(bake(pieces.get(0)).at(index), data, side);
         var quads = new ArrayList<BakedQuad>();
         for (var draw : pieces) quads.addAll(bake(draw).at(index));
         return RoofWallModel.inheritGeneral(quads, data, side);
@@ -328,18 +328,18 @@ final class UrbanModel implements BakedModel {
         normal.normalize();
         var page = geometry.atlases()[atlas];
         var sprite = sprites[atlas];
-        var builder = new QuadBakingVertexConsumer();
+        var builder = new QuadBakingVertexConsumer.Buffered();
         builder.setSprite(sprite);
         builder.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
         builder.setTintIndex(-1);
         builder.setShade(true);
         builder.setHasAmbientOcclusion(street && page.layer() == 0);
         for (var v : new float[][]{a,b,c,d}) {
-            builder.addVertex(v[0],v[1],v[2]).setColor(255,255,255,255)
-                    .setUv(sprite.getU(v[3]/page.width()), sprite.getV(v[4]/page.height()))
-                    .setUv2(0,0).setNormal(normal.x, normal.y, normal.z);
+            builder.vertex(v[0],v[1],v[2]).color(255,255,255,255)
+                    .uv(sprite.getU(v[3]/page.width()), sprite.getV(v[4]/page.height()))
+                    .uv2(0,0).normal(normal.x, normal.y, normal.z).endVertex();
         }
-        out.layers.get(page.layer()).add(builder.bakeQuad());
+        out.layers.get(page.layer()).add(builder.getQuad());
     }
 
     private static final class MeshBuilder {

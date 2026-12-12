@@ -1,7 +1,7 @@
 package com.l1ght.samidare.music;
 
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -25,7 +25,7 @@ public final class MusicSettings {
 
     private MusicSettings() {}
 
-    public static void register(ModContainer container) {
+    public static void register(ModLoadingContext container) {
         container.registerConfig(ModConfig.Type.SERVER, SERVER, "samidare-music-server.toml");
         container.registerConfig(ModConfig.Type.CLIENT, CLIENT, "samidare-music-client.toml");
     }

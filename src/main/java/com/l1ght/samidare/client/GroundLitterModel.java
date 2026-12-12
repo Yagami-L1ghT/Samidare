@@ -14,7 +14,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -58,13 +57,13 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
             if (model != null) parts.put(name, List.copyOf(model.getQuads(null, null, RandomSource.create(0), ModelData.EMPTY, null)));
         }
         var geometry = new Geometry(Map.copyOf(parts));
-        event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals(Samidare.MOD_ID)
-                && id.id().getPath().startsWith("ground_litter_") && !id.variant().equals("inventory")
+        event.getModels().replaceAll((id, model) -> id.getNamespace().equals(Samidare.MOD_ID)
+                && id.getPath().startsWith("ground_litter_") && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory"))
                 ? new GroundLitterModel(model, geometry) : model);
     }
 
-    private static ModelResourceLocation resource(String name) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "block/ground_litter/" + name));
+    private static net.minecraft.resources.ResourceLocation resource(String name) {
+        return (new ResourceLocation(Samidare.MOD_ID, "block/ground_litter/" + name));
     }
 
     private static List<String> partNames() {

@@ -16,7 +16,7 @@ import net.minecraft.world.phys.AABB;
 
 final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoardBlock.Entity> {
     private static final RenderType ARROWS = RenderType.entityCutout(
-            ResourceLocation.fromNamespaceAndPath("samidare", "textures/gui/direction_board_arrows.png"));
+            new ResourceLocation("samidare", "textures/gui/direction_board_arrows.png"));
     private static final int IVORY = 0xFFF1EAD5;
     private final Font font;
 
@@ -97,8 +97,8 @@ final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoard
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float u, float v,
                                int light, int overlay) {
-        out.addVertex(pose, x, y, 0).setColor(255, 255, 255, 255).setUv(u, v)
-                .setOverlay(overlay).setLight(light).setNormal(pose, 0, 0, -1);
+        out.vertex(pose.pose(), x, y, 0).color(255, 255, 255, 255).uv(u, v)
+                .overlayCoords(overlay).uv2(light).normal(pose.normal(), 0, 0, -1).endVertex();
     }
 
     @Override

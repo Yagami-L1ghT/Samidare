@@ -19,7 +19,7 @@ public final class TramDoorBlock extends DoorBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (state.getValue(HALF) == DoubleBlockHalf.LOWER) {
             // The car skirt includes a raised threshold rather than a full block top.
             BlockState support = level.getBlockState(pos.below());

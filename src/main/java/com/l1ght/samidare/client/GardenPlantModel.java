@@ -39,8 +39,8 @@ final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
         Map<ShiftedQuad, BakedQuad> shifted = new ConcurrentHashMap<>();
-        event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals(Samidare.MOD_ID)
-                && ROOTED.contains(id.id().getPath()) && !id.variant().equals("inventory")
+        event.getModels().replaceAll((id, model) -> id.getNamespace().equals(Samidare.MOD_ID)
+                && ROOTED.contains(id.getPath()) && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory"))
                 ? new GardenPlantModel(model, shifted) : model);
     }
 

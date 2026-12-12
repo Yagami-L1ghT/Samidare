@@ -5,47 +5,46 @@ import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.l1ght.samidare.platform.StreamCodec;
+import com.l1ght.samidare.platform.Message;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import com.l1ght.samidare.platform.Messages;
 
 public final class SignTextPackets {
     public static final int LIMIT = 128;
 
-    public record Edit(BlockPos pos, String text, int color, boolean glowing, float size) implements CustomPacketPayload {
-        public static final Type<Edit> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "sign_text_edit"));
+    public record Edit(BlockPos pos, String text, int color, boolean glowing, float size) implements Message {
+        public static final Type<Edit> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "sign_text_edit"));
         public static final StreamCodec<FriendlyByteBuf, Edit> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size),
                 buf -> new Edit(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat()));
         @Override public Type<Edit> type() { return TYPE; }
     }
 
-    public record Open(BlockPos pos, String text, int color, boolean glowing, float size) implements CustomPacketPayload {
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "sign_text_open"));
+    public record Open(BlockPos pos, String text, int color, boolean glowing, float size) implements Message {
+        public static final Type<Open> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "sign_text_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size),
                 buf -> new Open(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat()));
         @Override public Type<Open> type() { return TYPE; }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
-        registrar.playToServer(Edit.TYPE, Edit.CODEC, (payload, context) -> {
+    public static void register(Messages event) {
+        var registrar = event;
+        registrar.playToServer(Edit.TYPE, Edit.class, Edit.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) apply(player, payload);
         });
-        registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> {
+        registrar.playToClient(Open.TYPE, Open.class, Open.CODEC, (payload, context) -> {
             if (FMLEnvironment.dist.isClient()) SignTextClient.open(payload);
         });
     }
 
     public static void open(ServerPlayer player, BlockPos pos) {
         WritableSignBlockEntity sign = target(player, pos);
-        if (sign != null) PacketDistributor.sendToPlayer(player, new Open(sign.getBlockPos(), sign.text, sign.color, sign.glowing, sign.size));
+        if (sign != null) Messages.sendToPlayer(player, new Open(sign.getBlockPos(), sign.text, sign.color, sign.glowing, sign.size));
     }
 
     static String clip(String text) {

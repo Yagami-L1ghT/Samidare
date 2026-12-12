@@ -22,7 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 import org.joml.Vector2f;
 import org.lwjgl.glfw.GLFW;
 
@@ -149,7 +149,7 @@ final class TerminalScreen extends Screen {
         if (selected < first) first = selected;
         if (selected >= first + rows()) first = selected - rows() + 1;
         first = Math.min(first, scrollRange());
-        notes = chosen == null ? List.of() : chosen.stack().getTooltipLines(Item.TooltipContext.of(minecraft.level), minecraft.player, TooltipFlag.NORMAL)
+        notes = chosen == null ? List.of() : chosen.stack().getTooltipLines(minecraft.player, TooltipFlag.NORMAL)
                 .stream().skip(1).filter(line -> !line.getString().isBlank()).toList();
         examples = chosen == null || chosen.blockId() == null ? List.of() : BuildExamples.forBlock(chosen.blockId());
         confirming = false;
@@ -380,7 +380,7 @@ final class TerminalScreen extends Screen {
         int noteEnd = examples.isEmpty() ? orderY : exampleLinkY();
         notes(gui, x, next + 5, a.width(), Math.min(3, Math.max(0, (noteEnd - next - 7) / 15)));
         if (!examples.isEmpty()) {
-            var label = examples.size() == 1 ? t("example_link", examples.getFirst().name()) : t("example_count", examples.size());
+            var label = examples.size() == 1 ? t("example_link", examples.get(0).name()) : t("example_count", examples.size());
             command(gui, label, x, exampleLinkY(), a.width(), VERMILION);
         }
         orderLine(gui, x, orderY);
@@ -656,7 +656,7 @@ final class TerminalScreen extends Screen {
         if (examples.isEmpty()) return;
         showing = examples;
         shownExample = 0;
-        example = showing.getFirst();
+        example = showing.get(0);
         direction = open.direction();
         stage = -1;
         page(Page.EXAMPLE);
@@ -741,7 +741,7 @@ final class TerminalScreen extends Screen {
             confirming = false;
             pending = true;
             message = t("processing");
-            PacketDistributor.sendToServer(new TerminalNetwork.Order(open.session(), ++sequence,
+            Messages.sendToServer(new TerminalNetwork.Order(open.session(), ++sequence,
                     copper ? "" : chosen.id(), qty(), copper, copper ? null : chosen.goods()));
         }
         dirty = true;

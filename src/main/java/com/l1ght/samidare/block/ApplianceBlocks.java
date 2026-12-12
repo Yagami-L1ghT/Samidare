@@ -60,12 +60,12 @@ public final class ApplianceBlocks {
         }
 
         @Override
-        protected FluidState getFluidState(BlockState state) {
+        public FluidState getFluidState(BlockState state) {
             return state.getValue(LIT) ? BasinWater.state(basin, state.getValue(FACING)) : super.getFluidState(state);
         }
 
         @Override
-        protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+        public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
             // The inset surface does not waterlog the whole cabinet cell.
             return true;
         }
@@ -86,7 +86,7 @@ public final class ApplianceBlocks {
         }
 
         @Override
-        protected FluidState getFluidState(BlockState state) {
+        public FluidState getFluidState(BlockState state) {
             if (rowOf(state) == 0 && state.getValue(LIT)) {
                 return BasinWater.state(BasinWater.Basin.VANITY, state.getValue(FACING));
             }
@@ -109,7 +109,7 @@ public final class ApplianceBlocks {
         }
 
         @Override
-        protected FluidState getFluidState(BlockState state) {
+        public FluidState getFluidState(BlockState state) {
             return state.getValue(OPEN) ? BasinWater.state(BasinWater.Basin.TOILET, state.getValue(FACING)) : super.getFluidState(state);
         }
 

@@ -139,7 +139,7 @@ public final class MeshTransitionPostBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         var next = super.updateShape(state, side, neighbor, level, pos, neighborPos);
         if (!next.is(this) || !accepts(next, mesh, side)) return next;
@@ -147,18 +147,18 @@ public final class MeshTransitionPostBlock extends MultiBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
         super.onPlace(state, level, pos, previous, moving);
         if (!level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         PanelChunkRefresh.refreshPlacement(level, pos);
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return mirror == Mirror.NONE ? state : super.mirror(state, mirror)
                 .setValue(left(), state.getValue(right())).setValue(right(), state.getValue(left()));
     }

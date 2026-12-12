@@ -61,7 +61,7 @@ public final class TramCarBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return state;
     }
@@ -78,7 +78,7 @@ public final class TramCarBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return mirror == Mirror.NONE ? out : out.setValue(X, WIDTH - 1 - state.getValue(X));
     }
