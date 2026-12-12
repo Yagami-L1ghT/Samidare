@@ -1,40 +1,61 @@
 package com.l1ght.samidare;
 
+import com.l1ght.samidare.block.*;
+import com.l1ght.samidare.block.konbini.AutoDoorBlock;
+import com.l1ght.samidare.city.CityFixtureEvents;
+import com.l1ght.samidare.music.MusicSettings;
+import com.l1ght.samidare.platform.Messages;
 import com.l1ght.samidare.registry.SamidareContent;
-import com.l1ght.samidare.board.BoardPackets;
-import com.l1ght.samidare.data.SamidareData;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
+import com.l1ght.samidare.screen.ScreenBlock;
+import com.l1ght.samidare.screen.ScreenPackets;
+import com.l1ght.samidare.terminal.TerminalSettings;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 
-@Mod(Samidare.MOD_ID)
-public final class Samidare {
+public final class Samidare implements ModInitializer {
     public static final String MOD_ID = "samidare";
 
-    public Samidare(IEventBus modBus, ModContainer container) {
-        SamidareContent.register(modBus);
-        com.l1ght.samidare.music.MusicSettings.register(container);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.block.MultiBlock::allowPruning);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::load);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::unload);
-        modBus.addListener(com.l1ght.samidare.terminal.TerminalNetwork::register);
-        com.l1ght.samidare.block.BasinWater.register(modBus);
-        modBus.addListener(BoardPackets::register);
-        modBus.addListener(com.l1ght.samidare.board.SignTextPackets::register);
-        modBus.addListener(com.l1ght.samidare.board.DirectionBoardPackets::register);
-        modBus.addListener(com.l1ght.samidare.screen.ScreenPackets::register);
-        modBus.addListener(com.l1ght.samidare.city.CityFixturePackets::register);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
-                com.l1ght.samidare.screen.ScreenPackets.forget(event.getEntity().getUUID()));
-        modBus.addListener(SamidareData::gather);
-        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) -> {
-            var blocks = SamidareContent.BLOCKS.getEntries().stream().map(e -> e.get())
-                    .sorted((a, b) -> b.getStateDefinition().getPossibleStates().size() - a.getStateDefinition().getPossibleStates().size()).toList();
-            var log = com.mojang.logging.LogUtils.getLogger();
-            log.info("Samidare states: {} blocks, {} total", blocks.size(), blocks.stream().mapToInt(b -> b.getStateDefinition().getPossibleStates().size()).sum());
-            blocks.stream().limit(20).forEach(b -> log.info("  {} {}", b.getStateDefinition().getPossibleStates().size(),
-                    net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b)));
+    @Override
+    public void onInitialize() {
+        BasinWater.register();
+        SamidareContent.register();
+        CityFixtureEvents.register();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((entity, level) -> {
+            if (entity instanceof com.l1ght.samidare.platform.LoadAware aware) aware.onLoad();
         });
-        if (net.neoforged.fml.ModList.get().isLoaded("create")) com.l1ght.samidare.compat.create.CreateCompat.init(modBus);
+        net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) ->
+                !(state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock block)
+                        || block.allowBreak(state, level, pos, player, player.hasCorrectToolForDrops(state)));
+        net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((from, to, alive) -> {
+            if (alive) ((com.l1ght.samidare.platform.PlayerGuide) to).samidare$guideData()
+                    .merge(((com.l1ght.samidare.platform.PlayerGuide) from).samidare$guideData());
+        });
+        UseBlockCallback.EVENT.register(MultiBlock::sneakUse);
+        ServerChunkEvents.CHUNK_LOAD.register(PanelChunkRefresh::load);
+        ServerChunkEvents.CHUNK_UNLOAD.register(AutoDoorBlock::unload);
+        ServerTickEvents.END_WORLD_TICK.register(MultiBlockCleanup::retryLoadedChunks);
+        ServerTickEvents.END_WORLD_TICK.register(ScreenBlock::processLayouts);
+        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(AutoDoorBlock::detectPlayers));
+        ServerLifecycleEvents.SERVER_STARTING.register(TerminalSettings::load);
+        ServerLifecycleEvents.SERVER_STOPPED.register(TerminalSettings::unload);
+        ServerLifecycleEvents.SERVER_STARTING.register(MusicSettings::load);
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ScreenPackets.forget(handler.player.getUUID()));
+        var bus = new Messages();
+        com.l1ght.samidare.board.BoardPackets.register(bus);
+        com.l1ght.samidare.board.SignTextPackets.register(bus);
+        com.l1ght.samidare.board.DirectionBoardPackets.register(bus);
+        ScreenPackets.register(bus);
+        com.l1ght.samidare.city.CityFixturePackets.register(bus);
+        com.l1ght.samidare.shrine.ShrinePackets.register(bus);
+        com.l1ght.samidare.terminal.TerminalNetwork.register(bus);
+        MusicSettings.register(bus);
+        var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
+        var registered = blocks.stream().filter(b -> MOD_ID.equals(blocks.getKey(b).getNamespace())).toList();
+        com.mojang.logging.LogUtils.getLogger().info("Samidare states: {} blocks, {} total", registered.size(),
+                registered.stream().mapToInt(b -> b.getStateDefinition().getPossibleStates().size()).sum());
     }
 }

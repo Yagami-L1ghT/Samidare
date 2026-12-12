@@ -11,7 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.locale.Language;
 import net.minecraft.util.FormattedCharSequence;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 
 public final class ShrineNoteScreen extends Screen {
     private final ShrinePackets.Open note;
@@ -72,7 +72,7 @@ public final class ShrineNoteScreen extends Screen {
             int buttonWidth = (inner - 6) / 2;
             addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
                 if (draft.isBlank()) return;
-                PacketDistributor.sendToServer(new ShrinePackets.Write(note.token(), draft));
+                Messages.sendToServer(new ShrinePackets.Write(note.token(), draft));
                 onClose();
             }).bounds(left + 12, buttonY, buttonWidth, 20).build());
             addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())
@@ -89,14 +89,20 @@ public final class ShrineNoteScreen extends Screen {
     private int lastScroll() { return Math.max(0, lines.size() - visibleLines()); }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-        if (editing() || lastScroll() == 0 || vertical == 0) return super.mouseScrolled(x, y, horizontal, vertical);
-        firstLine = Math.clamp(firstLine + (vertical < 0 ? 1 : -1), 0, lastScroll());
+    public boolean mouseScrolled(double x, double y, double vertical) {
+        if (editing() || lastScroll() == 0 || vertical == 0) return super.mouseScrolled(x, y, vertical);
+        firstLine = net.minecraft.util.Mth.clamp(firstLine + (vertical < 0 ? 1 : -1), 0, lastScroll());
         return true;
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int x, int y, float partial) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics);
+        super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics graphics) {
         graphics.fill(0, 0, width, height, 0xA01A120F);
         int end = left + paperWidth;
         int bottom = top + bodyHeight + (editing() ? 86 : 76);

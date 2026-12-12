@@ -23,10 +23,7 @@ public final class GardenPlanterBlock extends FacingBlock {
         this.soilHeight = soilHeight;
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(properties -> new GardenPlanterBlock(properties, boxes, soilHeight));
-    }
+
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

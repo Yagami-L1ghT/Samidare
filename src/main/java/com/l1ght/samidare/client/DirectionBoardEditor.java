@@ -10,7 +10,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 
 public final class DirectionBoardEditor extends Screen {
     private static final String KEY = "screen.samidare.direction_board";
@@ -83,7 +83,7 @@ public final class DirectionBoardEditor extends Screen {
         }
         int half = (panelWidth - 6) / 2;
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
-            PacketDistributor.sendToServer(new DirectionBoardPackets.Edit(
+            Messages.sendToServer(new DirectionBoardPackets.Edit(
                     payload.clicked(), payload.revision(), new Text(primary, secondary, english, arrow)));
             onClose();
         }).bounds(left, top + 91 + extra, half, 20).build());
@@ -98,7 +98,7 @@ public final class DirectionBoardEditor extends Screen {
 
     private Component arrowLabel(Arrow choice) {
         String symbol = choice == Arrow.NONE ? "–" : choice.symbol;
-        return Component.literal(symbol).withColor(choice == arrow ? 0xFFDA72 : 0xFFFFFF);
+        return Component.literal(symbol).withStyle(style -> style.withColor(choice == arrow ? 0xFFDA72 : 0xFFFFFF));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client.music;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.music.MusicPlayers;
 import com.l1ght.samidare.music.TurntableBlock;
@@ -14,19 +15,15 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlock.Deck> {
-    private static final ModelResourceLocation ARM = model("arm");
-    private static final ModelResourceLocation DISC = model("record");
+    private static final net.minecraft.resources.ResourceLocation ARM = model("arm");
+    private static final net.minecraft.resources.ResourceLocation DISC = model("record");
     private static final double ARM_X = 13.25 / 16, ARM_Y = 6.5 / 16, ARM_Z = 4.25 / 16;
     private static final double DISK_X = 6.5 / 16, DISK_Z = 8.5 / 16;
     // Visual turn only: four seconds per revolution. Never change the audio clock.
@@ -40,8 +37,8 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
 
     public TurntableRenderer(BlockEntityRendererProvider.Context ctx) { blocks = ctx.getBlockRenderDispatcher(); }
 
-    private static ModelResourceLocation model(String part) {
-        return ModelResourceLocation.standalone(MusicPlayers.id("block/music/vinyl_turntable_" + part));
+    private static net.minecraft.resources.ResourceLocation model(String part) {
+        return (MusicPlayers.id("block/music/vinyl_turntable_" + part));
     }
 
     public static void registerModels(ModelEvent.RegisterAdditional event) {
@@ -83,12 +80,12 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
         pose.popPose();
     }
 
-    private void renderPart(BlockState state, ModelResourceLocation id, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        var model = Minecraft.getInstance().getModelManager().getModel(id);
+    private void renderPart(BlockState state, net.minecraft.resources.ResourceLocation id, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        var model = net.fabricmc.fabric.api.client.model.BakedModelManagerHelper.getModel(Minecraft.getInstance().getModelManager(), id);
         random.setSeed(42);
-        for (var layer : model.getRenderTypes(state, random, ModelData.EMPTY)) {
+        for (var layer : LayeredModel.layers(model, state, random, ModelData.EMPTY)) {
             var buffer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), buffer, state, model, 1, 1, 1, light, overlay, ModelData.EMPTY, layer);
+            blocks.getModelRenderer().renderModel(pose.last(), buffer, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
         }
     }
 
@@ -115,7 +112,7 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
     }
 
     private static void vertex(VertexConsumer mesh, PoseStack.Pose pose, float x, float y, float z, float u, float v, int light, int overlay) {
-        mesh.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setOverlay(overlay).setLight(light).setNormal(pose, 0, 1, 0);
+        mesh.vertex(pose.pose(), x, y, z).color(-1).uv(u, v).overlayCoords(overlay).uv2(light).normal(pose.normal(), 0, 1, 0).endVertex();
     }
 
     private static final class CueAnimation {

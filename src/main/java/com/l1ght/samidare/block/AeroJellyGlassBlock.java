@@ -32,10 +32,7 @@ public final class AeroJellyGlassBlock extends FacingBlock {
                 .setValue(UP, false).setValue(DOWN, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(AeroJellyGlassBlock::new);
-    }
+
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -67,7 +64,7 @@ public final class AeroJellyGlassBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return switch (side) {
             case UP -> state.setValue(UP, samePlane(state, neighbor));
@@ -77,7 +74,7 @@ public final class AeroJellyGlassBlock extends FacingBlock {
     }
 
     @Override
-    protected boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
+    public boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
         return (side.getAxis().isHorizontal() && side.getAxis() != state.getValue(FACING).getAxis()
                 && samePlane(state, neighbor)) || super.skipRendering(state, neighbor, side);
     }

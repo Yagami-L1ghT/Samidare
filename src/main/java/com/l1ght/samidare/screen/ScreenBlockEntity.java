@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class ScreenBlockEntity extends BlockEntity {
+public class ScreenBlockEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     public static final int[] PRECISIONS = {8, 16, 32, 64};
     public String image = "";
     public int precision = 32, fit, u, v, w, h;
@@ -21,7 +21,6 @@ public class ScreenBlockEntity extends BlockEntity {
 
     @Override
     public void onLoad() {
-        super.onLoad();
         // Recheck connections crossing chunk boundaries, not every update in a large saved wall.
         if (level instanceof net.minecraft.server.level.ServerLevel server && getBlockState().getBlock() instanceof ScreenBlock
                 && ((worldPosition.getX() & 15) % 15 == 0 || (worldPosition.getZ() & 15) % 15 == 0)) {
@@ -58,8 +57,8 @@ public class ScreenBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putString("image", image);
         tag.putInt("precision", precision);
         tag.putInt("fit", fit);
@@ -67,13 +66,13 @@ public class ScreenBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         String id = tag.getString("image");
         image = validImage(id) ? id : "";
         int value = tag.getInt("precision");
         precision = validPrecision(value) ? value : 32;
-        fit = Math.clamp(tag.getInt("fit"), 0, 2);
+        fit = net.minecraft.util.Mth.clamp(tag.getInt("fit"), 0, 2);
         int[] cell = tag.getIntArray("cell");
         boolean ok = cell.length == 4 && cell[2] > 0 && cell[3] > 0
                 && (long) cell[2] * cell[3] <= ScreenBlock.MAX_CELLS
@@ -85,8 +84,8 @@ public class ScreenBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

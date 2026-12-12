@@ -36,10 +36,7 @@ public final class ParkRampBlock extends FacingBlock {
         registerDefaultState(defaultBlockState().setValue(LEFT_RAIL, false).setValue(RIGHT_RAIL, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(properties -> new ParkRampBlock(properties, rise));
-    }
+
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -58,7 +55,7 @@ public final class ParkRampBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState rotated = super.mirror(state, mirror);
         return mirror == Mirror.NONE ? rotated : rotated.setValue(LEFT_RAIL, state.getValue(RIGHT_RAIL))
                 .setValue(RIGHT_RAIL, state.getValue(LEFT_RAIL));
@@ -107,7 +104,7 @@ public final class ParkRampBlock extends FacingBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+    public VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.world.phys.shapes.CollisionContext context) {
         return outlines.computeIfAbsent(state, this::outline);
     }
@@ -115,7 +112,7 @@ public final class ParkRampBlock extends FacingBlock {
     private final java.util.Map<BlockState,VoxelShape> outlines = new java.util.concurrent.ConcurrentHashMap<>();
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+    public VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.world.phys.shapes.CollisionContext context) {
         return super.getShape(state, level, pos, context);
     }
@@ -135,13 +132,13 @@ public final class ParkRampBlock extends FacingBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
         if (!old.is(this)) ParkAccessRailBlock.refresh(level, pos);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         super.onRemove(state, level, pos, replacement, moving);
         if (!replacement.is(this)) ParkAccessRailBlock.refresh(level, pos);
     }

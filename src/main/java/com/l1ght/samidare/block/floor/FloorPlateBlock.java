@@ -15,7 +15,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class FloorPlateBlock extends DirectionalBlock {
-    public static final MapCodec<FloorPlateBlock> CODEC = simpleCodec(FloorPlateBlock::new);
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Map.of(
             Direction.UP, Block.box(0, 0, 0, 16, 2, 16),
             Direction.DOWN, Block.box(0, 14, 0, 16, 16, 16),
@@ -29,18 +28,15 @@ public class FloorPlateBlock extends DirectionalBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
-    @Override
-    protected MapCodec<? extends DirectionalBlock> codec() {
-        return CODEC;
-    }
+
 
     @Override
-    protected BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
+    public BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
         return s.setValue(FACING, r.rotate(s.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState s, net.minecraft.world.level.block.Mirror m) {
+    public BlockState mirror(BlockState s, net.minecraft.world.level.block.Mirror m) {
         return s.setValue(FACING, m.mirror(s.getValue(FACING)));
     }
 
@@ -55,7 +51,7 @@ public class FloorPlateBlock extends DirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+    public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         return SHAPES.get(s.getValue(FACING));
     }
 }

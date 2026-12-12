@@ -64,7 +64,7 @@ public final class MountedFittingBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return side == state.getValue(FACING).getOpposite() ? connect(state, neighbor) : state;
     }

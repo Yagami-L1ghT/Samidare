@@ -32,7 +32,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.fml.ModList;
 
 public final class TrainPlacer extends Item {
     private static final BlockPos PIVOT = new BlockPos(1, 0, 0);
@@ -56,7 +55,7 @@ public final class TrainPlacer extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
+    public void appendHoverText(ItemStack stack, Level context, List<Component> lines, TooltipFlag flags) {
         lines.add(Component.translatable(MESSAGE + "instructions"));
     }
 
@@ -72,12 +71,12 @@ public final class TrainPlacer extends Item {
         var pos = context.getClickedPos();
         var state = level.getBlockState(pos);
         var player = context.getPlayer();
-        boolean createTrack = ModList.get().isLoaded("create") && CreateCompat.isTrack(state);
+        boolean createTrack = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("create") && CreateCompat.isTrack(state);
         Direction.Axis axis = null;
         if (createTrack) {
             axis = CreateCompat.trackAxis(state);
         } else if (state.getBlock() instanceof BaseRailBlock rail) {
-            RailShape shape = rail.getRailDirection(state, level, pos, null);
+            RailShape shape = state.getValue(rail.getShapeProperty());
             if (shape == RailShape.NORTH_SOUTH) axis = Direction.Axis.Z;
             if (shape == RailShape.EAST_WEST) axis = Direction.Axis.X;
         } else {
@@ -99,7 +98,7 @@ public final class TrainPlacer extends Item {
             default -> Rotation.NONE;
         };
         String templateId = (createTrack ? "train_" : "static_train_") + key;
-        var template = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, templateId)).orElse(null);
+        var template = level.getStructureManager().get(new ResourceLocation(Samidare.MOD_ID, templateId)).orElse(null);
         if (template == null) return fail(context, "missing");
         var settings = new StructurePlaceSettings().setRotation(rotation).setRotationPivot(PIVOT).setIgnoreEntities(true)
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);
@@ -119,7 +118,7 @@ public final class TrainPlacer extends Item {
                 return fail(context, "blocked", cell.toShortString());
             }
             if (player != null && player.getBoundingBox().intersects(new AABB(cell))) {
-                var placed = part.state().rotate(level, cell, rotation);
+                var placed = part.state().rotate(rotation);
                 for (var shape : placed.getCollisionShape(level, cell).toAabbs()) {
                     if (player.getBoundingBox().intersects(shape.move(cell))) return fail(context, "step_back");
                 }

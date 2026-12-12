@@ -15,21 +15,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /** Remember just the unloaded cells of dismantled assemblies, not all assemblies in the world. */
-@EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class MultiBlockCleanup extends SavedData {
     private static final String FILE = "samidare_assembly_cleanup";
-    private static final Factory<MultiBlockCleanup> FACTORY =
-            new Factory<>(MultiBlockCleanup::new, MultiBlockCleanup::load, null);
     private record Orphan(BlockState group, BlockPos anchor) {}
     private final LinkedHashMap<Long, Map<BlockPos, Orphan>> pending = new LinkedHashMap<>();
 
     private static MultiBlockCleanup get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
+        return level.getDataStorage().computeIfAbsent(MultiBlockCleanup::load, MultiBlockCleanup::new, FILE);
     }
 
     static void defer(ServerLevel level, BlockPos pos, BlockState group, BlockPos anchor) {
@@ -43,25 +37,23 @@ public final class MultiBlockCleanup extends SavedData {
     }
 
     static void reconcile(ServerLevel level, ChunkPos chunk) {
-        var data = level.getDataStorage().get(FACTORY, FILE);
+        var data = level.getDataStorage().get(MultiBlockCleanup::load, FILE);
         if (data == null) return;
         data.reconcile(level, chunk.toLong());
     }
 
-    @SubscribeEvent
-    public static void retryLoadedChunks(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
-        var data = level.getDataStorage().get(FACTORY, FILE);
+    public static void retryLoadedChunks(ServerLevel level) {
+        var data = level.getDataStorage().get(MultiBlockCleanup::load, FILE);
         if (data == null || data.pending.isEmpty()) return;
         // Load events can precede publication of the FULL chunk. Retain the journal
         // and retry using non-loading lookups instead of assuming the first event was enough.
         var pending = data.pending;
         int budget = Math.min(pending.size(), 16);
         for (int i = 0; i < budget && !pending.isEmpty(); i++) {
-            long key = pending.firstEntry().getKey();
+            long key = pending.keySet().iterator().next();
             int x = ChunkPos.getX(key), z = ChunkPos.getZ(key);
             if (level.getChunkSource().getChunkNow(x, z) != null) data.reconcile(level, key);
-            else pending.putLast(key, pending.get(key));
+            else pending.put(key, pending.remove(key));
         }
     }
 
@@ -80,9 +72,9 @@ public final class MultiBlockCleanup extends SavedData {
         }
     }
 
-    private static MultiBlockCleanup load(CompoundTag tag, HolderLookup.Provider registries) {
+    private static MultiBlockCleanup load(CompoundTag tag) {
         var result = new MultiBlockCleanup();
-        var blocks = registries.lookupOrThrow(Registries.BLOCK);
+        var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup();
         for (Tag entry : tag.getList("pending", Tag.TAG_COMPOUND)) {
             var cell = (CompoundTag) entry;
             var state = NbtUtils.readBlockState(blocks, cell.getCompound("state"));
@@ -94,7 +86,7 @@ public final class MultiBlockCleanup extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         var cells = new ListTag();
         for (var entries : pending.values()) entries.forEach((pos, orphan) -> {
             var cell = new CompoundTag();

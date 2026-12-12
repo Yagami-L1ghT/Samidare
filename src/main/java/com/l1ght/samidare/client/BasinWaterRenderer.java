@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.BasinWater;
 import com.l1ght.samidare.block.Shape;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,29 +13,22 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.client.textures.FluidSpriteCache;
 
-final class BasinWaterRenderer implements IClientFluidTypeExtensions {
-    private static final ResourceLocation STILL = ResourceLocation.withDefaultNamespace("block/water_still");
-    private static final ResourceLocation FLOW = ResourceLocation.withDefaultNamespace("block/water_flow");
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 
-    @Override
-    public ResourceLocation getStillTexture() {
-        return STILL;
+final class BasinWaterRenderer implements FluidRenderHandler {
+    @Override public TextureAtlasSprite[] getFluidSprites(BlockAndTintGetter level, BlockPos pos, FluidState fluid) {
+        return FluidRenderHandlerRegistry.INSTANCE.get(Fluids.WATER).getFluidSprites(level, pos, Fluids.WATER.defaultFluidState());
     }
-
-    @Override
-    public ResourceLocation getFlowingTexture() {
-        return FLOW;
+    @Override public int getFluidColor(BlockAndTintGetter level, BlockPos pos, FluidState fluid) {
+        return FluidRenderHandlerRegistry.INSTANCE.get(Fluids.WATER).getFluidColor(level, pos, Fluids.WATER.defaultFluidState());
     }
-
-    @Override
-    public boolean renderFluid(FluidState fluid, BlockAndTintGetter level, BlockPos pos, VertexConsumer consumer, BlockState block) {
-        var sprite = FluidSpriteCache.getSprite(STILL);
-        if (sprite == null) return true;
-        var vanilla = Fluids.WATER.defaultFluidState();
-        int tint = IClientFluidTypeExtensions.of(vanilla).getTintColor(vanilla, level, pos) | 0xFF000000;
+    @Override public void renderFluid(BlockPos pos, BlockAndTintGetter level, VertexConsumer consumer, BlockState block, FluidState fluid) {
+        var water = getFluidSprites(level, pos, fluid);
+        var sprite = water[0];
+        if (sprite == null) return;
+        int tint = getFluidColor(level, pos, fluid) | 0xFF000000;
         int here = LevelRenderer.getLightColor(level, pos);
         int above = LevelRenderer.getLightColor(level, pos.above());
         int light = Math.max(here & 0xFF, above & 0xFF) | Math.max(here >>> 16, above >>> 16) << 16;
@@ -47,7 +41,7 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
             vertex(consumer, sprite, pos, turn, surface, surface.x1(), surface.z0(), tint, light);
         }
         if (basin == BasinWater.Basin.CITY_FOUNTAIN || basin == BasinWater.Basin.CITY_LAB_SINK) {
-            var flow = FluidSpriteCache.getSprite(FLOW);
+            var flow = water[1];
             if (flow != null) {
                 double[][] path = basin == BasinWater.Basin.CITY_FOUNTAIN ? new double[][]{
                     {6.38,15.09,11.36}, {6.86,15.61,10.52}, {7.36,15.48,9.47}, {7.74,14.76,8.70}, {8,11.45,8.28}
@@ -55,7 +49,6 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
                 for (int i = 0; i < path.length - 1; i++) jet(consumer, flow, pos, turn, path[i], path[i+1], tint, light);
             }
         }
-        return true;
     }
 
     private static void jet(VertexConsumer consumer, TextureAtlasSprite sprite, BlockPos pos, int turn,
@@ -84,10 +77,10 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
             x = 16 - z;
             z = previous;
         }
-        out.addVertex(SectionPos.sectionRelative(pos.getX()) + (float)x/16,
+        out.vertex(SectionPos.sectionRelative(pos.getX()) + (float)x/16,
                         SectionPos.sectionRelative(pos.getY()) + (float)p[1]/16,
                         SectionPos.sectionRelative(pos.getZ()) + (float)z/16)
-                .setColor(tint).setUv(sprite.getU(u),sprite.getV(v)).setLight(light).setNormal(0,1,0);
+                .color(tint).uv(sprite.getU(16f * u),sprite.getV(16f * v)).uv2(light).normal(0,1,0).endVertex();
     }
 
     private static void vertex(VertexConsumer consumer, TextureAtlasSprite sprite, BlockPos pos, int turn,
@@ -108,11 +101,11 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
                 worldZ = 16-x;
             }
         }
-        float u = sprite.getU((float) (surface.xOffset()+x) / surface.totalWidth());
-        float v = sprite.getV((float) z / 16);
-        consumer.addVertex(SectionPos.sectionRelative(pos.getX()) + (float) worldX / 16,
+        float u = sprite.getU(16f * (float) (surface.xOffset()+x) / surface.totalWidth());
+        float v = sprite.getV(16f * (float) z / 16);
+        consumer.vertex(SectionPos.sectionRelative(pos.getX()) + (float) worldX / 16,
                         SectionPos.sectionRelative(pos.getY()) + (float) surface.y() / 16,
                         SectionPos.sectionRelative(pos.getZ()) + (float) worldZ / 16)
-                .setColor(tint).setUv(u, v).setLight(light).setNormal(0, 1, 0);
+                .color(tint).uv(u, v).uv2(light).normal(0, 1, 0).endVertex();
     }
 }

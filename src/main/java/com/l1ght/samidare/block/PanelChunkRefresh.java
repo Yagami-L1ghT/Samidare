@@ -18,16 +18,9 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.ChunkEvent;
 
-@EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class PanelChunkRefresh {
-    @SubscribeEvent
-    public static void load(ChunkEvent.Load event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getChunk() instanceof LevelChunk chunk)) return;
+    public static void load(ServerLevel level, LevelChunk chunk) {
         var server = level.getServer();
         server.tell(new net.minecraft.server.TickTask(server.getTickCount(), () -> refresh(level, chunk)));
     }
@@ -37,7 +30,7 @@ public final class PanelChunkRefresh {
         if (level.getChunkSource().getChunkNow(chunk.getPos().x, chunk.getPos().z) != chunk) return;
         MultiBlockCleanup.reconcile(level, chunk.getPos());
         refreshUrbanSkylight(level, chunk, x0, z0);
-        if (ModList.get().isLoaded("create")) CreateCompat.refreshBogeyStyles(level, chunk);
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("create")) CreateCompat.refreshBogeyStyles(level, chunk);
         var pos = new BlockPos.MutableBlockPos();
         var sections = chunk.getSections();
         for (int index = 0; index < sections.length; index++) {

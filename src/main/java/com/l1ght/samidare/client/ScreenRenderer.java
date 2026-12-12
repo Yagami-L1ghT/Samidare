@@ -56,13 +56,10 @@ public final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEnti
     }
 
     private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float u, float v, int light) {
-        out.addVertex(pose, x, y, 0).setColor(255, 255, 255, 255).setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, 0, 0, -1);
+        out.vertex(pose.pose(), x, y, 0).color(255, 255, 255, 255).uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose.normal(), 0, 0, -1).endVertex();
     }
 
     @Override
-    public AABB getRenderBoundingBox(ScreenBlockEntity screen) {
-        var box = new AABB(screen.getBlockPos());
-        return screen.getBlockState().getBlock() instanceof BillboardBlock ? box.inflate(4) : box;
-    }
+    public boolean shouldRenderOffScreen(ScreenBlockEntity screen) { return true; }
 }

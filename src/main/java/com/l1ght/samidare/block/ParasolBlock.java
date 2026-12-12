@@ -122,7 +122,7 @@ public final class ParasolBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return state.getValue(PART).row == 0 && side == Direction.DOWN
                 && !neighbor.isFaceSturdy(level, neighborPos, Direction.UP, SupportType.CENTER)
@@ -130,7 +130,7 @@ public final class ParasolBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         Piece piece = state.getValue(PART);
         return mirror == net.minecraft.world.level.block.Mirror.NONE || piece.center() ? out
@@ -138,7 +138,7 @@ public final class ParasolBlock extends MultiBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         if (!level.isClientSide && !replacement.is(this) && !state.getValue(PART).center()) {
             BlockPos anchor = anchorPos(state, pos);
             if (level.hasChunkAt(anchor)) {

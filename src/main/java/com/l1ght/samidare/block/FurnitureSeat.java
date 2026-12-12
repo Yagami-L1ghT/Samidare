@@ -130,11 +130,11 @@ public final class FurnitureSeat extends Entity {
     }
 
     @Override
-    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
         // Both sides sample the same fixture motion. Ignore stale position updates for loaded city seats.
         var anchor = entityData.get(CITY_SUPPORT).orElse(null);
         if (anchor != null && level().getBlockState(anchor).getBlock() instanceof CityFixtureBlock) return;
-        super.lerpTo(x, y, z, yaw, pitch, steps);
+        super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
     }
 
     @Override
@@ -147,10 +147,10 @@ public final class FurnitureSeat extends Entity {
     }
 
     @Override
-    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+    public double getPassengersRidingOffset() {
         // The mount origin is the seat surface. Subtracting the rider's normal vehicle attachment
         // puts the seated player model's hips on that surface.
-        return Vec3.ZERO;
+        return 0;
     }
 
     @Override
@@ -184,9 +184,9 @@ public final class FurnitureSeat extends Entity {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(CITY_SUPPORT, Optional.empty());
-        builder.define(CITY_SLOT, -1);
+    protected void defineSynchedData() {
+        entityData.define(CITY_SUPPORT, Optional.empty());
+        entityData.define(CITY_SLOT, -1);
     }
 
     @Override

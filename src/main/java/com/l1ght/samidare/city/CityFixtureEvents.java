@@ -1,24 +1,34 @@
 package com.l1ght.samidare.city;
 
-import com.l1ght.samidare.Samidare;
-import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent;
+import com.l1ght.samidare.block.FurnitureBedBlock;
+import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.state.BlockState;
 
-@EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class CityFixtureEvents {
-    @SubscribeEvent
-    public static void restDuringDay(CanContinueSleepingEvent event) {
-        if (event.getProblem() != Player.BedSleepingProblem.NOT_POSSIBLE_NOW) return;
-        var entity = event.getEntity();
-        entity.getSleepingPos().ifPresent(pos -> {
-            var block = entity.level().getBlockState(pos).getBlock();
-            if (block instanceof CityFixtureBlock fixture && fixture.spec().id().equals("hospital_nursing_bed")) {
-                event.setContinueSleeping(true);
-            }
-        });
+    private CityFixtureEvents() {}
+
+    public static boolean nursing(BlockState state) {
+        return state.getBlock() instanceof CityFixtureBlock block && block.isNursingBed(state);
     }
 
-    private CityFixtureEvents() {}
+    public static void register() {
+        EntitySleepEvents.ALLOW_BED.register((entity, pos, state, vanilla) ->
+                state.getBlock() instanceof FurnitureBedBlock || nursing(state) ? InteractionResult.SUCCESS : InteractionResult.PASS);
+        EntitySleepEvents.ALLOW_SLEEP_TIME.register((player, pos, vanilla) ->
+                nursing(player.level().getBlockState(pos)) ? InteractionResult.SUCCESS : InteractionResult.PASS);
+        EntitySleepEvents.MODIFY_SLEEPING_DIRECTION.register((entity, pos, facing) -> {
+            var state = entity.level().getBlockState(pos);
+            if (nursing(state)) return state.getValue(CityFixtureBlock.FACING).getOpposite();
+            if (state.getBlock() instanceof FurnitureBedBlock) return state.getValue(FurnitureBedBlock.FACING);
+            return facing;
+        });
+        EntitySleepEvents.SET_BED_OCCUPATION_STATE.register((entity, pos, state, occupied) -> {
+            if (state.getBlock() instanceof FurnitureBedBlock bed) {
+                bed.setBedOccupied(state, entity.level(), pos, entity, occupied);
+                return true;
+            }
+            return nursing(state);
+        });
+    }
 }

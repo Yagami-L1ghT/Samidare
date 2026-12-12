@@ -1,5 +1,6 @@
 package com.l1ght.samidare.registry;
 
+import com.l1ght.samidare.platform.Entries.Ref;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.ParkAccessRailBlock;
 import com.l1ght.samidare.block.ParkRampBlock;
@@ -10,7 +11,6 @@ import java.util.function.BiConsumer;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class ParkEntrance {
     public static final String STEPS = "park_entrance_steps";
@@ -31,7 +31,7 @@ public final class ParkEntrance {
             List.of(PLANTER, "连铺灌木花坛", "連結式生垣プランター", "Connecting hedge planter")
     );
 
-    public static final DeferredBlock<ParkAccessRailBlock> HANDRAIL = SamidareContent.registerBlock(RAIL,
+    public static final Ref<ParkAccessRailBlock> HANDRAIL = SamidareContent.registerBlock(RAIL,
             () -> new ParkAccessRailBlock(properties().dynamicShape().sound(SoundType.METAL)), TAB);
 
     static void register() {
@@ -47,7 +47,7 @@ public final class ParkEntrance {
     }
 
     public static void translations(int language, BiConsumer<String, String> add) {
-        for (List<String> entry : TEXT) add.accept("block.samidare." + entry.getFirst(), entry.get(language + 1));
+        for (List<String> entry : TEXT) add.accept("block.samidare." + entry.get(0), entry.get(language + 1));
         add.accept("tooltip.samidare.park_access_handrail", switch (language) {
             case 0 -> "对准坡道或平台的边缘放置。空手潜行右键：平地扶手换边，坡道上的扶手取下。";
             case 1 -> "坂路や踊り場の端を狙って設置。素手でスニーク右クリック：平地の手すりは位置を変更、坂路では取外し。";

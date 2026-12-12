@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Minecraft Java 1.21.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 21 &nbsp;·&nbsp; <code>samidare</code>
+  <strong>Minecraft Java 1.20.1</strong> &nbsp;·&nbsp; <strong>Fabric</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
 </p>
 
 Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. Build a row of shops from concrete, curtain walls, and roof tiles. Lay out an intersection with tactile paving, curbs, and traffic lights. Outfit the shops and tram stops with their own fixtures, signs, and interiors.
@@ -36,7 +36,7 @@ Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. 
 
 ![A gallery of lights, furniture, street fixtures, and vehicles](src/readme/pbr-block-gallery.webp)
 
-These two screenshots use an optional LabPBR resource pack and shaders to show the materials on tiled surfaces and individual models. The base mod runs on NeoForge.
+These two screenshots use an optional LabPBR resource pack and shaders to show the materials on tiled surfaces and individual models. The base mod runs on Fabric + Fabric API.
 
 </details>
 
@@ -91,9 +91,9 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 
 ### Install the mod
 
-1. Set up a **Minecraft Java 1.21.1** instance with **NeoForge** and **Java 21**.
-2. Put the Samidare JAR in the instance’s `mods/` directory and enter Creative mode.
-3. Find **五月雨** in the Mods menu and select a Samidare category in the Creative inventory. Create is optional for the train integration.
+1. Install **Minecraft Java 1.20.1**, **Java 17** and **Fabric Loader 0.18.4 + Fabric API 0.92.13+1.20.1**.
+2. Put `samidare-0.1.5-fabric-1.20.1.jar` in `mods/`. For multiplayer, install the same build on the server and all clients.
+3. Enter Creative mode and open a Samidare tab in the inventory. Install **Create Fabric 6.0.8.1** only if you want to assemble and drive trains.
 
 ### Run trains with Create
 
@@ -107,7 +107,7 @@ Enable the matching LabPBR ZIP from `resourcepacks/` and turn on material reflec
 
 ### Build from GitHub
 
-Install JDK 21, clone this repository, and run the wrapper from the project root. The first build downloads Gradle and the compile-time dependencies.
+Install JDK 21 (Gradle) + JDK 17 (Minecraft), check out `fabric-1.20.1`, and run the wrapper from the repository root:
 
 ```powershell
 .\gradlew.bat build
@@ -117,11 +117,11 @@ Install JDK 21, clone this repository, and run the wrapper from the project root
 ./gradlew build
 ```
 
-The JAR is written to `build/libs/`. Use `runClient` for a development client and `runData` to regenerate blockstates, translations, and related data.
+The release file is `build/libs/samidare-0.1.5-fabric-1.20.1.jar`. Use `runClient` for the development client.
 
 | Path | Contents |
 | --- | --- |
-| `src/main/java` | Block behavior, interaction, rendering, and data generation |
+| `src/main/java` | Block behavior, interaction, and rendering |
 | `src/main/resources` | Hand-authored runtime models, textures, structures, and the mod icon |
 | `src/generated/resources` | Generated blockstates, derived models, item models, translations, and loot tables |
 | `gradle/wrapper` | Gradle Wrapper pinned to the project’s build version |

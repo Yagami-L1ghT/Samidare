@@ -24,10 +24,7 @@ public final class AeroAquariumBlock extends FacingBlock {
         registerDefaultState(defaultBlockState().setValue(CONTENTS, Contents.FISH));
     }
 
-    @Override
-    protected MapCodec<AeroAquariumBlock> codec() {
-        return simpleCodec(AeroAquariumBlock::new);
-    }
+
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

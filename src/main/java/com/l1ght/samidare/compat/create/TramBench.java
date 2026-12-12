@@ -7,7 +7,7 @@ import com.simibubi.create.content.contraptions.actors.seat.SeatBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
@@ -58,7 +58,7 @@ public class TramBench extends SeatBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return super.rotate(state, rotation).setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
@@ -79,8 +79,9 @@ public class TramBench extends SeatBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof DyeItem) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                                      InteractionHand hand, BlockHitResult hit) {
+        if (player.getItemInHand(hand).getItem() instanceof DyeItem) return net.minecraft.world.InteractionResult.PASS;
+        return super.use(state, level, pos, player, hand, hit);
     }
 }

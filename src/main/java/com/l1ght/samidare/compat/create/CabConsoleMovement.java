@@ -17,8 +17,6 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 final class CabConsoleMovement extends ControlsMovementBehaviour {
     private static final class Angles {
@@ -31,7 +29,7 @@ final class CabConsoleMovement extends ControlsMovementBehaviour {
         if (context.world.isClientSide) tickAnimation(context);
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     private static void tickAnimation(MovementContext context) {
         if (!(context.temporaryData instanceof Angles)) context.temporaryData = new Angles();
         var angles = (Angles) context.temporaryData;
@@ -44,14 +42,14 @@ final class CabConsoleMovement extends ControlsMovementBehaviour {
         angles.brake.chase(brake ? 36 : 0, .32f, LerpedFloat.Chaser.EXP).tickChaser();
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     static void loadModels() {
         Client.SERIES_ZERO.power();
         Client.N700S.power();
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public void renderInContraption(MovementContext context, VirtualRenderWorld world,
             ContraptionMatrices matrices, MultiBufferSource buffers) {
         if (!context.state.getValue(CabConsoleBlock.ASSEMBLED)) return;
@@ -75,7 +73,7 @@ final class CabConsoleMovement extends ControlsMovementBehaviour {
         pose.popPose();
     }
 
-    @OnlyIn(Dist.CLIENT)
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     private static void draw(PartialModel model, Pivot pivot, float angle, int light, MovementContext context,
             ContraptionMatrices matrices, MultiBufferSource buffers) {
         var pose = matrices.getModel();
@@ -91,7 +89,7 @@ final class CabConsoleMovement extends ControlsMovementBehaviour {
 
     private record Pivot(double x, double y, double z) {}
 
-    @OnlyIn(Dist.CLIENT)
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     private record Client(PartialModel power, Pivot powerPivot, PartialModel brake, Pivot brakePivot) {
         static final Client SERIES_ZERO = new Client(part("s0", "power"), new Pivot(-1.875, 13.625, 10.6),
                 part("s0", "brake"), new Pivot(18.25, 13.25, 10.15));
@@ -99,7 +97,7 @@ final class CabConsoleMovement extends ControlsMovementBehaviour {
                 part("n700s", "brake"), new Pivot(17.85, 11.75, 9));
 
         private static PartialModel part(String series, String part) {
-            return PartialModel.of(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+            return PartialModel.of(new ResourceLocation(Samidare.MOD_ID,
                     "block/tram/shinkansen_" + series + "_cab_console_" + part));
         }
     }

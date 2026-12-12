@@ -69,7 +69,7 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         Direction facing = state.getValue(FACING);
         if (side != facing.getOpposite() && (side != Direction.DOWN || rowOf(state) != 0)) return state;

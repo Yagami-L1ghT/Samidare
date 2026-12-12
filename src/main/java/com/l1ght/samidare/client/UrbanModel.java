@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.model.*;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.l1ght.samidare.urban.UrbanCell;
@@ -29,18 +30,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
-import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.joml.Vector3f;
 
-final class UrbanModel implements BakedModel {
-    static final IGeometryLoader<Source> LOADER = (json, context) -> new Source(json.get("family").getAsString());
+final class UrbanModel implements LayeredModel {
+    private static final ModelProperty<List<UrbanCell.Draw>> GEOMETRY = new ModelProperty<>();
     private static final List<RenderType> WORLD = List.of(RenderType.solid(), RenderType.cutout(), RenderType.translucent());
     private static final List<RenderType> ITEM = List.of(Sheets.solidBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
     private static final ModelProperty<Integer> MASONRY_PHASE = new ModelProperty<>();
@@ -56,9 +49,8 @@ final class UrbanModel implements BakedModel {
         static final Geometry STREET = UrbanParts.read("street_geometry", Geometry.class);
     }
 
-    record Source(String family) implements IUnbakedGeometry<Source> {
-        @Override
-        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
+    record Source(String family) {
+        public BakedModel bake(net.minecraft.client.renderer.block.model.BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
                                ModelState state, ItemOverrides overrides) {
             var geometry = com.l1ght.samidare.urban.StreetKit.blocks().containsKey(family) ? Assets.STREET : Assets.GEOMETRY;
             var pages = new TextureAtlasSprite[geometry.atlases().length];
@@ -181,7 +173,7 @@ final class UrbanModel implements BakedModel {
                     state.getValue(StreetBlock.WALL_SOURCE), incoming);
         }
         if (!(level.getBlockEntity(pos) instanceof UrbanCell cell)) return incoming;
-        ModelData data = cell.getModelData();
+        ModelData data = incoming.derive().with(GEOMETRY, cell.meshes()).build();
         return cell.hasRoofBacking() ? RoofWallModel.withSupport(level, pos, data) : data;
     }
 
@@ -203,10 +195,10 @@ final class UrbanModel implements BakedModel {
         }
         if (state == null) return side == null ? item.at(layer == null ? -1 : ITEM.indexOf(layer)) : List.of();
         if (side != null && (!side.getAxis().isHorizontal() || !RoofWallModel.hasSupport(data))) return List.of();
-        var pieces = data.get(UrbanCell.GEOMETRY);
+        var pieces = data.get(GEOMETRY);
         if (pieces == null || pieces.isEmpty()) return List.of();
         int index = layer == null ? -1 : WORLD.indexOf(layer);
-        if (pieces.size() == 1) return RoofWallModel.inheritGeneral(bake(pieces.getFirst()).at(index), data, side);
+        if (pieces.size() == 1) return RoofWallModel.inheritGeneral(bake(pieces.get(0)).at(index), data, side);
         var quads = new ArrayList<BakedQuad>();
         for (var draw : pieces) quads.addAll(bake(draw).at(index));
         return RoofWallModel.inheritGeneral(quads, data, side);
@@ -238,7 +230,7 @@ final class UrbanModel implements BakedModel {
     @Override
     public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         if (street) return streetLayers;
-        var components = data.get(UrbanCell.GEOMETRY);
+        var components = data.get(GEOMETRY);
         if (components == null || components.isEmpty()) return ChunkRenderTypeSet.none();
         var layers = new ArrayList<RenderType>(3);
         for (int i = 0; i < WORLD.size(); i++) {
@@ -328,18 +320,18 @@ final class UrbanModel implements BakedModel {
         normal.normalize();
         var page = geometry.atlases()[atlas];
         var sprite = sprites[atlas];
-        var builder = new QuadBakingVertexConsumer();
+        var builder = new MeshBuilder4();
         builder.setSprite(sprite);
         builder.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
         builder.setTintIndex(-1);
         builder.setShade(true);
         builder.setHasAmbientOcclusion(street && page.layer() == 0);
         for (var v : new float[][]{a,b,c,d}) {
-            builder.addVertex(v[0],v[1],v[2]).setColor(255,255,255,255)
-                    .setUv(sprite.getU(v[3]/page.width()), sprite.getV(v[4]/page.height()))
+            builder.point(v[0],v[1],v[2]).setColor(255,255,255,255)
+                    .setUv(sprite.getU(16f * v[3]/page.width()), sprite.getV(16f * v[4]/page.height()))
                     .setUv2(0,0).setNormal(normal.x, normal.y, normal.z);
         }
-        out.layers.get(page.layer()).add(builder.bakeQuad());
+        out.layers.get(page.layer()).add(builder.finish());
     }
 
     private static final class MeshBuilder {

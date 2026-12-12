@@ -17,7 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -72,8 +72,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
                 Shape.b(1.7, 3.5, 3.75, 11.3, 5.485, 13.25), Shape.b(12.5, 3.5, 2, 14.75, 7, 10.75));
     }
 
-    @Override
-    protected MapCodec<TurntableBlock> codec() { return simpleCodec(TurntableBlock::new); }
+
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
@@ -87,7 +86,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
     public BlockState mirror(BlockState state, Mirror mirror) { return rotate(state, mirror.getRotation(state.getValue(FACING))); }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         var below = pos.below();
         var surface = level.getBlockState(below).getCollisionShape(level, below);
         for (double x : new double[] {.15625, .84375}) {
@@ -112,7 +111,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState other, LevelAccessor level, BlockPos pos, BlockPos neighbor) {
+    public BlockState updateShape(BlockState state, Direction side, BlockState other, LevelAccessor level, BlockPos pos, BlockPos neighbor) {
         return side == Direction.DOWN && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState()
                 : super.updateShape(state, side, other, level, pos, neighbor);
     }
@@ -129,7 +128,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
         if (track.isEmpty()) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
             deck.disc = stack.copyWithCount(1);
-            if (!player.hasInfiniteMaterials()) stack.shrink(1);
+            if (!player.getAbilities().instabuild) stack.shrink(1);
             deck.clearClock();
             deck.changed();
         }
@@ -160,12 +159,12 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof Deck deck) deck.finishOrSchedule();
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         if (!state.is(replacement.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof Deck deck && !deck.disc.isEmpty()) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), deck.disc);
         }
@@ -173,11 +172,11 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flags) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.level.BlockGetter context, List<Component> lines, TooltipFlag flags) {
         for (int n = 1; n <= 3; ++n) lines.add(Component.translatable("samidare.music.deck.tip." + n).withStyle(ChatFormatting.GRAY));
     }
 
-    public static final class Deck extends BlockEntity {
+    public static final class Deck extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
         private ItemStack disc = ItemStack.EMPTY;
         private boolean lowered;
         private long downSince;
@@ -255,7 +254,6 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
 
         @Override
         public void onLoad() {
-            super.onLoad();
             if (level != null && level.isClientSide) observe.accept(this);
             else if (level != null && lowered) level.scheduleTick(worldPosition, getBlockState().getBlock(), Math.max(1, duration - elapsed()));
         }
@@ -267,9 +265,9 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
-            if (!disc.isEmpty()) tag.put("Disc", disc.save(registries));
+        protected void saveAdditional(CompoundTag tag) {
+            super.saveAdditional(tag);
+            if (!disc.isEmpty()) tag.put("Disc", disc.save(new CompoundTag()));
             tag.putBoolean("NeedleDown", lowered);
             tag.putLong("DownSince", downSince);
             tag.putInt("Checkpoint", checkpoint);
@@ -279,21 +277,21 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
-            disc = ItemStack.parseOptional(registries, tag.getCompound("Disc"));
+        public void load(CompoundTag tag) {
+            super.load(tag);
+            disc = ItemStack.of(tag.getCompound("Disc"));
             if (!disc.isEmpty()) disc.setCount(1);
-            duration = Math.clamp(tag.getInt("Length"), 0, MusicTrack.MAX_TRACK_TICKS);
+            duration = net.minecraft.util.Mth.clamp(tag.getInt("Length"), 0, MusicTrack.MAX_TRACK_TICKS);
             lowered = !disc.isEmpty() && duration > 0 && tag.getBoolean("NeedleDown");
             downSince = Math.max(0, tag.getLong("DownSince"));
-            checkpoint = Math.clamp(tag.getInt("Checkpoint"), 0, duration);
+            checkpoint = net.minecraft.util.Mth.clamp(tag.getInt("Checkpoint"), 0, duration);
             revision = tag.getInt("Revision");
             discRevision = tag.getInt("DiscRevision");
             if (level != null && level.isClientSide) observe.accept(this);
         }
 
         @Override
-        public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveWithoutMetadata(registries); }
+        public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
 
         @Override
         public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 
 public final class BoardClient {
     public static void open(BoardPackets.Open payload) {
@@ -52,7 +52,7 @@ public final class BoardClient {
                 for (int index = 0; index < Board.PALETTE.length; index++) {
                     int paint = Board.PALETTE[index];
                     int buttonWidth = panel / 8;
-                    addRenderableWidget(Button.builder(Component.literal(String.format("%06X", paint)).withColor(paint),
+                    addRenderableWidget(Button.builder(Component.literal(String.format("%06X", paint)).withStyle(style -> style.withColor(paint)),
                             button -> color = paint).bounds(left + index % 8 * buttonWidth, top + 27 + index / 8 * 21, buttonWidth, 20).build());
                 }
                 addRenderableWidget(Button.builder(backgroundLabel(), button -> {
@@ -90,7 +90,7 @@ public final class BoardClient {
             });
             addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
                 String content = stationNames == null ? text : String.join("\n", stationNames);
-                PacketDistributor.sendToServer(new BoardPackets.Edit(payload.pos(), content, color, background, glowing, size));
+                Messages.sendToServer(new BoardPackets.Edit(payload.pos(), content, color, background, glowing, size));
                 onClose();
             }).bounds(left, controls + 27, panel / 2 - 4, 20).build());
             addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())

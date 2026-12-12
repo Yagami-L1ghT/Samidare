@@ -8,15 +8,13 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.l1ght.samidare.platform.StreamCodec;
+import com.l1ght.samidare.platform.Message;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import com.l1ght.samidare.platform.Messages;
 
 public final class ShrinePackets {
     public enum Mode { EDIT_WISH, READ_WISH, READ_FORTUNE }
@@ -24,7 +22,7 @@ public final class ShrinePackets {
     private record Writing(UUID token, InteractionHand hand, ItemStack stack) {}
     private static final Map<ServerPlayer, Writing> WRITING = new WeakHashMap<>();
 
-    public record Open(Mode mode, UUID token, String detail, String text) implements CustomPacketPayload {
+    public record Open(Mode mode, UUID token, String detail, String text) implements Message {
         private static final Type<Open> TYPE = new Type<>(id("shrine_note_open"));
         private static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> buf
                         .writeEnum(value.mode).writeUUID(value.token).writeUtf(value.detail, 64).writeUtf(value.text, ShrineItems.WISH_LIMIT),
@@ -32,7 +30,7 @@ public final class ShrinePackets {
         @Override public Type<Open> type() { return TYPE; }
     }
 
-    public record Write(UUID token, String text) implements CustomPacketPayload {
+    public record Write(UUID token, String text) implements Message {
         private static final Type<Write> TYPE = new Type<>(id("shrine_ema_write"));
         private static final StreamCodec<FriendlyByteBuf, Write> CODEC = StreamCodec.of(
                 (buf, value) -> buf.writeUUID(value.token).writeUtf(value.text, ShrineItems.WISH_LIMIT),
@@ -40,12 +38,12 @@ public final class ShrinePackets {
         @Override public Type<Write> type() { return TYPE; }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
-        registrar.playToClient(Open.TYPE, Open.CODEC, (value, context) -> {
-            if (FMLEnvironment.dist.isClient()) ShrineNoteScreen.open(value);
+    public static void register(Messages event) {
+        var registrar = event;
+        registrar.playToClient(Open.TYPE, Open.class, Open.CODEC, (value, context) -> {
+            if (com.l1ght.samidare.platform.Messages.client()) ShrineNoteScreen.open(value);
         });
-        registrar.playToServer(Write.TYPE, Write.CODEC, (value, context) -> {
+        registrar.playToServer(Write.TYPE, Write.class, Write.CODEC, (value, context) -> {
             if (context.player() instanceof ServerPlayer player) write(player, value);
         });
     }
@@ -53,20 +51,20 @@ public final class ShrinePackets {
     public static void editHeld(ServerPlayer player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (player.isSpectator() || !held.is(ShrineContent.EMA.get())) return;
-        var wish = held.get(ShrineContent.WISH.get());
+        var wish = com.l1ght.samidare.shrine.ShrineItems.Wish.read(held);
         UUID token = UUID.randomUUID();
         synchronized (WRITING) {
             WRITING.put(player, new Writing(token, hand, held));
         }
-        PacketDistributor.sendToPlayer(player, new Open(Mode.EDIT_WISH, token, "", wish == null ? "" : wish.text()));
+        Messages.sendToPlayer(player, new Open(Mode.EDIT_WISH, token, "", wish == null ? "" : wish.text()));
     }
 
     public static void readWish(ServerPlayer player, ShrineItems.Wish wish) {
-        PacketDistributor.sendToPlayer(player, new Open(Mode.READ_WISH, NO_TOKEN, wish.author(), wish.text()));
+        Messages.sendToPlayer(player, new Open(Mode.READ_WISH, NO_TOKEN, wish.author(), wish.text()));
     }
 
     public static void readFortune(ServerPlayer player, ShrineItems.Grade grade) {
-        PacketDistributor.sendToPlayer(player, new Open(Mode.READ_FORTUNE, NO_TOKEN, grade.id(), ""));
+        Messages.sendToPlayer(player, new Open(Mode.READ_FORTUNE, NO_TOKEN, grade.id(), ""));
     }
 
     private static void write(ServerPlayer player, Write payload) {
@@ -85,12 +83,12 @@ public final class ShrinePackets {
             player.displayClientMessage(Component.translatable("message.samidare.ema.invalid"), true);
             return;
         }
-        held.set(ShrineContent.WISH.get(), new ShrineItems.Wish(player.getUUID(), player.getGameProfile().getName(), text));
+        new ShrineItems.Wish(player.getUUID(), player.getGameProfile().getName(), text).write(held);
         player.getInventory().setChanged();
         player.displayClientMessage(Component.translatable("message.samidare.ema.written"), true);
     }
 
-    private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path); }
+    private static ResourceLocation id(String path) { return new ResourceLocation(Samidare.MOD_ID, path); }
 
     private ShrinePackets() {}
 }

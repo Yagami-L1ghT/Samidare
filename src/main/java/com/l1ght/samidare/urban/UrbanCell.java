@@ -18,12 +18,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 public final class UrbanCell extends BlockEntity {
     public record Draw(int mesh, int turns) {}
-    public static final ModelProperty<List<Draw>> GEOMETRY = new ModelProperty<>();
 
     private record Snapshot(List<UrbanParts.Placement> parts, List<Draw> meshes, VoxelShape collision, VoxelShape outline,
                             boolean roofBacking, boolean blocksSky) {
@@ -44,7 +41,7 @@ public final class UrbanCell extends BlockEntity {
 
     UrbanParts.Placement selected(Vec3 worldPoint) {
         var parts = parts();
-        if (parts.size() == 1) return parts.getFirst();
+        if (parts.size() == 1) return parts.get(0);
         Vec3 point = worldPoint.subtract(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
         UrbanParts.Placement best = null;
         double distance = Double.POSITIVE_INFINITY;
@@ -92,14 +89,11 @@ public final class UrbanCell extends BlockEntity {
         }
     }
 
-    @Override
-    public ModelData getModelData() {
-        return ModelData.builder().with(GEOMETRY, visible.meshes()).build();
-    }
+    public List<Draw> meshes() { return visible.meshes(); }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.saveAdditional(tag, lookup);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         var save = new ListTag();
         for (var part : parts()) {
             var entry = new CompoundTag();
@@ -112,8 +106,8 @@ public final class UrbanCell extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.loadAdditional(tag, lookup);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         var values = new ArrayList<UrbanParts.Placement>();
         var save = tag.getList("modules", Tag.TAG_COMPOUND);
         for (int i = 0; i < save.size(); i++) {
@@ -125,11 +119,12 @@ public final class UrbanCell extends BlockEntity {
             if (UrbanParts.recipe(recipe) != null) values.add(new UrbanParts.Placement(recipe, anchor, e.getByte("turns")));
         }
         change(values, false);
+        refreshClient();
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
-        return saveWithoutMetadata(lookup);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override
@@ -137,10 +132,8 @@ public final class UrbanCell extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider lookup) {
-        super.onDataPacket(connection, packet, lookup);
-        requestModelDataUpdate();
+    private void refreshClient() {
+        if (level == null || !level.isClientSide) return;
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 }

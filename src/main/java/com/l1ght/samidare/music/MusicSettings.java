@@ -1,44 +1,63 @@
 package com.l1ght.samidare.music;
 
+import com.l1ght.samidare.platform.Messages;
+import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.FriendlyByteBuf;
+import com.l1ght.samidare.platform.StreamCodec;
+import com.l1ght.samidare.platform.Message;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraft.world.level.storage.LevelResource;
 
+/** World policy is sent to the client. Local playback permission is a separate opt-out. */
 public final class MusicSettings {
-    private static final ModConfigSpec SERVER;
-    private static final ModConfigSpec CLIENT;
-    private static final ModConfigSpec.BooleanValue NET_MUSIC;
-    private static final ModConfigSpec.BooleanValue EXTERNAL;
-    private static final ModConfigSpec.BooleanValue LISTEN;
-    static {
-        var world = new ModConfigSpec.Builder();
-        NET_MUSIC = world.comment("Accept burned NetMusic discs when the optional mod is installed.").define("netMusic", true);
-        EXTERNAL = world.comment("Allow public HTTP(S) audio links. Audio is fetched on the client, never the server.")
-                .define("externalUrls", true);
-        SERVER = world.build();
-        var client = new ModConfigSpec.Builder();
-        LISTEN = client.comment("Allow Samidare to fetch public HTTP(S) audio and artwork for songs you deliberately play.")
-                .define("externalUrls", true);
-        CLIENT = client.build();
+    private record Policy(boolean netMusic, boolean external) implements Message {
+        static final Type<Policy> TYPE = new Type<>(new ResourceLocation("samidare", "music_policy"));
+        static final StreamCodec<FriendlyByteBuf, Policy> CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeBoolean(p.netMusic); buf.writeBoolean(p.external);
+        }, buf -> new Policy(buf.readBoolean(), buf.readBoolean()));
+        public Type<Policy> type() { return TYPE; }
     }
+    private static final Policy DISABLED = new Policy(false, false);
+    private static volatile Policy server = DISABLED, client = DISABLED;
+    private static volatile boolean listen;
 
     private MusicSettings() {}
 
-    public static void register(ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, SERVER, "samidare-music-server.toml");
-        container.registerConfig(ModConfig.Type.CLIENT, CLIENT, "samidare-music-client.toml");
+    public static void register(Messages bus) {
+        bus.playToClient(Policy.TYPE, Policy.class, Policy.CODEC, (policy, context) -> client = policy);
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, host) -> Messages.sendToPlayer(handler.player, server));
     }
-
-    static boolean netMusic(Level level) {
-        return SERVER.isLoaded() && NET_MUSIC.get();
+    public static void load(MinecraftServer host) {
+        server = read(host.getWorldPath(LevelResource.ROOT).resolve("serverconfig/samidare-music-server.toml"), true);
     }
-
-    public static boolean external(Level level) {
-        return SERVER.isLoaded() && EXTERNAL.get();
+    public static void loadClient() {
+        client = DISABLED;
+        listen = read(FabricLoader.getInstance().getConfigDir().resolve("samidare-music-client.toml"), false).external;
     }
-
-    public static boolean clientExternal() {
-        return CLIENT.isLoaded() && LISTEN.get();
+    private static Policy read(Path file, boolean world) {
+        try {
+            Files.createDirectories(file.getParent());
+            if (Files.notExists(file)) Files.writeString(file, (world ? "netMusic = true\n" : "") + "externalUrls = true\n");
+            Properties p = new Properties();
+            try (var reader = Files.newBufferedReader(file)) { p.load(reader); }
+            return new Policy(flag(p, "netMusic"), flag(p, "externalUrls"));
+        } catch (IOException | RuntimeException ex) {
+            LogUtils.getLogger().warn("Failed to read {}; external music disabled", file, ex);
+            return DISABLED;
+        }
     }
+    private static boolean flag(Properties p, String key) {
+        return Boolean.parseBoolean(p.getProperty(key, "true").split("#", 2)[0].trim());
+    }
+    static boolean netMusic(Level level) { return (level.isClientSide ? client : server).netMusic; }
+    public static boolean external(Level level) { return (level.isClientSide ? client : server).external; }
+    public static boolean clientExternal() { return listen; }
 }

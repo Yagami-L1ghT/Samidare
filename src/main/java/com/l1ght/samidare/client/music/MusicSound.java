@@ -56,13 +56,13 @@ public final class MusicSound extends AbstractSoundInstance {
     @Override public WeighedSoundEvents resolve(SoundManager manager) {
         if (track.online()) {
             var event = new WeighedSoundEvents(location, null);
-            sound = new Sound(location, ConstantFloat.of(1f), ConstantFloat.of(1f), 1, Sound.Type.FILE, true, false, 20);
+            sound = new Sound(location.toString(), ConstantFloat.of(1f), ConstantFloat.of(1f), 1, Sound.Type.FILE, true, false, 20);
             event.addSound(sound);
             return event;
         }
         var event = super.resolve(manager);
         if (event != null && sound != SoundManager.EMPTY_SOUND && sound != SoundManager.INTENTIONALLY_EMPTY_SOUND && !sound.shouldStream()) {
-            sound = new Sound(sound.getLocation(), sound.getVolume(), sound.getPitch(), sound.getWeight(),
+            sound = new Sound(sound.getLocation().toString(), sound.getVolume(), sound.getPitch(), sound.getWeight(),
                     Sound.Type.FILE, true, false, sound.getAttenuationDistance());
         }
         return event;
@@ -72,7 +72,11 @@ public final class MusicSound extends AbstractSoundInstance {
 
     boolean online() { return track.online(); }
 
-    @Override public CompletableFuture<AudioStream> getStream(SoundBufferLibrary library, Sound sound, boolean loop) {
+    @Override public CompletableFuture<AudioStream> getAudioStream(SoundBufferLibrary library, net.minecraft.resources.ResourceLocation path, boolean repeat) {
+        return getStream(library, getSound(), repeat).thenApply(decoded -> new PlaybackStream(decoded, this));
+    }
+
+    private CompletableFuture<AudioStream> getStream(SoundBufferLibrary library, Sound sound, boolean loop) {
         if (canceled) return CompletableFuture.failedFuture(new IOException("Canceled"));
         CompletableFuture<AudioStream> result;
         if (track.online()) {
@@ -159,7 +163,7 @@ public final class MusicSound extends AbstractSoundInstance {
         catch (IOException ignored) {}
     }
 
-    static void attach(SoundInstance instance, Channel channel) {
+    public static void attach(SoundInstance instance, Channel channel) {
         if (instance instanceof MusicSound player) {
             player.started = true;
             if (player.canceled) channel.stop();

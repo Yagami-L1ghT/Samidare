@@ -17,37 +17,36 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 public final class CreateCompat {
     private CreateCompat() {
     }
 
-    public static void init(IEventBus modBus) {
-        SamidareBogey.init(modBus);
-        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) CabConsoleMovement.loadModels();
-        modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
-            var controls = new ControlsInteractionBehaviour();
-            var movement = new CabConsoleMovement();
-            for (String[] console : ShinkansenKit.CONSOLE_NAMES) {
-                Block block = SamidareContent.BLOCKS_BY_ID.get(console[0]).get();
-                MovingInteractionBehaviour.REGISTRY.register(block, controls);
-                MovementBehaviour.REGISTRY.register(block, movement);
+    public static void init() {
+        SamidareBogey.init();
+        if (com.l1ght.samidare.platform.Messages.client()) CabConsoleMovement.loadModels();
+    }
+
+    public static void bindMovement() {
+        var controls = new ControlsInteractionBehaviour();
+        var movement = new CabConsoleMovement();
+        for (String[] console : ShinkansenKit.CONSOLE_NAMES) {
+            Block block = SamidareContent.BLOCKS_BY_ID.get(console[0]).get();
+            MovingInteractionBehaviour.REGISTRY.register(block, controls);
+            MovementBehaviour.REGISTRY.register(block, movement);
+        }
+        var passengerDoor = new PassengerDoorBehaviour();
+        var passengerInteraction = new PassengerDoorBehaviour.Interaction();
+        var cabInteraction = new DoorMovingInteraction();
+        for (var door : SamidareContent.TRAM_DOORS) {
+            Block block = door.get();
+            if (door.getId().getPath().endsWith("_cab_door")) {
+                MovingInteractionBehaviour.REGISTRY.register(block, cabInteraction);
+            } else {
+                MovementBehaviour.REGISTRY.register(block, passengerDoor);
+                MovingInteractionBehaviour.REGISTRY.register(block, passengerInteraction);
             }
-            var passengerDoor = new PassengerDoorBehaviour();
-            var passengerInteraction = new PassengerDoorBehaviour.Interaction();
-            var cabInteraction = new DoorMovingInteraction();
-            for (var door : SamidareContent.TRAM_DOORS) {
-                Block block = door.get();
-                if (door.getId().getPath().endsWith("_cab_door")) {
-                    MovingInteractionBehaviour.REGISTRY.register(block, cabInteraction);
-                } else {
-                    MovementBehaviour.REGISTRY.register(block, passengerDoor);
-                    MovingInteractionBehaviour.REGISTRY.register(block, passengerInteraction);
-                }
-            }
-        }));
+        }
     }
 
     public static boolean isTrack(BlockState state) {

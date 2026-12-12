@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
 
 public class MultiBlockItem extends BlockItem {
     private final MultiBlock multi;
@@ -50,18 +49,18 @@ public class MultiBlockItem extends BlockItem {
             members.add(part);
         }
         if (!multi.hasSupport(level, anchor, state)) return false;
-        List<BlockSnapshot> snapshots = new ArrayList<>(positions.size());
+        List<com.l1ght.samidare.platform.BlockSnapshot> snapshots = new ArrayList<>(positions.size());
         for (int index = 0; index < positions.size(); index++) {
             BlockPos pos = positions.get(index);
-            snapshots.add(BlockSnapshot.create(level.dimension(), level, pos));
+            snapshots.add(com.l1ght.samidare.platform.BlockSnapshot.capture(level, pos));
             if (!level.setBlock(pos, members.get(index), Block.UPDATE_ALL)) {
                 for (int restore = snapshots.size() - 2; restore >= 0; restore--) {
-                    snapshots.get(restore).restore(Block.UPDATE_ALL);
+                    snapshots.get(restore).restore();
                 }
                 return false;
             }
         }
-        if (!level.isClientSide && !level.captureBlockSnapshots && level instanceof net.minecraft.server.level.ServerLevel server
+        if (!level.isClientSide && level instanceof net.minecraft.server.level.ServerLevel server
                 && (multi instanceof ConnectedPanelBlock || multi instanceof MeshTransitionPostBlock || multi instanceof ExportedMultiBlock.Gate
                     || multi instanceof com.l1ght.samidare.urban.StreetBlock street && street.connectsTallWindow())) {
             PanelChunkRefresh.refreshPlacement(server, positions);

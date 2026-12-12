@@ -10,7 +10,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BoardBlockEntity extends BlockEntity {
+public class BoardBlockEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     public String text = "";
     public int color = Board.PALETTE[0];
     public boolean bg = true;
@@ -30,7 +30,6 @@ public class BoardBlockEntity extends BlockEntity {
 
     @Override
     public void onLoad() {
-        super.onLoad();
         if (level != null && !level.isClientSide && getBlockState().getBlock() instanceof StationSignBlock station) {
             level.scheduleTick(worldPosition, station, 1);
         }
@@ -43,8 +42,8 @@ public class BoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.saveAdditional(t, r);
+    protected void saveAdditional(CompoundTag t) {
+        super.saveAdditional(t);
         t.putString("text", text);
         t.putInt("color", color);
         t.putBoolean("bg", bg);
@@ -56,21 +55,21 @@ public class BoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.loadAdditional(t, r);
+    public void load(CompoundTag t) {
+        super.load(t);
         text = BoardPackets.clip(t.getString("text"));
         color = t.getInt("color");
         bg = !t.contains("bg") || t.getBoolean("bg");
         glowing = t.getBoolean("glowing");
         size = t.contains("size") ? t.getFloat("size") : 0.8f;
         span = Math.max(1, t.getInt("span"));
-        w = t.contains("w") ? Math.clamp(t.getInt("w"), 0, 20) : 1;
-        h = t.contains("h") ? Math.clamp(t.getInt("h"), 0, 8) : 1;
+        w = t.contains("w") ? net.minecraft.util.Mth.clamp(t.getInt("w"), 0, 20) : 1;
+        h = t.contains("h") ? net.minecraft.util.Mth.clamp(t.getInt("h"), 0, 8) : 1;
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider r) {
-        return saveWithoutMetadata(r);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "samidare",
+  "version": "${version}",
+  "name": "五月雨",
+  "description": "Modern Japanese streets, home interiors, trains and interactive city fixtures.",
+  "authors": [
+    "Yagami-L1ghT"
+  ],
+  "contact": {
+    "sources": "https://github.com/Yagami-L1ghT/Samidare"
+  },
+  "license": [
+    "MIT",
+    "CC-BY-NC-ND-4.0"
+  ],
+  "icon": "samidare-icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.l1ght.samidare.Samidare"
+    ],
+    "client": [
+      "com.l1ght.samidare.client.SamidareClient"
+    ]
+  },
+  "mixins": [
+    "samidare.city.mixins.json",
+    "samidare.terminal.mixins.json",
+    "samidare.music.mixins.json",
+    "samidare.render.mixins.json",
+    "samidare.create.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api": "*",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  },
+  "accessWidener": "samidare.accesswidener",
+  "suggests": {
+    "create": ">=6.0.8.1"
+  },
+  "breaks": {
+    "create": "<6.0.8.1"
+  }
+}

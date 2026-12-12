@@ -109,7 +109,7 @@ final class UrbanPlacement {
             return;
         }
         if (!(level.getBlockEntity(pos) instanceof UrbanCell)) {
-            var owner = entries.stream().filter(p -> p.anchor().equals(pos)).findFirst().orElse(entries.getFirst());
+            var owner = entries.stream().filter(p -> p.anchor().equals(pos)).findFirst().orElse(entries.get(0));
             var block = SamidareContent.BLOCKS_BY_ID.get(owner.model().family());
             Block actual = block == null ? SamidareContent.URBAN_PART_CELL.get() : block.get();
             if (!(actual instanceof UrbanBlock)) actual = SamidareContent.URBAN_PART_CELL.get();

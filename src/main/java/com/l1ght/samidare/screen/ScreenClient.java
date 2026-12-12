@@ -22,7 +22,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
@@ -52,7 +52,7 @@ public final class ScreenClient {
         if (chunk.index() < 0 || chunk.index() >= count
                 || chunk.data().length != Math.min(ScreenPackets.DOWN_CHUNK, total - chunk.index() * ScreenPackets.DOWN_CHUNK)) return;
         byte[][] parts = PARTS.computeIfAbsent(chunk.hash(), key -> new byte[count][]);
-        while (PARTS.size() > 16) PARTS.pollFirstEntry();
+        while (PARTS.size() > 16) PARTS.remove(PARTS.keySet().iterator().next());
         if (parts.length != count) return;
         parts[chunk.index()] = chunk.data();
         for (byte[] part : parts) if (part == null) return;
@@ -73,7 +73,7 @@ public final class ScreenClient {
     private static void store(String hash, byte[] data) {
         byte[] old = DATA.put(hash, data);
         dataBytes += data.length - (old == null ? 0 : old.length);
-        while (dataBytes > DATA_BYTES) dataBytes -= DATA.pollFirstEntry().getValue().length;
+        while (dataBytes > DATA_BYTES) dataBytes -= DATA.remove(DATA.keySet().iterator().next()).length;
     }
 
     public static ResourceLocation texture(Key key) {
@@ -85,7 +85,7 @@ public final class ScreenClient {
         byte[] data = DATA.get(key.hash());
         if (data == null && ScreenBlockEntity.preset(key.hash()) >= 0) {
             var resource = Minecraft.getInstance().getResourceManager().getResource(
-                    ResourceLocation.fromNamespaceAndPath("samidare", "textures/screen/" + key.hash() + ".png"));
+                    new ResourceLocation("samidare", "textures/screen/" + key.hash() + ".png"));
             if (resource.isEmpty()) return null;
             try (var in = resource.get().open()) {
                 data = in.readAllBytes();
@@ -100,8 +100,8 @@ public final class ScreenClient {
             Long last = REQUESTED.get(key.hash());
             if (last == null || now - last > 30000) {
                 REQUESTED.put(key.hash(), now);
-                while (REQUESTED.size() > 96) REQUESTED.pollFirstEntry();
-                PacketDistributor.sendToServer(new ScreenPackets.Request(key.hash()));
+                while (REQUESTED.size() > 96) REQUESTED.remove(REQUESTED.keySet().iterator().next());
+                Messages.sendToServer(new ScreenPackets.Request(key.hash()));
             }
             return null;
         }
@@ -121,16 +121,16 @@ public final class ScreenClient {
                     failed(key);
                     return;
                 }
-                var id = ResourceLocation.fromNamespaceAndPath("samidare", "screen/" + nextId++);
+                var id = new ResourceLocation("samidare", "screen/" + nextId++);
                 // DynamicTexture retains a CPU copy as well as the GL allocation.
                 int cost = image.getWidth() * image.getHeight() * 8;
                 Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(image));
                 TEXTURES.put(key, new Texture(id, cost));
                 textureBytes += cost;
                 while (textureBytes > TEXTURE_BYTES) {
-                    var oldest = TEXTURES.pollFirstEntry();
-                    textureBytes -= oldest.getValue().bytes();
-                    Minecraft.getInstance().tell(() -> Minecraft.getInstance().getTextureManager().release(oldest.getValue().id()));
+                    var oldest = TEXTURES.remove(TEXTURES.keySet().iterator().next());
+                    textureBytes -= oldest.bytes();
+                    Minecraft.getInstance().tell(() -> Minecraft.getInstance().getTextureManager().release(oldest.id()));
                 }
             });
         });
@@ -139,7 +139,7 @@ public final class ScreenClient {
 
     private static void failed(Key key) {
         FAILED.put(key, Util.getMillis() + 30_000);
-        while (FAILED.size() > 128) FAILED.pollFirstEntry();
+        while (FAILED.size() > 128) FAILED.remove(FAILED.keySet().iterator().next());
     }
 
     private static NativeImage compose(byte[] data, Key key) {
@@ -198,7 +198,7 @@ public final class ScreenClient {
         for (int i = 0; i < count; i++) {
             int offset = i * ScreenPackets.UP_CHUNK;
             byte[] part = java.util.Arrays.copyOfRange(data, offset, Math.min(data.length, offset + ScreenPackets.UP_CHUNK));
-            PacketDistributor.sendToServer(new ScreenPackets.Chunk(hash, data.length, i, part));
+            Messages.sendToServer(new ScreenPackets.Chunk(hash, data.length, i, part));
         }
     }
 
@@ -298,7 +298,7 @@ public final class ScreenClient {
                 image = ScreenImages.hash(data);
                 upload(data, image);
             }
-            PacketDistributor.sendToServer(new ScreenPackets.Apply(payload.pos(), image, precision, fit, lit));
+            Messages.sendToServer(new ScreenPackets.Apply(payload.pos(), image, precision, fit, lit));
             onClose();
         }
 

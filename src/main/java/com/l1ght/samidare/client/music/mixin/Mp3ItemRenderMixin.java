@@ -51,14 +51,14 @@ abstract class Mp3ItemRenderMixin {
         int blueWhite = MusicClient.displayPaused() ? 0xffa5b7e6 : 0xffd0e4ff;
         String status = MusicClient.displayBuffering() ? "·" : MusicClient.displayPaused() ? "Ⅱ" : "▶";
         font.drawInBatch(status, 0, 0, blueWhite, false, lcd, buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
-        LcdTitle.render(font, track.songTitle(), MusicClient.titleAge() + client.getTimer().getGameTimeDeltaPartialTick(false),
+        LcdTitle.render(font, track.songTitle(), MusicClient.titleAge() + client.getFrameTime(),
                 8, 71, blueWhite, lcd, buffers);
         pose.popPose();
     }
 
     @Unique
     private static void samidare$pixel(VertexConsumer vertices, PoseStack.Pose pose, float x, float y, float u, float v, int color) {
-        vertices.addVertex(pose, x, y, SCREEN_Z + .0007f).setUv(u, v).setColor(color)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(pose, 0, 0, 1);
+        vertices.vertex(pose.pose(), x, y, SCREEN_Z + .0007f).color(color).uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(pose.normal(), 0, 0, 1).endVertex();
     }
 }

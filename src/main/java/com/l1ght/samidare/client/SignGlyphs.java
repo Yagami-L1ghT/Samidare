@@ -21,7 +21,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import java.util.zip.ZipInputStream;
 
 final class SignGlyphs {
-    private static final RenderType SURFACE = RenderType.entityCutout(ResourceLocation.withDefaultNamespace("textures/misc/white.png"));
+    private static final RenderType SURFACE = RenderType.entityCutout(new ResourceLocation("minecraft", "textures/misc/white.png"));
     private static final float DEPTH = 1.15f / 16;
     private static Map<Integer, Mask> masks = Map.of();
     private static final Map<Integer, Mesh> MESHES = new HashMap<>();
@@ -40,7 +40,7 @@ final class SignGlyphs {
     }
 
     private static void readHex(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
-        var resource = resources.getResource(ResourceLocation.withDefaultNamespace("font/unifont.zip"));
+        var resource = resources.getResource(new ResourceLocation("minecraft", "font/unifont.zip"));
         if (resource.isEmpty()) return;
         try (var zip = new ZipInputStream(resource.get().open())) {
             for (var entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
@@ -63,12 +63,12 @@ final class SignGlyphs {
     }
 
     private static void readBitmap(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
-        var config = ResourceLocation.withDefaultNamespace("font/include/default.json");
+        var config = new ResourceLocation("minecraft", "font/include/default.json");
         try (var reader = resources.openAsReader(config)) {
             for (var entry : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("providers")) {
                 var provider = entry.getAsJsonObject();
                 if (!provider.get("type").getAsString().equals("bitmap")) continue;
-                var id = ResourceLocation.parse(provider.get("file").getAsString()).withPrefix("textures/");
+                var id = new ResourceLocation(provider.get("file").getAsString()).withPrefix("textures/");
                 var chars = provider.getAsJsonArray("chars");
                 if (chars.isEmpty()) continue;
                 try (var stream = resources.open(id); var image = NativeImage.read(stream)) {
@@ -108,9 +108,9 @@ final class SignGlyphs {
             int rgb = (int) (tone * 255);
             int packed = glow && face.nz == -1 ? LightTexture.FULL_BRIGHT : light;
             for (int i = 0; i < face.points.length; i += 3) {
-                out.addVertex(pose, left + face.points[i] * scale, top + face.points[i+1] * scale, -.002f - face.points[i+2] * DEPTH)
-                        .setColor(rgb, rgb, rgb, 255).setUv(.5f, .5f).setOverlay(OverlayTexture.NO_OVERLAY)
-                        .setLight(packed).setNormal(pose, face.nx, face.ny, face.nz);
+                out.vertex(pose.pose(), left + face.points[i] * scale, top + face.points[i+1] * scale, -.002f - face.points[i+2] * DEPTH)
+                        .color(rgb, rgb, rgb, 255).uv(.5f, .5f).overlayCoords(OverlayTexture.NO_OVERLAY)
+                        .uv2(packed).normal(pose.normal(), face.nx, face.ny, face.nz).endVertex();
             }
         }
     }

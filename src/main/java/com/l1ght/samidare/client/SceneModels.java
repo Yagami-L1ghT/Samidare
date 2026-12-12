@@ -1,0 +1,160 @@
+package com.l1ght.samidare.client;
+
+import com.google.gson.*;
+import com.l1ght.samidare.client.model.*;
+import java.io.*;
+import java.util.*;
+import java.util.function.Function;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.*;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.*;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.GsonHelper;
+import org.joml.*;
+
+/** Bake Samidare's shared model assets without requiring a second platform's model loader. */
+public final class SceneModels {
+    private SceneModels() {}
+    private static final Gson JSON = new Gson();
+    private static final FaceBakery FACES = new FaceBakery();
+
+    public static BakedModel bake(BlockModel model, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
+                                   ModelState state, BakedModel vanilla) {
+        JsonObject source = null;
+        RenderType layer = null;
+        for (BlockModel it = model; it != null; it = ((ModelSource)it).samidare$parent()) {
+            var json = ((ModelSource)it).samidare$json();
+            if (json == null) continue;
+            if (layer == null && json.has("samidare:render_type")) layer = layer(json, null);
+            if (json.has("samidare:loader") || json.has("elements")) { source = json; break; }
+        }
+        if (source == null && layer == null) return null;
+        if (source == null) source = new JsonObject();
+        String loader = GsonHelper.getAsString(source, "samidare:loader", "");
+        var overrides = vanilla.getOverrides();
+        switch (loader) {
+            case "samidare:city_fixture": return JSON.fromJson(source, CityFixtureModel.Source.class).bake(model, baker, sprites, state, overrides);
+            case "samidare:park_entrance": return JSON.fromJson(source, ParkEntranceModel.Source.class).bake(model, baker, sprites, state, overrides);
+            case "samidare:urban_part": return new UrbanModel.Source(source.get("family").getAsString()).bake(model, baker, sprites, state, overrides);
+        }
+        var mesh = new SceneMesh(vanilla);
+        if (layer == null) layer = RenderType.solid();
+        if (loader.equals("neoforge:composite")) {
+            var children = source.getAsJsonObject("children");
+            Set<String> order = new LinkedHashSet<>();
+            if (source.has("item_render_order")) for (var entry : source.getAsJsonArray("item_render_order")) order.add(entry.getAsString());
+            order.addAll(children.keySet());
+            for (String key : order) {
+                var part = children.getAsJsonObject(key);
+                if (part == null) continue;
+                var child = BlockModel.fromString(part.toString());
+                child.resolveParents(baker::getModel);
+                elements(mesh, child, part, state, sprites, layer(part, layer));
+            }
+        } else if (loader.equals("neoforge:obj")) {
+            obj(mesh, new ResourceLocation(source.get("model").getAsString()), sprites, state, layer);
+        } else if (loader.isEmpty() || loader.equals("neoforge:elements")) {
+            elements(mesh, model, source, state, sprites, layer);
+        } else return null;
+        return mesh.finish();
+    }
+
+    private static RenderType layer(JsonObject part, RenderType fallback) {
+        return switch (GsonHelper.getAsString(part, "samidare:render_type", "")) {
+            case "minecraft:translucent" -> RenderType.translucent();
+            case "minecraft:cutout" -> RenderType.cutout();
+            case "minecraft:cutout_mipped" -> RenderType.cutoutMipped();
+            case "minecraft:solid" -> RenderType.solid();
+            default -> fallback;
+        };
+    }
+    private static Matrix4f centered(ModelState state) {
+        return new Matrix4f().translation(.5f, .5f, .5f).mul(state.getRotation().getMatrix()).translate(-.5f, -.5f, -.5f);
+    }
+    private static QuadTransformers transform(JsonElement element, ModelState state) {
+        var rows = element.isJsonArray() ? element.getAsJsonArray() : element.getAsJsonObject().getAsJsonArray("matrix");
+        var local = new Matrix4f();
+        for (int y = 0; y < 3; y++) for (int x = 0; x < 4; x++) local.set(x, y, rows.get(y).getAsJsonArray().get(x).getAsFloat());
+        var world = centered(state);
+        return new QuadTransformers(new Matrix4f(world).mul(local).mul(world.invert()));
+    }
+    private static void elements(SceneMesh mesh, BlockModel model, JsonObject json, ModelState state,
+                                 Function<Material, TextureAtlasSprite> sprites, RenderType layer) {
+        var matrix = json.has("samidare:transform") ? transform(json.get("samidare:transform"), state) : null;
+        var elements = json.getAsJsonArray("elements");
+        int index = 0;
+        for (var element : model.getElements()) {
+            var faces = elements != null && index < elements.size() ? elements.get(index).getAsJsonObject().getAsJsonObject("faces") : null;
+            index++;
+            for (var entry : element.faces.entrySet()) {
+                Direction dir = entry.getKey();
+                var face = entry.getValue();
+                var sprite = sprites.apply(model.getMaterial(face.texture));
+                var quad = FACES.bakeQuad(element.from, element.to, face, sprite, dir, state, element.rotation, element.shade, new ResourceLocation("samidare:block/part"));
+                var extra = faces == null || !faces.has(dir.getName()) ? null : faces.getAsJsonObject(dir.getName()).getAsJsonObject("neoforge_data");
+                if (extra != null) {
+                    int light = (GsonHelper.getAsInt(extra, "block_light", 0) << 4) | (GsonHelper.getAsInt(extra, "sky_light", 0) << 20);
+                    int[] v = quad.getVertices();
+                    for (int i = IQuadTransformer.UV2; i < v.length; i += IQuadTransformer.STRIDE) v[i] = light;
+                    quad = new MeshQuad(v, quad.getTintIndex(), quad.getDirection(), sprite, quad.isShade(), GsonHelper.getAsBoolean(extra, "ambient_occlusion", true));
+                }
+                var cull = face.cullForDirection == null ? null : Direction.rotate(state.getRotation().getMatrix(), face.cullForDirection);
+                mesh.add(layer, cull, matrix == null ? quad : matrix.process(quad));
+            }
+        }
+    }
+
+    private static BufferedReader reader(ResourceLocation path) throws IOException {
+        return Minecraft.getInstance().getResourceManager().openAsReader(path);
+    }
+    private static void obj(SceneMesh mesh, ResourceLocation path, Function<Material, TextureAtlasSprite> sprites,
+                            ModelState state, RenderType layer) {
+        var positions = new ArrayList<Vector3f>();
+        var normals = new ArrayList<Vector3f>();
+        var coords = new ArrayList<Vector2f>();
+        var materials = new HashMap<String, TextureAtlasSprite>();
+        var rotation = new QuadTransformers(centered(state));
+        TextureAtlasSprite sprite = null;
+        try (var file = reader(path)) {
+            for (String line; (line = file.readLine()) != null;) {
+                var parts = line.trim().split("\\s+");
+                switch (parts[0]) {
+                    case "mtllib" -> {
+                        String dir = path.getPath().substring(0, path.getPath().lastIndexOf('/') + 1);
+                        try (var library = reader(new ResourceLocation(path.getNamespace(), dir + parts[1]))) {
+                            String key = null;
+                            for (String field; (field = library.readLine()) != null;) {
+                                if (field.startsWith("newmtl ")) key = field.substring(7).trim();
+                                if (field.startsWith("map_Kd ")) materials.put(key, sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS,
+                                        new ResourceLocation(field.substring(7).trim()))));
+                            }
+                        }
+                    }
+                    case "usemtl" -> sprite = Objects.requireNonNull(materials.get(parts[1]), parts[1]);
+                    case "v", "vn" -> (parts[0].equals("v") ? positions : normals).add(new Vector3f(Float.parseFloat(parts[1]),
+                            Float.parseFloat(parts[2]), Float.parseFloat(parts[3])));
+                    case "vt" -> coords.add(new Vector2f(Float.parseFloat(parts[1]), Float.parseFloat(parts[2])));
+                    case "f" -> {
+                        var face = new MeshBuilder4();
+                        face.setSprite(sprite);
+                        face.setHasAmbientOcclusion(false);
+                        for (int i = 1; i <= 4; i++) {
+                            var indices = parts[java.lang.Math.min(i, parts.length-1)].split("/");
+                            var p = positions.get(Integer.parseInt(indices[0])-1);
+                            var uv = coords.get(Integer.parseInt(indices[1])-1);
+                            var normal = normals.get(Integer.parseInt(indices[2])-1);
+                            if (i == 1) face.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
+                            face.point(p.x,p.y,p.z).setColor(255,255,255,255).setUv(sprite.getU(16f * uv.x), sprite.getV(16f * uv.y))
+                                .setNormal(normal.x,normal.y,normal.z);
+                        }
+                        mesh.add(layer, null, rotation.process(face.finish()));
+                    }
+                }
+            }
+        } catch (IOException error) { throw new UncheckedIOException("Loading " + path, error); }
+    }
+}

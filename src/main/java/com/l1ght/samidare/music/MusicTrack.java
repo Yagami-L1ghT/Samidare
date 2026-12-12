@@ -10,9 +10,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.JukeboxSong;
+import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModList;
 
 /** No NetMusic dependency on the dedicated or client classpath unless the optional mod is loaded. */
 public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation sound, URI remote, int length,
@@ -29,15 +28,13 @@ public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation
     public static Optional<MusicTrack> from(Level level, ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();
         var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        var record = JukeboxSong.fromStack(level.registryAccess(), stack);
-        if (record.isPresent()) {
-            var song = record.get().value();
-            return Optional.of(new MusicTrack(id, song.description(), song.soundEvent().value().getLocation(),
-                    null, Math.clamp(song.lengthInTicks(), 1, MAX_TRACK_TICKS)));
+        if (stack.getItem() instanceof RecordItem song) {
+            return Optional.of(new MusicTrack(id, song.getDisplayName(), song.getSound().getLocation(), null,
+                    net.minecraft.util.Mth.clamp(song.getLengthInTicks(), 1, MAX_TRACK_TICKS)));
         }
         if (!MusicSettings.external(level)) return Optional.empty();
         if ("netmusic".equals(id.getNamespace())) {
-            return MusicSettings.netMusic(level) && ModList.get().isLoaded("netmusic")
+            return MusicSettings.netMusic(level) && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("netmusic")
                     ? NetDisc.read(id, stack) : Optional.empty();
         }
         return MusicSources.read(id, stack).flatMap(source -> {
@@ -142,7 +139,7 @@ public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation
         title.codePoints().filter(c -> !Character.isISOControl(c)).limit(120).forEach(builder::appendCodePoint);
         var name = builder.toString().strip();
         if (name.isEmpty()) return Optional.empty();
-        int duration = seconds <= 0 ? MAX_TRACK_TICKS : Math.clamp(seconds, 1, MAX_TRACK_TICKS / 20) * 20;
+        int duration = seconds <= 0 ? MAX_TRACK_TICKS : net.minecraft.util.Mth.clamp(seconds, 1, MAX_TRACK_TICKS / 20) * 20;
         return Optional.of(new MusicTrack(id, Component.literal(name), null, uri, duration, kind));
     }
 

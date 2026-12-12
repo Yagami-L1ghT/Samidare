@@ -60,6 +60,6 @@ public final class LcdTitle {
     }
 
     private static void add(VertexConsumer sink, Matrix4f pose, float x, float y, float u, float v, int color) {
-        sink.addVertex(pose, x, y, 0).setColor(color).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
+        sink.vertex(pose, x, y, 0).color(color).uv(u, v).uv2(LightTexture.FULL_BRIGHT).endVertex();
     }
 }

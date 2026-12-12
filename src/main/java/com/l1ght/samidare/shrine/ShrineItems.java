@@ -7,10 +7,7 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -26,14 +23,20 @@ public final class ShrineItems {
     public static final int AUTHOR_LIMIT = 32;
 
     public record Wish(UUID owner, String author, String text) {
-        public static final Codec<Wish> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                UUIDUtil.CODEC.fieldOf("owner").forGetter(Wish::owner),
-                Codec.string(1, AUTHOR_LIMIT).fieldOf("author").forGetter(Wish::author),
-                Codec.string(1, WISH_LIMIT).fieldOf("text").forGetter(Wish::text)
-        ).apply(instance, Wish::new));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Wish> STREAM_CODEC = StreamCodec.composite(
-                UUIDUtil.STREAM_CODEC, Wish::owner, ByteBufCodecs.stringUtf8(AUTHOR_LIMIT), Wish::author,
-                ByteBufCodecs.stringUtf8(WISH_LIMIT), Wish::text, Wish::new);
+        public static Wish read(ItemStack stack) {
+            var tag = stack.getTagElement("samidare:ema_wish");
+            if (tag == null || !tag.hasUUID("owner")) return null;
+            String author = tag.getString("author"), text = tag.getString("text");
+            if (author.isEmpty() || text.isEmpty() || author.length() > AUTHOR_LIMIT || text.length() > WISH_LIMIT) return null;
+            return new Wish(tag.getUUID("owner"), author, text);
+        }
+
+        public void write(ItemStack stack) {
+            var tag = stack.getOrCreateTagElement("samidare:ema_wish");
+            tag.putUUID("owner", owner);
+            tag.putString("author", author);
+            tag.putString("text", text);
+        }
     }
 
     public static final class Ema extends Item {
@@ -48,8 +51,8 @@ public final class ShrineItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            Wish wish = stack.get(ShrineContent.WISH.get());
+        public void appendHoverText(ItemStack stack, Level context, List<Component> lines, TooltipFlag flag) {
+            Wish wish = com.l1ght.samidare.shrine.ShrineItems.Wish.read(stack);
             lines.add(Component.translatable(wish == null ? "tooltip.samidare.ema.blank" : "tooltip.samidare.ema.written")
                     .withStyle(ChatFormatting.GRAY));
         }
@@ -104,7 +107,7 @@ public final class ShrineItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, Level context, List<Component> lines, TooltipFlag flag) {
             lines.add(grade.message().copy().withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable("tooltip.samidare.shrine.fortune_item").withStyle(ChatFormatting.GRAY));
         }

@@ -19,10 +19,7 @@ public final class ShrineRopeBlock extends FacingBlock {
         registerDefaultState(defaultBlockState().setValue(Props.CONN4, Props.Conn.SINGLE));
     }
 
-    @Override
-    protected MapCodec<ShrineRopeBlock> codec() {
-        return simpleCodec(properties -> new ShrineRopeBlock(properties, boxes));
-    }
+
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -49,7 +46,7 @@ public final class ShrineRopeBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         Direction.Axis axis = state.getValue(FACING).getAxis();
         return side.getAxis().isHorizontal() && side.getAxis() != axis ? connect(state, level, pos) : state;
@@ -70,7 +67,7 @@ public final class ShrineRopeBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         var rotated = super.mirror(state, mirror);
         if (mirror == Mirror.NONE) return rotated;
         return rotated.setValue(Props.CONN4, switch (state.getValue(Props.CONN4)) {

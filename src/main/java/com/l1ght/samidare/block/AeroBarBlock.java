@@ -82,10 +82,7 @@ public abstract class AeroBarBlock extends FacingBlock {
             registerDefaultState(defaultBlockState().setValue(Props.CONN4, Props.Conn.SINGLE));
         }
 
-        @Override
-        protected MapCodec<Straight> codec() {
-            return simpleCodec(Straight::new);
-        }
+
 
         @Override
         protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -99,7 +96,7 @@ public abstract class AeroBarBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                 BlockPos pos, BlockPos neighborPos) {
             return side.getAxis().isHorizontal() ? connect(state, level, pos) : state;
         }
@@ -145,10 +142,7 @@ public abstract class AeroBarBlock extends FacingBlock {
                     Shape.b(3, 0, 13, 15, 16, 16));
         }
 
-        @Override
-        protected MapCodec<Corner> codec() {
-            return simpleCodec(Corner::new);
-        }
+
 
         @Override
         protected Direction placementFacing(Direction portFront, Direction port) {
@@ -162,7 +156,7 @@ public abstract class AeroBarBlock extends FacingBlock {
         }
 
         @Override
-        protected boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
+        public boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
             return connects(state, neighbor, side) || super.skipRendering(state, neighbor, side);
         }
 

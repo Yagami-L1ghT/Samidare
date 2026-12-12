@@ -39,7 +39,7 @@ public final class PoweredDecorationBlock extends FacingBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (!wallMounted) return super.canSurvive(state, level, pos);
         Direction front = state.getValue(FACING);
         BlockPos back = pos.relative(front.getOpposite());
@@ -47,7 +47,7 @@ public final class PoweredDecorationBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return wallMounted && side == state.getValue(FACING).getOpposite() && level.hasChunkAt(neighborPos)
                 && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState()

@@ -24,7 +24,7 @@ abstract class CarriageControlsMixin {
     private BlockState samidare$recognizeCabConsole(BlockState state) {
         // Change only the identity comparison. Create reads the real facing and captures the real block.
         return state.getBlock() instanceof CabConsoleBlock
-                ? BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", "controls")).defaultBlockState()
+                ? BuiltInRegistries.BLOCK.get(new ResourceLocation("create", "controls")).defaultBlockState()
                 : state;
     }
 

@@ -81,7 +81,7 @@ public final class CityFixtures {
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path);
+        return new ResourceLocation(Samidare.MOD_ID, path);
     }
 
     public static Vec3 local(Vec3 point, BlockPos anchor, Direction front) {

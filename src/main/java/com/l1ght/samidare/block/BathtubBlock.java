@@ -43,7 +43,7 @@ public final class BathtubBlock extends PlanarMultiBlock implements BasinWater.F
     }
 
     @Override
-    protected FluidState getFluidState(BlockState state) {
+    public FluidState getFluidState(BlockState state) {
         int x = state.getValue(X);
         if (!state.getValue(FILLED) || state.getValue(Z) != 0 || x > 1) return super.getFluidState(state);
         return BasinWater.state(x == 0 ? BasinWater.Basin.TUB_LEFT : BasinWater.Basin.TUB_RIGHT, state.getValue(FACING));

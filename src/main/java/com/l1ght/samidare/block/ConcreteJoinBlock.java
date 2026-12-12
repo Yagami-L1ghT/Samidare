@@ -48,7 +48,7 @@ public final class ConcreteJoinBlock extends ConnBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return side == Direction.DOWN || side.getAxis().isHorizontal() ? connect(state, level, pos) : state;
     }

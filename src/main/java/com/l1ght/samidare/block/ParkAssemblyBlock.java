@@ -44,14 +44,11 @@ public final class ParkAssemblyBlock extends MultiBlock {
         super(properties, 1, 1, partIndex == null ? new Property<?>[0] : withReflection(partIndex));
         this.spec = spec;
         this.partIndex = partIndex;
-        first = spec.forms().getFirst();
-        second = spec.forms().size() == 2 ? spec.forms().getLast() : null;
+        first = spec.forms().get(0);
+        second = spec.forms().size() == 2 ? spec.forms().get(1) : null;
     }
 
-    @Override
-    protected MapCodec<ParkAssemblyBlock> codec() {
-        return simpleCodec(properties -> new ParkAssemblyBlock(properties, spec));
-    }
+
 
     private int index(BlockState state) {
         return partIndex == null ? 0 : state.getValue(partIndex);
@@ -117,7 +114,7 @@ public final class ParkAssemblyBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         if (spec.grounded() && side == Direction.DOWN && part(state).y() == 0 && !support(level, neighborPos)) {
             return Blocks.AIR.defaultBlockState();
