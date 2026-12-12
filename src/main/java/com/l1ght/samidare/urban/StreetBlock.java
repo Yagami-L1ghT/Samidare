@@ -18,7 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -119,7 +119,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         var result = super.mirror(state, mirror);
         if (!state.hasProperty(WALL_SOURCE) || mirror == net.minecraft.world.level.block.Mirror.NONE) return result;
         return result.setValue(WALL_SOURCE, switch (state.getValue(WALL_SOURCE)) {
@@ -176,7 +176,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
         if (cyclesSignal() && level instanceof ServerLevel server && state.getValue(RoadSignalBlock.WIRED)) {
             BlockPos root = anchorPos(state, pos);
             if (level.hasChunkAt(root) && level.getBlockState(root).is(this)) refreshSignal(server, root, level.getBlockState(root));
@@ -201,7 +201,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     ItemStack successorItem() {
-        return new ItemStack(BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+        return new ItemStack(BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(
                 "samidare", spec.successor())));
     }
 
@@ -392,7 +392,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
@@ -407,7 +407,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos anchor = anchorPos(state, pos);
         Direction front = state.getValue(FACING);
         if (stackableGate && form(state).startsWith("upper_")) {
@@ -735,7 +735,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                                      BlockPos pos, BlockPos neighborPos) {
         if (cyclesSignal()) {
             var front = state.getValue(FACING);
@@ -764,7 +764,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
         super.onPlace(state, level, pos, previous, moving);
         if (!level.isClientSide && cyclesSignal() && !previous.is(this)) level.scheduleTick(pos, this, 1);
         if (!level.isClientSide && isFascia() && !previous.is(this)) scheduleFasciaNeighbors(level, pos, state);
@@ -777,7 +777,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         super.onRemove(state, level, pos, replacement, moving);
         if (!level.isClientSide && isFascia() && !replacement.is(this)) scheduleFasciaNeighbors(level, pos, state);
         if (!level.isClientSide && ExteriorAccess.handles(id) && !replacement.is(this)) ExteriorAccess.scheduleEdges(level, pos);
@@ -816,7 +816,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos,
+    public void tick(BlockState state, ServerLevel level, BlockPos pos,
                         net.minecraft.util.RandomSource random) {
         if (cyclesSignal()) refreshSignal(level, pos, state);
         else if (!canSurvive(state, level, pos)) level.destroyBlock(pos, true);
@@ -1035,7 +1035,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (spec.ghost() || id.equals("commercial_shop_noren_block")) return Shapes.empty();
         double[][] collision = member(state).cell().collision();
         if (collision == null) return super.getCollisionShape(state, level, pos, context);
@@ -1044,7 +1044,6 @@ public final class StreetBlock extends MultiBlock {
         return collisionShapes.computeIfAbsent(shape, key -> reflectShape(key, Shape.unclipped(collision, key.getValue(FACING))));
     }
 
-    @Override
     public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, net.minecraft.world.entity.LivingEntity entity) {
         return id.equals("commercial_service_access_block") || id.startsWith("scaffold_ladder_")
                 || id.startsWith("scaffold_walk_plank_hatch_") && form(state).equals("hatch_open");
@@ -1112,7 +1111,7 @@ public final class StreetBlock extends MultiBlock {
             if (spec.mount().equals("yard_gate") || id.endsWith("_entry") || id.equals("commercial_chamfer_door")) {
                 playDoor(level, pos, target.equals("open"), id.equals("apartment_cedar_entry") || id.equals("retail_wood_entry"));
             } else {
-                var sound = next.getSoundType(level, pos, player);
+                var sound = next.getSoundType();
                 level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, .6f, 1.1f);
             }
         }

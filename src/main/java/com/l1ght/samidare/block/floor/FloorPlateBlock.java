@@ -35,12 +35,12 @@ public class FloorPlateBlock extends DirectionalBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
+    public BlockState rotate(BlockState s, net.minecraft.world.level.block.Rotation r) {
         return s.setValue(FACING, r.rotate(s.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState s, net.minecraft.world.level.block.Mirror m) {
+    public BlockState mirror(BlockState s, net.minecraft.world.level.block.Mirror m) {
         return s.setValue(FACING, m.mirror(s.getValue(FACING)));
     }
 
@@ -55,7 +55,7 @@ public class FloorPlateBlock extends DirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+    public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         return SHAPES.get(s.getValue(FACING));
     }
 }

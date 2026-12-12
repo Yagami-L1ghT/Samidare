@@ -41,19 +41,19 @@ public final class MeshPostBlock extends FacingBlock {
     protected MapCodec<MeshPostBlock> codec() { return simpleCodec(p -> new MeshPostBlock(p, sockets, boxes)); }
 
     @Override
-    protected void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState previous, boolean moving) {
+    public void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState previous, boolean moving) {
         super.onPlace(state, level, pos, previous, moving);
         if (!level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+    public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
             net.minecraft.util.RandomSource random) {
         PanelChunkRefresh.refreshPlacement(level, pos);
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         return sockets.mirror(state, mirror);
     }
 
@@ -88,7 +88,7 @@ public final class MeshPostBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         return side.getAxis().isHorizontal() ? connect(state, side, neighbor) : state;
     }

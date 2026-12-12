@@ -57,7 +57,7 @@ public final class LargeTelevisionBlock extends ExportedMultiBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (!wallMounted) return super.canSurvive(state, level, pos);
         BlockPos back = mount(state, pos);
         return level.hasChunkAt(back) && level.getBlockState(back).isFaceSturdy(level, back,
@@ -70,7 +70,7 @@ public final class LargeTelevisionBlock extends ExportedMultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         if (wallMounted && neighborPos.equals(mount(state, pos)) && level.hasChunkAt(neighborPos)
                 && !canSurvive(state, level, pos)) return Blocks.AIR.defaultBlockState();

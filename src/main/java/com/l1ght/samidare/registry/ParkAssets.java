@@ -38,7 +38,7 @@ public final class ParkAssets {
 
     public record Assembly(String id, Label name, String folder, int module, boolean grounded, List<Form> forms) {
         public String inventoryModel() {
-            return forms.getFirst().item();
+            return forms.get(0).item();
         }
 
         public boolean column() {

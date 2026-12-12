@@ -15,6 +15,36 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class FacingBlock extends HorizontalDirectionalBlock {
+    // 1.20 routes item and empty-hand use through a single callback. Preserve
+    // the distinction between skipping the block interaction and falling through.
+    public enum ItemInteractionResult {
+        PASS_TO_DEFAULT_BLOCK_INTERACTION, SKIP_DEFAULT_BLOCK_INTERACTION, FAIL, SUCCESS, CONSUME;
+        public static ItemInteractionResult sidedSuccess(boolean client) { return client ? SUCCESS : CONSUME; }
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        return switch (useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit)) {
+            case SUCCESS -> net.minecraft.world.InteractionResult.SUCCESS;
+            case CONSUME -> net.minecraft.world.InteractionResult.CONSUME;
+            case FAIL -> net.minecraft.world.InteractionResult.FAIL;
+            case SKIP_DEFAULT_BLOCK_INTERACTION -> net.minecraft.world.InteractionResult.PASS;
+            case PASS_TO_DEFAULT_BLOCK_INTERACTION -> hand == net.minecraft.world.InteractionHand.MAIN_HAND
+                    ? useWithoutItem(state, level, pos, player, hit) : net.minecraft.world.InteractionResult.PASS;
+        };
+    }
+
+    protected ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, net.minecraft.world.level.Level level,
+            BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
+        return net.minecraft.world.InteractionResult.PASS;
+    }
+
     protected final double[][] boxes;
     private final Map<BlockState, VoxelShape> cache = new ConcurrentHashMap<>();
 
@@ -51,12 +81,12 @@ public class FacingBlock extends HorizontalDirectionalBlock {
     protected BlockState shapeKey(BlockState state) { return state; }
 
     @Override
-    protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+    public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         return cache.computeIfAbsent(shapeKey(s), this::computeShape);
     }
 
     @Override
-    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return state.canOcclude() ? super.getShadeBrightness(state, level, pos) : 1;
     }
 }

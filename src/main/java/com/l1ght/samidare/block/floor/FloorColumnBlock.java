@@ -43,14 +43,14 @@ public class FloorColumnBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         if (d == Direction.UP) return s.setValue(Props.UP, same(n));
         if (d == Direction.DOWN) return s.setValue(Props.DOWN, same(n));
         return s;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+    public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         return SHAPES[(s.getValue(Props.UP) ? 1 : 0) | (s.getValue(Props.DOWN) ? 2 : 0)];
     }
 }

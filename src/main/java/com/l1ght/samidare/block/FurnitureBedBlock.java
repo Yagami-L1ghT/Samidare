@@ -55,30 +55,18 @@ public final class FurnitureBedBlock extends PlanarMultiBlock {
         return InteractionResult.CONSUME;
     }
 
-    @Override
-    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity entity) {
-        return true;
-    }
+
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
         return state.getValue(Z) == 0 ? Shape.of(HEAD, state.getValue(FACING), 0, 0) : super.computeShape(state);
     }
 
-    @Override
-    public Direction getBedDirection(BlockState state, LevelReader level, BlockPos pos) {
-        return state.getValue(FACING);
-    }
 
-    @Override
+
     public void setBedOccupied(BlockState state, Level level, BlockPos pos, LivingEntity entity, boolean occupied) {
         level.setBlock(pos, state.setValue(BlockStateProperties.OCCUPIED, occupied), UPDATE_CLIENTS);
     }
 
-    @Override
-    public Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState state, EntityType<?> type,
-            LevelReader level, BlockPos pos, float angle) {
-        return BedBlock.findStandUpPosition(type, level, pos, state.getValue(FACING), angle)
-                .map(location -> new ServerPlayer.RespawnPosAngle(location, angle));
-    }
+
 }

@@ -88,7 +88,7 @@ public final class ResidentialAutoDoorBlock extends BuildingDoorBlock implements
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof AutoDoorBlockEntity door) || !isComplete(level, state, pos)) return;
         long now = level.getGameTime();
         if (state.getValue(MOVING)) {

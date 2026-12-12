@@ -111,7 +111,7 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         boolean east = state.getValue(EAST_LANE);
         boolean south = state.getValue(SOUTH_LANE);
         BlockState out = super.rotate(state, rotation);
@@ -124,7 +124,7 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return switch (mirror) {
             case NONE -> out;
@@ -136,13 +136,13 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos below = pos.below();
         return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP, SupportType.CENTER);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos,
             BlockPos neighborPos) {
         return side == Direction.DOWN && !canSurvive(state, level, pos)
                 ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : state;
@@ -336,7 +336,7 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return FLAT_SHAPES.computeIfAbsent(flat(level, pos, state), ParkAccessRailBlock::shape);
     }
 
@@ -356,18 +356,18 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
         if (!old.is(this)) refresh(level, pos);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         super.onRemove(state, level, pos, replacement, moving);
         if (!replacement.is(this)) refresh(level, pos);
     }

@@ -59,7 +59,7 @@ public final class PhoneBoothBlock extends ExportedMultiBlock.Gate {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return collision.computeIfAbsent(state, s -> Shape.unclipped(boxes(s), s.getValue(FACING)));
     }
 

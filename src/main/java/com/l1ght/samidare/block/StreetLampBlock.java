@@ -16,7 +16,7 @@ public final class StreetLampBlock extends FacingBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state, level, pos, previous, moved);
         if (level.isClientSide || previous == state) return;
         if (previous.is(this)) clearLight(level, pos, previous.getValue(FACING));
@@ -24,14 +24,14 @@ public final class StreetLampBlock extends FacingBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos from, boolean moved) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos from, boolean moved) {
         if (!level.isClientSide && from.equals(pos.relative(state.getValue(FACING)))) {
             level.scheduleTick(pos, this, 1);
         }
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         Direction facing = state.getValue(FACING);
         BlockPos light = pos.relative(facing);
         if (level.hasChunkAt(light) && level.getBlockState(light).isAir()) {
@@ -40,7 +40,7 @@ public final class StreetLampBlock extends FacingBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         super.onRemove(state, level, pos, replacement, moved);
         if (!level.isClientSide && !replacement.is(this)) clearLight(level, pos, state.getValue(FACING));
     }

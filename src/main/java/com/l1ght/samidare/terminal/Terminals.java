@@ -1,5 +1,6 @@
 package com.l1ght.samidare.terminal;
 
+import com.l1ght.samidare.platform.Entries.Ref;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.registry.SamidareContent;
@@ -28,8 +29,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
 
 public final class Terminals {
     public enum Device { TABLET, PHONE, LAPTOP }
@@ -38,10 +37,10 @@ public final class Terminals {
     public static final String TABLET_ID = "build_tablet";
     public static final String PHONE_ID = "build_flip_phone";
     public static final String LAPTOP_ID = "build_laptop";
-    public static DeferredItem<Item> coin;
-    public static DeferredItem<Handheld> tablet;
-    public static DeferredItem<Handheld> phone;
-    public static DeferredBlock<Laptop> laptop;
+    public static Ref<Item> coin;
+    public static Ref<Handheld> tablet;
+    public static Ref<Handheld> phone;
+    public static Ref<Laptop> laptop;
 
     private Terminals() {}
 
@@ -53,7 +52,7 @@ public final class Terminals {
                 () -> new Laptop(BlockBehaviour.Properties.of().strength(0.8f).dynamicShape().noOcclusion().sound(SoundType.METAL)), "electronics");
     }
 
-    private static <T extends Item> DeferredItem<T> item(String id, Supplier<T> factory) {
+    private static <T extends Item> Ref<T> item(String id, Supplier<T> factory) {
         var item = SamidareContent.ITEMS.register(id, factory);
         SamidareContent.ITEMS_BY_ID.put(id, item);
         SamidareContent.TAB_ITEMS.get("electronics").add(item);
@@ -65,7 +64,7 @@ public final class Terminals {
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("samidare", path);
+        return new ResourceLocation("samidare", path);
     }
 
     public static void translations(int language, BiConsumer<String, String> add) {
@@ -158,17 +157,17 @@ public final class Terminals {
         }
 
         @Override
-        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return super.getShape(state, level, pos, context).move(0, offset(state, level, pos), 0);
         }
 
         @Override
-        protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
             return top(level, pos, state.getValue(FACING)) > 0;
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                 net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos adjacent) {
             if (side == Direction.DOWN && !canSurvive(state, level, pos)) return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
             return state;

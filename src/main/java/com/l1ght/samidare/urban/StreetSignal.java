@@ -51,7 +51,7 @@ final class StreetSignal {
 
     static int mesh(EnumProperty<Lamp> property, Lamp lamp, int member) {
         String prefix = property == PEDESTRIAN_LAMP ? PEDESTRIAN : VEHICLE;
-        return StreetKit.blocks().get(prefix + lamp.form).forms().getFirst().cells().get(member).mesh();
+        return StreetKit.blocks().get(prefix + lamp.form).forms().get(0).cells().get(member).mesh();
     }
 
     static Lamp lamp(EnumProperty<Lamp> property, int tick) {

@@ -25,7 +25,7 @@ public final class TerminalPrices {
     public static int cost(String id, int quantity) {
         if (quantity < 1 || quantity > MAX_QUANTITY) return 0;
         var price = PRICES.get(id);
-        return price == null ? 0 : Math.ceilDiv(quantity * price.coins(), price.pieces());
+        return price == null ? 0 : (quantity * price.coins() + price.pieces() - 1) / price.pieces();
     }
 
     private static Map<String, Price> load() {

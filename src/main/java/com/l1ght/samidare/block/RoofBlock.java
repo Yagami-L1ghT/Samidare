@@ -118,15 +118,14 @@ public class RoofBlock extends FacingBlock {
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult hit,
-            net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
-        var stack = super.getCloneItemStack(state, hit, level, pos, player);
+    public net.minecraft.world.item.ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+        var stack = super.getCloneItemStack(level, pos, state);
         keepWall(state, stack);
         return stack;
     }
 
     @Override
-    protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+    public java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
             net.minecraft.world.level.storage.loot.LootParams.Builder parts) {
         var drops = super.getDrops(state, parts);
         if (state.hasProperty(FULL_WALL)) for (var stack : drops) if (stack.is(asItem())) keepWall(state, stack);
@@ -135,9 +134,8 @@ public class RoofBlock extends FacingBlock {
 
     private static void keepWall(BlockState state, net.minecraft.world.item.ItemStack stack) {
         if (!state.hasProperty(FULL_WALL) || state.getValue(Props.BARE)) return;
-        var appearance = net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(Props.BARE, false);
-        if (state.getValue(FULL_WALL)) appearance = appearance.with(FULL_WALL, true);
-        stack.set(net.minecraft.core.component.DataComponents.BLOCK_STATE, appearance);
+        com.l1ght.samidare.platform.ItemState.put(stack, Props.BARE, false);
+        if (state.getValue(FULL_WALL)) com.l1ght.samidare.platform.ItemState.put(stack, FULL_WALL, true);
     }
 
     public static String model(String id, String model, BlockState s) {
@@ -159,7 +157,7 @@ public class RoofBlock extends FacingBlock {
         if (!player.isShiftKeyDown() || !player.mayBuild()) return InteractionResult.PASS;
         if (!level.isClientSide) {
             level.setBlock(pos, next(s, bare, glass), UPDATE_ALL);
-            level.playSound(null, pos, block.getSoundType(s, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+            level.playSound(null, pos, s.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -178,7 +176,7 @@ public class RoofBlock extends FacingBlock {
                 boolean bare = s.getValue(Props.BARE);
                 level.setBlock(pos, s.setValue(Props.BARE, s.getValue(FULL_WALL))
                         .setValue(FULL_WALL, !bare && !s.getValue(FULL_WALL)), UPDATE_ALL);
-                var sound = s.getSoundType(level, pos, player);
+                var sound = s.getSoundType();
                 level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, 1, 1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
@@ -266,7 +264,7 @@ public class RoofBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState s, net.minecraft.core.Direction d, BlockState n,
+        public BlockState updateShape(BlockState s, net.minecraft.core.Direction d, BlockState n,
                                          net.minecraft.world.level.LevelAccessor l, BlockPos p, BlockPos np) {
             return d.getAxis().isHorizontal() ? connect(l, p, s) : s;
         }

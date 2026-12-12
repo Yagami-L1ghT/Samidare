@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client.terminal;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.block.AeroBarBlock;
 import com.l1ght.samidare.block.AeroJellyGlassBlock;
 import com.l1ght.samidare.block.Conn;
@@ -35,12 +36,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.LightLayer;
@@ -52,7 +51,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
@@ -88,7 +86,7 @@ final class TerminalPreview {
         @Override public int getMinBuildHeight() { return -64; }
         @Override public LevelLightEngine getLightEngine() { return Minecraft.getInstance().level.getLightEngine(); }
         @Override public int getBrightness(LightLayer light, BlockPos pos) {
-            return light == LightLayer.SKY ? 15 : getBlockState(pos).getLightEmission(this, pos);
+            return light == LightLayer.SKY ? 15 : getBlockState(pos).getLightEmission();
         }
         @Override public int getRawBrightness(BlockPos pos, int darken) { return 15 - darken; }
         @Override public float getShade(Direction face, boolean shade) {
@@ -121,10 +119,10 @@ final class TerminalPreview {
             var point = new Vector3f();
             var random = RandomSource.create();
             var sides = Direction.values();
-            for (var pass : state == null ? model.getRenderPasses(stack, false) : List.of(model)) {
+            for (var pass : List.of(model)) {
                 for (int side = 0; side <= sides.length; side++) {
                     random.setSeed(42);
-                    for (var quad : pass.getQuads(state, side == sides.length ? null : sides[side], random, ModelData.EMPTY, null)) {
+                    for (var quad : LayeredModel.quads(pass, state, side == sides.length ? null : sides[side], random, ModelData.EMPTY, null)) {
                         var vertices = quad.getVertices();
                         for (int i = 0; i < vertices.length; i += vertices.length / 4) {
                             point.set(Float.intBitsToFloat(vertices[i]), Float.intBitsToFloat(vertices[i + 1]),
@@ -151,7 +149,7 @@ final class TerminalPreview {
             if (stack.getItem() instanceof BlockItem item
                     && item.getBlock().defaultBlockState().isCollisionShapeFullBlock(mc.level, mc.player.blockPosition())
                     && !(item.getBlock() instanceof StreetBlock)) {
-                state = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).apply(item.getBlock().defaultBlockState());
+                state = com.l1ght.samidare.platform.ItemState.apply(stack, item.getBlock().defaultBlockState());
                 model = mc.getBlockRenderer().getBlockModel(state);
             }
             if (model != framedModel || state != framedState) {
@@ -228,7 +226,7 @@ final class TerminalPreview {
                 if (state.getBlock() instanceof CrossingBlock) entities.put(pos, new CrossingBlock.Entity(pos, state));
             }
             if (step.detail() != null) {
-                var anchor = step.cells().getFirst().at().rotate(turn);
+                var anchor = step.cells().get(0).at().rotate(turn);
                 entities.put(anchor, step.detail().preview(anchor, states.get(anchor)));
             }
         }
@@ -293,13 +291,14 @@ final class TerminalPreview {
         if (state.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL) return;
         var dispatcher = Minecraft.getInstance().getBlockRenderer();
         var model = dispatcher.getBlockModel(state);
-        var modelData = model.getModelData(scene, pos, state, ModelData.EMPTY);
+        var modelData = LayeredModel.data(model, scene, pos, state, ModelData.EMPTY);
         pose.pushPose();
         pose.translate(pos.getX(), pos.getY(), pos.getZ());
         random.setSeed(state.getSeed(pos));
-        for (RenderType layer : model.getRenderTypes(state, random, modelData)) {
+        for (RenderType layer : LayeredModel.layers(model, state, random, modelData)) {
             var type = layer == RenderType.translucent() ? RenderType.translucentMovingBlock() : layer;
-            dispatcher.renderBatched(state, pos, scene, pose, buffers.getBuffer(type), true, random, modelData, layer);
+            dispatcher.getModelRenderer().tesselateBlock(scene, LayeredModel.pass(model, modelData, layer), state, pos,
+                    pose, buffers.getBuffer(type), true, random, state.getSeed(pos), net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
         }
         pose.popPose();
     }
@@ -331,26 +330,28 @@ final class TerminalPreview {
     private static void outline(Matrix4f pose, BlockPos at, GuideFace face) {
         RenderSystem.disableDepthTest();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        var line = Tesselator.getInstance().begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
+        var line = Tesselator.getInstance().getBuilder();
+        line.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
         float x = at.getX() - .015f, y = at.getY() + .012f, z = at.getZ() - .015f;
         int ink = 0xffae3c27;
         for (int dy = 0; dy <= 1; dy++) {
-            line.addVertex(pose, x, y + dy, z).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z).setColor(ink);
-            line.addVertex(pose, x, y + dy, z).setColor(ink);
-            line.addVertex(pose, x, y + dy, z + 1.03f).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z + 1.03f).setColor(ink);
-            line.addVertex(pose, x, y + dy, z + 1.03f).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z + 1.03f).setColor(ink);
+            line.vertex(pose, x, y + dy, z).color(ink).endVertex();
+            line.vertex(pose, x + 1.03f, y + dy, z).color(ink).endVertex();
+            line.vertex(pose, x, y + dy, z).color(ink).endVertex();
+            line.vertex(pose, x, y + dy, z + 1.03f).color(ink).endVertex();
+            line.vertex(pose, x + 1.03f, y + dy, z).color(ink).endVertex();
+            line.vertex(pose, x + 1.03f, y + dy, z + 1.03f).color(ink).endVertex();
+            line.vertex(pose, x, y + dy, z + 1.03f).color(ink).endVertex();
+            line.vertex(pose, x + 1.03f, y + dy, z + 1.03f).color(ink).endVertex();
         }
-        BufferUploader.drawWithShader(line.buildOrThrow());
+        BufferUploader.drawWithShader(line.end());
         if (face != null) attachmentOutline(pose, face);
         RenderSystem.enableDepthTest();
     }
 
     private static void attachmentOutline(Matrix4f pose, GuideFace face) {
-        var ink = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        var ink = Tesselator.getInstance().getBuilder();
+        ink.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         // Work in terminal pixels so the mark remains legible at all zoom levels and render scales.
         for (int pass = 0; pass < 2; pass++) {
             int color = pass == 0 ? 0xfffff2d5 : GuideFace.INK;
@@ -362,13 +363,13 @@ final class TerminalPreview {
                 float length = (float)Math.hypot(dx, dy);
                 if (length < .02f) continue;
                 float x = -dy * width * .5f / length, y = dx * width * .5f / length;
-                ink.addVertex(a.x - x, a.y - y, a.z).setColor(color);
-                ink.addVertex(a.x + x, a.y + y, a.z).setColor(color);
-                ink.addVertex(b.x + x, b.y + y, b.z).setColor(color);
-                ink.addVertex(b.x - x, b.y - y, b.z).setColor(color);
+                ink.vertex(a.x - x, a.y - y, a.z).color(color).endVertex();
+                ink.vertex(a.x + x, a.y + y, a.z).color(color).endVertex();
+                ink.vertex(b.x + x, b.y + y, b.z).color(color).endVertex();
+                ink.vertex(b.x - x, b.y - y, b.z).color(color).endVertex();
             }
         }
-        var mesh = ink.build();
+        var mesh = ink.endOrDiscardIfEmpty();
         if (mesh != null) BufferUploader.drawWithShader(mesh);
     }
 }

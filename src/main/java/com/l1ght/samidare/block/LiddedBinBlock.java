@@ -184,14 +184,14 @@ public class LiddedBinBlock extends MultiBlock {
         }
 
         @Override
-        protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
             Direction facing = state.getValue(FACING);
             BlockPos wall = pos.relative(facing.getOpposite());
             return level.getBlockState(wall).isFaceSturdy(level, wall, facing, SupportType.CENTER);
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+        public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
                 LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
             if (direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) {
                 return Blocks.AIR.defaultBlockState();

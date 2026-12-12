@@ -26,7 +26,7 @@ final class CoverArt {
     private static final Map<String, ResourceLocation> READY = new LinkedHashMap<>(16, .75f, true);
     private static final java.util.Set<String> PENDING = new java.util.HashSet<>();
     private static final ThreadPoolExecutor WORKER = new ThreadPoolExecutor(1, 1, 20, TimeUnit.SECONDS, new ArrayBlockingQueue<>(6),
-            task -> Thread.ofPlatform().daemon().name("Samidare artwork").unstarted(task));
+            task -> { var worker = new Thread(task, "Samidare artwork"); worker.setDaemon(true); return worker; });
     private static int world;
 
     private CoverArt() {}

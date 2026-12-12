@@ -15,7 +15,7 @@ public final class StreetLampLightBlock extends FacingBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
 
@@ -25,12 +25,12 @@ public final class StreetLampLightBlock extends FacingBlock {
     }
 
     @Override
-    protected boolean isRandomlyTicking(BlockState state) {
+    public boolean isRandomlyTicking(BlockState state) {
         return true;
     }
 
     @Override
-    protected void randomTick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+    public void randomTick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
             net.minecraft.util.RandomSource random) {
         var facing = state.getValue(FACING);
         BlockState lamp = level.getBlockState(pos.relative(facing.getOpposite()));
@@ -38,7 +38,7 @@ public final class StreetLampLightBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         var facing = state.getValue(FACING);
         if (direction == facing.getOpposite()

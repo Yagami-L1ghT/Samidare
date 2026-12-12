@@ -4,7 +4,6 @@ import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.RailBogeyBlock;
 import com.l1ght.samidare.city.mixin.StructureTemplatePaletteAccess;
-import com.l1ght.samidare.compat.create.CreateCompat;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.List;
 import java.util.Set;
@@ -32,7 +31,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.fml.ModList;
 
 public final class TrainPlacer extends Item {
     private static final BlockPos PIVOT = new BlockPos(1, 0, 0);
@@ -56,7 +54,7 @@ public final class TrainPlacer extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
+    public void appendHoverText(ItemStack stack, Level context, List<Component> lines, TooltipFlag flags) {
         lines.add(Component.translatable(MESSAGE + "instructions"));
     }
 
@@ -72,12 +70,9 @@ public final class TrainPlacer extends Item {
         var pos = context.getClickedPos();
         var state = level.getBlockState(pos);
         var player = context.getPlayer();
-        boolean createTrack = ModList.get().isLoaded("create") && CreateCompat.isTrack(state);
         Direction.Axis axis = null;
-        if (createTrack) {
-            axis = CreateCompat.trackAxis(state);
-        } else if (state.getBlock() instanceof BaseRailBlock rail) {
-            RailShape shape = rail.getRailDirection(state, level, pos, null);
+        if (state.getBlock() instanceof BaseRailBlock rail) {
+            RailShape shape = state.getValue(rail.getShapeProperty());
             if (shape == RailShape.NORTH_SOUTH) axis = Direction.Axis.Z;
             if (shape == RailShape.EAST_WEST) axis = Direction.Axis.X;
         } else {
@@ -85,7 +80,7 @@ public final class TrainPlacer extends Item {
             if (Samidare.MOD_ID.equals(blockId.getNamespace()) && SCENIC_STRAIGHTS.contains(blockId.getPath())
                     && state.hasProperty(FacingBlock.FACING)) axis = state.getValue(FacingBlock.FACING).getAxis();
         }
-        if ((createTrack || state.getBlock() instanceof BaseRailBlock) && axis == null) return fail(context, "straight");
+        if (state.getBlock() instanceof BaseRailBlock && axis == null) return fail(context, "straight");
         if (axis == null && context.getClickedFace() != Direction.UP) return fail(context, "instructions");
 
         Direction direction = context.getHorizontalDirection();
@@ -98,8 +93,8 @@ public final class TrainPlacer extends Item {
             case EAST -> Rotation.COUNTERCLOCKWISE_90;
             default -> Rotation.NONE;
         };
-        String templateId = (createTrack ? "train_" : "static_train_") + key;
-        var template = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, templateId)).orElse(null);
+        String templateId = "static_train_" + key;
+        var template = level.getStructureManager().get(new ResourceLocation(Samidare.MOD_ID, templateId)).orElse(null);
         if (template == null) return fail(context, "missing");
         var settings = new StructurePlaceSettings().setRotation(rotation).setRotationPivot(PIVOT).setIgnoreEntities(true)
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);
@@ -119,14 +114,14 @@ public final class TrainPlacer extends Item {
                 return fail(context, "blocked", cell.toShortString());
             }
             if (player != null && player.getBoundingBox().intersects(new AABB(cell))) {
-                var placed = part.state().rotate(level, cell, rotation);
+                var placed = part.state().rotate(rotation);
                 for (var shape : placed.getCollisionShape(level, cell).toAabbs()) {
                     if (player.getBoundingBox().intersects(shape.move(cell))) return fail(context, "step_back");
                 }
             }
         }
         if (!template.placeInWorld(level, origin, origin, settings, level.random, Block.UPDATE_ALL)) return fail(context, "missing");
-        int mount = createTrack ? 3 : RailBogeyBlock.mountOn(state);
+        int mount = RailBogeyBlock.mountOn(state);
         for (BlockPos cell : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
                 bounds.maxX(), bounds.minY(), bounds.maxZ())) {
             var part = level.getBlockState(cell);
@@ -136,9 +131,7 @@ public final class TrainPlacer extends Item {
                 mounted = mounted.setValue(RailBogeyBlock.MOUNT, mount);
             }
             if (mounted != part) level.setBlock(cell, mounted, Block.UPDATE_CLIENTS);
-            if (createTrack) CreateCompat.initializeBogeyStyle(level, cell, mounted);
         }
-        if (createTrack) CreateCompat.glueTrain(level, volume, direction.getAxis());
         if (player != null) {
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
             player.displayClientMessage(Component.translatable(MESSAGE + "placed"), true);

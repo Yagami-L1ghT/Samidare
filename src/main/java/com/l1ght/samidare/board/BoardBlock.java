@@ -52,7 +52,7 @@ public class BoardBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return kind == Board.Kind.SIGN && !state.getValue(BACKGROUND) ? Shapes.empty()
                 : super.getCollisionShape(state, level, pos, context);
     }
@@ -64,12 +64,12 @@ public class BoardBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
+    public void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
         if (!l.isClientSide && !old.is(this)) l.scheduleTick(p, this, 1);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof BoardBlockEntity lead) Board.migrateArtwork(level, state, lead);
         Board.Rect rect = Board.refresh(level, pos, kind);
         if (kind == Board.Kind.SIGN && rect.full() && level.getBlockEntity(rect.topLeft()) instanceof BoardBlockEntity board) {
@@ -78,7 +78,7 @@ public class BoardBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState s, Level l, BlockPos p, BlockState ns, boolean moved) {
+    public void onRemove(BlockState s, Level l, BlockPos p, BlockState ns, boolean moved) {
         if (!l.isClientSide && !ns.is(this) && l.getBlockEntity(p) instanceof BoardBlockEntity lead) {
             Board.migrateArtwork(l, s, lead);
         }

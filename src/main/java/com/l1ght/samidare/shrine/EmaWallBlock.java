@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -19,8 +19,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.TriState;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public final class EmaWallBlock extends MultiBlock implements EntityBlock {
     private static final double[] X = {6.4, 12.88, 20.05, 27.95, 35.12, 41.6};
@@ -46,7 +44,7 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!level.isClientSide && !replacement.is(this) && anchor(state)
                 && level.getBlockEntity(pos) instanceof EmaWallBlockEntity wall) wall.dropContents();
         super.onRemove(state, level, pos, replacement, moving);
@@ -83,15 +81,10 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
         return level.hasChunkAt(anchor) && level.getBlockEntity(anchor) instanceof EmaWallBlockEntity wall ? wall : null;
     }
 
-    public static void allowSneakRemoval(PlayerInteractEvent.RightClickBlock event) {
-        Player player = event.getEntity();
-        Level level = event.getLevel();
-        if (!player.isShiftKeyDown() || event.getUseBlock() != TriState.DEFAULT) return;
-        BlockState state = level.getBlockState(event.getPos());
-        if (!(state.getBlock() instanceof EmaWallBlock block)) return;
-        int slot = block.slotAt(state, player, event.getHitVec());
-        EmaWallBlockEntity wall = block.wall(level, state, event.getPos());
-        if (slot >= 0 && wall != null && (wall.occupied() & 1 << slot) != 0) event.setUseBlock(TriState.TRUE);
+    public boolean mounted(BlockState state, Level level, Player player, BlockHitResult hit) {
+        int slot = slotAt(state, player, hit);
+        EmaWallBlockEntity data = wall(level, state, hit.getBlockPos());
+        return slot >= 0 && data != null && (data.occupied() & 1 << slot) != 0;
     }
 
     @Override
@@ -115,7 +108,7 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
 
     private static void interact(ServerPlayer player, Level level, BlockPos pos, EmaWallBlockEntity wall, int slot, InteractionHand hand) {
         ItemStack mounted = wall.get(slot);
-        ShrineItems.Wish wish = mounted.get(ShrineContent.WISH.get());
+        ShrineItems.Wish wish = com.l1ght.samidare.shrine.ShrineItems.Wish.read(mounted);
         if (wish != null && !player.isShiftKeyDown()) {
             ShrinePackets.readWish(player, wish);
             return;
@@ -130,12 +123,12 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
             player.getInventory().placeItemBackInInventory(mounted);
         } else {
             ItemStack held = player.getItemInHand(hand);
-            if (held.get(ShrineContent.WISH.get()) == null) {
+            if (com.l1ght.samidare.shrine.ShrineItems.Wish.read(held) == null) {
                 ShrinePackets.editHeld(player, hand);
                 return;
             }
             wall.put(slot, held.copyWithCount(1));
-            held.consume(1, player);
+            if (!player.getAbilities().instabuild) held.shrink(1);
             player.displayClientMessage(Component.translatable("message.samidare.ema.hung"), true);
         }
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, .75f, 1.23f);

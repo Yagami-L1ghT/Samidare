@@ -63,7 +63,7 @@ public class ManholeBlock extends DrainBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
+    public InteractionResult use(BlockState s, Level l, BlockPos p, Player pl, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         if (!s.getValue(TOP)) return InteractionResult.PASS;
         if (!l.isClientSide) {
             boolean open = !s.getValue(OPEN);
@@ -75,13 +75,10 @@ public class ManholeBlock extends DrainBlock {
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
 
-    @Override
-    public boolean isLadder(BlockState s, net.minecraft.world.level.LevelReader l, BlockPos p, net.minecraft.world.entity.LivingEntity e) {
-        return true;
-    }
+
 
     @Override
-    protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+    public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         if (s.getValue(TOP) && !s.getValue(OPEN)) return Shapes.block();
         return s.getValue(BOTTOM) ? BASE : RING;
     }

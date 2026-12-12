@@ -23,7 +23,7 @@ public class PlanarMultiBlock extends MultiBlock {
         super(properties, 1, 1, withReflection(), box);
         this.parts = parts;
         this.needsFloor = needsFloor;
-        Cell root = parts.getFirst();
+        Cell root = parts.get(0);
         registerDefaultState(defaultBlockState().setValue(X, root.x()).setValue(Z, root.z()));
     }
 
@@ -34,7 +34,7 @@ public class PlanarMultiBlock extends MultiBlock {
 
     @Override
     public List<BlockPos> cells(Direction facing, BlockPos anchor) {
-        Cell root = parts.getFirst();
+        Cell root = parts.get(0);
         return parts.stream().map(cell -> anchor.relative(facing.getClockWise(), cell.x() - root.x())
                 .relative(facing.getOpposite(), cell.z() - root.z())).toList();
     }
@@ -48,7 +48,7 @@ public class PlanarMultiBlock extends MultiBlock {
     @Override
     public BlockPos anchorPos(BlockState state, BlockPos pos) {
         Direction facing = state.getValue(FACING);
-        Cell root = parts.getFirst();
+        Cell root = parts.get(0);
         var offset = BlockPos.ZERO.relative(facing.getClockWise(), state.getValue(X) - root.x())
                 .relative(facing.getOpposite(), state.getValue(Z) - root.z());
         return pos.subtract(memberOffset(state, offset));
@@ -65,7 +65,7 @@ public class PlanarMultiBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return needsFloor && side == Direction.DOWN && !neighbor.isFaceSturdy(level, neighborPos, side.getOpposite(), SupportType.CENTER)
                 ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : state;

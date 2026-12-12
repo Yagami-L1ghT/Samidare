@@ -137,13 +137,13 @@ public class ExportedMultiBlock extends MultiBlock {
         }
 
         @Override
-        protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
+        public void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
             super.onPlace(state, level, pos, previous, moving);
             if (!serviceDoor && !level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
         }
 
         @Override
-        protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+        public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
                 net.minecraft.util.RandomSource random) {
             if (!serviceDoor) PanelChunkRefresh.refreshPlacement(level, pos);
         }

@@ -39,26 +39,26 @@ public final class FortuneRackEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         var list = new ListTag();
         for (var slip : slips) {
             var entry = new CompoundTag();
             entry.putUUID("owner", slip.owner());
-            entry.put("item", slip.item().save(registries));
+            entry.put("item", slip.item().save(new CompoundTag()));
             list.add(entry);
         }
         tag.put("slips", list);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         slips.clear();
         for (Tag value : tag.getList("slips", Tag.TAG_COMPOUND)) {
             if (slips.size() == 4) break;
             var entry = (CompoundTag) value;
-            var item = ItemStack.parseOptional(registries, entry.getCompound("item"));
+            var item = ItemStack.of(entry.getCompound("item"));
             if (entry.hasUUID("owner") && item.getItem() instanceof ShrineItems.Omikuji) {
                 slips.add(new Slip(entry.getUUID("owner"), item.copyWithCount(1)));
             }

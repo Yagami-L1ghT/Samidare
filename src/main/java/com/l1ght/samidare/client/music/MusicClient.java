@@ -1,5 +1,6 @@
 package com.l1ght.samidare.client.music;
 
+import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.music.MusicPlayers;
@@ -17,17 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.sound.PlaySoundSourceEvent;
-import net.neoforged.neoforge.client.event.sound.PlayStreamingSourceEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-@EventBusSubscriber(modid = Samidare.MOD_ID, value = Dist.CLIENT)
 public final class MusicClient {
     private static final int RANGE = 22;
     private static final int TIMEOUT = 20 * 25;
@@ -59,24 +50,20 @@ public final class MusicClient {
     public static boolean displayBuffering() { return portable != null && !portable.started() && !portable.failed(); }
     public static int titleAge() { return ticks - titleSince; }
 
-    @SubscribeEvent
-    public static void click(InputEvent.InteractionKeyMappingTriggered event) {
+    public static boolean click(boolean use) {
         var mc = Minecraft.getInstance();
         var player = mc.player;
-        if (player == null || mc.screen != null || player.isSpectator()) return;
+        if (player == null || mc.screen != null || player.isSpectator()) return false;
         boolean main = player.getMainHandItem().is(MusicPlayers.mp3.get());
-        if (!main && !(player.getMainHandItem().isEmpty() && player.getOffhandItem().is(MusicPlayers.mp3.get()))) return;
-        if (event.isUseItem() && event.getHand() == (main ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND)) {
-            event.setSwingHand(false);
-            event.setCanceled(true);
+        if (!main && !(player.getMainHandItem().isEmpty() && player.getOffhandItem().is(MusicPlayers.mp3.get()))) return false;
+        if (use) {
             if (!useHeld) control(player, player.isShiftKeyDown() ? 1 : 0);
             useHeld = true;
-        } else if (event.isAttack() && player.isShiftKeyDown()) {
-            event.setSwingHand(false);
-            event.setCanceled(true);
+        } else if (player.isShiftKeyDown()) {
             if (!attackHeld) control(player, -1);
             attackHeld = true;
-        }
+        } else return false;
+        return true;
     }
 
     private static List<MusicTrack> recordingList(LocalPlayer player) {
@@ -117,12 +104,11 @@ public final class MusicClient {
     }
 
     /** An external URL provided by another player never connects merely because a chunk loaded. */
-    @SubscribeEvent
-    public static void authorizeDeck(PlayerInteractEvent.RightClickBlock event) {
+    public static void authorizeDeck(net.minecraft.world.phys.BlockHitResult hit) {
         var player = Minecraft.getInstance().player;
-        if (player == null || event.getEntity() != player || event.getHand() != InteractionHand.MAIN_HAND
+        if (player == null
                 || !player.level().isClientSide || !MusicSettings.clientExternal()) return;
-        var pos = event.getPos();
+        var pos = hit.getBlockPos();
         if (player.level().getBlockEntity(pos) instanceof TurntableBlock.Deck deck) {
             if (deck.disc().isEmpty()) {
                 // Inserting a linked disc permits its cover only, not playback.
@@ -131,7 +117,7 @@ public final class MusicClient {
             }
             if (!player.getMainHandItem().isEmpty()) return;
             boolean needle = player.isSecondaryUseActive() || TurntableBlock.cueZone(deck.getBlockState().getValue(FacingBlock.FACING),
-                    event.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(pos)));
+                    hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)));
             if (!needle && !deck.lowered()) return;
             MusicTrack.from(player.level(), deck.disc()).filter(MusicTrack::online).ifPresent(track -> {
                 var session = NEARBY.computeIfAbsent(deck, block -> new DeckSession());
@@ -146,8 +132,7 @@ public final class MusicClient {
         }
     }
 
-    @SubscribeEvent
-    public static void tick(ClientTickEvent.Post event) {
+    public static void tick() {
         var mc = Minecraft.getInstance();
         ++ticks;
         if (!mc.options.keyUse.isDown()) useHeld = false;
@@ -185,19 +170,12 @@ public final class MusicClient {
         }
     }
 
-    @SubscribeEvent
-    public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void logout() {
         clearPortable();
         NEARBY.values().forEach(DeckSession::clear);
         NEARBY.clear();
         CoverArt.releaseAll();
     }
-
-    @SubscribeEvent
-    public static void streaming(PlayStreamingSourceEvent event) { MusicSound.attach(event.getSound(), event.getChannel()); }
-
-    @SubscribeEvent
-    public static void buffered(PlaySoundSourceEvent event) { MusicSound.attach(event.getSound(), event.getChannel()); }
 
     private static void clearPortable() {
         if (portable != null) portable.dispose();

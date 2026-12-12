@@ -40,7 +40,7 @@ public final class StreetTooltips {
             lines.add(PREFIX + "signal_cycle");
             lines.add("signal_wired");
         }
-        if (id.startsWith("street_tree_") && spec.forms().getFirst().cells().size() > 1) lines.add("tree_prune");
+        if (id.startsWith("street_tree_") && spec.forms().get(0).cells().size() > 1) lines.add("tree_prune");
         if (id.startsWith("city_mark_diagonal") || id.equals("city_mark_crosswalk_join")) lines.add("mark_edge_fit");
         if ((id.startsWith("apartment_access_deck_") || id.startsWith("apartment_parapet_balcony_"))
                 && !id.endsWith("_grade")) lines.add(PREFIX + "balcony_height");

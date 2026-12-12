@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class GardenPlantBlock extends Block {
     private static final ResourceKey<Block> PLANTER_SOIL = ResourceKey.create(Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "garden_planting_soil"));
+            new ResourceLocation(Samidare.MOD_ID, "garden_planting_soil"));
     private final VoxelShape outline;
     private final boolean rooted;
 
@@ -40,7 +40,7 @@ public class GardenPlantBlock extends Block {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return rooted ? lower(outline, level, pos) : outline;
     }
 
@@ -78,7 +78,7 @@ public class GardenPlantBlock extends Block {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+        public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
                 LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
             return switch (direction) {
                 case EAST -> state.setValue(EAST, isGroundcover(neighbor));
@@ -117,7 +117,7 @@ public class GardenPlantBlock extends Block {
         }
 
         @Override
-        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return lower(super.getShape(state, level, pos, context), level, pos);
         }
     }
@@ -183,14 +183,14 @@ public class GardenPlantBlock extends Block {
         }
 
         @Override
-        protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
             Direction face = state.getValue(FACING);
             BlockPos support = pos.relative(face.getOpposite());
             return level.getBlockState(support).isFaceSturdy(level, support, face, SupportType.CENTER);
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+        public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
                 LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
             if (direction == state.getValue(FACING).getOpposite() && !canSurvive(state, level, pos)) {
                 return Blocks.AIR.defaultBlockState();

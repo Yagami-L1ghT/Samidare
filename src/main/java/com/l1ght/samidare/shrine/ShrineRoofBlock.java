@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -17,8 +17,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.util.TriState;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public final class ShrineRoofBlock extends FacingBlock {
     public static final BooleanProperty FULL_WALL = RoofBlock.FULL_WALL;
@@ -43,12 +41,7 @@ public final class ShrineRoofBlock extends FacingBlock {
         return state.getValue(FULL_WALL) ? Shape.clipped(filledRoof, state.getValue(FACING), 0, 0, 0) : super.computeShape(state);
     }
 
-    public static void allowSneakToggle(PlayerInteractEvent.RightClickBlock event) {
-        if (!event.getEntity().isShiftKeyDown() || event.getUseBlock() != TriState.DEFAULT) return;
-        var state = event.getLevel().getBlockState(event.getPos());
-        if (state.getBlock() instanceof ShrineRoofBlock roof && event.getItemStack().is(roof.asItem()))
-            event.setUseBlock(TriState.TRUE);
-    }
+
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
@@ -66,7 +59,7 @@ public final class ShrineRoofBlock extends FacingBlock {
         if (!player.isShiftKeyDown() || !player.mayBuild()) return false;
         if (!level.isClientSide) {
             level.setBlock(pos, state.cycle(FULL_WALL), UPDATE_ALL);
-            level.playSound(null, pos, getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, .85f, 1);
+            level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, .85f, 1);
         }
         return true;
     }

@@ -147,10 +147,10 @@ public final class FurnitureSeat extends Entity {
     }
 
     @Override
-    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+    protected org.joml.Vector3f getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
         // The mount origin is the seat surface. Subtracting the rider's normal vehicle attachment
         // puts the seated player model's hips on that surface.
-        return Vec3.ZERO;
+        return new org.joml.Vector3f();
     }
 
     @Override
@@ -184,9 +184,9 @@ public final class FurnitureSeat extends Entity {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(CITY_SUPPORT, Optional.empty());
-        builder.define(CITY_SLOT, -1);
+    protected void defineSynchedData() {
+        entityData.define(CITY_SUPPORT, Optional.empty());
+        entityData.define(CITY_SLOT, -1);
     }
 
     @Override

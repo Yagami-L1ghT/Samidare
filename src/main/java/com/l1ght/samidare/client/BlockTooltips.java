@@ -27,25 +27,19 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-@EventBusSubscriber(modid = Samidare.MOD_ID, value = Dist.CLIENT)
 public final class BlockTooltips {
     private static final Map<Item, List<Component>> CACHE = new IdentityHashMap<>();
 
-    @SubscribeEvent
-    public static void tooltip(ItemTooltipEvent event) {
-        Item item = event.getItemStack().getItem();
+    public static void tooltip(net.minecraft.world.item.ItemStack stack, List<Component> tooltip) {
+        Item item = stack.getItem();
         List<Component> lines = CACHE.computeIfAbsent(item, key -> {
             if (key instanceof BlockItem blockItem) return lines(blockItem.getBlock());
             if (key == com.l1ght.samidare.registry.ShrineContent.COIN.get()) return List.of(shrineTooltip("coin"));
             if (key == com.l1ght.samidare.registry.ShrineContent.INCENSE.get()) return List.of(shrineTooltip("incense_item"));
             return List.of();
         });
-        event.getToolTip().addAll(lines);
+        tooltip.addAll(lines);
     }
 
     private static Component shrineTooltip(String key) {

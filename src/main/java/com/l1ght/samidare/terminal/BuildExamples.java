@@ -116,7 +116,7 @@ public final class BuildExamples {
             if (mount != null) {
                 return Component.translatable("terminal.samidare.step." + instruction, material.getDescription(), mount.label());
             }
-            var state = cells.getFirst().state;
+            var state = cells.get(0).state;
             Component facing = state.hasProperty(FacingBlock.FACING)
                     ? Component.translatable("terminal.samidare.direction." + rotation(direction).rotate(state.getValue(FacingBlock.FACING)).getName())
                     : Component.empty();
@@ -162,7 +162,7 @@ public final class BuildExamples {
                     if (!actual.getValue(property).equals(expected.getValue(property))) return false;
                 }
             }
-            return detail == null || detail.matches(level.getBlockEntity(origin.offset(cells.getFirst().at.rotate(turn))));
+            return detail == null || detail.matches(level.getBlockEntity(origin.offset(cells.get(0).at.rotate(turn))));
         }
     }
 
@@ -388,7 +388,7 @@ public final class BuildExamples {
     private static Step toriiPart(String prefix, String part, int x, int y, Direction facing, String hint) {
         var id = prefix + part;
         int lift = ParkAssets.ASSEMBLIES.stream().filter(spec -> spec.id().equals(id)).findFirst().orElseThrow()
-                .forms().getFirst().anchorY();
+                .forms().get(0).anchorY();
         var state = state(id).setValue(FacingBlock.FACING, facing);
         var index = state.getBlock().getStateDefinition().getProperty("part");
         var at = new BlockPos(x, y + lift, 0);
@@ -397,7 +397,7 @@ public final class BuildExamples {
     }
 
     private static Example train(String id) {
-        String path = "/data/samidare/structure/static_train_" + id + ".nbt";
+        String path = "/data/samidare/structures/static_train_" + id + ".nbt";
         try (var input = Objects.requireNonNull(BuildExamples.class.getResourceAsStream(path), path)) {
             var template = NbtIo.readCompressed(input, NbtAccounter.unlimitedHeap());
             var palette = template.getList("palette", Tag.TAG_COMPOUND);
@@ -435,7 +435,7 @@ public final class BuildExamples {
                             List.of(new Cell(at, state)), required, false));
                 }
             }
-            return new Example("train_" + id, "train." + id, steps.getFirst().material.getDescription(), List.copyOf(steps));
+            return new Example("train_" + id, "train." + id, steps.get(0).material.getDescription(), List.copyOf(steps));
         } catch (IOException error) {
             throw new IllegalStateException("Cannot read " + path, error);
         }

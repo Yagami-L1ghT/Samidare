@@ -140,12 +140,12 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return supportBelow(level, pos) != 0;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Mound mound = level.getBlockEntity(pos) instanceof Entity entity ? entity.mound() : new Mound(1, FULL_SURFACE);
         int layers = mound.size();
         long key = (mound.surface() << 3) | layers;
@@ -170,20 +170,20 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state, level, pos, previous, moved);
         if (!level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         if (side == Direction.DOWN && !level.isClientSide()) level.scheduleTick(pos, this, 1);
         return state;
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         long surface = supportBelow(level, pos);
         if (surface == 0) {
             level.destroyBlock(pos, true);
@@ -193,7 +193,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()
                 || !(level.getBlockEntity(pos) instanceof Entity entity)) return InteractionResult.PASS;
         if (!level.isClientSide) {
@@ -210,7 +210,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         if (!(params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof Entity entity)) return super.getDrops(state, params);
         Mound mound = entity.mound();
         List<ItemStack> drops = new ArrayList<>(mound.size());
@@ -244,7 +244,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
                     || mound.size() >= MAX_LAYERS) return InteractionResult.FAIL;
             if (!level.isClientSide) {
                 entity.setMound(mound.add(material));
-                context.getItemInHand().consume(1, player);
+                if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -287,28 +287,26 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(CompoundTag tag) {
+            super.saveAdditional(tag);
             Mound saved = mound;
             tag.putInt("layers", saved.stack());
             tag.putLong("surface", saved.surface());
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
+        public void load(CompoundTag tag) {
+            super.load(tag);
             int stack = tag.getInt("layers");
             if (!validStack(stack)) stack = ((GroundLitterBlock) getBlockState().getBlock()).initial.ordinal() + 1;
             long surface = tag.contains("surface") ? tag.getLong("surface") : FULL_SURFACE;
             mound = new Mound(stack, validSurface(surface) ? surface : FULL_SURFACE);
             Level level = getLevel();
             if (level == null || !level.isClientSide) return;
-            requestModelDataUpdate();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), UPDATE_CLIENTS);
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos pos = worldPosition.relative(side);
                 if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof Entity edge)) continue;
-                edge.requestModelDataUpdate();
                 level.sendBlockUpdated(pos, edge.getBlockState(), edge.getBlockState(), UPDATE_CLIENTS);
             }
         }
@@ -331,8 +329,8 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
         }
 
         @Override
-        public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            return saveWithoutMetadata(registries);
+        public CompoundTag getUpdateTag() {
+            return saveWithoutMetadata();
         }
 
         @Override

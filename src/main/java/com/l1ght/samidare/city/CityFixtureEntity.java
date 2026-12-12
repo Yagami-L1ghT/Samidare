@@ -112,8 +112,8 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.saveAdditional(tag, lookup);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         var fields = new ListTag();
         text.forEach(value -> fields.add(StringTag.valueOf(value)));
         if (!fields.isEmpty()) tag.put("fields", fields);
@@ -125,8 +125,8 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.loadAdditional(tag, lookup);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         var fields = tag.getList("fields", Tag.TAG_STRING);
         var values = new ArrayList<String>(fields.size());
         for (int i = 0; i < fields.size(); i++) values.add(fields.getString(i));
@@ -137,11 +137,12 @@ public final class CityFixtureEntity extends BlockEntity {
         previousPose = tag.getString("previous_pose");
         transitionStart = tag.getLong("transition_start");
         if (tag.contains("seats")) seats = tag.getInt("seats");
+        refreshClient();
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
-        CompoundTag tag = saveWithoutMetadata(lookup);
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = saveWithoutMetadata();
         tag.putInt("seats", seats);
         return tag;
     }
@@ -151,10 +152,8 @@ public final class CityFixtureEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet,
-            HolderLookup.Provider lookup) {
-        super.onDataPacket(connection, packet, lookup);
+    private void refreshClient() {
+        if (level == null || !level.isClientSide) return;
         if (level == null || !(getBlockState().getBlock() instanceof CityFixtureBlock block) || !block.spec().editable()) return;
         for (BlockPos pos : block.cells(getBlockState(), worldPosition)) {
             BlockState state = level.getBlockState(pos);

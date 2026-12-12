@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -60,7 +60,7 @@ public final class GardenTreeBlock extends MultiBlock {
 
     private Part part(BlockState state) {
         int index = state.getValue(partIndex);
-        return index < parts.size() ? parts.get(index) : parts.getFirst();
+        return index < parts.size() ? parts.get(index) : parts.get(0);
     }
 
     private String fitting(BlockState state) {
@@ -89,9 +89,9 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return part(state) == parts.getFirst()
+        return part(state) == parts.get(0)
                 ? super.updateShape(state, direction, neighbor, level, pos, neighborPos) : state;
     }
 
@@ -112,7 +112,7 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         // The lower trunk blocks walking. The branches and foliage can be approached from below.
         double[] trunk = part(state).trunk();
         if (trunk == null) return Shapes.empty();
@@ -124,7 +124,7 @@ public final class GardenTreeBlock extends MultiBlock {
 
     @Override
     protected boolean canPrune(BlockState state) {
-        return part(state) != parts.getFirst() && part(state).trunk() == null;
+        return part(state) != parts.get(0) && part(state).trunk() == null;
     }
 
     @Override
@@ -135,13 +135,13 @@ public final class GardenTreeBlock extends MultiBlock {
         if (next == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (state != next && !level.isClientSide && level.setBlock(pos, next, UPDATE_CLIENTS)) {
             if (!player.isCreative()) dropFitting(level, pos, state);
-            stack.consume(1, player);
+            if (!player.getAbilities().instabuild) stack.shrink(1);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     public BlockState withFitting(BlockState state, Block fitting) {
-        if (part(state) != parts.getFirst()) return null;
+        if (part(state) != parts.get(0)) return null;
         int index = FITTINGS.indexOf(BuiltInRegistries.BLOCK.getKey(fitting).getPath());
         return index >= 0 && fitting == SamidareContent.BLOCKS_BY_ID.get(FITTINGS.get(index)).get()
                 ? state.setValue(partIndex, parts.size() + index) : null;
@@ -167,7 +167,7 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         if (!level.isClientSide && !replacement.is(this)) dropFitting(level, pos, state);
         super.onRemove(state, level, pos, replacement, moved);
     }

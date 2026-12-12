@@ -52,7 +52,7 @@ public class ConnBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         return d.getAxis().isHorizontal() ? connect(s, l, p) : s;
     }
 
@@ -74,12 +74,12 @@ public class ConnBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+        public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
             return d.getAxis().isHorizontal() && n.is(this) ? connect(s, l, p) : s;
         }
 
         @Override
-        protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+        public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
                 BlockState replacement, boolean moving) {
             super.onRemove(state, level, pos, replacement, moving);
             if (moving || !(level instanceof net.minecraft.server.level.ServerLevel server) || replacement.is(this)) return;
@@ -91,7 +91,7 @@ public class ConnBlock extends FacingBlock {
         }
 
         @Override
-        protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+        public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
                 net.minecraft.util.RandomSource random) {
             var axis = state.getValue(FACING).getClockWise();
             if (!level.hasChunkAt(pos.relative(axis)) || !level.hasChunkAt(pos.relative(axis.getOpposite()))) return;

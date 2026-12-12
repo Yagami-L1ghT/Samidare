@@ -27,7 +27,7 @@ abstract class NursingBedRendererMixin {
         if (!entity.hasPose(Pose.SLEEPING) || entity.getSleepingPos().isEmpty()) return null;
         var head = entity.getSleepingPos().get();
         var state = entity.level().getBlockState(head);
-        return state.getBlock() instanceof CityFixtureBlock block && block.isBed(state, entity.level(), head, entity)
+        return state.getBlock() instanceof CityFixtureBlock block && block.isNursingBed(state)
                 ? state.getValue(CityFixtureBlock.FACING) : null;
     }
 
