@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -34,6 +36,7 @@ public final class SchoolGateBlock extends ConnBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.mayBuild() || player.isSpectator()) return InteractionResult.PASS;
         if (!level.isClientSide) {
             boolean open = !state.getValue(BlockStateProperties.OPEN);
             Direction facing = state.getValue(FACING);
@@ -49,8 +52,15 @@ public final class SchoolGateBlock extends ConnBlock {
                 }
             }
             for (BlockPos member : group) {
+                if (!level.mayInteract(player, member)
+                        || !player.mayUseItemAt(member, hit.getDirection(), player.getMainHandItem())) return InteractionResult.FAIL;
+                if (!open && !level.isUnobstructed(level.getBlockState(member).setValue(BlockStateProperties.OPEN, false),
+                        member, net.minecraft.world.phys.shapes.CollisionContext.empty())) return InteractionResult.FAIL;
+            }
+            for (BlockPos member : group) {
                 level.setBlock(member, level.getBlockState(member).setValue(BlockStateProperties.OPEN, open), UPDATE_CLIENTS);
             }
+            level.playSound(null, pos, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, .55f, 1.06f);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

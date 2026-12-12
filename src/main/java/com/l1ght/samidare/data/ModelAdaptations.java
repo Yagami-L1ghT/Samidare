@@ -205,11 +205,20 @@ final class ModelAdaptations {
 
     static JsonObject diningTable(JsonObject model, int mask) {
         var parts = new JsonArray();
+        boolean support = com.l1ght.samidare.block.DiningTableBlock.middleSupport(mask);
         for (var entry : model.getAsJsonArray("elements")) {
             var part = entry.getAsJsonObject();
             String name = part.get("name").getAsString();
             var from = part.getAsJsonArray("from");
             var to = part.getAsJsonArray("to");
+            if (support && from.get(0).getAsFloat() < 4 && List.of("leg", "leg_taper", "foot", "stretch").contains(name)) {
+                var leg = part.deepCopy();
+                for (String end : List.of("from", "to")) {
+                    var vertex = leg.getAsJsonArray(end);
+                    set(vertex, 0, vertex.get(0).getAsFloat() + 6.3f);
+                }
+                parts.add(leg);
+            }
             if (name.startsWith("nose_") || name.startsWith("apron_")) {
                 int side = "nesw".indexOf(name.charAt(name.indexOf('_') + 1));
                 if (side >= 0 && (mask & (1 << side)) != 0) continue;

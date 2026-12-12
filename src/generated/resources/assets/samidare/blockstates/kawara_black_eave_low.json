@@ -31,6 +31,15 @@
     },
     {
       "apply": {
+        "model": "samidare:block/structure/kawara_backing_slope_low"
+      },
+      "when": {
+        "facing": "north",
+        "full_wall": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "samidare:block/structure/kawara_black_eave_low",
         "y": 90
       },
@@ -54,6 +63,16 @@
     {
       "apply": {
         "model": "samidare:block/structure/kawara_black_eave_low_bare",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "full_wall": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/structure/kawara_backing_slope_low",
         "y": 90
       },
       "when": {
@@ -95,6 +114,16 @@
     },
     {
       "apply": {
+        "model": "samidare:block/structure/kawara_backing_slope_low",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "full_wall": "true"
+      }
+    },
+    {
+      "apply": {
         "model": "samidare:block/structure/kawara_black_eave_low",
         "y": 270
       },
@@ -127,9 +156,11 @@
     },
     {
       "apply": {
-        "model": "samidare:block/structure/kawara_full_wall_4"
+        "model": "samidare:block/structure/kawara_backing_slope_low",
+        "y": 270
       },
       "when": {
+        "facing": "west",
         "full_wall": "true"
       }
     }

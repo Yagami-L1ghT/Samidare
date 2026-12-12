@@ -5,15 +5,16 @@ import com.l1ght.samidare.block.Shape;
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -26,11 +27,16 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
+@EventBusSubscriber(modid = "samidare")
 public class ScreenBlock extends FacingBlock implements EntityBlock {
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN, LIT = BlockStateProperties.LIT;
     public static final BooleanProperty CW = BooleanProperty.create("cw"), CCW = BooleanProperty.create("ccw");
     public static final int MAX_CELLS = 4096;
+    private static final Map<ServerLevel, Set<BlockPos>> DIRTY = new WeakHashMap<>();
 
     public record Layout(int width, int height, boolean complete, BlockPos topLeft, Map<BlockPos, int[]> cells) {}
 
@@ -51,6 +57,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     }
 
     private boolean screen(BlockGetter level, BlockPos pos, Direction facing) {
+        if (level instanceof net.minecraft.world.level.LevelReader reader && !reader.hasChunkAt(pos)) return false;
         BlockState state = level.getBlockState(pos);
         return state.is(this) && state.getValue(FACING) == facing;
     }
@@ -74,6 +81,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         cells.put(start, new int[]{0, 0});
         queue.add(start);
+        ScreenBlockEntity artwork = artwork(level, start);
         int minU = 0, maxU = 0, minV = 0, maxV = 0;
         while (!queue.isEmpty() && cells.size() <= MAX_CELLS) {
             BlockPos pos = queue.poll();
@@ -84,6 +92,12 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
             int[][] step = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
             for (int i = 0; i < 4; i++) {
                 if (next[i] == null || cells.containsKey(next[i])) continue;
+                ScreenBlockEntity candidate = artwork(level, next[i]);
+                if (candidate != null) {
+                    // Blank tiles can extend a work; joining two different works never replaces either.
+                    if (artwork != null && !compatible(artwork, candidate)) continue;
+                    artwork = candidate;
+                }
                 int u = uv[0] + step[i][0], v = uv[1] + step[i][1];
                 minU = Math.min(minU, u); maxU = Math.max(maxU, u);
                 minV = Math.min(minV, v); maxV = Math.max(maxV, v);
@@ -120,6 +134,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     private void refreshCorners(Level level, BlockPos pos, Direction facing) {
         for (Direction side : new Direction[]{facing.getClockWise(), facing.getCounterClockWise()}) {
             BlockPos corner = pos.relative(side).relative(facing.getOpposite());
+            if (!level.hasChunkAt(corner)) continue;
             BlockState state = level.getBlockState(corner);
             if (!state.is(this) || state.getValue(FACING) != side) continue;
             BlockState connected = connect(state, level, corner);
@@ -130,19 +145,38 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
-        if (!level.isClientSide && !old.is(this)) refreshCorners(level, pos, state.getValue(FACING));
+        if (level instanceof ServerLevel server && !old.is(this)) {
+            refreshCorners(level, pos, state.getValue(FACING));
+            queue(server, pos);
+        }
     }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         super.onRemove(state, level, pos, next, moving);
-        if (level.isClientSide || next.is(this)) return;
+        if (!(level instanceof ServerLevel server) || next.is(this)) return;
         refreshCorners(level, pos, state.getValue(FACING));
-        neighbours(level, pos, state.getValue(FACING));
+        Direction front = state.getValue(FACING);
+        queue(server, pos.above());
+        queue(server, pos.below());
+        for (var side : new Direction[]{right(front), front.getClockWise()}) {
+            queue(server, pos.relative(side));
+            queue(server, pos.relative(side).relative(front.getOpposite()));
+        }
+    }
+
+    private static ScreenBlockEntity artwork(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof ScreenBlockEntity screen && !screen.image.isEmpty() ? screen : null;
+    }
+
+    private static boolean compatible(ScreenBlockEntity a, ScreenBlockEntity b) {
+        return a.image.equals(b.image) && a.precision == b.precision && a.fit == b.fit
+                && a.getBlockState().getValue(LIT) == b.getBlockState().getValue(LIT);
     }
 
     public ScreenBlockEntity source(Level level, Layout layout) {
-        ScreenBlockEntity fallback = null;
+        var fallback = level.getBlockEntity(layout.topLeft()) instanceof ScreenBlockEntity screen ? screen : null;
+        if (fallback != null && !fallback.image.isEmpty()) return fallback;
         for (BlockPos cell : layout.cells().keySet()) {
             if (!(level.getBlockEntity(cell) instanceof ScreenBlockEntity screen)) continue;
             if (!screen.image.isEmpty()) return screen;
@@ -163,25 +197,33 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
         }
     }
 
-    private void relayout(Level level, BlockPos start, Set<BlockPos> done) {
-        if (done.contains(start) || !level.getBlockState(start).is(this)) return;
-        Layout layout = layout(level, start);
-        done.addAll(layout.cells().keySet());
-        ScreenBlockEntity source = source(level, layout);
-        if (source == null) return;
-        apply(level, layout, source.image, source.precision, source.fit, source.getBlockState().getValue(LIT));
+    static void queue(ServerLevel world, BlockPos pos) {
+        DIRTY.computeIfAbsent(world, ignored -> new LinkedHashSet<>()).add(pos.immutable());
     }
 
-    @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-        if (!level.isClientSide) relayout(level, pos, new HashSet<>());
-    }
-
-    private void neighbours(Level level, BlockPos pos, Direction facing) {
-        Set<BlockPos> done = new HashSet<>();
-        for (BlockPos other : new BlockPos[]{pos.below(), pos.above(), side(level, pos, facing, right(facing)), side(level, pos, facing, facing.getClockWise())}) {
-            if (other != null) relayout(level, other, done);
+    @SubscribeEvent
+    public static void processLayouts(LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof ServerLevel world)) return;
+        var dirty = DIRTY.get(world);
+        if (dirty == null) return;
+        // Merge same-sheet work for an entire tick, and spread bulk placements across ticks.
+        int remaining = MAX_CELLS;
+        while (!dirty.isEmpty() && remaining > 0) {
+            var first = dirty.iterator();
+            BlockPos pos = first.next();
+            first.remove();
+            remaining--;
+            if (!world.hasChunkAt(pos) || !(world.getBlockState(pos).getBlock() instanceof ScreenBlock screen)) continue;
+            var layout = screen.layout(world, pos);
+            layout.cells().keySet().forEach(dirty::remove);
+            remaining -= layout.cells().size();
+            var source = screen.source(world, layout);
+            // An incomplete/over-limit wall should not overwrite anyone's saved content.
+            if (layout.complete() && source != null) {
+                screen.apply(world, layout, source.image, source.precision, source.fit, source.getBlockState().getValue(LIT));
+            }
         }
+        if (dirty.isEmpty()) DIRTY.remove(world);
     }
 
     @Override

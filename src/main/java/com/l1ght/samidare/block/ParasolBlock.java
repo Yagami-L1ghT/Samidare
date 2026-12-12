@@ -14,9 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -36,7 +34,46 @@ public final class ParasolBlock extends MultiBlock {
         }
     }
 
+    public enum Piece implements Props.Named {
+        BASE(0, false), POLE(1, false), CANOPY_CLOSED(2, false),
+        BASE_OPEN(0, true), POLE_OPEN(1, true), CANOPY_C1_Z1(2, true),
+        CANOPY_C0_Z0(0, 0), CANOPY_C0_Z1(0, 1), CANOPY_C0_Z2(0, 2), CANOPY_C1_Z0(1, 0),
+        CANOPY_C1_Z2(1, 2), CANOPY_C2_Z0(2, 0), CANOPY_C2_Z1(2, 1), CANOPY_C2_Z2(2, 2);
+
+        final int row, x, z;
+        final boolean open;
+
+        Piece(int row, boolean open) { this(row, 1, 1, open); }
+        Piece(int x, int z) { this(2, x, z, true); }
+        Piece(int row, int x, int z, boolean open) {
+            this.row = row;
+            this.x = x;
+            this.z = z;
+            this.open = open;
+        }
+
+        boolean center() { return x == 1 && z == 1; }
+
+        private BlockPos offset(BlockPos anchor, Direction facing) {
+            return anchor.above(row).relative(facing.getClockWise(), x - 1).relative(facing.getOpposite(), z - 1);
+        }
+
+        public static Piece fromLegacy(int row, int x, int z, boolean open) {
+            if (row < 2) return row == 0 ? (open ? BASE_OPEN : BASE) : (open ? POLE_OPEN : POLE);
+            if (x == 1 && z == 1) return open ? CANOPY_C1_Z1 : CANOPY_CLOSED;
+            // Older builds briefly used open=false for existing outer cells while folding.
+            for (Piece piece : OUTER) if (piece.x == x && piece.z == z) return piece;
+            return open ? CANOPY_C1_Z1 : CANOPY_CLOSED;
+        }
+    }
+
     public static final EnumProperty<Color> COLOR = EnumProperty.create("color", Color.class);
+    public static final EnumProperty<Piece> PART = EnumProperty.create("part", Piece.class);
+    private static final List<Piece> OUTER = List.of(Piece.CANOPY_C0_Z0, Piece.CANOPY_C0_Z1, Piece.CANOPY_C0_Z2,
+            Piece.CANOPY_C1_Z0, Piece.CANOPY_C1_Z2, Piece.CANOPY_C2_Z0, Piece.CANOPY_C2_Z1, Piece.CANOPY_C2_Z2);
+    private static final List<Piece> CLOSED_PARTS = List.of(Piece.BASE, Piece.POLE, Piece.CANOPY_CLOSED);
+    private static final List<Piece> OPEN_PARTS = java.util.stream.Stream.concat(
+            java.util.stream.Stream.of(Piece.BASE_OPEN, Piece.POLE_OPEN, Piece.CANOPY_C1_Z1), OUTER.stream()).toList();
     private static final double[][] BASE = {
             Shape.b(1.35, 0, 1.35, 14.65, 2.2, 14.65),
             Shape.b(6.5, 2.2, 6.5, 9.5, 16, 9.5)
@@ -47,57 +84,47 @@ public final class ParasolBlock extends MultiBlock {
             Shape.b(6, 0, 6, 10, 12, 10), Shape.b(0, 7.5, 0, 16, 12.5, 16)
     };
 
-    private static final IntegerProperty X = IntegerProperty.create("model_x", 0, 2);
-    private static final IntegerProperty Z = IntegerProperty.create("model_z", 0, 2);
-
     public ParasolBlock(Properties properties) {
         super(properties, 1, 3);
-        registerDefaultState(defaultBlockState().setValue(X, 1).setValue(Z, 1)
-                .setValue(BlockStateProperties.OPEN, false).setValue(COLOR, Color.RED));
+        registerDefaultState(defaultBlockState().setValue(PART, Piece.BASE).setValue(COLOR, Color.RED));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, Props.ROW, X, Z, BlockStateProperties.OPEN, COLOR);
+        builder.add(FACING, PART, COLOR);
     }
 
     @Override
     public List<BlockPos> cells(BlockState state, BlockPos anchor) {
-        var parts = new ArrayList<BlockPos>(state.getValue(BlockStateProperties.OPEN) ? 11 : 3);
-        parts.add(anchor);
-        parts.add(anchor.above());
-        parts.add(anchor.above(2));
-        if (state.getValue(BlockStateProperties.OPEN)) {
-            Direction facing = state.getValue(FACING);
-            for (int x = 0; x < 3; x++) {
-                for (int z = 0; z < 3; z++) {
-                    if (x != 1 || z != 1) parts.add(canopyPos(anchor, facing, x, z));
-                }
-            }
-        }
-        return parts;
+        var facing = state.getValue(FACING);
+        return parts(state).stream().map(piece -> piece.offset(anchor, facing)).toList();
     }
 
-    private static BlockPos canopyPos(BlockPos anchor, Direction facing, int x, int z) {
-        return anchor.above(2).relative(facing.getClockWise(), x - 1).relative(facing.getOpposite(), z - 1);
+    private static List<Piece> parts(BlockState state) {
+        return state.getValue(PART).open ? OPEN_PARTS : CLOSED_PARTS;
     }
 
     @Override
     public BlockState memberAt(BlockState state, int index) {
-        return state.setValue(Props.ROW, index);
+        return state.setValue(PART, parts(state).get(index));
     }
 
     @Override
     public BlockPos anchorPos(BlockState state, BlockPos pos) {
         Direction facing = state.getValue(FACING);
-        return pos.below(state.getValue(Props.ROW)).relative(facing.getClockWise(), 1 - state.getValue(X))
-                .relative(facing.getOpposite(), 1 - state.getValue(Z));
+        Piece piece = state.getValue(PART);
+        return pos.below(piece.row).relative(facing.getClockWise(), 1 - piece.x).relative(facing.getOpposite(), 1 - piece.z);
+    }
+
+    @Override
+    public boolean memberMatches(BlockState state, BlockState group, BlockPos pos, BlockPos anchor) {
+        return super.memberMatches(state, group, pos, anchor) && state.getValue(PART).open == group.getValue(PART).open;
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
-        return state.getValue(Props.ROW) == 0 && side == Direction.DOWN
+        return state.getValue(PART).row == 0 && side == Direction.DOWN
                 && !neighbor.isFaceSturdy(level, neighborPos, Direction.UP, SupportType.CENTER)
                 ? Blocks.AIR.defaultBlockState() : state;
     }
@@ -105,31 +132,45 @@ public final class ParasolBlock extends MultiBlock {
     @Override
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
-        return mirror == net.minecraft.world.level.block.Mirror.NONE ? out
-                : out.setValue(X, 2 - state.getValue(X));
+        Piece piece = state.getValue(PART);
+        return mirror == net.minecraft.world.level.block.Mirror.NONE || piece.center() ? out
+                : out.setValue(PART, Piece.fromLegacy(piece.row, 2 - piece.x, piece.z, true));
     }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
-        if (isCenter(state) || state.getValue(BlockStateProperties.OPEN)) {
-            super.onRemove(state, level, pos, replacement, moved);
+        if (!level.isClientSide && !replacement.is(this) && !state.getValue(PART).center()) {
+            BlockPos anchor = anchorPos(state, pos);
+            if (level.hasChunkAt(anchor)) {
+                var root = level.getBlockState(anchor);
+                // Folding (or rolling back a blocked opening) changes the core first.
+                // Removing one wing from an open umbrella still removes the complete assembly.
+                if (root.is(this) && root.getValue(PART) == Piece.BASE && root.getValue(FACING) == state.getValue(FACING)) return;
+            }
         }
+        super.onRemove(state, level, pos, replacement, moved);
     }
 
-    private static boolean isCenter(BlockState state) {
-        return state.getValue(X) == 1 && state.getValue(Z) == 1;
+    @Override
+    protected BlockState shapeKey(BlockState state) {
+        Piece part = state.getValue(PART);
+        return state.setValue(COLOR, Color.RED).setValue(PART, switch (part) {
+            case BASE_OPEN -> Piece.BASE;
+            case POLE_OPEN -> Piece.POLE;
+            default -> part;
+        });
     }
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
-        int row = state.getValue(Props.ROW);
+        Piece piece = state.getValue(PART);
         Direction facing = state.getValue(FACING);
-        if (row == 0) return Shape.of(BASE, facing, 0, 0);
-        if (row == 1) return Shape.of(POLE, facing, 0, 0);
-        if (isCenter(state)) {
-            return Shape.of(state.getValue(BlockStateProperties.OPEN) ? CENTER : CLOSED, facing, 0, 0);
+        if (piece.row == 0) return Shape.of(BASE, facing, 0, 0);
+        if (piece.row == 1) return Shape.of(POLE, facing, 0, 0);
+        if (piece.center()) {
+            return Shape.of(piece.open ? CENTER : CLOSED, facing, 0, 0);
         }
-        int x = state.getValue(X), z = state.getValue(Z);
+        int x = piece.x, z = piece.z;
         return Shape.of(new double[][]{Shape.b(x == 0 ? 2 : 0, 0, z == 0 ? 2 : 0,
                 x == 2 ? 14 : 16, x == 1 || z == 1 ? 8.5 : 7.5, z == 2 ? 14 : 16)}, facing, 0, 0);
     }
@@ -143,16 +184,20 @@ public final class ParasolBlock extends MultiBlock {
             setAll(level, state, pos, member -> member.cycle(COLOR));
             return InteractionResult.CONSUME;
         }
-        boolean open = state.getValue(BlockStateProperties.OPEN);
+        boolean open = state.getValue(PART).open;
         if (!open && !openCanopy(level, anchor, level.getBlockState(anchor.above(2)), player, hit.getDirection())) {
             return InteractionResult.FAIL;
         }
-        if (open) {
-            for (BlockPos part : cells(state, anchor).subList(3, 11)) removeCanopyPiece(level, part);
-        }
+        List<Piece> core = open ? CLOSED_PARTS : OPEN_PARTS;
         for (int row = 0; row <= 2; row++) {
             BlockPos part = anchor.above(row);
-            level.setBlock(part, level.getBlockState(part).setValue(BlockStateProperties.OPEN, !open), UPDATE_ALL);
+            level.setBlock(part, level.getBlockState(part).setValue(PART, core.get(row)), UPDATE_ALL);
+        }
+        if (open) {
+            for (Piece piece : OUTER) {
+                var part = piece.offset(anchor, state.getValue(FACING));
+                if (memberMatches(level.getBlockState(part), state, part, anchor)) MultiBlock.removeMember(level, part);
+            }
         }
         return InteractionResult.CONSUME;
     }
@@ -161,44 +206,30 @@ public final class ParasolBlock extends MultiBlock {
         Direction facing = canopy.getValue(FACING);
         var positions = new ArrayList<BlockPos>(8);
         var states = new ArrayList<BlockState>(8);
-        for (int x = 0; x < 3; x++) {
-            for (int z = 0; z < 3; z++) {
-                if (x == 1 && z == 1) continue;
-                BlockPos pos = canopyPos(anchor, facing, x, z);
-                BlockState piece = canopy.setValue(X, x).setValue(Z, z);
-                if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
-                        || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, face, ItemStack.EMPTY)
-                        || !level.isEmptyBlock(pos) || !level.isUnobstructed(piece, pos, CollisionContext.empty())) return false;
-                positions.add(pos);
-                states.add(piece);
-            }
+        for (Piece part : OUTER) {
+            BlockPos pos = part.offset(anchor, facing);
+            BlockState piece = canopy.setValue(PART, part);
+            if (!level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)
+                    || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, face, ItemStack.EMPTY)
+                    || !level.isEmptyBlock(pos) || !level.isUnobstructed(piece, pos, CollisionContext.empty())) return false;
+            positions.add(pos);
+            states.add(piece);
         }
         for (int i = 0; i < positions.size(); i++) {
-            if (!level.setBlock(positions.get(i), states.get(i), UPDATE_CLIENTS)) {
-                for (int j = 0; j < i; j++) level.setBlock(positions.get(j), Blocks.AIR.defaultBlockState(), UPDATE_CLIENTS);
+            if (!level.setBlock(positions.get(i), states.get(i), UPDATE_ALL)) {
+                for (int j = 0; j < i; j++) MultiBlock.removeMember(level, positions.get(j));
                 return false;
             }
-        }
-        for (int i = 0; i < positions.size(); i++) {
-            level.setBlock(positions.get(i), states.get(i).setValue(BlockStateProperties.OPEN, true), UPDATE_ALL);
         }
         return true;
     }
 
-    private void removeCanopyPiece(Level level, BlockPos pos) {
-        level.setBlock(pos, level.getBlockState(pos).setValue(BlockStateProperties.OPEN, false), UPDATE_CLIENTS);
-        level.setBlock(pos, Blocks.AIR.defaultBlockState(), UPDATE_ALL);
-    }
-
     public static String model(BlockState state) {
-        int row = state.getValue(Props.ROW);
-        boolean open = state.getValue(BlockStateProperties.OPEN);
-        if (!isCenter(state) && (row < 2 || !open)) return null;
-        String part = switch (row) {
+        Piece piece = state.getValue(PART);
+        String part = switch (piece.row) {
             case 0 -> "base";
             case 1 -> "pole";
-            default -> open ? "canopy_c" + state.getValue(X) + "_z" + state.getValue(Z)
-                    : "canopy_closed";
+            default -> piece.getSerializedName();
         };
         return "outdoor_parasol_" + part + state.getValue(COLOR).suffix();
     }

@@ -69,11 +69,21 @@ public final class SignTextPackets {
             player.displayClientMessage(Component.translatable("samidare.board.invalid"), true);
             return;
         }
+        var level = player.serverLevel();
+        var state = sign.getBlockState();
+        var block = (WritableSignBlock) state.getBlock();
+        var root = sign.getBlockPos();
+        var along = block.forward(state);
+        int length = block.length(level, root, state);
+        for (int i = 0; i < length; i++) {
+            if (!level.mayInteract(player, root.relative(along, i))) return;
+        }
         sign.text = text;
         sign.color = payload.color;
         sign.glowing = payload.glowing;
         sign.size = payload.size;
         sign.update();
+        if (block.run != WritableSignBlock.Run.NONE) block.applyContent(level, root, state, length, sign);
     }
 
     private static WritableSignBlockEntity target(ServerPlayer player, BlockPos pos) {

@@ -35,9 +35,9 @@ public class BoardBlockEntity extends BlockEntity {
             level.scheduleTick(worldPosition, station, 1);
         }
         if (level != null && !level.isClientSide && getBlockState().getBlock() instanceof BoardBlock panel
-                && panel.kind == Board.Kind.SIGN
+                && (w * h > 1 || panel.kind == Board.Kind.SIGN && w > 0
                 && (getBlockState().getValue(BoardBlock.BACKGROUND) != bg
-                || getBlockState().getValue(BoardBlock.GLOWING) != (glowing && !text.isBlank())) && w > 0) {
+                || getBlockState().getValue(BoardBlock.GLOWING) != (glowing && !text.isBlank())))) {
             level.scheduleTick(worldPosition, panel, 1);
         }
     }

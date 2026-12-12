@@ -1,6 +1,9 @@
 package com.l1ght.samidare.block;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.function.IntFunction;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -36,6 +39,25 @@ public final class Shape {
             if (minY < maxY) local.add(b(box[0], minY, box[2], box[3], maxY, box[5]));
         }
         return local.toArray(double[][]::new);
+    }
+
+    /** Intern immutable outlines once, without changing the saved indices of the parts that use them. */
+    public static int[] representatives(int count, IntFunction<double[][]> boxes) {
+        record Geometry(double[][] bounds, int hash) {
+            @Override public int hashCode() { return hash; }
+            @Override public boolean equals(Object other) {
+                return other instanceof Geometry key && hash == key.hash && Arrays.deepEquals(bounds, key.bounds);
+            }
+        }
+        var first = new HashMap<Geometry, Integer>();
+        var canonical = new int[count];
+        for (int i = 0; i < count; i++) {
+            var bounds = boxes.apply(i);
+            var key = new Geometry(bounds, Arrays.deepHashCode(bounds));
+            var old = first.putIfAbsent(key, i);
+            canonical[i] = old == null ? i : old;
+        }
+        return canonical;
     }
 
     private static VoxelShape of(double[][] boxes, Direction facing, double dx, double dy, double dz, boolean clip) {

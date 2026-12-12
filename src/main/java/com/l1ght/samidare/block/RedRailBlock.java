@@ -37,7 +37,15 @@ public class RedRailBlock extends OffsetRailBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return connect(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
+        BlockState state = super.getStateForPlacement(context);
+        if (part == Part.STRAIGHT) {
+            state = EdgePlacement.extend(context, state,
+                    (neighbor, side) -> neighbor.getBlock() instanceof RedRailBlock rail
+                            && rail.opensToward(neighbor.getValue(FACING), side),
+                    neighbor -> defaultBlockState().setValue(FACING, neighbor.getValue(FACING))
+                            .setValue(Props.OFFSET, neighbor.getValue(Props.OFFSET)));
+        }
+        return connect(state, context.getLevel(), context.getClickedPos());
     }
 
     @Override

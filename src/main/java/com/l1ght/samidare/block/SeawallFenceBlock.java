@@ -87,7 +87,18 @@ public final class SeawallFenceBlock extends OffsetRailBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return layout(super.getStateForPlacement(context), context.getLevel(), context.getClickedPos());
+        BlockState state = super.getStateForPlacement(context).setValue(Props.OFFSET, Props.Offset.LEFT);
+        BlockPos pos = context.getClickedPos();
+        BlockGetter level = context.getLevel();
+        Direction descent = stairs(level.getBlockState(pos.below()));
+        if (descent != null && descent.getAxis() == state.getValue(FACING).getAxis())
+            state = state.setValue(FACING, state.getValue(FACING).getClockWise());
+        BlockState initial = state;
+        state = EdgePlacement.extend(context, initial, (neighbor, side) -> neighbor.is(this)
+                        && (descent == null || descent.getAxis() == side.getAxis()),
+                neighbor -> initial.setValue(FACING, neighbor.getValue(FACING))
+                        .setValue(Props.OFFSET, neighbor.getValue(Props.OFFSET)));
+        return layout(state, level, pos);
     }
 
     @Override

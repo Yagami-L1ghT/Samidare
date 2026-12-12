@@ -30,13 +30,16 @@ import org.lwjgl.util.tinyfd.TinyFileDialogs;
 public final class ScreenClient {
     public record Key(String hash, int precision, int fit, int w, int h) {}
 
-    private static final int DATA_LIMIT = 48, TEXTURE_LIMIT = 48, MAX_SIDE = 4096;
+    private static final int DATA_BYTES = 32 * 1024 * 1024, TEXTURE_BYTES = 96 * 1024 * 1024;
+    private static final int MAX_SIDE = 4096, MAX_PIXELS = 4 * 1024 * 1024, MAX_BUILDING = 2;
+    private record Texture(ResourceLocation id, int bytes) {}
     private static final LinkedHashMap<String, byte[]> DATA = new LinkedHashMap<>(16, .75f, true);
-    private static final Map<String, byte[][]> PARTS = new HashMap<>();
-    private static final Map<String, Long> REQUESTED = new HashMap<>();
-    private static final LinkedHashMap<Key, ResourceLocation> TEXTURES = new LinkedHashMap<>(16, .75f, true);
-    private static final Set<Key> BUILDING = new HashSet<>(), FAILED = new HashSet<>();
-    private static int nextId;
+    private static final LinkedHashMap<String, byte[][]> PARTS = new LinkedHashMap<>();
+    private static final LinkedHashMap<String, Long> REQUESTED = new LinkedHashMap<>();
+    private static final LinkedHashMap<Key, Texture> TEXTURES = new LinkedHashMap<>(16, .75f, true);
+    private static final Set<Key> BUILDING = new HashSet<>();
+    private static final LinkedHashMap<Key, Long> FAILED = new LinkedHashMap<>();
+    private static int nextId, dataBytes, textureBytes;
 
     public static void open(ScreenPackets.Open payload) {
         Minecraft.getInstance().setScreen(new Editor(payload));
@@ -46,13 +49,16 @@ public final class ScreenClient {
         int total = -chunk.total();
         if (total <= 0 || total > ScreenImages.LIMIT || !ScreenBlockEntity.validImage(chunk.hash()) || DATA.containsKey(chunk.hash())) return;
         int count = (total + ScreenPackets.DOWN_CHUNK - 1) / ScreenPackets.DOWN_CHUNK;
+        if (chunk.index() < 0 || chunk.index() >= count
+                || chunk.data().length != Math.min(ScreenPackets.DOWN_CHUNK, total - chunk.index() * ScreenPackets.DOWN_CHUNK)) return;
         byte[][] parts = PARTS.computeIfAbsent(chunk.hash(), key -> new byte[count][]);
-        if (parts.length != count || chunk.index() < 0 || chunk.index() >= count) return;
+        while (PARTS.size() > 16) PARTS.pollFirstEntry();
+        if (parts.length != count) return;
         parts[chunk.index()] = chunk.data();
+        for (byte[] part : parts) if (part == null) return;
         byte[] data = new byte[total];
         int offset = 0;
         for (byte[] part : parts) {
-            if (part == null) return;
             if (offset + part.length > total) {
                 PARTS.remove(chunk.hash());
                 return;
@@ -65,13 +71,17 @@ public final class ScreenClient {
     }
 
     private static void store(String hash, byte[] data) {
-        DATA.put(hash, data);
-        while (DATA.size() > DATA_LIMIT) DATA.pollFirstEntry();
+        byte[] old = DATA.put(hash, data);
+        dataBytes += data.length - (old == null ? 0 : old.length);
+        while (dataBytes > DATA_BYTES) dataBytes -= DATA.pollFirstEntry().getValue().length;
     }
 
     public static ResourceLocation texture(Key key) {
-        ResourceLocation texture = TEXTURES.get(key);
-        if (texture != null || BUILDING.contains(key) || FAILED.contains(key)) return texture;
+        Texture texture = TEXTURES.get(key);
+        if (texture != null) return texture.id();
+        if (key.w() <= 0 || key.h() <= 0 || (long) key.w() * key.h() > ScreenBlock.MAX_CELLS
+                || BUILDING.contains(key) || BUILDING.size() >= MAX_BUILDING
+                || FAILED.getOrDefault(key, 0L) > Util.getMillis()) return null;
         byte[] data = DATA.get(key.hash());
         if (data == null && ScreenBlockEntity.preset(key.hash()) >= 0) {
             var resource = Minecraft.getInstance().getResourceManager().getResource(
@@ -80,7 +90,7 @@ public final class ScreenClient {
             try (var in = resource.get().open()) {
                 data = in.readAllBytes();
             } catch (IOException exception) {
-                FAILED.add(key);
+                failed(key);
                 return null;
             }
             store(key.hash(), data);
@@ -90,6 +100,7 @@ public final class ScreenClient {
             Long last = REQUESTED.get(key.hash());
             if (last == null || now - last > 30000) {
                 REQUESTED.put(key.hash(), now);
+                while (REQUESTED.size() > 96) REQUESTED.pollFirstEntry();
                 PacketDistributor.sendToServer(new ScreenPackets.Request(key.hash()));
             }
             return null;
@@ -97,36 +108,64 @@ public final class ScreenClient {
         BUILDING.add(key);
         byte[] bytes = data;
         Util.backgroundExecutor().execute(() -> {
-            NativeImage image = compose(bytes, key);
+            NativeImage composed;
+            try {
+                composed = compose(bytes, key);
+            } catch (RuntimeException exception) {
+                composed = null;
+            }
+            NativeImage image = composed;
             Minecraft.getInstance().execute(() -> {
                 BUILDING.remove(key);
                 if (image == null) {
-                    FAILED.add(key);
+                    failed(key);
                     return;
                 }
                 var id = ResourceLocation.fromNamespaceAndPath("samidare", "screen/" + nextId++);
+                // DynamicTexture retains a CPU copy as well as the GL allocation.
+                int cost = image.getWidth() * image.getHeight() * 8;
                 Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(image));
-                TEXTURES.put(key, id);
-                while (TEXTURES.size() > TEXTURE_LIMIT) {
+                TEXTURES.put(key, new Texture(id, cost));
+                textureBytes += cost;
+                while (textureBytes > TEXTURE_BYTES) {
                     var oldest = TEXTURES.pollFirstEntry();
-                    Minecraft.getInstance().tell(() -> Minecraft.getInstance().getTextureManager().release(oldest.getValue()));
+                    textureBytes -= oldest.getValue().bytes();
+                    Minecraft.getInstance().tell(() -> Minecraft.getInstance().getTextureManager().release(oldest.getValue().id()));
                 }
             });
         });
         return null;
     }
 
+    private static void failed(Key key) {
+        FAILED.put(key, Util.getMillis() + 30_000);
+        while (FAILED.size() > 128) FAILED.pollFirstEntry();
+    }
+
     private static NativeImage compose(byte[] data, Key key) {
         if (!ScreenImages.valid(data)) return null;
+        int precision = Math.max(1, Math.min(key.precision(), Math.min(MAX_SIDE / Math.max(key.w(), key.h()),
+                (int) Math.sqrt((double) MAX_PIXELS / (key.w() * key.h())))));
+        int cw = key.w() * precision, ch = key.h() * precision;
         BufferedImage source;
-        try {
-            source = ImageIO.read(new ByteArrayInputStream(data));
+        try (var input = new javax.imageio.stream.MemoryCacheImageInputStream(new ByteArrayInputStream(data))) {
+            var readers = ImageIO.getImageReaders(input);
+            if (!readers.hasNext()) return null;
+            var reader = readers.next();
+            try {
+                reader.setInput(input, true, true);
+                var param = reader.getDefaultReadParam();
+                int sw = reader.getWidth(0), sh = reader.getHeight(0);
+                int step = Math.max(1, (int) Math.ceil(Math.sqrt((double) sw * sh / MAX_PIXELS)));
+                param.setSourceSubsampling(step, step, 0, 0);
+                source = reader.read(0, param);
+            } finally {
+                reader.dispose();
+            }
         } catch (IOException exception) {
             return null;
         }
         if (source == null) return null;
-        int precision = Math.max(1, Math.min(key.precision(), MAX_SIDE / Math.max(key.w(), key.h())));
-        int cw = key.w() * precision, ch = key.h() * precision;
         int iw = source.getWidth(), ih = source.getHeight();
         int dw = cw, dh = ch;
         if (key.fit() > 0) {

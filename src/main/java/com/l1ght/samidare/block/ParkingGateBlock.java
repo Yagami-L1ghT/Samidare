@@ -22,20 +22,40 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
 
     public ParkingGateBlock(Properties properties, double[]... boxes) {
         super(properties, boxes);
-        registerDefaultState(defaultBlockState().setValue(OPEN, false));
+        registerDefaultState(defaultBlockState().setValue(OPEN, false).setValue(RoadSignalBlock.WIRED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         super.createBlockStateDefinition(b);
-        b.add(OPEN);
+        b.add(OPEN, RoadSignalBlock.WIRED);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.PASS;
         if (!level.isClientSide) {
-            boolean open = !state.getValue(OPEN);
-            level.setBlock(pos, state.setValue(OPEN, open), 3);
+            if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
+                boolean wired = !state.getValue(RoadSignalBlock.WIRED);
+                state = state.setValue(RoadSignalBlock.WIRED, wired);
+                level.setBlock(pos, state, UPDATE_CLIENTS);
+                if (wired) setOpen(state, level, pos, level.hasNeighborSignal(pos));
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.samidare.parking_control."
+                        + (wired ? "wired" : "manual")), true);
+            } else if (!state.getValue(RoadSignalBlock.WIRED)) setOpen(state, level, pos, !state.getValue(OPEN));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+        if (!level.isClientSide && state.getValue(RoadSignalBlock.WIRED)) {
+            setOpen(state, level, pos, level.hasNeighborSignal(pos));
+        }
+    }
+
+    private void setOpen(BlockState state, Level level, BlockPos pos, boolean open) {
+        if (state.getValue(OPEN) != open && level.setBlock(pos, state.setValue(OPEN, open), UPDATE_ALL)) {
             if (level.getBlockEntity(pos) instanceof Entity be) {
                 be.changed = level.getGameTime();
                 be.setChanged();
@@ -44,7 +64,6 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
             level.playSound(null, pos, open ? net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN
                     : net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     public static float raised(boolean open, long changed, long time, float tick) {

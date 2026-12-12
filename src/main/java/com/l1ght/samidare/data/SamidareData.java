@@ -45,9 +45,14 @@ import com.l1ght.samidare.block.ParkAssemblyBlock;
 import com.l1ght.samidare.registry.FloorMaterials;
 import com.l1ght.samidare.registry.ExportedBlocks;
 import com.l1ght.samidare.registry.GardenPlants;
+import com.l1ght.samidare.registry.JoineryContent;
 import com.l1ght.samidare.registry.ParkAssets;
 import com.l1ght.samidare.registry.SamidareContent;
+import com.l1ght.samidare.registry.ShrineContent;
 import com.l1ght.samidare.registry.TramKit;
+import com.l1ght.samidare.shrine.ShrineBoundaryBlock;
+import com.l1ght.samidare.shrine.ShrineRitualBlock;
+import com.l1ght.samidare.shrine.ShrineRoofBlock;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -283,11 +288,12 @@ public final class SamidareData {
                         for (String[] door : com.l1ght.samidare.registry.ShinkansenKit.DOOR_NAMES) add(block(door[0]), door[language + 1]);
                         for (String[] console : com.l1ght.samidare.registry.ShinkansenKit.CONSOLE_NAMES) add(block(console[0]), console[language + 1]);
                         for (var asset : ExportedBlocks.ALL) {
-                            add(block(asset.id()), switch (language) {
+                            String name = switch (language) {
                                 case 0 -> asset.zh();
                                 case 1 -> asset.ja();
                                 default -> asset.en();
-                            });
+                            };
+                            add(block(asset.id()), withBackingName(asset.id(), name, language));
                         }
                         for (var tree : com.l1ght.samidare.registry.GardenTrees.ALL) {
                             add(block(tree.id()), switch (language) {
@@ -305,6 +311,18 @@ public final class SamidareData {
                         }
                         for (var fitting : ParkAssets.FITTINGS) add(block(fitting.id()), fitting.name().localized(language));
                         for (var assembly : ParkAssets.ASSEMBLIES) add(block(assembly.id()), assembly.name().localized(language));
+                        com.l1ght.samidare.registry.ParkEntrance.translations(language, this::add);
+                        com.l1ght.samidare.terminal.Terminals.translations(language, this::add);
+                        com.l1ght.samidare.music.MusicPlayers.translations(language, this::add);
+                        for (var fixture : ShrineContent.FIXTURES) {
+                            add(block(fixture.id()), withBackingName(fixture.id(), fixture.name().localized(language), language));
+                        }
+                        ShrineContent.TEXT.forEach((key, text) -> add(key, text.localized(language)));
+                        JoineryContent.translations(language, this::add);
+                        com.l1ght.samidare.city.CityFixtureText.addTranslations(language, this::add);
+                        com.l1ght.samidare.urban.UrbanParts.translations(language, this::add);
+                        com.l1ght.samidare.urban.StreetKit.translations(language, this::add);
+                        com.l1ght.samidare.urban.StreetTooltips.addTranslations(language, this::add);
                         for (var material : GroundLitterBlock.Material.values()) {
                             add(block(material.id()), switch (language) {
                                 case 0 -> material.zh;
@@ -320,6 +338,17 @@ public final class SamidareData {
                     @Override
                     protected void addTranslations() {
                         add(MOD_DESCRIPTION, TRADITIONAL_DESCRIPTION);
+                        com.l1ght.samidare.music.MusicPlayers.translations(3, this::add);
+                        JoineryContent.translations(3, this::add);
+                        add("block.samidare.station_platform_wall", "半高月台固定柵");
+                        add("tooltip.samidare.platform_wall_join", "可橫向連接同款牆段及半高月台門的外端。固定牆段不會開門。");
+                        add("tooltip.samidare.city.gate_fit", "點擊固定牆或月台門的端面，可沿原邊線向外續放兩格。");
+                        add("tooltip.samidare.curtain_wall_stack", "並排或疊高會自動接合。疊高後只在最下方留裙板，最上方留頂框。");
+                        add("tooltip.samidare.corridor_rail_join", "從兩側向外續放會沿原邊線接合，只在整排兩端收邊。");
+                        add("tooltip.samidare.park_access_handrail", "點擊坡道左右緣或平台邊緣放置。坡頂扶手可接直段或轉角；潛行空手右鍵取下坡道上的扶手。");
+                        add("tooltip.samidare.city.hoop", "對準立柱落腳處擺放，籃圈下方的地面可放其他方塊。");
+                        add("tooltip.samidare.shrine.perimeter_stack", "用同款向上疊高，石腳留在底層，瓦留在頂層。");
+                        add("tooltip.samidare.shrine.perimeter_post_join", "在圍牆端頭旁放置，收頭柱會自動接上牆。");
                     }
                 });
             }
@@ -348,7 +377,13 @@ public final class SamidareData {
             "school_student_desk_storage_stack", "school_student_chair_stack", "koban_reception_counter", "koban_notice_board");
 
     private static net.minecraft.tags.TagKey<Block> mineTag(String id) {
+        if (JoineryContent.ALL.stream().anyMatch(spec -> spec.id().equals(id))) return BlockTags.MINEABLE_WITH_AXE;
         String base = id.replaceFirst("_(slab|stairs|wall|plate|column|coping|skirting|end)$", "");
+        if (id.startsWith("shrine_")) {
+            for (var fixture : ShrineContent.FIXTURES) {
+                if (fixture.id().equals(id)) return fixture.material().usesAxe() ? BlockTags.MINEABLE_WITH_AXE : BlockTags.MINEABLE_WITH_PICKAXE;
+            }
+        }
         if (id.startsWith("ground_litter_")) return null;
         if (id.startsWith("garden_tree_") && !id.equals("garden_tree_pit_open") || id.startsWith("garden_edging_sleeper_")
                 || id.startsWith("torii_") && !id.contains("_stone_")) return BlockTags.MINEABLE_WITH_AXE;
@@ -369,6 +404,7 @@ public final class SamidareData {
         protected void generate() {
             for (var holder : SamidareContent.BLOCKS_BY_ID.values()) {
                 Block block = holder.get();
+                if (streetLoot(block)) continue;
                 if (block instanceof SlabBlock) add(block, createSlabItemTable(block));
                 else if (block instanceof net.minecraft.world.level.block.DoorBlock) add(block, createDoorTable(block));
                 else if (block instanceof com.l1ght.samidare.block.RailBogeyBlock
@@ -381,7 +417,19 @@ public final class SamidareData {
 
         @Override
         protected Iterable<Block> getKnownBlocks() {
-            return SamidareContent.BLOCKS_BY_ID.values().stream().<Block>map(holder -> holder.get()).toList();
+            return SamidareContent.BLOCKS_BY_ID.values().stream().<Block>map(holder -> holder.get())
+                    .filter(block -> !streetLoot(block)).toList();
+        }
+
+        private static boolean streetLoot(Block block) {
+            return block instanceof com.l1ght.samidare.urban.UrbanBlock
+                    || block instanceof com.l1ght.samidare.block.ParkRampBlock
+                    || block instanceof com.l1ght.samidare.block.ParkAccessRailBlock
+                    || block instanceof com.l1ght.samidare.block.ParkShrubPlanterBlock
+                    || com.l1ght.samidare.registry.ParkEntrance.STEPS.equals(
+                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath())
+                    || com.l1ght.samidare.urban.StreetKit.blocks().containsKey(
+                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath());
         }
     }
 
@@ -419,7 +467,7 @@ public final class SamidareData {
         var inner = ModelAdaptations.model("block/home/genkan_step_inner");
         tasks.add(DataProvider.saveStable(cache, ModelAdaptations.visibleElements(art.load(inner)), models.json(inner.withSuffix("_supported"))));
         var gate = ModelAdaptations.model("block/fence/green_mesh_gate");
-        tasks.add(DataProvider.saveStable(cache, ModelAdaptations.mesh(ModelAdaptations.openedMeshGate(art.load(gate))),
+        tasks.add(DataProvider.saveStable(cache, ModelAdaptations.mesh(art.load(gate.withSuffix("_swing"))),
                 models.json(gate.withSuffix("_open"))));
         for (int mask = 1; mask < 16; mask++) {
             var table = ModelAdaptations.model("block/furniture/dining_table_single");
@@ -814,6 +862,8 @@ public final class SamidareData {
             }
             for (var plant : GardenPlants.ALL) gardenPlant(plant);
             parkFittings();
+            shrine();
+            joinery();
             heiseiFuturism();
             for (var door : SamidareContent.TRAM_DOORS) {
                 String id = door.getId().getPath(), key = id.substring(id.startsWith("tram_kit_") ? 9 : 11, id.length() - 5);
@@ -1092,6 +1142,102 @@ public final class SamidareData {
             }
         }
 
+        private void shrine() {
+            for (var fixture : ShrineContent.FIXTURES) {
+                String id = fixture.id();
+                Block target = block(id);
+                switch (fixture.kind()) {
+                    case WALL -> {
+                        var wall = (MultiBlock) target;
+                        getVariantBuilder(wall).forAllStates(state -> configured(existing("shrine",
+                                id + "_c" + wall.colOf(state) + "_r" + MultiBlock.rowOf(state)),
+                                0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
+                        frontItem(id, existing("shrine", id + "_item"));
+                    }
+                    case SOLID -> {
+                        var model = existing("shrine", id);
+                        simpleBlock(target, model);
+                        frontItem(id, model);
+                    }
+                    case INCENSE, LANTERN -> facingArt("shrine", id,
+                            state -> state.getValue(ShrineRitualBlock.Lit.LIT) ? id + "_lit" : id);
+                    case RACK -> facingArt("shrine", id, state -> {
+                        var join = state.getValue(Props.CONN4);
+                        String side = switch (join) {
+                            case LEFT -> "_west";
+                            case RIGHT -> "_east";
+                            case MIDDLE -> "_both";
+                            default -> "";
+                        };
+                        return id + "_" + state.getValue(ShrineRitualBlock.FortuneRack.TIES) + side;
+                    });
+                    case ROOF -> facingArt("shrine", id, state -> state.getValue(ShrineRoofBlock.FULL_WALL) ? id + "_wall" : id);
+                    case PERIMETER_WALL, PERIMETER_CORNER ->
+                            facingArt("shrine", id, state -> id + ShrineBoundaryBlock.courseSuffix(state));
+                    case PERIMETER_POST -> shrineBoundaryPost(id, target);
+                    case BOULDER -> {
+                        var boulder = (ParkAssemblyBlock) target;
+                        getVariantBuilder(boulder).forAllStates(state -> configured(existing("shrine", boulder.model(state)),
+                                0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
+                        frontItem(id, existing("shrine", id + "_item"));
+                    }
+                    case ROPE -> shrineRope(id, target);
+                    default -> facingArt("shrine", id, state -> id);
+                }
+            }
+            frontItem(ShrineContent.EMA.getId().getPath(), existing("shrine", "ema_hanging_maple"));
+            for (String key : ShrineContent.TEXT.keySet()) {
+                if (!key.startsWith("item.samidare.shrine_")) continue;
+                String id = key.substring("item.samidare.".length());
+                if (id.equals(ShrineContent.EMA.getId().getPath())) continue;
+                itemModels().getBuilder(id).parent(new ModelFile.UncheckedModelFile("minecraft:item/generated"))
+                        .texture("layer0", modLoc("item/shrine/" + id));
+            }
+        }
+
+        private void shrineBoundaryPost(String id, Block target) {
+            var post = getMultipartBuilder(target);
+            for (boolean up : new boolean[]{false, true}) {
+                for (boolean down : new boolean[]{false, true}) {
+                    String course = ShrineBoundaryBlock.courseSuffix(up, down);
+                    post.part().modelFile(existing("shrine", id + course)).addModel()
+                            .condition(ShrineBoundaryBlock.UP, up).condition(ShrineBoundaryBlock.DOWN, down).end();
+                    for (Direction side : Direction.Plane.HORIZONTAL) {
+                        post.part().modelFile(existing("shrine", id + "_arm" + course))
+                                .rotationY(Shape.rotY(side.getClockWise())).addModel()
+                                .condition(ShrineBoundaryBlock.UP, up).condition(ShrineBoundaryBlock.DOWN, down)
+                                .condition(GuardrailBlock.ARMS.get(side), true).end();
+                    }
+                }
+            }
+            frontItem(id, existing("shrine", id));
+        }
+
+        private void joinery() {
+            for (var spec : JoineryContent.ALL) {
+                String id = spec.id();
+                var door = (com.l1ght.samidare.block.JoineryDoorBlock) block(id);
+                getVariantBuilder(door).forAllStates(state -> configured(existing(JoineryContent.FOLDER, door.model(state)),
+                        0, Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
+                frontItem(id, existing(JoineryContent.FOLDER, id + "_item"));
+            }
+        }
+
+        private void shrineRope(String id, Block block) {
+            var parts = getMultipartBuilder(block);
+            var facingProperty = HorizontalDirectionalBlock.FACING;
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                int rotation = Shape.rotY(facing);
+                parts.part().modelFile(existing("shrine", id + "_span")).rotationY(rotation).addModel()
+                        .condition(facingProperty, facing).end();
+                parts.part().modelFile(existing("shrine", id + "_end_west")).rotationY(rotation).addModel()
+                        .condition(facingProperty, facing).condition(Props.CONN4, Props.Conn.SINGLE, Props.Conn.RIGHT).end();
+                parts.part().modelFile(existing("shrine", id + "_end_east")).rotationY(rotation).addModel()
+                        .condition(facingProperty, facing).condition(Props.CONN4, Props.Conn.SINGLE, Props.Conn.LEFT).end();
+            }
+            frontItem(id, existing("shrine", id));
+        }
+
         private void kerbGutter() {
             String family = "paving";
             var parts = getMultipartBuilder(block("kerb_gutter"));
@@ -1182,10 +1328,13 @@ public final class SamidareData {
                                 .addModel().condition(HorizontalDirectionalBlock.FACING, facing).condition(wall, true);
                         if (ridge) full.condition(com.l1ght.samidare.block.RoofBlock.HIP, hip);
                         full.end();
+                        String fill = com.l1ght.samidare.block.RoofBlock.backingModel(id, hip);
+                        var backing = parts.part().modelFile(existing(family, fill)).rotationY(Shape.rotY(facing))
+                                .addModel().condition(HorizontalDirectionalBlock.FACING, facing).condition(wall, true);
+                        if (ridge) backing.condition(com.l1ght.samidare.block.RoofBlock.HIP, hip);
+                        backing.end();
                     }
                 }
-                parts.part().modelFile(existing(family, "kawara_full_wall_" + com.l1ght.samidare.block.RoofBlock.wallHeight(id)))
-                        .addModel().condition(wall, true).end();
                 frontItem(id, existing(family, model + "_bare"));
                 return;
             }
@@ -1242,10 +1391,7 @@ public final class SamidareData {
                     parts.part().modelFile(existing(family, model)).rotationY(Shape.rotY(facing)).addModel()
                             .condition(HorizontalDirectionalBlock.FACING, facing).end();
                 }
-                for (Direction arm : Direction.Plane.HORIZONTAL) {
-                    parts.part().modelFile(worldModel(family, "green_mesh_side_cutout")).rotationY(Shape.rotY(arm)).addModel()
-                            .condition(GuardrailBlock.ARMS.get(arm), true).end();
-                }
+                meshPostLinks(asset, parts, 0, worldModel(family, "green_mesh_side_cutout"));
                 frontItem(id, existing(family, model));
                 return;
             }
@@ -1316,6 +1462,8 @@ public final class SamidareData {
                             default -> "straight";
                         };
                         String name = base + "_" + suffix;
+                        if (state.getBlock() instanceof com.l1ght.samidare.block.EdgeLineBlock.CurtainWall)
+                            name += com.l1ght.samidare.block.EdgeLineBlock.CurtainWall.stackSuffix(state);
                         if (gate && state.getValue(BlockStateProperties.OPEN)) name += "_open";
                         if (id.equals("genkan_step") && suffix.equals("inner")) name += "_supported";
                         if (com.l1ght.samidare.block.RoofBlock.roof(id)) name = com.l1ght.samidare.block.RoofBlock.model(id, name, state);
@@ -1415,6 +1563,27 @@ public final class SamidareData {
         private void exportedPanel(ExportedBlocks.Asset asset) {
             String id = asset.id(), family = asset.family();
             var parts = getMultipartBuilder(block(id));
+            if (block(id) instanceof com.l1ght.samidare.block.MeshTransitionPostBlock post) {
+                for (int row = 0; row < asset.height(); row++) {
+                    rowCond(parts.part().modelFile(existing(family, id + "_r" + row)).addModel(), asset, row).end();
+                }
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    for (boolean right : new boolean[]{false, true}) {
+                        var lane = right ? post.right() : post.left();
+                        var side = right ? facing.getClockWise() : facing.getCounterClockWise();
+                        for (var profile : lane.getPossibleValues()) {
+                            if (profile == com.l1ght.samidare.block.MeshTransitionPostBlock.Profile.NONE) continue;
+                            parts.part().modelFile(worldModel(family, profile.model())).rotationY(Shape.rotY(side)).addModel()
+                                    .condition(HorizontalDirectionalBlock.FACING, facing).condition(lane, profile).end();
+                            parts.part().modelFile(existing(family, profile.clip())).rotationY(Shape.rotY(side)).addModel()
+                                    .condition(HorizontalDirectionalBlock.FACING, facing).condition(lane, profile).end();
+                        }
+                    }
+                }
+                var preview = existing(family, id + "_item");
+                guiItem(id, preview, 12, 159, art.fit(preview.getLocation(), 12, 159));
+                return;
+            }
             boolean glass = ConnectedPanelBlock.isGlassPanel(id);
             boolean cone = asset.style() == ExportedBlocks.Style.CONE;
             if (cone) {
@@ -1439,11 +1608,7 @@ public final class SamidareData {
                                 .rotationY(Shape.rotY(facing)).addModel(), asset, row)
                                 .condition(HorizontalDirectionalBlock.FACING, facing).end();
                     }
-                    for (Direction arm : Direction.Plane.HORIZONTAL) {
-                        rowCond(parts.part().modelFile(worldModel(family, net + "_side" + suffix + "_cutout"))
-                                .rotationY(Shape.rotY(arm)).addModel(), asset, row)
-                                .condition(GuardrailBlock.ARMS.get(arm), true).end();
-                    }
+                    meshPostLinks(asset, parts, row, worldModel(family, net + "_side" + suffix + "_cutout"));
                 }
                 guiItem(id, existing(family, id + "_item"), 12, 159,
                         art.fit(existing(family, id + "_item").getLocation(), 12, 159));
@@ -1511,6 +1676,17 @@ public final class SamidareData {
             String item = id.equals("green_mesh_fence") ? id : id + "_item";
             if (glass) frontItem(id, existing(family, item));
             else guiItem(id, worldModel(family, item + cut), 12, 159, art.fit(existing(family, item).getLocation(), 12, 159));
+        }
+
+        private void meshPostLinks(ExportedBlocks.Asset asset,
+                net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder parts, int row, ModelFile net) {
+            var layout = com.l1ght.samidare.block.MeshPostLayout.forId(asset.id());
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                for (var port : layout.ports()) {
+                    rowCond(parts.part().modelFile(net).rotationY(Shape.rotY(port.side(facing))).addModel(), asset, row)
+                            .condition(HorizontalDirectionalBlock.FACING, facing).condition(port.property(), true).end();
+                }
+            }
         }
 
         private void shiftPanel(ExportedBlocks.Asset asset,
@@ -1903,6 +2079,30 @@ public final class SamidareData {
             {"message.samidare.door_locked", "已上锁", "施錠しました", "Locked"},
             {"message.samidare.door_unlocked", "已解锁", "解錠しました", "Unlocked"},
             {"message.samidare.signal_wait", "请稍候，即将变为绿灯", "おまちください", "Please wait for the signal"},
+            {"message.samidare.signal_control.on", "信号控制箱：红石输出开启", "信号制御機：出力オン", "Signal controller: output on"},
+            {"message.samidare.signal_control.off", "信号控制箱：红石输出关闭", "信号制御機：出力オフ", "Signal controller: output off"},
+            {"message.samidare.signal_control.pulse", "发出了一次红石脉冲", "レッドストーン信号を送りました", "Redstone pulse sent"},
+            {"message.samidare.signal_control.wired", "红石模式：有信号亮绿灯，无信号亮红灯", "レッドストーン制御：入力で青、入力なしで赤", "Wired mode: power gives green; no power gives red"},
+            {"message.samidare.signal_control.automatic", "已恢复定时模式", "時差式の自動運転に戻しました", "Automatic cycle restored"},
+            {"message.samidare.parking_control.wired", "道闸改由红石控制：通电抬杆", "レッドストーン制御：入力で開く", "Barrier switched to redstone control: powered opens it"},
+            {"message.samidare.parking_control.manual", "道闸已恢复手动开关", "手動操作に戻しました", "Manual barrier control restored"},
+            {"message.samidare.shrine.old_tie", "这张是旧版的装饰签，没有保存签文。", "古い飾りのおみくじです。文面の記録はありません。", "This is an older decorative slip without saved text."},
+            {"message.samidare.wall_source.auto", "取材：自动", "壁材：自動", "Wall material: automatic"},
+            {"message.samidare.wall_source.left", "取材：正面看左侧", "壁材：正面から左", "Wall material: left as seen from the front"},
+            {"message.samidare.wall_source.right", "取材：正面看右侧", "壁材：正面から右", "Wall material: right as seen from the front"},
+            {"message.samidare.wall_source.below", "取材：下方", "壁材：下", "Wall material: below"},
+            {"message.samidare.wall_source.above", "取材：上方", "壁材：上", "Wall material: above"},
+            {"message.samidare.wall_source.native", "取材：保留原材质", "壁材：既定の素材", "Wall material: original finish"},
+            {"tooltip.samidare.tree_prune", "潜行时用剪刀右键，可修剪单格树冠，不会拆掉整棵树。", "ハサミを持ち、スニーク右クリックで枝葉を一マスずつ剪定。", "Sneak-use shears to prune one canopy cell without taking down the tree."},
+            {"tooltip.samidare.mark_edge_fit", "邻近斑马线时，优先选择能接上的纹样。潜行放置不吸附。", "横断歩道の隣では縞を合わせる。スニーク設置で吸着しない。", "Placement aligns matching crosswalk stripes. Sneak-place to bypass alignment."},
+            {"tooltip.samidare.barrier_visual", "杆臂是演出，不拦实体；机身有碰撞。", "遮断桿は演出用で通行を妨げない。本体には当たり判定。", "The arm is visual only. The housing has collision."},
+            {"tooltip.samidare.parking_control", "右键开关。空手潜行右键切换手动或红石控制。", "右クリックで開閉。素手でスニーク右クリックして手動とレッドストーンを切替。", "Use to open or close. Sneak-use with an empty hand to toggle wired control."},
+            {"tooltip.samidare.signal_button", "右键发出一秒的红石脉冲；要控制信号灯，请接红石线路。", "右クリックで1秒間出力。信号機との接続には配線が必要。", "Use for a one-second pulse. Wire it to a signal to control its lamp."},
+            {"tooltip.samidare.signal_controller", "右键保持或停止红石输出。自行布线控制信号灯。", "右クリックで持続出力をオン／オフ。信号機へ配線して使用。", "Use to toggle a sustained redstone output. Connect it to signals with wiring."},
+            {"tooltip.samidare.signal_wired", "默认定时。手持红石右键切换模式；红石模式通电亮绿灯。", "通常は時間制御。レッドストーンを持って右クリックすると入力制御に切替。", "Cycles by default. Use redstone dust to switch modes; wired signals turn green when powered."},
+            {"tooltip.samidare.vending_display_only", "可换涂装；这台贩卖机不出售物品。", "色替え可能。商品の購入はできません。", "Recolorable display vending machine; it does not sell items."},
+            {"terminal.samidare.placed_wrong_direction", "方块已经放到位，但正面应该朝%s。", "位置は合っています。正面を%sに向けてください。", "The position is right, but the front should face %s."},
+            {"terminal.samidare.placed_wrong_height", "方块对了，但标高不对。对准上一段的端面放置。", "部材は合っていますが、高さが違います。前の部材の端を狙ってください。", "The piece is right, but its height is off. Aim at the adjoining end."},
             {"create.bogey.style.enoden", "江之电", "江ノ電", "Enoden"},
             {"create.bogey.style.n700s", "N700S", "N700S", "N700S"},
             {"block.samidare.bogey_enoden", "江之电转向架", "江ノ電台車", "Enoden Bogey"},
@@ -1917,12 +2117,34 @@ public final class SamidareData {
             {"item.samidare.train_placer_s0", "新干线0系列车放置器", "新幹線0系車両設置ツール", "Shinkansen Series 0 Train Placer"},
             {"item.samidare.train_placer.instructions", "面对列车延伸方向，对空地顶部或直线轨道右键", "車両を伸ばす方向を向き、地面の上面か直線の線路を右クリック", "Face along the train's length and right-click open ground or straight track"},
             {"item.samidare.train_placer.straight", "请使用水平直线轨道", "水平で直線の線路に使ってください", "Use a straight, level track"},
-            {"item.samidare.train_placer.blocked", "空间不足，无法放置列车", "スペースが足りません", "Not enough space for the train"},
+            {"item.samidare.train_placer.blocked", "列车在 %s 处被挡住了", "車両が %s で塞がれています", "The train is obstructed at %s"},
             {"item.samidare.train_placer.missing", "无法读取这款列车的结构", "この車両の構造を読み込めません", "The train template could not be loaded"},
             {"item.samidare.train_placer.step_back", "请站到列车占用范围外再放置", "車両を設置する範囲の外に出てください", "Stand clear of the train before placing it"},
-            {"item.samidare.train_placer.outside", "部分车体超出可放置范围", "車体の一部が設置可能範囲を超えています", "Part of the train is outside the area you can build in"},
+            {"item.samidare.train_placer.outside", "%s 未加载或不在可放置范围内", "%s は未読み込み、または設置範囲外です", "%s is unloaded or outside the area you can build in"},
             {"item.samidare.train_placer.placed", "列车已放置", "車両を設置しました", "Train placed"},
             {"screen.samidare.sign_text", "编辑招牌文字", "看板の文字を編集", "Edit Sign Text"},
+            {"custom_direction_board_2x1", "自定义路口方向牌（2×1）", "編集できる方面案内標識（2×1）", "Editable Direction Board (2×1)"},
+            {"custom_direction_board_2x2", "自定义路口方向牌（2×2）", "編集できる方面案内標識（2×2）", "Editable Direction Board (2×2)"},
+            {"custom_direction_board_3x1", "自定义路口方向牌（3×1）", "編集できる方面案内標識（3×1）", "Editable Direction Board (3×1)"},
+            {"custom_direction_board_3x2", "自定义路口方向牌（3×2）", "編集できる方面案内標識（3×2）", "Editable Direction Board (3×2)"},
+            {"custom_direction_board_3x3", "自定义路口方向牌（3×3）", "編集できる方面案内標識（3×3）", "Editable Direction Board (3×3)"},
+            {"screen.samidare.direction_board", "编辑路口方向牌（%s×%s）", "方面案内標識を編集（%s×%s）", "Edit Direction Board (%s×%s)"},
+            {"screen.samidare.direction_board.primary", "地名 / 主标题", "地名・見出し", "Destination / main text"},
+            {"screen.samidare.direction_board.secondary", "主文字第二行（选填）", "行先の2行目（任意）", "Destination line 2 (optional)"},
+            {"screen.samidare.direction_board.english", "英文副行", "英語表記", "English subtitle"},
+            {"screen.samidare.direction_board.arrow", "方向箭头", "方向矢印", "Arrow"},
+            {"screen.samidare.direction_board.none", "隐藏箭头", "矢印なし", "No arrow"},
+            {"screen.samidare.direction_board.forward", "直行", "直進", "Straight ahead"},
+            {"screen.samidare.direction_board.forward_left", "左前方", "左前方", "Ahead left"},
+            {"screen.samidare.direction_board.forward_right", "右前方", "右前方", "Ahead right"},
+            {"screen.samidare.direction_board.left", "左", "左", "Left"},
+            {"screen.samidare.direction_board.right", "右", "右", "Right"},
+            {"screen.samidare.direction_board.back", "后方", "後方", "Back"},
+            {"screen.samidare.direction_board.back_left", "左后方", "左後方", "Back left"},
+            {"screen.samidare.direction_board.back_right", "右后方", "右後方", "Back right"},
+            {"screen.samidare.direction_board.changed", "牌面已更新，请重新右键编辑", "標識が更新されました。右クリックして開き直してください", "The board changed. Right-click it to open the editor again"},
+            {"tooltip.samidare.direction_board.mount", "点墙面或横梁安装，牌面从点击格向右、向上展开", "壁面または梁に取り付け、クリックしたマスから右と上に展開", "Attach to a wall or beam. The board extends right and up from the clicked block"},
+            {"tooltip.samidare.direction_board.edit", "空手右键编辑地名、英文与方向箭头", "素手で右クリックして地名・英語表記・方向矢印を編集", "Right-click with an empty hand to edit the destination, English text and arrow"},
             {"shibuya_screen", "LED 拼接显示屏", "LEDビジョン", "LED Video Wall"},
             {"screen.samidare.screen", "大屏设置", "大型ビジョン設定", "Screen Settings"},
             {"screen.samidare.screen.browse", "选择图片…", "画像を選択…", "Browse…"},
@@ -1957,6 +2179,15 @@ public final class SamidareData {
             {"tooltip.samidare.ramp", "放在台阶上自动识别坡道起止段", "階段上で勾配の始点・終点を自動判定", "Detects ramp start and end on stairs automatically"},
             {"tooltip.samidare.rail_corner", "可与末端栏杆自动组成内/外转角", "端部手すりと自動で内外コーナーを形成", "Forms inner/outer corners with end rails automatically"},
             {"tooltip.samidare.connect", "自动连接相邻同类方块", "隣接する同種ブロックと自動接続", "Auto-connects to adjacent blocks of the same type"},
+            {"tooltip.samidare.curtain_wall_stack", "并排或叠高自动接合。叠高后只在最下方留裙板，最上方留顶框。",
+                    "横並び・縦積みで自動接続。下端に腰板、上端に上枠が付きます。",
+                    "Joins side by side and when stacked. Keeps the spandrel at the bottom and the frame at the top."},
+            {"tooltip.samidare.corridor_rail_join", "从两侧向外续放会沿原边线接合，只在整排两端收边。",
+                    "端面から延長すると同じ位置でつながり、列の両端だけに端柱が付きます。",
+                    "Extend from either end to keep the same edge. End posts appear only at the ends of the run."},
+            {"tooltip.samidare.platform_wall_join", "可横向连接同类墙段和半高站台门的外端。固定墙段没有开门动作。",
+                    "同種の柵やホームドアの外端に横につながる固定柵です。",
+                    "Joins matching panels and the outer ends of platform gates. The wall stays fixed."},
             {"tooltip.samidare.aero_bar_join", "从吧台端面续接，直段自动收边", "カウンターの端面から延長すると直線部分の端が自動で整う", "Extend from a counter end face to join and cap straight sections automatically"},
             {"tooltip.samidare.aero_jelly_join", "并排和叠高都会自动接合，支持混色", "横並び・縦積みで自動接続。色違いも接続可能", "Joins side by side and when stacked. Colours can be mixed"},
             {"tooltip.samidare.aero_aurora_join", "玻璃板自动连接，同款的渐变延续到叠层和转角", "ガラス板は自動でつながり、同色の縦積みや角でもグラデーションが続く", "Panes connect automatically. Matching colours form a continuous gradient across stacks and corners"},
@@ -1977,12 +2208,18 @@ public final class SamidareData {
                 "Face the driver's seat. Right-click to drive after assembling the train at a Create station."},
             {"tooltip.samidare.cone", "与路锥连杆自动连接", "コーンバーと自動接続", "Connects with cone bars automatically"},
             {"tooltip.samidare.mesh_post", "可连接围网", "フェンス網と接続可能", "Connects to mesh fences"},
+            {"tooltip.samidare.mesh_transition", "用一根柱接同系列的高、低网。沿同一条直线摆放，两侧分别收边。",
+                    "同じシリーズの高い網と低い網を直線でつなぎます。左右は別々に接続します。",
+                    "Joins high and low fences of the same family in a straight line, matching each side independently."},
             {"tooltip.samidare.mesh_height", "在底格放置，按同系列的相邻高度接网。单格球场网叠高后只在最上层封顶",
                 "下段に設置すると、同系統の網に段ごとに接続。単段ネットは積み重ねの最上段に上桟が付きます",
                 "Place at the base. Matching mesh joins at each shared level. Stacked single panels cap the top row."},
-            {"tooltip.samidare.kawara_wall", "潜行右键依次切换裸瓦、随坡衬墙和齐平墙体",
-                "スニーク＋右クリックで瓦のみ・勾配下地・柱面揃えの壁を切り替え",
+            {"tooltip.samidare.kawara_wall", "潜行右键切换裸瓦、随坡衬墙和齐平墙。",
+                "スニーク＋右クリックで瓦のみ・勾配下地・柱面揃えの壁を切り替え。",
                 "Sneak and right-click to cycle bare tile, profiled backing and flush wall."},
+            {"tooltip.samidare.roof_wall_material", "有衬墙时，墙面会自动取下方实心建材的材质。",
+                "壁付きの形状では、下にある不透明な建材の仕上げに自動でそろう。",
+                "In the backed form, the wall automatically matches the solid building material below."},
             {"tooltip.samidare.billboard_wall", "对准完整的墙面侧放，也可用底部支撑摆放",
                 "壁面に向けて設置。床から支えることもできます",
                 "Place against a full backing wall or on a supported base."},
@@ -2035,6 +2272,15 @@ public final class SamidareData {
             {"tooltip.samidare.screen", "Shift+右键：打开设置", "Shift+右クリック：設定を開く", "Shift + right-click: open settings"},
             {"tooltip.samidare.manhole", "右键：打开/盖上", "右クリック：開閉", "Right-click: open/close"}
     };
+
+    private static String withBackingName(String id, String name, int language) {
+        if (!com.l1ght.samidare.block.RoofBlock.inheritsWall(id)) return name;
+        return name + switch (language) {
+            case 0 -> "（衬墙取材）";
+            case 1 -> "（壁材連動）";
+            default -> " (Matching Backing)";
+        };
+    }
 
     private SamidareData() {}
 }

@@ -4,18 +4,26 @@ import com.l1ght.samidare.registry.SamidareContent;
 import com.l1ght.samidare.board.BoardPackets;
 import com.l1ght.samidare.data.SamidareData;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 
 @Mod(Samidare.MOD_ID)
 public final class Samidare {
     public static final String MOD_ID = "samidare";
 
-    public Samidare(IEventBus modBus) {
+    public Samidare(IEventBus modBus, ModContainer container) {
         SamidareContent.register(modBus);
+        com.l1ght.samidare.music.MusicSettings.register(container);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.block.MultiBlock::allowPruning);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::load);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::unload);
+        modBus.addListener(com.l1ght.samidare.terminal.TerminalNetwork::register);
         com.l1ght.samidare.block.BasinWater.register(modBus);
         modBus.addListener(BoardPackets::register);
         modBus.addListener(com.l1ght.samidare.board.SignTextPackets::register);
+        modBus.addListener(com.l1ght.samidare.board.DirectionBoardPackets::register);
         modBus.addListener(com.l1ght.samidare.screen.ScreenPackets::register);
+        modBus.addListener(com.l1ght.samidare.city.CityFixturePackets::register);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
                 com.l1ght.samidare.screen.ScreenPackets.forget(event.getEntity().getUUID()));
         modBus.addListener(SamidareData::gather);

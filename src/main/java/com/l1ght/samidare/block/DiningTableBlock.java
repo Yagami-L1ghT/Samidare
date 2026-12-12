@@ -24,7 +24,7 @@ public final class DiningTableBlock extends FacingBlock {
 
     @Override
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
-        return GuardrailBlock.mirrorArms(super.mirror(state, mirror), GuardrailBlock.ARMS, mirror);
+        return GuardrailBlock.mirrorFacingArms(state, mirror);
     }
 
     @Override
@@ -67,6 +67,13 @@ public final class DiningTableBlock extends FacingBlock {
         return mask;
     }
 
+    public static boolean middleSupport(int mask) {
+        for (int corner = 0; corner < 4; corner++) {
+            if ((mask & (1 << corner | 1 << ((corner + 3) % 4))) == 0) return false;
+        }
+        return true;
+    }
+
     @Override
     protected VoxelShape computeShape(BlockState state) {
         int mask = mask(state);
@@ -79,6 +86,11 @@ public final class DiningTableBlock extends FacingBlock {
             boolean east = i == 1 || i == 2, south = i >= 2;
             double x = east ? 13.6 : 1, z = south ? 13.6 : 1;
             boxes.add(Shape.b(x, 0, z, x + 1.4, 14.85, z + 1.4));
+        }
+        if (middleSupport(mask)) {
+            boxes.add(Shape.b(7.3, 0, 1, 8.7, 14.85, 2.4));
+            boxes.add(Shape.b(7.3, 0, 13.6, 8.7, 14.85, 15));
+            boxes.add(Shape.b(7.65, 3.28, 2.4, 8.35, 4.3, 13.6));
         }
         return Shape.of(boxes.toArray(double[][]::new), state.getValue(FACING), 0, 0);
     }

@@ -69,7 +69,9 @@ public final class RailBogeyBlock extends Block {
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
                                     BlockPos pos, BlockPos neighborPos) {
         var updated = super.updateShape(state, side, neighbor, level, pos, neighborPos);
-        return side.getAxis().isHorizontal() ? matchCarFloor(updated, level, pos) : updated;
+        if (side == Direction.DOWN) return updated.setValue(MOUNT, mountOn(neighbor));
+        return side.getAxis() == updated.getValue(BlockStateProperties.HORIZONTAL_AXIS)
+                ? refreshCarFloor(updated, level, pos, true) : updated;
     }
 
     public static int mountOn(BlockState support) {
@@ -85,15 +87,19 @@ public final class RailBogeyBlock extends Block {
 
     public static BlockState matchCarFloor(BlockState state, LevelReader level, BlockPos pos) {
         if (!needsFloor(state)) return state;
+        return refreshCarFloor(state, level, pos, false);
+    }
+
+    private static BlockState refreshCarFloor(BlockState state, LevelReader level, BlockPos pos, boolean staticWorld) {
         var axis = state.getValue(BlockStateProperties.HORIZONTAL_AXIS);
         var direction = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
         var front = pos.relative(direction);
         var rear = pos.relative(direction.getOpposite());
         if (!level.hasChunkAt(front) || !level.hasChunkAt(rear)) return state;
         var floorBlock = level.getBlockState(front).getBlock();
-        if (floorBlock != level.getBlockState(rear).getBlock()) return state;
+        if (floorBlock != level.getBlockState(rear).getBlock()) return staticWorld ? state.setValue(FLOOR, Floor.NONE) : state;
         var id = BuiltInRegistries.BLOCK.getKey(floorBlock);
-        if (!Samidare.MOD_ID.equals(id.getNamespace())) return state;
+        if (!Samidare.MOD_ID.equals(id.getNamespace())) return staticWorld ? state.setValue(FLOOR, Floor.NONE) : state;
         var floor = switch (id.getPath()) {
             case "tram_kit_floor" -> isEnodenGangway(level, pos, direction) ? Floor.GANGWAY : Floor.TRAM;
             case "shinkansen_s0_floor" -> Floor.SERIES_0;

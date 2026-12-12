@@ -1,12 +1,18 @@
 package com.l1ght.samidare.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -24,6 +30,51 @@ public final class LargeTelevisionBlock extends ExportedMultiBlock {
     @Override
     protected boolean needsSupport(int col) {
         return !wallMounted;
+    }
+
+    @Override
+    public BlockPlaceContext placementContext(BlockPlaceContext context) {
+        if (!wallMounted) return super.placementContext(context);
+        Direction wallFace = context.getClickedFace();
+        if (!wallFace.getAxis().isHorizontal()) return null;
+        // ExportedMultiBlock grows clockwise from column zero. The clicked wall is behind column one.
+        var anchor = context.getClickedPos().relative(wallFace.getCounterClockWise());
+        var shifted = BlockPlaceContext.at(context, anchor, wallFace);
+        return shifted.getClickedPos().equals(anchor) ? shifted : null;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        if (!wallMounted) return super.getStateForPlacement(context);
+        Direction wallFace = context.getClickedFace();
+        return wallFace.getAxis().isHorizontal() ? defaultBlockState().setValue(FACING, wallFace) : null;
+    }
+
+    private BlockPos mount(BlockState state, BlockPos pos) {
+        Direction front = state.getValue(FACING);
+        // The mounting bracket is in the middle column, not behind the far ends of the screen.
+        return anchorPos(state, pos).relative(front.getClockWise()).relative(front.getOpposite());
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        if (!wallMounted) return super.canSurvive(state, level, pos);
+        BlockPos back = mount(state, pos);
+        return level.hasChunkAt(back) && level.getBlockState(back).isFaceSturdy(level, back,
+                state.getValue(FACING), SupportType.CENTER);
+    }
+
+    @Override
+    public boolean hasSupport(Level level, BlockPos anchor, BlockState state) {
+        return wallMounted ? canSurvive(state, level, anchor) : super.hasSupport(level, anchor, state);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+            BlockPos pos, BlockPos neighborPos) {
+        if (wallMounted && neighborPos.equals(mount(state, pos)) && level.hasChunkAt(neighborPos)
+                && !canSurvive(state, level, pos)) return Blocks.AIR.defaultBlockState();
+        return super.updateShape(state, side, neighbor, level, pos, neighborPos);
     }
 
     @Override

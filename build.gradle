@@ -60,6 +60,13 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        client2 {
+            client()
+            gameDirectory = project.file('run-client2')
+            programArguments.addAll '--username', 'Dev2'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
         server {
             server()
             programArgument '--nogui'
@@ -129,6 +136,8 @@ sourceSets.main.resources {
     }
     exclude 'assets/samidare/models/block/fence/retaining_wall_coping.json'
     exclude 'assets/samidare/models/block/home/genkan_step_inner.json'
+    // Whole-city layouts are authoring inputs, not runtime block or tutorial data.
+    exclude 'data/samidare/urban_city/blueprint.json.gz', 'data/samidare/urban_city/street_blueprint.json.gz'
 }
 
 // Sets up a dependency configuration called 'localRuntime'.

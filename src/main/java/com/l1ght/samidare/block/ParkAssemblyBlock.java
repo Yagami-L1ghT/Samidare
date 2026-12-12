@@ -41,7 +41,7 @@ public final class ParkAssemblyBlock extends MultiBlock {
     }
 
     private ParkAssemblyBlock(Properties properties, ParkAssets.Assembly spec, IntegerProperty partIndex) {
-        super(properties, 1, 1, partIndex == null ? new Property<?>[0] : new Property<?>[]{partIndex});
+        super(properties, 1, 1, partIndex == null ? new Property<?>[0] : withReflection(partIndex));
         this.spec = spec;
         this.partIndex = partIndex;
         first = spec.forms().getFirst();
@@ -72,7 +72,7 @@ public final class ParkAssemblyBlock extends MultiBlock {
 
     @Override
     public BlockPos anchorPos(BlockState state, BlockPos pos) {
-        return pos.subtract(part(state).offset(state.getValue(FACING)));
+        return pos.subtract(memberOffset(state, part(state).offset(state.getValue(FACING))));
     }
 
     @Override
@@ -82,7 +82,8 @@ public final class ParkAssemblyBlock extends MultiBlock {
 
     @Override
     public List<BlockPos> cells(BlockState state, BlockPos anchor) {
-        return positions(form(state), state.getValue(FACING), anchor);
+        Direction facing = state.getValue(FACING);
+        return form(state).parts().stream().map(part -> anchor.offset(memberOffset(state, part.offset(facing)))).toList();
     }
 
     private static List<BlockPos> positions(Form form, Direction facing, BlockPos anchor) {
@@ -223,6 +224,7 @@ public final class ParkAssemblyBlock extends MultiBlock {
         Form next = old == first ? second : first;
         BlockPos target = anchor.above(next.anchorY() - old.anchorY());
         BlockState replacing = state(next, state.getValue(FACING));
+        if (replacing.hasProperty(REFLECTED)) replacing = replacing.setValue(REFLECTED, reflected(state));
         var context = CollisionContext.of(player);
         var before = new LinkedHashMap<BlockPos, BlockState>();
         var after = new LinkedHashMap<BlockPos, BlockState>();

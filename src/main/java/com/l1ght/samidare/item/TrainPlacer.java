@@ -3,6 +3,7 @@ package com.l1ght.samidare.item;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.RailBogeyBlock;
+import com.l1ght.samidare.city.mixin.StructureTemplatePaletteAccess;
 import com.l1ght.samidare.compat.create.CreateCompat;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.List;
@@ -24,9 +25,12 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.fml.ModList;
 
@@ -97,16 +101,28 @@ public final class TrainPlacer extends Item {
         String templateId = (createTrack ? "train_" : "static_train_") + key;
         var template = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, templateId)).orElse(null);
         if (template == null) return fail(context, "missing");
-        var settings = new StructurePlaceSettings().setRotation(rotation).setRotationPivot(PIVOT).setIgnoreEntities(true);
+        var settings = new StructurePlaceSettings().setRotation(rotation).setRotationPivot(PIVOT).setIgnoreEntities(true)
+                .addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);
         BlockPos origin = pos.above().subtract(PIVOT);
         var bounds = template.getBoundingBox(settings, origin);
         var volume = AABB.of(bounds);
-        if (player != null && player.getBoundingBox().intersects(volume)) return fail(context, "step_back");
-        for (BlockPos cell : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(), bounds.maxX(), bounds.maxY(), bounds.maxZ())) {
-            if (!level.isInWorldBounds(cell) || !level.getWorldBorder().isWithinBounds(cell)
-                    || player != null && !level.mayInteract(player, cell)) return fail(context, "outside");
+        var palettes = ((StructureTemplatePaletteAccess) template).samidare$palettes();
+        if (palettes.isEmpty()) return fail(context, "missing");
+        var parts = settings.getRandomPalette(palettes, origin).blocks();
+        for (var part : parts) {
+            if (part.state().isAir() || part.state().is(Blocks.STRUCTURE_VOID) || part.state().is(Blocks.STRUCTURE_BLOCK)) continue;
+            BlockPos cell = origin.offset(StructureTemplate.calculateRelativePosition(settings, part.pos()));
+            if (!level.isInWorldBounds(cell) || !level.hasChunkAt(cell) || !level.getWorldBorder().isWithinBounds(cell)
+                    || player != null && (!level.mayInteract(player, cell)
+                    || !player.mayUseItemAt(cell, context.getClickedFace(), context.getItemInHand()))) return fail(context, "outside", cell.toShortString());
             if (!level.getBlockState(cell).canBeReplaced() || !level.getFluidState(cell).isEmpty()) {
-                return fail(context, "blocked");
+                return fail(context, "blocked", cell.toShortString());
+            }
+            if (player != null && player.getBoundingBox().intersects(new AABB(cell))) {
+                var placed = part.state().rotate(level, cell, rotation);
+                for (var shape : placed.getCollisionShape(level, cell).toAabbs()) {
+                    if (player.getBoundingBox().intersects(shape.move(cell))) return fail(context, "step_back");
+                }
             }
         }
         if (!template.placeInWorld(level, origin, origin, settings, level.random, Block.UPDATE_ALL)) return fail(context, "missing");
@@ -130,8 +146,8 @@ public final class TrainPlacer extends Item {
         return InteractionResult.CONSUME;
     }
 
-    private static InteractionResult fail(UseOnContext context, String reason) {
-        if (context.getPlayer() != null) context.getPlayer().displayClientMessage(Component.translatable(MESSAGE + reason), true);
+    private static InteractionResult fail(UseOnContext context, String reason, Object... args) {
+        if (context.getPlayer() != null) context.getPlayer().displayClientMessage(Component.translatable(MESSAGE + reason, args), true);
         return InteractionResult.FAIL;
     }
 }

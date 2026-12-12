@@ -36,7 +36,7 @@ public class FacingBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext c) {
-        return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, EdgePlacement.front(c));
     }
 
     protected double[][] boxes(BlockState s) {
@@ -47,9 +47,12 @@ public class FacingBlock extends HorizontalDirectionalBlock {
         return Shape.of(boxes(s), s.getValue(FACING), 0, 0);
     }
 
+    /** Canonical state with identical geometry. Never use it for placement, rendering, or saving. */
+    protected BlockState shapeKey(BlockState state) { return state; }
+
     @Override
     protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-        return cache.computeIfAbsent(s, this::computeShape);
+        return cache.computeIfAbsent(shapeKey(s), this::computeShape);
     }
 
     @Override

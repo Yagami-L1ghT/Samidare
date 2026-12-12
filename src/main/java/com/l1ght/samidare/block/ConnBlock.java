@@ -41,6 +41,10 @@ public class ConnBlock extends FacingBlock {
         return s.setValue(conn(), compute(l, p, s.getValue(FACING)));
     }
 
+    public final BlockState joinedState(BlockState state, BlockGetter level, BlockPos pos) {
+        return connect(state, level, pos);
+    }
+
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext c) {
         BlockState s = super.getStateForPlacement(c);
@@ -72,6 +76,27 @@ public class ConnBlock extends FacingBlock {
         @Override
         protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
             return d.getAxis().isHorizontal() && n.is(this) ? connect(s, l, p) : s;
+        }
+
+        @Override
+        protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+                BlockState replacement, boolean moving) {
+            super.onRemove(state, level, pos, replacement, moving);
+            if (moving || !(level instanceof net.minecraft.server.level.ServerLevel server) || replacement.is(this)) return;
+            var axis = state.getValue(FACING).getClockWise();
+            for (var direction : new Direction[]{axis, axis.getOpposite()}) {
+                var at = pos.relative(direction);
+                if (server.hasChunkAt(at) && server.getBlockState(at).is(this)) server.scheduleTick(at, this, 1);
+            }
+        }
+
+        @Override
+        protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+                net.minecraft.util.RandomSource random) {
+            var axis = state.getValue(FACING).getClockWise();
+            if (!level.hasChunkAt(pos.relative(axis)) || !level.hasChunkAt(pos.relative(axis.getOpposite()))) return;
+            var joined = connect(state, level, pos);
+            if (joined != state) level.setBlock(pos, joined, UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE);
         }
     }
 }

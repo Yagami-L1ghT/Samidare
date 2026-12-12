@@ -25,6 +25,27 @@ public class WritableSignBlockEntity extends BlockEntity {
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
+    boolean sameContent(WritableSignBlockEntity other) {
+        return text.equals(other.text) && color == other.color && glowing == other.glowing && size == other.size;
+    }
+
+    void copyContent(WritableSignBlockEntity other) {
+        if (sameContent(other)) return;
+        text = other.text;
+        color = other.color;
+        glowing = other.glowing;
+        size = other.size;
+        update();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide && !text.isEmpty()
+                && getBlockState().getBlock() instanceof WritableSignBlock sign && sign.run != WritableSignBlock.Run.NONE) {
+            level.scheduleTick(worldPosition, sign, 1);
+        }
+    }
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);

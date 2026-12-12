@@ -1,0 +1,434 @@
+{
+ "parent": "minecraft:block/block",
+ "loader": "neoforge:composite",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "samidare:block/structure/facade"
+ },
+ "children": {
+  "body": {
+   "parent": "block/block",
+   "ambientocclusion": false,
+   "textures": {
+    "body": "samidare:block/structure/facade",
+    "particle": "samidare:block/structure/facade"
+   },
+   "render_type": "minecraft:solid",
+   "elements": [
+    {
+     "name": "mullion",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "to": [
+      1,
+      16,
+      4
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2.0625,
+        8.0625,
+        2.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        2.0625,
+        8.0625,
+        2.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        11.0,
+        0.0,
+        11.75,
+        4.0
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.3125,
+        8.0625,
+        2.4375,
+        8.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "cap",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      16,
+      1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        11.75,
+        0.0,
+        12.0,
+        4.0
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        2.0625,
+        8.0625,
+        2.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        2.8125,
+        8.0625,
+        2.9375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.3125,
+        8.0625,
+        2.4375,
+        8.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "mullion",
+     "from": [
+      15,
+      0,
+      1
+     ],
+     "to": [
+      16,
+      16,
+      4
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2.0625,
+        8.0625,
+        2.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        2.0625,
+        8.0625,
+        2.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        8.25,
+        0.0,
+        9.0,
+        4.0
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.3125,
+        8.0625,
+        2.4375,
+        8.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "cap",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.0,
+        0.0,
+        8.25,
+        4.0
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        2.0625,
+        8.0625,
+        2.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        2.8125,
+        8.0625,
+        2.9375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.3125,
+        8.0625,
+        2.4375,
+        8.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "stack_t",
+     "from": [
+      1,
+      15,
+      0.6
+     ],
+     "to": [
+      15,
+      16,
+      4
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.25,
+        0.0,
+        11.75,
+        0.25
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        2.0625,
+        8.0625,
+        2.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        2.8125,
+        8.0625,
+        2.9375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        2.8125,
+        8.0625,
+        2.9375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.3125,
+        8.0625,
+        2.4375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        2.5625,
+        8.0625,
+        2.6875,
+        8.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "gasket",
+     "from": [
+      1,
+      14.6,
+      1.4
+     ],
+     "to": [
+      15,
+      15,
+      1.8
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.0625,
+        8.0625,
+        5.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        5.0625,
+        8.0625,
+        5.1875,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        5.8125,
+        8.0625,
+        5.9375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        5.8125,
+        8.0625,
+        5.9375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        5.3125,
+        8.0625,
+        5.4375,
+        8.1875
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        5.5625,
+        8.0625,
+        5.6875,
+        8.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "block/block",
+   "ambientocclusion": false,
+   "textures": {
+    "body": "samidare:block/structure/facade",
+    "particle": "samidare:block/structure/facade"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "name": "glass",
+     "from": [
+      1,
+      0,
+      1.8
+     ],
+     "to": [
+      15,
+      15,
+      2.2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.125,
+        4.125,
+        1.875,
+        6.0
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        0.125,
+        4.125,
+        1.875,
+        6.0
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        1.725,
+        4.125,
+        1.775,
+        6.0
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        0.225,
+        4.125,
+        0.275,
+        6.0
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        0.125,
+        4.225,
+        1.875,
+        4.275
+       ],
+       "texture": "#body"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

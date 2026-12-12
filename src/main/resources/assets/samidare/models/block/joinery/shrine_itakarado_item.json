@@ -1,0 +1,7809 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "karado_bead": "samidare:block/joinery/karado_bead",
+    "karado_bead_h": "samidare:block/joinery/karado_bead_h",
+    "karado_board": "samidare:block/joinery/karado_board",
+    "karado_board_dark": "samidare:block/joinery/karado_board_dark",
+    "karado_board_warm": "samidare:block/joinery/karado_board_warm",
+    "karado_forged_iron": "samidare:block/joinery/karado_forged_iron",
+    "karado_frame": "samidare:block/joinery/karado_frame",
+    "karado_frame_h": "samidare:block/joinery/karado_frame_h",
+    "karado_oiled": "samidare:block/joinery/karado_oiled",
+    "karado_oiled_h": "samidare:block/joinery/karado_oiled_h",
+    "karado_rebate": "samidare:block/joinery/karado_rebate",
+    "karado_rubbed_bronze": "samidare:block/joinery/karado_rubbed_bronze",
+    "wood_end": "samidare:block/joinery/wood_end",
+    "particle": "samidare:block/joinery/karado_frame"
+  },
+  "elements": [
+    {
+      "name": "worn timber threshold",
+      "from": [
+        -16,
+        -8,
+        0.75
+      ],
+      "to": [
+        0,
+        -7.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            15.5,
+            0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            15.5,
+            16,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            0.75,
+            15.5,
+            12.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.75,
+            16,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            12.0,
+            16,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "structural jamb",
+      "from": [
+        -9.5,
+        -7.5,
+        1.25
+      ],
+      "to": [
+        -7.5,
+        8,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame",
+          "uv": [
+            8.5,
+            0,
+            6.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame",
+          "uv": [
+            6.5,
+            0,
+            8.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_frame",
+          "uv": [
+            1.25,
+            0,
+            11.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_frame",
+          "uv": [
+            11.25,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            6.5,
+            11.25,
+            8.5,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated door stop",
+      "from": [
+        -7.5,
+        -7.5,
+        1.25
+      ],
+      "to": [
+        -4.5,
+        8,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.5,
+            0,
+            8.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            8.5,
+            0,
+            11.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            1.25,
+            0,
+            3.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            3.25,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            8.5,
+            3.25,
+            11.5,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "worn jamb moulding",
+      "from": [
+        -9,
+        -7.5,
+        0.75
+      ],
+      "to": [
+        -6.75,
+        8,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            9.25,
+            0,
+            7,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7,
+            0,
+            9.25,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            0.75,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            1.25,
+            0,
+            0.75,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            7,
+            1.25,
+            9.25,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "slim jamb arris",
+      "from": [
+        -6.75,
+        -7.5,
+        1
+      ],
+      "to": [
+        -6.125,
+        8,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            9.875,
+            0,
+            9.25,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            9.25,
+            0,
+            9.875,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            1,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            1.25,
+            0,
+            1,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            9.25,
+            1.25,
+            9.875,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "interior jamb moulding",
+      "from": [
+        -9,
+        -7.5,
+        11.25
+      ],
+      "to": [
+        -7.75,
+        8,
+        11.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            8.25,
+            0,
+            7,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7,
+            0,
+            8.25,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.25,
+            0,
+            11.625,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.625,
+            0,
+            11.25,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            7,
+            11.625,
+            8.25,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing foot rail",
+      "from": [
+        -16,
+        -7.5,
+        6.25
+      ],
+      "to": [
+        -9.5,
+        -4.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            6.5,
+            12.5,
+            0,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            12.5,
+            6.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            12.5,
+            10.0,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            10.0,
+            12.5,
+            6.25,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            6.25,
+            6.5,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            10.0,
+            6.5,
+            6.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        -16,
+        -4.5,
+        7
+      ],
+      "to": [
+        -13.75,
+        8,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            6.25,
+            0,
+            4,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            4,
+            0,
+            6.25,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            11,
+            0,
+            13.625,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            13.625,
+            0,
+            11,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            4,
+            9.625,
+            6.25,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        -13.75,
+        -4.5,
+        7.5
+      ],
+      "to": [
+        -11.75,
+        8,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            11.25,
+            0,
+            9.25,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            9.25,
+            0,
+            11.25,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.875,
+            0,
+            16.0,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            16.0,
+            0,
+            13.875,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            9.25,
+            13.625,
+            11.25,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        -11.75,
+        -4.5,
+        7.25
+      ],
+      "to": [
+        -9.5,
+        8,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            16.0,
+            0,
+            13.75,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            13.75,
+            0,
+            16.0,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            1.25,
+            0,
+            3.625,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.625,
+            0,
+            1.25,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            13.75,
+            16.0,
+            16.0,
+            13.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "wing joint cover",
+      "from": [
+        -13.75,
+        -4.5,
+        6.875
+      ],
+      "to": [
+        -13.25,
+        8,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rebate",
+          "uv": [
+            2.75,
+            0,
+            2.25,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            2.25,
+            0,
+            2.75,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            6.875,
+            0,
+            7.5,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            7.5,
+            0,
+            6.875,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            2.25,
+            7.5,
+            2.75,
+            6.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        -4.5,
+        -3.25,
+        2
+      ],
+      "to": [
+        -2.25,
+        8,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            13.75,
+            0,
+            11.5,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.5,
+            0,
+            13.75,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            0,
+            5.5,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            0,
+            2,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            11.5,
+            7.5,
+            13.75,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        -4.5,
+        -7.5,
+        2
+      ],
+      "to": [
+        0,
+        -3.25,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            11.25,
+            3.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            11.25,
+            8.0,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            2,
+            11.25,
+            5.5,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            2,
+            8.0,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            5.5,
+            8.0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        -2.25,
+        -3.25,
+        2.875
+      ],
+      "to": [
+        -1.75,
+        8,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            14.25,
+            0,
+            13.75,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            13.75,
+            0,
+            14.25,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            0,
+            5.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            0,
+            2.875,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            13.75,
+            5.25,
+            14.25,
+            2.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        -1.75,
+        -3.25,
+        3
+      ],
+      "to": [
+        0,
+        -2.75,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            10.75,
+            9.0,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            10.75,
+            10.75,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            3,
+            10.75,
+            5.25,
+            11.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            3,
+            10.75,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            5.25,
+            10.75,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        -1.75,
+        -2.75,
+        4.125
+      ],
+      "to": [
+        0,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.0,
+            0,
+            3.25,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.25,
+            0,
+            5.0,
+            10.75
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            9.125,
+            0,
+            9.75,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            3.25,
+            7.75,
+            5.0,
+            7.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        -1.75,
+        0,
+        4.75
+      ],
+      "to": [
+        0,
+        1.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            10.75,
+            6.25,
+            9.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            9.0,
+            6.25,
+            10.75,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            4.75,
+            6.25,
+            6.25,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            4.75,
+            10.75,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            6.25,
+            10.75,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "riveted corner hinge strap",
+      "from": [
+        -4.375,
+        -6,
+        1.5
+      ],
+      "to": [
+        -1.125,
+        -4.75,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            16.0,
+            14.75,
+            12.75,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            12.75,
+            14.75,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.5,
+            14.75,
+            6.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            6.0,
+            14.75,
+            5.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            12.75,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            12.75,
+            5.0,
+            16.0,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "worn timber threshold",
+      "from": [
+        0,
+        -8,
+        0.75
+      ],
+      "to": [
+        16,
+        -7.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            15.5,
+            0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            15.5,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.75,
+            16,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            12.0,
+            16,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        5.75,
+        -3.25,
+        2
+      ],
+      "to": [
+        8.0,
+        8,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            8.0,
+            0,
+            5.75,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.75,
+            0,
+            8.0,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            0,
+            5.5,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            0,
+            2,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            5.75,
+            7.5,
+            8.0,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        0,
+        -7.5,
+        2
+      ],
+      "to": [
+        8.0,
+        -3.25,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16.0,
+            11.25,
+            8.0,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            11.25,
+            16.0,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.5,
+            11.25,
+            2,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            2,
+            16.0,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            5.5,
+            16.0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        5.25,
+        -3.25,
+        2.875
+      ],
+      "to": [
+        5.75,
+        8,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.75,
+            0,
+            5.25,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            0,
+            5.75,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            0,
+            5.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            0,
+            2.875,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            5.25,
+            5.75,
+            2.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        0,
+        -3.25,
+        3
+      ],
+      "to": [
+        5.25,
+        -2.75,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            16.0,
+            10.75,
+            10.75,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            10.75,
+            16.0,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            10.75,
+            3,
+            11.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            3,
+            16.0,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            5.25,
+            16.0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        0,
+        -2.75,
+        4.125
+      ],
+      "to": [
+        0.25,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.25,
+            0,
+            5.0,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.0,
+            0,
+            5.25,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            9.75,
+            0,
+            9.125,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            5.0,
+            7.75,
+            5.25,
+            7.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        0.25,
+        -2.75,
+        3.625
+      ],
+      "to": [
+        2.75,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            11.75,
+            0,
+            9.25,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            9.25,
+            0,
+            11.75,
+            10.75
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            12.625,
+            0,
+            13.75,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            13.75,
+            0,
+            12.625,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            9.25,
+            12.75,
+            11.75,
+            11.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        2.75,
+        -2.75,
+        3.875
+      ],
+      "to": [
+        5.25,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            16.0,
+            0,
+            13.5,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.5,
+            0,
+            16.0,
+            10.75
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            0.875,
+            0,
+            1.75,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            1.75,
+            0,
+            0.875,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            13.5,
+            1.75,
+            16.0,
+            0.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        0,
+        0,
+        4.75
+      ],
+      "to": [
+        5.25,
+        1.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16.0,
+            6.25,
+            10.75,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            10.75,
+            6.25,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            6.25,
+            4.75,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            10.75,
+            4.75,
+            16.0,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            10.75,
+            6.25,
+            16.0,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "studded iron escutcheon",
+      "from": [
+        6.0,
+        2,
+        1.625
+      ],
+      "to": [
+        7.5,
+        8,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            10.5,
+            4,
+            9.0,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.0,
+            4,
+            10.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            4.625,
+            4,
+            5.0,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.0,
+            4,
+            4.625,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.0,
+            5.625,
+            10.5,
+            6.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.0,
+            6.0,
+            10.5,
+            5.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        6.25,
+        2.75,
+        0.625
+      ],
+      "to": [
+        7.25,
+        3.5,
+        1.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            10.25,
+            8.5,
+            9.25,
+            9.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            8.5,
+            10.25,
+            9.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            3.625,
+            8.5,
+            4.625,
+            9.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            4.625,
+            8.5,
+            3.625,
+            9.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            4.625,
+            10.25,
+            5.625
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            5.625,
+            10.25,
+            4.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        6.25,
+        6.75,
+        0.625
+      ],
+      "to": [
+        7.25,
+        7.5,
+        1.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            10.25,
+            4.5,
+            9.25,
+            5.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            4.5,
+            10.25,
+            5.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            3.625,
+            4.5,
+            4.625,
+            5.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            4.625,
+            4.5,
+            3.625,
+            5.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            4.625,
+            10.25,
+            5.625
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            5.625,
+            10.25,
+            4.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "hand-worn bronze pull",
+      "from": [
+        6.3125,
+        3.5,
+        0.625
+      ],
+      "to": [
+        7.1875,
+        6.75,
+        1.125
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            10.1875,
+            8.25,
+            9.3125,
+            11.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.3125,
+            8.25,
+            10.1875,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            3.625,
+            8.25,
+            4.125,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            4.125,
+            8.25,
+            3.625,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.3125,
+            7.625,
+            10.1875,
+            8.125
+          ]
+        },
+        "down": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.3125,
+            8.125,
+            10.1875,
+            7.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "studded iron escutcheon",
+      "from": [
+        6.0,
+        2,
+        5.5
+      ],
+      "to": [
+        7.5,
+        8,
+        5.875
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            10.5,
+            4,
+            9.0,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.0,
+            4,
+            10.5,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.5,
+            4,
+            8.875,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.875,
+            4,
+            8.5,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.0,
+            9.5,
+            10.5,
+            9.875
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.0,
+            9.875,
+            10.5,
+            9.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        6.25,
+        2.75,
+        5.875
+      ],
+      "to": [
+        7.25,
+        3.5,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            10.25,
+            8.5,
+            9.25,
+            9.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            8.5,
+            10.25,
+            9.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.875,
+            8.5,
+            9.25,
+            9.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            8.5,
+            8.875,
+            9.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            9.875,
+            10.25,
+            10.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            10.25,
+            10.25,
+            9.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        6.25,
+        6.75,
+        5.875
+      ],
+      "to": [
+        7.25,
+        7.5,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            10.25,
+            4.5,
+            9.25,
+            5.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            4.5,
+            10.25,
+            5.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.875,
+            4.5,
+            9.25,
+            5.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            4.5,
+            8.875,
+            5.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            9.875,
+            10.25,
+            10.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.25,
+            10.25,
+            10.25,
+            9.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "hand-worn bronze pull",
+      "from": [
+        6.3125,
+        3.5,
+        6
+      ],
+      "to": [
+        7.1875,
+        6.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            10.1875,
+            8.25,
+            9.3125,
+            11.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.3125,
+            8.25,
+            10.1875,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9,
+            8.25,
+            9.25,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.25,
+            8.25,
+            9,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.3125,
+            13,
+            10.1875,
+            13.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.3125,
+            13.25,
+            10.1875,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        8,
+        -3.25,
+        2
+      ],
+      "to": [
+        10.25,
+        8,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            10.25,
+            0,
+            8,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            8,
+            0,
+            10.25,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            0,
+            5.5,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            0,
+            2,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            8,
+            13.5,
+            10.25,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        8,
+        -7.5,
+        2
+      ],
+      "to": [
+        16,
+        -3.25,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            11.25,
+            3.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            11.25,
+            11.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            2,
+            11.25,
+            5.5,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            2,
+            11.5,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            5.5,
+            11.5,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        10.25,
+        -3.25,
+        2.875
+      ],
+      "to": [
+        10.75,
+        8,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            10.75,
+            0,
+            10.25,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            10.25,
+            0,
+            10.75,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            0,
+            5.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            0,
+            2.875,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            10.25,
+            5.25,
+            10.75,
+            2.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        10.75,
+        -3.25,
+        3
+      ],
+      "to": [
+        16,
+        -2.75,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            10.75,
+            9.0,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            10.75,
+            14.25,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            3,
+            10.75,
+            5.25,
+            11.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            3,
+            14.25,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            5.25,
+            14.25,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        10.75,
+        -2.75,
+        4.125
+      ],
+      "to": [
+        12.75,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            16.0,
+            0,
+            14.0,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            14.0,
+            0,
+            16.0,
+            10.75
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            9.125,
+            0,
+            9.75,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            9.75,
+            0,
+            9.125,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            14.0,
+            11.75,
+            16.0,
+            11.125
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        12.75,
+        -2.75,
+        3.625
+      ],
+      "to": [
+        15.25,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            8.25,
+            0,
+            5.75,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            5.75,
+            0,
+            8.25,
+            10.75
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            12.625,
+            0,
+            13.75,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.75,
+            0,
+            12.625,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            5.75,
+            16.0,
+            8.25,
+            14.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        15.25,
+        -2.75,
+        3.875
+      ],
+      "to": [
+        16,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            13.0,
+            0,
+            12.25,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            12.25,
+            0,
+            13.0,
+            10.75
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            0.875,
+            0,
+            1.75,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            12.25,
+            5.75,
+            13.0,
+            4.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        10.75,
+        0,
+        4.75
+      ],
+      "to": [
+        16,
+        1.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            14.25,
+            6.25,
+            9.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            9.0,
+            6.25,
+            14.25,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            4.75,
+            6.25,
+            6.25,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            4.75,
+            14.25,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            6.25,
+            14.25,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "studded iron escutcheon",
+      "from": [
+        8.5,
+        2,
+        1.625
+      ],
+      "to": [
+        10.0,
+        8,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            2.0,
+            4,
+            0.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.5,
+            4,
+            2.0,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.625,
+            4,
+            10.0,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            10.0,
+            4,
+            9.625,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.5,
+            5.625,
+            2.0,
+            6.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.5,
+            6.0,
+            2.0,
+            5.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        8.75,
+        2.75,
+        0.625
+      ],
+      "to": [
+        9.75,
+        3.5,
+        1.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            1.75,
+            8.5,
+            0.75,
+            9.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            8.5,
+            1.75,
+            9.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.625,
+            8.5,
+            9.625,
+            9.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.625,
+            8.5,
+            8.625,
+            9.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            4.625,
+            1.75,
+            5.625
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            5.625,
+            1.75,
+            4.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        8.75,
+        6.75,
+        0.625
+      ],
+      "to": [
+        9.75,
+        7.5,
+        1.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            1.75,
+            4.5,
+            0.75,
+            5.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            4.5,
+            1.75,
+            5.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.625,
+            4.5,
+            9.625,
+            5.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            9.625,
+            4.5,
+            8.625,
+            5.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            4.625,
+            1.75,
+            5.625
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            5.625,
+            1.75,
+            4.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "hand-worn bronze pull",
+      "from": [
+        8.8125,
+        3.5,
+        0.625
+      ],
+      "to": [
+        9.6875,
+        6.75,
+        1.125
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            12.6875,
+            8.25,
+            11.8125,
+            11.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            11.8125,
+            8.25,
+            12.6875,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            3.625,
+            8.25,
+            4.125,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            4.125,
+            8.25,
+            3.625,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            11.8125,
+            7.625,
+            12.6875,
+            8.125
+          ]
+        },
+        "down": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            11.8125,
+            8.125,
+            12.6875,
+            7.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "studded iron escutcheon",
+      "from": [
+        8.5,
+        2,
+        5.5
+      ],
+      "to": [
+        10.0,
+        8,
+        5.875
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            2.0,
+            4,
+            0.5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.5,
+            4,
+            2.0,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            13.5,
+            4,
+            13.875,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            13.875,
+            4,
+            13.5,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.5,
+            9.5,
+            2.0,
+            9.875
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.5,
+            9.875,
+            2.0,
+            9.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        8.75,
+        2.75,
+        5.875
+      ],
+      "to": [
+        9.75,
+        3.5,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            1.75,
+            8.5,
+            0.75,
+            9.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            8.5,
+            1.75,
+            9.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            13.875,
+            8.5,
+            14.25,
+            9.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            14.25,
+            8.5,
+            13.875,
+            9.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            9.875,
+            1.75,
+            10.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            10.25,
+            1.75,
+            9.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "forged pull mounting foot",
+      "from": [
+        8.75,
+        6.75,
+        5.875
+      ],
+      "to": [
+        9.75,
+        7.5,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            1.75,
+            4.5,
+            0.75,
+            5.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            4.5,
+            1.75,
+            5.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            13.875,
+            4.5,
+            14.25,
+            5.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            14.25,
+            4.5,
+            13.875,
+            5.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            9.875,
+            1.75,
+            10.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            0.75,
+            10.25,
+            1.75,
+            9.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "hand-worn bronze pull",
+      "from": [
+        8.8125,
+        3.5,
+        6
+      ],
+      "to": [
+        9.6875,
+        6.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            12.6875,
+            8.25,
+            11.8125,
+            11.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            11.8125,
+            8.25,
+            12.6875,
+            11.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9,
+            8.25,
+            9.25,
+            11.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            9.25,
+            8.25,
+            9,
+            11.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            11.8125,
+            13,
+            12.6875,
+            13.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_rubbed_bronze",
+          "uv": [
+            11.8125,
+            13.25,
+            12.6875,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "worn timber threshold",
+      "from": [
+        16,
+        -8,
+        0.75
+      ],
+      "to": [
+        32,
+        -7.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            15.5,
+            0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            15.5,
+            16,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            12.0,
+            15.5,
+            0.75,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.75,
+            16,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            12.0,
+            16,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "structural jamb",
+      "from": [
+        23.5,
+        -7.5,
+        1.25
+      ],
+      "to": [
+        25.5,
+        8,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame",
+          "uv": [
+            9.5,
+            0,
+            7.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame",
+          "uv": [
+            7.5,
+            0,
+            9.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_frame",
+          "uv": [
+            1.25,
+            0,
+            11.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_frame",
+          "uv": [
+            11.25,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            7.5,
+            11.25,
+            9.5,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated door stop",
+      "from": [
+        20.5,
+        -7.5,
+        1.25
+      ],
+      "to": [
+        23.5,
+        8,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7.5,
+            0,
+            4.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            4.5,
+            0,
+            7.5,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            1.25,
+            0,
+            3.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            3.25,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            4.5,
+            3.25,
+            7.5,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "worn jamb moulding",
+      "from": [
+        22.75,
+        -7.5,
+        0.75
+      ],
+      "to": [
+        25,
+        8,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            9.0,
+            0,
+            6.75,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            6.75,
+            0,
+            9.0,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            0.75,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            1.25,
+            0,
+            0.75,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            6.75,
+            1.25,
+            9.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "slim jamb arris",
+      "from": [
+        22.125,
+        -7.5,
+        1
+      ],
+      "to": [
+        22.75,
+        8,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            6.75,
+            0,
+            6.125,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            6.125,
+            0,
+            6.75,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            1,
+            0,
+            1.25,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            1.25,
+            0,
+            1,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            6.125,
+            1.25,
+            6.75,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "interior jamb moulding",
+      "from": [
+        23.75,
+        -7.5,
+        11.25
+      ],
+      "to": [
+        25,
+        8,
+        11.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            9.0,
+            0,
+            7.75,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7.75,
+            0,
+            9.0,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.25,
+            0,
+            11.625,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.625,
+            0,
+            11.25,
+            15.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            7.75,
+            11.625,
+            9.0,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing foot rail",
+      "from": [
+        25.5,
+        -7.5,
+        6.25
+      ],
+      "to": [
+        32,
+        -4.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16.0,
+            12.5,
+            9.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.5,
+            12.5,
+            16.0,
+            15.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            12.5,
+            10.0,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            10.0,
+            12.5,
+            6.25,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.5,
+            6.25,
+            16.0,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.5,
+            10.0,
+            16.0,
+            6.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        29.75,
+        -4.5,
+        7
+      ],
+      "to": [
+        32,
+        8,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            4.0,
+            0,
+            1.75,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            1.75,
+            0,
+            4.0,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            11,
+            0,
+            13.625,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            13.625,
+            0,
+            11,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            1.75,
+            9.625,
+            4.0,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        27.75,
+        -4.5,
+        7.5
+      ],
+      "to": [
+        29.75,
+        8,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            4.75,
+            0,
+            2.75,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            2.75,
+            0,
+            4.75,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.875,
+            0,
+            16.0,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            16.0,
+            0,
+            13.875,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            2.75,
+            13.625,
+            4.75,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        25.5,
+        -4.5,
+        7.25
+      ],
+      "to": [
+        27.75,
+        8,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.75,
+            0,
+            3.5,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.5,
+            0,
+            5.75,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            1.25,
+            0,
+            3.625,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.625,
+            0,
+            1.25,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            3.5,
+            16.0,
+            5.75,
+            13.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "wing joint cover",
+      "from": [
+        29.25,
+        -4.5,
+        6.875
+      ],
+      "to": [
+        29.75,
+        8,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rebate",
+          "uv": [
+            13.75,
+            0,
+            13.25,
+            12.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            13.25,
+            0,
+            13.75,
+            12.5
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            6.875,
+            0,
+            7.5,
+            12.5
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            7.5,
+            0,
+            6.875,
+            12.5
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            13.25,
+            7.5,
+            13.75,
+            6.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        18.25,
+        -3.25,
+        2
+      ],
+      "to": [
+        20.5,
+        8,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            4.5,
+            0,
+            2.25,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2.25,
+            0,
+            4.5,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            0,
+            5.5,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            0,
+            2,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            2.25,
+            13.5,
+            4.5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        16,
+        -7.5,
+        2
+      ],
+      "to": [
+        20.5,
+        -3.25,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16.0,
+            11.25,
+            11.5,
+            15.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            11.25,
+            16.0,
+            15.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.5,
+            11.25,
+            2,
+            15.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            2,
+            16.0,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            5.5,
+            16.0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        17.75,
+        -3.25,
+        2.875
+      ],
+      "to": [
+        18.25,
+        8,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.25,
+            0,
+            1.75,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            1.75,
+            0,
+            2.25,
+            11.25
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            0,
+            5.25,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            0,
+            2.875,
+            11.25
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            1.75,
+            5.25,
+            2.25,
+            2.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        16,
+        -3.25,
+        3
+      ],
+      "to": [
+        17.75,
+        -2.75,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            16.0,
+            10.75,
+            14.25,
+            11.25
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            10.75,
+            16.0,
+            11.25
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            10.75,
+            3,
+            11.25
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            3,
+            16.0,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            5.25,
+            16.0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        16,
+        -2.75,
+        3.875
+      ],
+      "to": [
+        17.75,
+        8,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            14.75,
+            0,
+            13.0,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            13.0,
+            0,
+            14.75,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            1.75,
+            0,
+            0.875,
+            10.75
+          ]
+        },
+        "down": {
+          "texture": "#wood_end",
+          "uv": [
+            13.0,
+            5.75,
+            14.75,
+            4.875
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        16,
+        0,
+        4.75
+      ],
+      "to": [
+        17.75,
+        1.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16.0,
+            6.25,
+            14.25,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            14.25,
+            6.25,
+            16.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            6.25,
+            4.75,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            14.25,
+            4.75,
+            16.0,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            14.25,
+            6.25,
+            16.0,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "riveted corner hinge strap",
+      "from": [
+        17.125,
+        -6,
+        1.5
+      ],
+      "to": [
+        20.375,
+        -4.75,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.375,
+            14.75,
+            5.125,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.125,
+            14.75,
+            8.375,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.5,
+            14.75,
+            6.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            6.0,
+            14.75,
+            5.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.125,
+            4.5,
+            8.375,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.125,
+            5.0,
+            8.375,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "deep lintel",
+      "from": [
+        -16,
+        22.5,
+        1
+      ],
+      "to": [
+        0,
+        24,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            1,
+            0,
+            11.5,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            1,
+            16,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_rebate",
+          "uv": [
+            0,
+            11.5,
+            16,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "proud lintel nose",
+      "from": [
+        -16,
+        23,
+        0.25
+      ],
+      "to": [
+        0,
+        24,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            0.25,
+            0,
+            1.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.25,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            1.0,
+            16,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower lintel quirk",
+      "from": [
+        -9.5,
+        22.5,
+        0.625
+      ],
+      "to": [
+        0,
+        23,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            16,
+            1,
+            6.5,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            6.5,
+            1,
+            16,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            0.625,
+            1,
+            1.0,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            6.5,
+            0.625,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            6.5,
+            1.0,
+            16,
+            0.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "structural jamb",
+      "from": [
+        -9.5,
+        8,
+        1.25
+      ],
+      "to": [
+        -7.5,
+        22.5,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame",
+          "uv": [
+            8.5,
+            1.5,
+            6.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame",
+          "uv": [
+            6.5,
+            1.5,
+            8.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_frame",
+          "uv": [
+            1.25,
+            1.5,
+            11.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_frame",
+          "uv": [
+            11.25,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            6.5,
+            1.25,
+            8.5,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated door stop",
+      "from": [
+        -7.5,
+        8,
+        1.25
+      ],
+      "to": [
+        -4.5,
+        22.5,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.5,
+            1.5,
+            8.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            8.5,
+            1.5,
+            11.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            1.25,
+            1.5,
+            3.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            3.25,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            8.5,
+            1.25,
+            11.5,
+            3.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "worn jamb moulding",
+      "from": [
+        -9,
+        8,
+        0.75
+      ],
+      "to": [
+        -6.75,
+        22.5,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            9.25,
+            1.5,
+            7,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7,
+            1.5,
+            9.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            0.75,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            1.25,
+            1.5,
+            0.75,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            7,
+            0.75,
+            9.25,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "slim jamb arris",
+      "from": [
+        -6.75,
+        8,
+        1
+      ],
+      "to": [
+        -6.125,
+        22.5,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            9.875,
+            1.5,
+            9.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            9.25,
+            1.5,
+            9.875,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            1,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            1.25,
+            1.5,
+            1,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            9.25,
+            1,
+            9.875,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "interior jamb moulding",
+      "from": [
+        -9,
+        8,
+        11.25
+      ],
+      "to": [
+        -7.75,
+        22.5,
+        11.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            8.25,
+            1.5,
+            7,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7,
+            1.5,
+            8.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.25,
+            1.5,
+            11.625,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.625,
+            1.5,
+            11.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            7,
+            11.25,
+            8.25,
+            11.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing head rail",
+      "from": [
+        -16,
+        19.5,
+        6.25
+      ],
+      "to": [
+        -9.5,
+        22.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            6.5,
+            1.5,
+            0,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            1.5,
+            6.5,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            1.5,
+            10.0,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            10.0,
+            1.5,
+            6.25,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            6.25,
+            6.5,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            10.0,
+            6.5,
+            6.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        -16,
+        8,
+        7
+      ],
+      "to": [
+        -13.75,
+        19.5,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            6.25,
+            4.5,
+            4,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            4,
+            4.5,
+            6.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            11,
+            4.5,
+            13.625,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            13.625,
+            4.5,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            4,
+            7,
+            6.25,
+            9.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        -13.75,
+        8,
+        7.5
+      ],
+      "to": [
+        -11.75,
+        19.5,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            11.25,
+            4.5,
+            9.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            9.25,
+            4.5,
+            11.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.875,
+            4.5,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            16.0,
+            4.5,
+            13.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            9.25,
+            11.5,
+            11.25,
+            13.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        -11.75,
+        8,
+        7.25
+      ],
+      "to": [
+        -9.5,
+        19.5,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            16.0,
+            4.5,
+            13.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            13.75,
+            4.5,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            1.25,
+            4.5,
+            3.625,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.625,
+            4.5,
+            1.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            13.75,
+            13.625,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wing joint cover",
+      "from": [
+        -13.75,
+        8,
+        6.875
+      ],
+      "to": [
+        -13.25,
+        19.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rebate",
+          "uv": [
+            2.75,
+            4.5,
+            2.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            2.25,
+            4.5,
+            2.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            6.875,
+            4.5,
+            7.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            7.5,
+            4.5,
+            6.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            2.25,
+            6.875,
+            2.75,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        -4.5,
+        8,
+        2
+      ],
+      "to": [
+        -2.25,
+        19.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            13.75,
+            4.5,
+            11.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.5,
+            4.5,
+            13.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            4.5,
+            5.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            4.5,
+            2,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            11.5,
+            4,
+            13.75,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        -4.5,
+        19.5,
+        2
+      ],
+      "to": [
+        0,
+        22.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            1.5,
+            3.5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            1.5,
+            8.0,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            2,
+            1.5,
+            5.5,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            2,
+            8.0,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            5.5,
+            8.0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        -2.25,
+        8,
+        2.875
+      ],
+      "to": [
+        -1.75,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            14.25,
+            4.5,
+            13.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            13.75,
+            4.5,
+            14.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            4.5,
+            5.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            4.5,
+            2.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            13.75,
+            2.875,
+            14.25,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        -1.75,
+        19.0,
+        3
+      ],
+      "to": [
+        0,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            4.5,
+            9.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            4.5,
+            10.75,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            3,
+            4.5,
+            5.25,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            3,
+            10.75,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            5.25,
+            10.75,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        -1.75,
+        8,
+        4.125
+      ],
+      "to": [
+        0,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.0,
+            5,
+            3.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.25,
+            5,
+            5.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            9.125,
+            5,
+            9.75,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            3.25,
+            7.125,
+            5.0,
+            7.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        -1.75,
+        13,
+        4.75
+      ],
+      "to": [
+        0,
+        14.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            10.75,
+            9.25,
+            9.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            9.0,
+            9.25,
+            10.75,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            4.75,
+            9.25,
+            6.25,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            4.75,
+            10.75,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            6.25,
+            10.75,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "riveted corner hinge strap",
+      "from": [
+        -4.375,
+        20.375,
+        1.5
+      ],
+      "to": [
+        -1.125,
+        21.625,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            16.0,
+            5.375,
+            12.75,
+            6.625
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            12.75,
+            5.375,
+            16.0,
+            6.625
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.5,
+            5.375,
+            6.0,
+            6.625
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            6.0,
+            5.375,
+            5.5,
+            6.625
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            12.75,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            12.75,
+            5.0,
+            16.0,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "deep lintel",
+      "from": [
+        0,
+        22.5,
+        1
+      ],
+      "to": [
+        16,
+        24,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            1,
+            16,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_rebate",
+          "uv": [
+            0,
+            11.5,
+            16,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "proud lintel nose",
+      "from": [
+        0,
+        23,
+        0.25
+      ],
+      "to": [
+        16,
+        24,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.25,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            1.0,
+            16,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower lintel quirk",
+      "from": [
+        0,
+        22.5,
+        0.625
+      ],
+      "to": [
+        16,
+        23,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            16,
+            1,
+            0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            1,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            0.625,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            1.0,
+            16,
+            0.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        5.75,
+        8,
+        2
+      ],
+      "to": [
+        8.0,
+        19.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            8.0,
+            4.5,
+            5.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.75,
+            4.5,
+            8.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            4.5,
+            5.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            4.5,
+            2,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            5.75,
+            4,
+            8.0,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        0,
+        19.5,
+        2
+      ],
+      "to": [
+        8.0,
+        22.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16.0,
+            1.5,
+            8.0,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            1.5,
+            16.0,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.5,
+            1.5,
+            2,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            2,
+            16.0,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            8.0,
+            5.5,
+            16.0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        5.25,
+        8,
+        2.875
+      ],
+      "to": [
+        5.75,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.75,
+            4.5,
+            5.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            4.5,
+            5.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            4.5,
+            5.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            4.5,
+            2.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            2.875,
+            5.75,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        0,
+        19.0,
+        3
+      ],
+      "to": [
+        5.25,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            16.0,
+            4.5,
+            10.75,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            4.5,
+            3,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            3,
+            16.0,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            10.75,
+            5.25,
+            16.0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        0,
+        8,
+        4.125
+      ],
+      "to": [
+        0.25,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.25,
+            5,
+            5.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.0,
+            5,
+            5.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            9.75,
+            5,
+            9.125,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            5.0,
+            7.125,
+            5.25,
+            7.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        0.25,
+        8,
+        3.625
+      ],
+      "to": [
+        2.75,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            11.75,
+            5,
+            9.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            9.25,
+            5,
+            11.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            12.625,
+            5,
+            13.75,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            13.75,
+            5,
+            12.625,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            9.25,
+            11.625,
+            11.75,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        2.75,
+        8,
+        3.875
+      ],
+      "to": [
+        5.25,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            16.0,
+            5,
+            13.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.5,
+            5,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            0.875,
+            5,
+            1.75,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            1.75,
+            5,
+            0.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            13.5,
+            0.875,
+            16.0,
+            1.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        0,
+        13,
+        4.75
+      ],
+      "to": [
+        5.25,
+        14.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16.0,
+            9.25,
+            10.75,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            10.75,
+            9.25,
+            16.0,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            9.25,
+            4.75,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            10.75,
+            4.75,
+            16.0,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            10.75,
+            6.25,
+            16.0,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        8,
+        8,
+        2
+      ],
+      "to": [
+        10.25,
+        19.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            10.25,
+            4.5,
+            8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            8,
+            4.5,
+            10.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            4.5,
+            5.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            4.5,
+            2,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            8,
+            10,
+            10.25,
+            13.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        8,
+        19.5,
+        2
+      ],
+      "to": [
+        16,
+        22.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            1.5,
+            3.5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            1.5,
+            11.5,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            2,
+            1.5,
+            5.5,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            2,
+            11.5,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            3.5,
+            5.5,
+            11.5,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        10.25,
+        8,
+        2.875
+      ],
+      "to": [
+        10.75,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            10.75,
+            4.5,
+            10.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            10.25,
+            4.5,
+            10.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            4.5,
+            5.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            4.5,
+            2.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            10.25,
+            2.875,
+            10.75,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        10.75,
+        19.0,
+        3
+      ],
+      "to": [
+        16,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            4.5,
+            9.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            4.5,
+            14.25,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            3,
+            4.5,
+            5.25,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            3,
+            14.25,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.0,
+            5.25,
+            14.25,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        10.75,
+        8,
+        4.125
+      ],
+      "to": [
+        12.75,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            16.0,
+            5,
+            14.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            14.0,
+            5,
+            16.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            9.125,
+            5,
+            9.75,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            9.75,
+            5,
+            9.125,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            14.0,
+            11.125,
+            16.0,
+            11.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        12.75,
+        8,
+        3.625
+      ],
+      "to": [
+        15.25,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            8.25,
+            5,
+            5.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            5.75,
+            5,
+            8.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            12.625,
+            5,
+            13.75,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.75,
+            5,
+            12.625,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            5.75,
+            14.875,
+            8.25,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        15.25,
+        8,
+        3.875
+      ],
+      "to": [
+        16,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            13.0,
+            5,
+            12.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            12.25,
+            5,
+            13.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            0.875,
+            5,
+            1.75,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            12.25,
+            4.875,
+            13.0,
+            5.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        10.75,
+        13,
+        4.75
+      ],
+      "to": [
+        16,
+        14.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            14.25,
+            9.25,
+            9.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            9.0,
+            9.25,
+            14.25,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            4.75,
+            9.25,
+            6.25,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            4.75,
+            14.25,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.0,
+            6.25,
+            14.25,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "deep lintel",
+      "from": [
+        16,
+        22.5,
+        1
+      ],
+      "to": [
+        32,
+        24,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            11.5,
+            0,
+            1,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            1,
+            16,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_rebate",
+          "uv": [
+            0,
+            11.5,
+            16,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "proud lintel nose",
+      "from": [
+        16,
+        23,
+        0.25
+      ],
+      "to": [
+        32,
+        24,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            1.0,
+            0,
+            0.25,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.25,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            1.0,
+            16,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower lintel quirk",
+      "from": [
+        16,
+        22.5,
+        0.625
+      ],
+      "to": [
+        25.5,
+        23,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            9.5,
+            1,
+            0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            1,
+            9.5,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            1.0,
+            1,
+            0.625,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            0.625,
+            9.5,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            1.0,
+            9.5,
+            0.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "structural jamb",
+      "from": [
+        23.5,
+        8,
+        1.25
+      ],
+      "to": [
+        25.5,
+        22.5,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame",
+          "uv": [
+            9.5,
+            1.5,
+            7.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame",
+          "uv": [
+            7.5,
+            1.5,
+            9.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_frame",
+          "uv": [
+            1.25,
+            1.5,
+            11.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_frame",
+          "uv": [
+            11.25,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            7.5,
+            1.25,
+            9.5,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated door stop",
+      "from": [
+        20.5,
+        8,
+        1.25
+      ],
+      "to": [
+        23.5,
+        22.5,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7.5,
+            1.5,
+            4.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            4.5,
+            1.5,
+            7.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            1.25,
+            1.5,
+            3.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            3.25,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            4.5,
+            1.25,
+            7.5,
+            3.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "worn jamb moulding",
+      "from": [
+        22.75,
+        8,
+        0.75
+      ],
+      "to": [
+        25,
+        22.5,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            9.0,
+            1.5,
+            6.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            6.75,
+            1.5,
+            9.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            0.75,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            1.25,
+            1.5,
+            0.75,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            6.75,
+            0.75,
+            9.0,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "slim jamb arris",
+      "from": [
+        22.125,
+        8,
+        1
+      ],
+      "to": [
+        22.75,
+        22.5,
+        1.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            6.75,
+            1.5,
+            6.125,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            6.125,
+            1.5,
+            6.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            1,
+            1.5,
+            1.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            1.25,
+            1.5,
+            1,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            6.125,
+            1,
+            6.75,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "interior jamb moulding",
+      "from": [
+        23.75,
+        8,
+        11.25
+      ],
+      "to": [
+        25,
+        22.5,
+        11.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            9.0,
+            1.5,
+            7.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            7.75,
+            1.5,
+            9.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.25,
+            1.5,
+            11.625,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            11.625,
+            1.5,
+            11.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            7.75,
+            11.25,
+            9.0,
+            11.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing head rail",
+      "from": [
+        25.5,
+        19.5,
+        6.25
+      ],
+      "to": [
+        32,
+        22.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16.0,
+            1.5,
+            9.5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.5,
+            1.5,
+            16.0,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            1.5,
+            10.0,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            10.0,
+            1.5,
+            6.25,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.5,
+            6.25,
+            16.0,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            9.5,
+            10.0,
+            16.0,
+            6.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        29.75,
+        8,
+        7
+      ],
+      "to": [
+        32,
+        19.5,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board",
+          "uv": [
+            4.0,
+            4.5,
+            1.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board",
+          "uv": [
+            1.75,
+            4.5,
+            4.0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board",
+          "uv": [
+            11,
+            4.5,
+            13.625,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board",
+          "uv": [
+            13.625,
+            4.5,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            1.75,
+            7,
+            4.0,
+            9.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        27.75,
+        8,
+        7.5
+      ],
+      "to": [
+        29.75,
+        19.5,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            4.75,
+            4.5,
+            2.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            2.75,
+            4.5,
+            4.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            13.875,
+            4.5,
+            16.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_dark",
+          "uv": [
+            16.0,
+            4.5,
+            13.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            2.75,
+            11.5,
+            4.75,
+            13.625
+          ]
+        }
+      }
+    },
+    {
+      "name": "fixed wing infill plank",
+      "from": [
+        25.5,
+        8,
+        7.25
+      ],
+      "to": [
+        27.75,
+        19.5,
+        9.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            5.75,
+            4.5,
+            3.5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.5,
+            4.5,
+            5.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            1.25,
+            4.5,
+            3.625,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            3.625,
+            4.5,
+            1.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            3.5,
+            13.625,
+            5.75,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wing joint cover",
+      "from": [
+        29.25,
+        8,
+        6.875
+      ],
+      "to": [
+        29.75,
+        19.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_rebate",
+          "uv": [
+            13.75,
+            4.5,
+            13.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_rebate",
+          "uv": [
+            13.25,
+            4.5,
+            13.75,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_rebate",
+          "uv": [
+            6.875,
+            4.5,
+            7.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_rebate",
+          "uv": [
+            7.5,
+            4.5,
+            6.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            13.25,
+            6.875,
+            13.75,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "rebated leaf stile",
+      "from": [
+        18.25,
+        8,
+        2
+      ],
+      "to": [
+        20.5,
+        19.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled",
+          "uv": [
+            4.5,
+            4.5,
+            2.25,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2.25,
+            4.5,
+            4.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_oiled",
+          "uv": [
+            2,
+            4.5,
+            5.5,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_oiled",
+          "uv": [
+            5.5,
+            4.5,
+            2,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            2.25,
+            10,
+            4.5,
+            13.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised door rail",
+      "from": [
+        16,
+        19.5,
+        2
+      ],
+      "to": [
+        20.5,
+        22.5,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16.0,
+            1.5,
+            11.5,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            1.5,
+            16.0,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.5,
+            1.5,
+            2,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            2,
+            16.0,
+            5.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            11.5,
+            5.5,
+            16.0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "applied board stop",
+      "from": [
+        17.75,
+        8,
+        2.875
+      ],
+      "to": [
+        18.25,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.25,
+            4.5,
+            1.75,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead",
+          "uv": [
+            1.75,
+            4.5,
+            2.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#karado_bead",
+          "uv": [
+            2.875,
+            4.5,
+            5.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_bead",
+          "uv": [
+            5.25,
+            4.5,
+            2.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            1.75,
+            2.875,
+            2.25,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "board-end stop",
+      "from": [
+        16,
+        19.0,
+        3
+      ],
+      "to": [
+        17.75,
+        19.5,
+        5.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            16.0,
+            4.5,
+            14.25,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            4.5,
+            3,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            3,
+            16.0,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            14.25,
+            5.25,
+            16.0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "inset vertical plank",
+      "from": [
+        16,
+        8,
+        3.875
+      ],
+      "to": [
+        17.75,
+        19,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            14.75,
+            5,
+            13.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            13.0,
+            5,
+            14.75,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#karado_board_warm",
+          "uv": [
+            1.75,
+            5,
+            0.875,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            13.0,
+            4.875,
+            14.75,
+            5.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "rear sunk cross brace",
+      "from": [
+        16,
+        13,
+        4.75
+      ],
+      "to": [
+        17.75,
+        14.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16.0,
+            9.25,
+            14.25,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            14.25,
+            9.25,
+            16.0,
+            11.0
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            6.25,
+            9.25,
+            4.75,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            14.25,
+            4.75,
+            16.0,
+            6.25
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            14.25,
+            6.25,
+            16.0,
+            4.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "riveted corner hinge strap",
+      "from": [
+        17.125,
+        20.375,
+        1.5
+      ],
+      "to": [
+        20.375,
+        21.625,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            8.375,
+            5.375,
+            5.125,
+            6.625
+          ]
+        },
+        "south": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.125,
+            5.375,
+            8.375,
+            6.625
+          ]
+        },
+        "west": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.5,
+            5.375,
+            6.0,
+            6.625
+          ]
+        },
+        "east": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            6.0,
+            5.375,
+            5.5,
+            6.625
+          ]
+        },
+        "up": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.125,
+            4.5,
+            8.375,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_forged_iron",
+          "uv": [
+            5.125,
+            5.0,
+            8.375,
+            4.5
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -64,7 +64,10 @@ public final class BasinWater extends Fluid {
         DOUBLE_SINK("double_sink", new Surface(1.97, 13.87, 3.93, 7.02, 11.93, 0, 16),
                 new Surface(8.98, 13.87, 3.93, 14.03, 11.93, 0, 16)),
         VANITY("vanity", new Surface(2.19, 12.92, 3.51, 13.81, 12.61, 0, 16)),
-        TOILET("toilet", new Surface(5.49, 5.69, 5.15, 10.51, 9.97, 0, 16));
+        TOILET("toilet", new Surface(5.49, 5.69, 5.15, 10.51, 9.97, 0, 16)),
+        SHRINE_CHOZU("shrine_chozu", new Surface(3, 8.6, 4, 13, 12, 0, 16)),
+        CITY_FOUNTAIN("city_fountain", new Surface(3.37, 11.5, 3.67, 12.63, 12.98, 0, 16)),
+        CITY_LAB_SINK("city_lab_sink", new Surface(7.13, 14.64, 3.85, 13.81, 13.77, 0, 16));
 
         private final String name;
         private final List<Surface> surfaces;

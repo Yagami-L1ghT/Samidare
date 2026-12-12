@@ -3,6 +3,11 @@ package com.l1ght.samidare.block.konbini;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.Props;
 import com.l1ght.samidare.block.Shape;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -13,6 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,6 +32,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = Samidare.MOD_ID)
@@ -51,6 +58,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
             Shape.b(15.25, 0, 7.25, 16, 32, 8.75)};
     private static final double[][] NEGATIVE_FRAME = {FRAME[0]};
     private static final double[][] POSITIVE_FRAME = {FRAME[1]};
+    private static final Map<ServerLevel, Map<Long, Set<BlockPos>>> DOORS = new WeakHashMap<>();
 
     public AutoDoorBlock(Properties properties) {
         super(properties, Kind.AUTO);
@@ -126,27 +134,59 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || !player.isAlive()
                 || (player.tickCount & 3) != 0) return;
         ServerLevel level = player.serverLevel();
+        var doors = DOORS.get(level);
+        if (doors == null || doors.isEmpty()) return;
         BlockPos feet = player.blockPosition();
         AABB body = player.getBoundingBox();
-        for (BlockPos pos : BlockPos.betweenClosed(feet.offset(-3, -2, -3), feet.offset(3, 1, 3))) {
-            if (!level.hasChunkAt(pos)) continue;
-            BlockState state = level.getBlockState(pos);
-            if (state.getBlock() instanceof ResidentialAutoDoorBlock residential && anchor(state)) {
-                residential.detect(level, pos, state, body);
-                continue;
-            }
-            if (!(state.getBlock() instanceof AutoDoorBlock door) || !anchor(state)) continue;
-            boolean northSouth = state.getValue(FACING).getAxis() == Direction.Axis.Z;
-            double x = northSouth ? .2 : 1.75;
-            double z = northSouth ? 1.75 : .2;
-            if (body.intersects(new AABB(pos).expandTowards(0, 1, 0).inflate(x, .1, z))) {
-                door.activate(level, pos.immutable(), state);
+        Set<BlockPos> opened = null;
+        for (int x = (feet.getX() - 3) >> 4; x <= (feet.getX() + 3) >> 4; x++) {
+            for (int z = (feet.getZ() - 3) >> 4; z <= (feet.getZ() + 3) >> 4; z++) {
+                var chunk = doors.get(ChunkPos.asLong(x, z));
+                if (chunk == null || level.getChunkSource().getChunkNow(x, z) == null) continue;
+                for (var pos : chunk) {
+                    if (Math.abs(pos.getX() - feet.getX()) > 3 || Math.abs(pos.getZ() - feet.getZ()) > 3
+                            || pos.getY() < feet.getY() - 2 || pos.getY() > feet.getY() + 1
+                            || opened != null && opened.contains(pos)) continue;
+                    var state = level.getBlockState(pos);
+                    if (state.getBlock() instanceof ResidentialAutoDoorBlock residential && anchor(state)) {
+                        residential.detect(level, pos, state, body);
+                    } else if (state.getBlock() instanceof AutoDoorBlock door && anchor(state)) {
+                        boolean northSouth = state.getValue(FACING).getAxis() == Direction.Axis.Z;
+                        if (!body.intersects(new AABB(pos).expandTowards(0, 1, 0)
+                                .inflate(northSouth ? .2 : 1.75, .1, northSouth ? 1.75 : .2))) continue;
+                        BlockPos partner = door.activate(level, pos, state);
+                        if (partner != null) {
+                            if (opened == null) opened = new HashSet<>();
+                            opened.add(partner);
+                        }
+                    }
+                }
             }
         }
     }
 
-    private void activate(ServerLevel level, BlockPos pos, BlockState state) {
-        if (!isComplete(level, state, pos)) return;
+    static void register(ServerLevel level, BlockPos pos) {
+        DOORS.computeIfAbsent(level, n -> new HashMap<>()).computeIfAbsent(new ChunkPos(pos).toLong(), n -> new HashSet<>())
+                .add(pos.immutable());
+    }
+
+    static void unregister(ServerLevel level, BlockPos pos) {
+        var columns = DOORS.get(level);
+        if (columns == null) return;
+        long key = new ChunkPos(pos).toLong();
+        var doors = columns.get(key);
+        if (doors != null && doors.remove(pos) && doors.isEmpty()) columns.remove(key);
+    }
+
+    @SubscribeEvent
+    public static void unload(ChunkEvent.Unload event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        var cols = DOORS.get(level);
+        if (cols != null) cols.remove(event.getChunk().getPos().toLong());
+    }
+
+    private BlockPos activate(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!isComplete(level, state, pos)) return null;
         state = refreshPair(level, pos, state);
         BlockPos partner = partnerPos(state, pos);
         activateLeaf(level, pos, state);
@@ -154,6 +194,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
             BlockState other = refreshPair(level, partner, level.getBlockState(partner));
             activateLeaf(level, partner, other);
         }
+        return partner;
     }
 
     private BlockState refreshPair(ServerLevel level, BlockPos pos, BlockState state) {

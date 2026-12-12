@@ -48,6 +48,8 @@ public final class Board {
         q.add(start);
         int minU = 0, maxU = 0, minV = 0, maxV = 0;
         boolean allLoaded = true;
+        BoardBlockEntity artwork = l.getBlockEntity(start) instanceof BoardBlockEntity board && !board.text.isEmpty()
+                ? board : null;
         while (!q.isEmpty() && seen.size() <= cap) {
             BlockPos p = q.poll();
             int u = (p.getX() - start.getX()) * r.getStepX() + (p.getZ() - start.getZ()) * r.getStepZ();
@@ -64,6 +66,10 @@ public final class Board {
                 }
                 BlockState ns = l.getBlockState(n);
                 if (ns.is(block) && ns.getValue(HorizontalDirectionalBlock.FACING) == f) {
+                    if (l.getBlockEntity(n) instanceof BoardBlockEntity other && !other.text.isEmpty()) {
+                        if (artwork != null && !sameArtwork(artwork, other)) continue;
+                        artwork = other;
+                    }
                     seen.add(n);
                     q.add(n);
                 }
@@ -88,28 +94,53 @@ public final class Board {
             }
             return rect;
         }
-        if (!(l.getBlockEntity(rect.topLeft()) instanceof BoardBlockEntity tl)) return rect;
-        boolean copied = !tl.text.isEmpty();
-        for (BlockPos c : rect.cells()) {
-            if (c.equals(rect.topLeft()) || !(l.getBlockEntity(c) instanceof BoardBlockEntity be)) continue;
-            if (be.w == 0 && be.text.isEmpty()) continue;
-            if (!copied && !be.text.isEmpty()) {
-                tl.text = be.text;
-                tl.color = be.color;
-                tl.bg = be.bg;
-                tl.glowing = be.glowing;
-                tl.size = be.size;
-                copied = true;
-            }
-            be.text = "";
-            be.w = 0;
-            be.h = 0;
-            be.update();
-        }
-        tl.w = rect.w();
-        tl.h = rect.h();
-        tl.update();
+        if (!(l.getBlockEntity(rect.topLeft()) instanceof BoardBlockEntity top)) return rect;
+        var artwork = top.text.isEmpty()
+                ? rect.cells().stream().map(l::getBlockEntity).filter(BoardBlockEntity.class::isInstance)
+                        .map(BoardBlockEntity.class::cast).filter(board -> !board.text.isEmpty()).findFirst().orElse(top)
+                : top;
+        syncArtwork(l, rect, artwork);
         return rect;
+    }
+
+    private static boolean sameArtwork(BoardBlockEntity a, BoardBlockEntity b) {
+        return a.text.equals(b.text) && a.color == b.color && a.bg == b.bg
+                && a.glowing == b.glowing && a.size == b.size;
+    }
+
+    private static void copyArtwork(BoardBlockEntity from, BoardBlockEntity to, int width, int height) {
+        if (sameArtwork(from, to) && to.w == width && to.h == height) return;
+        to.text = from.text;
+        to.color = from.color;
+        to.bg = from.bg;
+        to.glowing = from.glowing;
+        to.size = from.size;
+        to.w = width;
+        to.h = height;
+        to.update();
+    }
+
+    static void syncArtwork(Level level, Rect rect, BoardBlockEntity artwork) {
+        for (var pos : rect.cells()) {
+            if (!(level.getBlockEntity(pos) instanceof BoardBlockEntity board)) continue;
+            boolean lead = pos.equals(rect.topLeft());
+            copyArtwork(artwork, board, lead ? rect.w : 0, lead ? rect.h : 0);
+        }
+    }
+
+    static void migrateArtwork(Level level, BlockState state, BoardBlockEntity lead) {
+        if (lead.text.isEmpty() || lead.w * lead.h <= 1) return;
+        var facing = state.getValue(HorizontalDirectionalBlock.FACING);
+        for (int row = 0; row < lead.h; row++) for (int column = 0; column < lead.w; column++) {
+            var pos = lead.getBlockPos().relative(right(facing), column).below(row);
+            if (pos.equals(lead.getBlockPos()) || !level.hasChunkAt(pos)) continue;
+            var other = level.getBlockState(pos);
+            if (other.is(state.getBlock()) && other.getValue(HorizontalDirectionalBlock.FACING) == facing
+                    && level.getBlockEntity(pos) instanceof BoardBlockEntity board
+                    && board.w == 0 && board.text.isEmpty()) {
+                copyArtwork(lead, board, 0, 0);
+            }
+        }
     }
 
     public static String validate(Kind kind, Rect rect, String text) {

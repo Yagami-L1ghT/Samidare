@@ -123,7 +123,13 @@ public class ExportedMultiBlock extends MultiBlock {
 
     public static class Gate extends ExportedMultiBlock {
         private final boolean serviceDoor;
+        private boolean woodenSound;
         private ConnectedPanelBlock.Mesh mesh = ConnectedPanelBlock.Mesh.NONE;
+
+        public Gate woodenSound() {
+            woodenSound = true;
+            return this;
+        }
 
         public Gate mesh(ConnectedPanelBlock.Mesh family) {
             this.mesh = family;
@@ -178,7 +184,9 @@ public class ExportedMultiBlock extends MultiBlock {
             if (!level.isClientSide) {
                 boolean open = !state.getValue(BlockStateProperties.OPEN);
                 setAll(level, state, pos, member -> member.setValue(BlockStateProperties.OPEN, open));
-                level.playSound(null, pos, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE,
+                level.playSound(null, pos, woodenSound
+                                ? (open ? SoundEvents.WOODEN_DOOR_OPEN : SoundEvents.WOODEN_DOOR_CLOSE)
+                                : (open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE),
                         SoundSource.BLOCKS, .6f, 1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
@@ -189,6 +197,10 @@ public class ExportedMultiBlock extends MultiBlock {
             boolean open = state.getValue(BlockStateProperties.OPEN);
             if (open && openBoxes != null) return openBoxes;
             if (!open) return new double[][]{Shape.b(0, 0, 6.3, 16, 16, 9.7)};
+            if (h == 1 && mesh == ConnectedPanelBlock.Mesh.GREEN) {
+                return new double[][]{Shape.b(0, 0, 6.3, 2.4, 16, 9.7), Shape.b(13.6, 0, 6.3, 16, 16, 9.7),
+                        Shape.b(1.55, 1, 8.5, 2.85, 15, 19.8)};
+            }
             if (h == 1) return new double[][]{Shape.b(-.3, 0, 6.9, 2.5, 15.8, 23.2)};
             if (mesh != ConnectedPanelBlock.Mesh.NONE) {
                 boolean leftHinge = w == 2 && colOf(state) == 0;

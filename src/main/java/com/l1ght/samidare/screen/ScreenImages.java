@@ -27,7 +27,7 @@ public final class ScreenImages {
         boolean png = (data[0] & 255) == 0x89 && data[1] == 'P' && data[2] == 'N' && data[3] == 'G';
         boolean jpeg = (data[0] & 255) == 0xFF && (data[1] & 255) == 0xD8 && (data[2] & 255) == 0xFF;
         if (!png && !jpeg) return false;
-        try (var input = ImageIO.createImageInputStream(new ByteArrayInputStream(data))) {
+        try (var input = new javax.imageio.stream.MemoryCacheImageInputStream(new ByteArrayInputStream(data))) {
             var readers = ImageIO.getImageReaders(input);
             if (!readers.hasNext()) return false;
             var reader = readers.next();
@@ -47,22 +47,22 @@ public final class ScreenImages {
         return server.getWorldPath(LevelResource.ROOT).resolve("samidare_screens").resolve(hash + ".img");
     }
 
-    public static boolean exists(MinecraftServer server, String hash) {
-        return hash.isEmpty() || ScreenBlockEntity.preset(hash) >= 0 || Files.isRegularFile(file(server, hash));
-    }
-
-    public static void save(MinecraftServer server, String hash, byte[] data) throws IOException {
-        Path path = file(server, hash);
+    public static void save(Path path, byte[] data) throws IOException {
         if (Files.isRegularFile(path)) return;
         Files.createDirectories(path.getParent());
-        Path temp = path.resolveSibling(hash + ".tmp");
-        Files.write(temp, data);
-        Files.move(temp, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        Path temp = Files.createTempFile(path.getParent(), "screen-", ".tmp");
+        try {
+            Files.write(temp, data);
+            Files.move(temp, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(temp);
+        }
     }
 
-    public static byte[] load(MinecraftServer server, String hash) {
-        try {
-            return Files.readAllBytes(file(server, hash));
+    public static byte[] load(Path path) {
+        try (var input = Files.newInputStream(path)) {
+            byte[] data = input.readNBytes(LIMIT + 1);
+            return data.length > 0 && data.length <= LIMIT ? data : null;
         } catch (IOException exception) {
             return null;
         }

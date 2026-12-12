@@ -41,6 +41,18 @@ public final class ResizedSignBlock extends ExportedMultiBlock {
     }
 
     @Override
+    public BlockState memberAt(BlockState state, int index) {
+        return state.getValue(LARGE) || w == 1 ? super.memberAt(state, index) : member(state, index % 2, index / 2);
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+        if (state.getValue(LARGE) || w == 1 || mirror == net.minecraft.world.level.block.Mirror.NONE) {
+            return super.mirror(state, mirror);
+        }
+        return member(state.setValue(FACING, mirror.mirror(state.getValue(FACING))), 1 - colOf(state), rowOf(state));
+    }
+    @Override
     public boolean memberMatches(BlockState state, BlockState group, BlockPos pos, BlockPos anchor) {
         return super.memberMatches(state, group, pos, anchor) && state.getValue(LARGE) == group.getValue(LARGE);
     }

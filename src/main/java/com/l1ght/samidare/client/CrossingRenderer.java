@@ -37,7 +37,8 @@ final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity
     @Override
     public void render(CrossingBlock.Entity entity, float tick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         var state = entity.getBlockState();
-        long time = entity.getLevel().getGameTime();
+        var level = entity.getLevel();
+        long time = level == null ? 60 : level.getGameTime();
         pose.pushPose();
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(CrossingBlock.FACING))));

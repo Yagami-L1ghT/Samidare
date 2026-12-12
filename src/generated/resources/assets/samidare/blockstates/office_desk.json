@@ -1,18 +1,63 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "samidare:block/furniture/office_desk",
+    "facing=east,shape=single": {
+      "model": "samidare:block/furniture/office_desk_single",
       "y": 90
     },
-    "facing=north": {
-      "model": "samidare:block/furniture/office_desk"
+    "facing=east,shape=left": {
+      "model": "samidare:block/furniture/office_desk_left",
+      "y": 90
     },
-    "facing=south": {
-      "model": "samidare:block/furniture/office_desk",
+    "facing=east,shape=middle": {
+      "model": "samidare:block/furniture/office_desk_middle",
+      "y": 90
+    },
+    "facing=east,shape=right": {
+      "model": "samidare:block/furniture/office_desk_right",
+      "y": 90
+    },
+    "facing=north,shape=single": {
+      "model": "samidare:block/furniture/office_desk_single"
+    },
+    "facing=north,shape=left": {
+      "model": "samidare:block/furniture/office_desk_left"
+    },
+    "facing=north,shape=middle": {
+      "model": "samidare:block/furniture/office_desk_middle"
+    },
+    "facing=north,shape=right": {
+      "model": "samidare:block/furniture/office_desk_right"
+    },
+    "facing=south,shape=single": {
+      "model": "samidare:block/furniture/office_desk_single",
       "y": 180
     },
-    "facing=west": {
-      "model": "samidare:block/furniture/office_desk",
+    "facing=south,shape=left": {
+      "model": "samidare:block/furniture/office_desk_left",
+      "y": 180
+    },
+    "facing=south,shape=middle": {
+      "model": "samidare:block/furniture/office_desk_middle",
+      "y": 180
+    },
+    "facing=south,shape=right": {
+      "model": "samidare:block/furniture/office_desk_right",
+      "y": 180
+    },
+    "facing=west,shape=single": {
+      "model": "samidare:block/furniture/office_desk_single",
+      "y": 270
+    },
+    "facing=west,shape=left": {
+      "model": "samidare:block/furniture/office_desk_left",
+      "y": 270
+    },
+    "facing=west,shape=middle": {
+      "model": "samidare:block/furniture/office_desk_middle",
+      "y": 270
+    },
+    "facing=west,shape=right": {
+      "model": "samidare:block/furniture/office_desk_right",
       "y": 270
     }
   }

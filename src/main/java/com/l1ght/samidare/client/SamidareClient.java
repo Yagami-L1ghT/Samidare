@@ -37,6 +37,7 @@ public final class SamidareClient {
                     return goods == null ? Props.Goods.DRINKS.ordinal() : goods.ordinal();
                 }));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(BasinWater.WATER.get(), RenderType.translucent()));
+        event.enqueueWork(com.l1ght.samidare.client.music.MusicClient::install);
     }
 
     @SubscribeEvent
@@ -49,6 +50,7 @@ public final class SamidareClient {
         event.registerReloadListener((ResourceManagerReloadListener) resources -> {
             SignGlyphs.reload(resources);
             StationSignTexture.reload(resources);
+            com.l1ght.samidare.client.music.TurntableRenderer.clearLabels();
         });
     }
 
@@ -60,16 +62,33 @@ public final class SamidareClient {
         event.registerEntityRenderer(SamidareContent.FURNITURE_SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerBlockEntityRenderer(SamidareContent.BOARD_BE.get(), BoardRenderer::new);
         event.registerBlockEntityRenderer(SamidareContent.WRITABLE_SIGN_BE.get(), WritableSignRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.DIRECTION_BOARD_BE.get(), DirectionBoardRenderer::new);
         event.registerBlockEntityRenderer(SamidareContent.SCREEN_BE.get(), ScreenRenderer::new);
         event.registerBlockEntityRenderer(SamidareContent.AUTO_DOOR_BE.get(), AutoDoorRenderer::new);
         event.registerBlockEntityRenderer(SamidareContent.PARKING_GATE_BE.get(), ParkingGateRenderer::new);
+        event.registerBlockEntityRenderer(SamidareContent.CITY_FIXTURE_BE.get(), CityFixtureRenderer::new);
+        event.registerBlockEntityRenderer(com.l1ght.samidare.registry.ShrineContent.EMA_WALL_BE.get(), EmaWallRenderer::new);
+        event.registerBlockEntityRenderer(com.l1ght.samidare.music.MusicPlayers.deckType.get(),
+                com.l1ght.samidare.client.music.TurntableRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void cityGeometry(ModelEvent.RegisterGeometryLoaders event) {
+        event.register(com.l1ght.samidare.city.CityFixtures.id("city_fixture"), CityFixtureModel.LOADER);
+        event.register(com.l1ght.samidare.city.CityFixtures.id("urban_part"), UrbanModel.LOADER);
+        event.register(com.l1ght.samidare.city.CityFixtures.id("park_entrance"), ParkEntranceModel.LOADER);
     }
 
     @SubscribeEvent
     public static void additionalModels(ModelEvent.RegisterAdditional event) {
+        for (var spec : com.l1ght.samidare.city.CityFixtures.ALL) {
+            if (spec.needsEntity()) event.register(CityFixtureModel.resource(spec.id()));
+        }
         AeroGlassModel.registerModels(event);
         GroundLitterModel.registerModels(event);
         FanRenderer.registerModels(event);
+        EmaWallRenderer.registerModels(event);
+        com.l1ght.samidare.client.music.TurntableRenderer.registerModels(event);
         event.register(CrossingRenderer.ARM);
         event.register(CrossingRenderer.ARM_ROOT);
         event.register(CrossingRenderer.ARM_TIP);
@@ -99,6 +118,9 @@ public final class SamidareClient {
         AeroGlassModel.wrap(event);
         GroundLitterModel.wrap(event);
         GardenPlantModel.wrap(event);
+        NameplateMountModel.wrap(event);
+        RoofWallModel.wrap(event);
+        ReflectedAssemblyModel.wrap(event);
         Map<String, TextureAtlasSprite[]> materials = new HashMap<>();
         for (String[] material : FloorMaterials.ALL) {
             TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];

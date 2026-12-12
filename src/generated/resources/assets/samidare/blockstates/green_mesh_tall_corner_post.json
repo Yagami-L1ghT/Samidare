@@ -41,20 +41,12 @@
     },
     {
       "apply": {
-        "model": "samidare:block/fence/green_mesh_tall_side_r0_cutout"
-      },
-      "when": {
-        "north": "true",
-        "row": "0"
-      }
-    },
-    {
-      "apply": {
         "model": "samidare:block/fence/green_mesh_tall_side_r0_cutout",
         "y": 90
       },
       "when": {
-        "east": "true",
+        "facing": "north",
+        "right_link": "true",
         "row": "0"
       }
     },
@@ -64,8 +56,20 @@
         "y": 180
       },
       "when": {
-        "row": "0",
-        "south": "true"
+        "back_link": "true",
+        "facing": "north",
+        "row": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r0_cutout",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "right_link": "true",
+        "row": "0"
       }
     },
     {
@@ -74,8 +78,51 @@
         "y": 270
       },
       "when": {
-        "row": "0",
-        "west": "true"
+        "back_link": "true",
+        "facing": "east",
+        "row": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r0_cutout",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "right_link": "true",
+        "row": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r0_cutout"
+      },
+      "when": {
+        "back_link": "true",
+        "facing": "south",
+        "row": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r0_cutout"
+      },
+      "when": {
+        "facing": "west",
+        "right_link": "true",
+        "row": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r0_cutout",
+        "y": 90
+      },
+      "when": {
+        "back_link": "true",
+        "facing": "west",
+        "row": "0"
       }
     },
     {
@@ -119,20 +166,12 @@
     },
     {
       "apply": {
-        "model": "samidare:block/fence/green_mesh_tall_side_r1_cutout"
-      },
-      "when": {
-        "north": "true",
-        "row": "1"
-      }
-    },
-    {
-      "apply": {
         "model": "samidare:block/fence/green_mesh_tall_side_r1_cutout",
         "y": 90
       },
       "when": {
-        "east": "true",
+        "facing": "north",
+        "right_link": "true",
         "row": "1"
       }
     },
@@ -142,8 +181,20 @@
         "y": 180
       },
       "when": {
-        "row": "1",
-        "south": "true"
+        "back_link": "true",
+        "facing": "north",
+        "row": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r1_cutout",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "right_link": "true",
+        "row": "1"
       }
     },
     {
@@ -152,8 +203,51 @@
         "y": 270
       },
       "when": {
-        "row": "1",
-        "west": "true"
+        "back_link": "true",
+        "facing": "east",
+        "row": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r1_cutout",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "right_link": "true",
+        "row": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r1_cutout"
+      },
+      "when": {
+        "back_link": "true",
+        "facing": "south",
+        "row": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r1_cutout"
+      },
+      "when": {
+        "facing": "west",
+        "right_link": "true",
+        "row": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_tall_side_r1_cutout",
+        "y": 90
+      },
+      "when": {
+        "back_link": "true",
+        "facing": "west",
+        "row": "1"
       }
     }
   ]

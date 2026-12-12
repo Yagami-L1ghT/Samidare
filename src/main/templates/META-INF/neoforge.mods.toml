@@ -54,6 +54,15 @@ Samidare is a creative-mode building mod for modern Japanese streets and interio
 [[mixins]]
 config="${mod_id}.create.mixins.json"
 
+[[mixins]]
+config="${mod_id}.city.mixins.json"
+
+[[mixins]]
+config="${mod_id}.terminal.mixins.json"
+
+[[mixins]]
+config="${mod_id}.music.mixins.json"
+
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
 #[[accessTransformers]]
@@ -93,6 +102,13 @@ config="${mod_id}.create.mixins.json"
     modId="create"
     type="optional"
     versionRange="[6.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="netmusic"
+    type="optional"
+    versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"
 

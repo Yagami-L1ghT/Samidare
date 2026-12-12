@@ -25,7 +25,7 @@ public final class WallFixtureBlock extends FacingBlock {
         if (!face.getAxis().isHorizontal()) return state;
         BlockState support = context.getLevel().getBlockState(context.getClickedPos().relative(face.getOpposite()));
         Direction adjoining = FasciaBlock.adjoiningFacing(support, face);
-        if (adjoining == null) return state.setValue(FACING, face);
+        if (adjoining == null) return state.setValue(FACING, EdgePlacement.mountedFront(context));
         return state.setValue(FACING, corner && face == adjoining.getClockWise() ? face : adjoining);
     }
 

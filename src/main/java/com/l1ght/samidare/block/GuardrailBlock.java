@@ -84,6 +84,11 @@ public class GuardrailBlock extends FacingBlock {
         return out;
     }
 
+    public static BlockState mirrorFacingArms(BlockState state, Mirror mirror) {
+        // These connection flags use world directions, not directions relative to FACING.
+        return mirrorArms(state.setValue(FACING, mirror.mirror(state.getValue(FACING))), ARMS, mirror);
+    }
+
     @Override
     protected BlockState rotate(BlockState s, Rotation r) {
         int x = s.getValue(NX), z = s.getValue(NZ);
@@ -98,7 +103,7 @@ public class GuardrailBlock extends FacingBlock {
 
     @Override
     protected BlockState mirror(BlockState s, Mirror m) {
-        BlockState out = mirrorArms(super.mirror(s, m), ARMS, m);
+        BlockState out = mirrorFacingArms(s, m);
         return switch (m) {
             case LEFT_RIGHT -> out.setValue(NZ, 2 - s.getValue(NZ));
             case FRONT_BACK -> out.setValue(NX, 2 - s.getValue(NX));
@@ -125,6 +130,12 @@ public class GuardrailBlock extends FacingBlock {
             l.playSound(null, p, getSoundType(s, l, p, pl).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
         return InteractionResult.sidedSuccess(l.isClientSide);
+    }
+
+    @Override
+    protected BlockState shapeKey(BlockState state) {
+        BlockState key = state.setValue(FACING, Direction.NORTH);
+        return ARMS.values().stream().noneMatch(state::getValue) ? key.setValue(POST, false) : key;
     }
 
     @Override

@@ -32,6 +32,7 @@ import com.l1ght.samidare.block.OpenBinBlock;
 import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.block.ManholeBlock;
 import com.l1ght.samidare.block.MultiBlockItem;
+import com.l1ght.samidare.board.DirectionBoardBlock;
 import com.l1ght.samidare.block.NoticeBoardBlock;
 import com.l1ght.samidare.block.ParkAssemblyBlock;
 import com.l1ght.samidare.block.PlanarMultiBlock;
@@ -64,14 +65,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -133,6 +132,10 @@ public final class SamidareContent {
     public static final Map<String, DeferredBlock<? extends Block>> BLOCKS_BY_ID = new LinkedHashMap<>();
     public static final Map<String, DeferredItem<? extends Item>> ITEMS_BY_ID = new LinkedHashMap<>();
     public static final Map<String, List<DeferredItem<? extends Item>>> TAB_ITEMS = new LinkedHashMap<>();
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.city.CityFixtureEntity>> CITY_FIXTURE_BE =
+            BLOCK_ENTITY_TYPES.register("city_fixture", () -> BlockEntityType.Builder.of(com.l1ght.samidare.city.CityFixtureEntity::new,
+                    com.l1ght.samidare.city.CityFixtures.ALL.stream().filter(com.l1ght.samidare.city.CityFixtures.Spec::needsEntity)
+                            .map(spec -> BLOCKS_BY_ID.get(spec.id()).get()).toArray(Block[]::new)).build(null));
     public static final List<DeferredBlock<? extends Block>> TRAM_DOORS = new ArrayList<>();
     public static final DeferredBlock<AutoDoorBlock> AUTO_DOOR = BLOCKS.register("konbini_auto_door",
             () -> new AutoDoorBlock(decoration()));
@@ -162,12 +165,23 @@ public final class SamidareContent {
             BLOCK_ENTITY_TYPES.register("writable_sign", () -> BlockEntityType.Builder.of(com.l1ght.samidare.board.WritableSignBlockEntity::new,
                     BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
                             .filter(block -> block instanceof com.l1ght.samidare.board.WritableSignBlock).toArray(Block[]::new)).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DirectionBoardBlock.Entity>> DIRECTION_BOARD_BE =
+            BLOCK_ENTITY_TYPES.register("direction_board", () -> BlockEntityType.Builder.of(DirectionBoardBlock.Entity::new,
+                    BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
+                            .filter(DirectionBoardBlock.class::isInstance).toArray(Block[]::new)).build(null));
     public static final DeferredBlock<com.l1ght.samidare.screen.ScreenBlock> SHIBUYA_SCREEN = BLOCKS.register("shibuya_screen",
             () -> new com.l1ght.samidare.screen.ScreenBlock(decoration().lightLevel(state -> state.getValue(com.l1ght.samidare.screen.ScreenBlock.LIT) ? 12 : 0)));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.screen.ScreenBlockEntity>> SCREEN_BE =
             BLOCK_ENTITY_TYPES.register("screen", () -> BlockEntityType.Builder.of(com.l1ght.samidare.screen.ScreenBlockEntity::new,
                     java.util.stream.Stream.concat(java.util.stream.Stream.of(SHIBUYA_SCREEN.get()), BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
                             .filter(block -> block instanceof com.l1ght.samidare.screen.BillboardBlock)).toArray(Block[]::new)).build(null));
+    public static final DeferredBlock<com.l1ght.samidare.urban.UrbanBlock> URBAN_PART_CELL = BLOCKS.register("urban_part_cell",
+            () -> new com.l1ght.samidare.urban.UrbanBlock(decoration(), "urban_part_cell"));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.urban.UrbanCell>> URBAN_CELL_BE =
+            BLOCK_ENTITY_TYPES.register("urban_part_cell", () -> BlockEntityType.Builder.of(com.l1ght.samidare.urban.UrbanCell::new,
+                    java.util.stream.Stream.concat(java.util.stream.Stream.of(URBAN_PART_CELL.get()), BLOCKS_BY_ID.values().stream()
+                            .map(DeferredBlock::get).filter(block -> block instanceof com.l1ght.samidare.urban.UrbanBlock))
+                            .toArray(Block[]::new)).build(null));
 
     private SamidareContent() {}
 
@@ -177,12 +191,33 @@ public final class SamidareContent {
         registerStreetAndRetail();
         registerExportedBlocks();
         registerPark();
+        ParkEntrance.register();
+        for (var spec : com.l1ght.samidare.city.CityFixtures.ALL) {
+            registerBlock(spec.id(), () -> new com.l1ght.samidare.city.CityFixtureBlock(decoration(), spec), spec.tab());
+        }
+        ShrineContent.register(modBus);
+        JoineryContent.register();
         registerHeiseiFuturism();
         for (var plant : GardenPlants.ALL) {
             registerBlock(plant.id(), () -> plant.create(decoration()), "parks_sports");
         }
         registerBoardsAndItems();
+        registerDirectionBoards();
         registerTramKit();
+        com.l1ght.samidare.urban.UrbanParts.families().forEach((id, family) -> {
+            if (family.nativeStates() == null) {
+                var legacy = BLOCKS.register(id, () -> new com.l1ght.samidare.urban.UrbanBlock(decoration(), id));
+                BLOCKS_BY_ID.put(id, legacy);
+                ITEMS.register(id, () -> new com.l1ght.samidare.urban.UrbanBlock.ModuleItem(legacy.get()));
+            }
+        });
+        com.l1ght.samidare.urban.StreetKit.blocks().forEach((id, spec) -> {
+            if (spec.cube()) {
+                registerBlock(id, () -> new Block(materialProperties(id)), spec.tab());
+            } else {
+                registerBlock(id, () -> new com.l1ght.samidare.urban.StreetBlock(spec.full() ? common() : decoration(), id, spec), spec.tab());
+            }
+        });
         for (String id : List.of("bogey_enoden", "bogey_n700s")) {
             var staticBogey = BLOCKS.register(id + "_static",
                     () -> new com.l1ght.samidare.block.RailBogeyBlock(decoration().sound(SoundType.METAL), id));
@@ -194,11 +229,23 @@ public final class SamidareContent {
             }
         }
         com.l1ght.samidare.item.TrainPlacer.register();
+        com.l1ght.samidare.terminal.Terminals.register();
+        com.l1ght.samidare.music.MusicPlayers.register();
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
         BLOCK_ENTITY_TYPES.register(modBus);
         ENTITIES.register(modBus);
+    }
+
+    private static void registerDirectionBoards() {
+        for (int width = 2; width <= 3; width++) {
+            for (int height = 1; height <= width; height++) {
+                int w = width, h = height;
+                registerBlock("custom_direction_board_" + w + "x" + h,
+                        () -> new DirectionBoardBlock(decoration().sound(SoundType.METAL), w, h), "signage");
+            }
+        }
     }
 
     private static void registerTabs() {
@@ -212,13 +259,9 @@ public final class SamidareContent {
                 var builder = CreativeModeTab.builder().title(Component.translatable("itemGroup.samidare." + id))
                         .icon(() -> new ItemStack(TAB_ITEMS.get(id).getFirst().get()))
                         .displayItems((parameters, output) -> TAB_ITEMS.get(id).forEach(item -> {
-                            if (item.get() instanceof BlockItem blockItem && blockItem.getBlock() instanceof ShelfBlock) {
-                                for (Props.Goods goods : Props.Goods.values()) {
-                                    ItemStack stack = new ItemStack(blockItem);
-                                    stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(Props.GOODS, goods));
-                                    output.accept(stack);
-                                }
-                            } else output.accept(item.get());
+                            if (com.l1ght.samidare.urban.StreetKit.legacyItem(item.getId().getPath())) return;
+                            // Shelf stock is changed on the placed shelf, not bought as separate items.
+                            output.accept(item.get());
                         }));
                 if (before != null) builder.withTabsAfter(before);
                 return builder.build();
@@ -454,7 +497,7 @@ public final class SamidareContent {
             return new com.l1ght.samidare.block.TicketGateBlock(properties, asset.boxes());
         if (asset.id().equals("road_signal_pole")) return new com.l1ght.samidare.block.SignalMountBlock.Pole(properties);
         if (asset.id().equals("road_signal_controller"))
-            return new com.l1ght.samidare.block.SignalMountBlock(properties, asset.boxes());
+            return new com.l1ght.samidare.block.SignalButtonBlock(properties, true, asset.boxes());
         if (asset.id().equals("road_signal_vehicle") || asset.id().equals("road_signal_pedestrian"))
             return new com.l1ght.samidare.block.RoadSignalBlock(properties, asset.id().equals("road_signal_pedestrian"), asset.boxes());
         if (asset.id().equals("road_signal_button"))
@@ -481,6 +524,8 @@ public final class SamidareContent {
                 ? new UsableFurnitureBlock.TallAppliance(properties, control, index -> exportedBoxes(asset, index))
                 : new UsableFurnitureBlock.Appliance(properties.lightLevel(state ->
                     control.equals("gas") && state.getValue(BlockStateProperties.LIT) ? 4 : 0), control, asset.boxes());
+        if (com.l1ght.samidare.block.MeshTransitionPostBlock.handles(asset.id()))
+            return new com.l1ght.samidare.block.MeshTransitionPostBlock(properties.sound(SoundType.METAL), asset.id(), asset.height());
         if (com.l1ght.samidare.block.MeshTerminalBlock.handles(asset.id()))
             return new com.l1ght.samidare.block.MeshTerminalBlock(properties, asset.id(), asset.height());
         int shelterColumn = BusShelterBlock.moduleColumn(asset.id());
@@ -523,8 +568,16 @@ public final class SamidareContent {
                     ? properties.lightLevel(s -> 10) : properties).noCollission(), asset.boxes())
                     : new FacingBlock(properties.noCollission(), asset.boxes());
             case POWERED -> new PoweredDecorationBlock(properties.lightLevel(state ->
-                    state.getValue(BlockStateProperties.LIT) ? asset.light() : 0), asset.boxes());
-            case LINE -> asset.id().equals("kerb_gutter") ? new com.l1ght.samidare.block.KerbGutterBlock(properties)
+                    state.getValue(BlockStateProperties.LIT) ? asset.light() : 0), asset.id().equals("television_wall"), asset.boxes());
+            case LINE -> asset.id().equals("curtain_wall_glass") ? new com.l1ght.samidare.block.EdgeLineBlock.CurtainWall(
+                            properties.sound(SoundType.GLASS), asset.boxes())
+                    : asset.id().equals("danchi_corridor_railing") || asset.id().equals("danchi_corridor_glass_panel")
+                    ? new com.l1ght.samidare.block.EdgeLineBlock(properties,
+                            com.l1ght.samidare.block.EdgeLineBlock.Kind.CORRIDOR, asset.boxes())
+                    : asset.id().equals("station_platform_wall") ? new com.l1ght.samidare.block.EdgeLineBlock(
+                            properties.sound(SoundType.METAL), com.l1ght.samidare.block.EdgeLineBlock.Kind.PLATFORM_WALL, asset.boxes())
+                    : asset.id().equals("office_desk") ? new com.l1ght.samidare.block.OfficeDeskBlock(properties)
+                    : asset.id().equals("kerb_gutter") ? new com.l1ght.samidare.block.KerbGutterBlock(properties)
                     : com.l1ght.samidare.block.RoofBlock.roof(asset.id())
                     ? new com.l1ght.samidare.block.RoofBlock.Line(properties, asset.id(), asset.boxes())
                     : asset.id().startsWith("shinkansen_") ? new ConnBlock.Fixed(properties,
@@ -544,7 +597,7 @@ public final class SamidareContent {
                             ? properties.lightLevel(state -> com.l1ght.samidare.block.MultiBlock.rowOf(state) == 2 ? 15 : 0) : properties,
                             asset.width(), asset.height(), index -> exportedBoxes(asset, index));
             case GATE -> {
-                yield asset.id().equals("door_lockable") ? new ExportedMultiBlock.Lockable(properties)
+                var gate = asset.id().equals("door_lockable") ? new ExportedMultiBlock.Lockable(properties)
                         : asset.id().equals("door_sliding_automatic")
                         ? new com.l1ght.samidare.block.konbini.ResidentialAutoDoorBlock(properties)
                         : asset.id().equals("door_senbon_koshi") ? new ExportedMultiBlock.Lit(properties.lightLevel(state ->
@@ -561,12 +614,17 @@ public final class SamidareContent {
                         ? new com.l1ght.samidare.block.BuildingDoorBlock(properties, asset.width(),
                                 com.l1ght.samidare.block.BuildingDoorBlock.Kind.forId(asset.id()))
                         : new ExportedMultiBlock.Gate(properties, asset.width(), asset.height()).mesh(ConnectedPanelBlock.Mesh.of(asset.id()));
+                yield switch (asset.id()) {
+                    case "residential_entry_door", "door_sugi", "door_wood_grille", "door_senbon_koshi",
+                         "door_toilet", "door_double" -> gate.woodenSound();
+                    default -> gate;
+                };
             }
             case PLANAR -> new PlanarMultiBlock(asset.id().equals("parking_bay_marking_accessible")
                     ? properties.noCollission() : properties, ExportedBlocks.footprint(asset),
                     !asset.id().startsWith("tram_grooved_rail_curve"), asset.boxes()[0]);
             case PANE -> ConnectedPanelBlock.shiftable(asset.id(), asset.family())
-                    ? new com.l1ght.samidare.block.ShiftPanelBlock(properties, asset.height(), asset.boxes())
+                    ? new com.l1ght.samidare.block.ShiftPanelBlock(properties, asset.id(), asset.height(), asset.boxes())
                     : new ConnectedPanelBlock(properties, asset.height(), ConnectedPanelBlock.isGlassPanel(asset.id()), false,
                             asset.id().equals("ball_net_single"), ConnectedPanelBlock.Mesh.of(asset.id()), asset.boxes());
             case CONE -> new ConnectedPanelBlock(properties, 1, false, true, asset.boxes());
@@ -608,7 +666,7 @@ public final class SamidareContent {
         };
     }
 
-    private static <T extends Block> DeferredBlock<T> registerBlock(String id, java.util.function.Supplier<T> block, String tab) {
+    public static <T extends Block> DeferredBlock<T> registerBlock(String id, java.util.function.Supplier<T> block, String tab) {
         DeferredBlock<T> registered = BLOCKS.register(id, block);
         addItem(id, registered, tab);
         return registered;
@@ -617,12 +675,14 @@ public final class SamidareContent {
     private static <T extends Block> void addItem(String id, DeferredBlock<T> block, String tab) {
         BLOCKS_BY_ID.put(id, block);
         DeferredItem<BlockItem> item = ITEMS.register(id, () -> switch (block.get()) {
+            case com.l1ght.samidare.urban.StreetBlock street -> street.createItem();
             case MultiBlock multi -> new MultiBlockItem(multi);
             case GroundLitterBlock litter -> new GroundLitterBlock.LitterItem(litter);
+            case com.l1ght.samidare.block.ParkAccessRailBlock rail -> new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);
             default -> new BlockItem(block.get(), new Item.Properties());
         });
         ITEMS_BY_ID.put(id, item);
-        TAB_ITEMS.get(tab).add(item);
+        if (tab != null) TAB_ITEMS.get(tab).add(item);
     }
 
     private static BlockBehaviour.Properties materialProperties(String id) {

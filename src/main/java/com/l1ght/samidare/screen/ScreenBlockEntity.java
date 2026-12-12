@@ -19,6 +19,16 @@ public class ScreenBlockEntity extends BlockEntity {
         super(SamidareContent.SCREEN_BE.get(), pos, state);
     }
 
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        // Recheck connections crossing chunk boundaries, not every update in a large saved wall.
+        if (level instanceof net.minecraft.server.level.ServerLevel server && getBlockState().getBlock() instanceof ScreenBlock
+                && ((worldPosition.getX() & 15) % 15 == 0 || (worldPosition.getZ() & 15) % 15 == 0)) {
+            ScreenBlock.queue(server, worldPosition);
+        }
+    }
+
     public static boolean validImage(String id) {
         return id.isEmpty() || preset(id) >= 0 || id.length() == 64 && id.chars().allMatch(c -> c >= '0' && c <= '9' || c >= 'a' && c <= 'f');
     }
@@ -65,7 +75,9 @@ public class ScreenBlockEntity extends BlockEntity {
         precision = validPrecision(value) ? value : 32;
         fit = Math.clamp(tag.getInt("fit"), 0, 2);
         int[] cell = tag.getIntArray("cell");
-        boolean ok = cell.length == 4 && cell[2] > 0 && cell[3] > 0 && cell[0] >= 0 && cell[1] >= 0 && cell[0] < cell[2] && cell[1] < cell[3];
+        boolean ok = cell.length == 4 && cell[2] > 0 && cell[3] > 0
+                && (long) cell[2] * cell[3] <= ScreenBlock.MAX_CELLS
+                && cell[0] >= 0 && cell[1] >= 0 && cell[0] < cell[2] && cell[1] < cell[3];
         u = ok ? cell[0] : 0;
         v = ok ? cell[1] : 0;
         w = ok ? cell[2] : 0;

@@ -1,0 +1,165 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "karado_bead_h": "samidare:block/joinery/karado_bead_h",
+    "karado_frame_h": "samidare:block/joinery/karado_frame_h",
+    "karado_oiled_h": "samidare:block/joinery/karado_oiled_h",
+    "karado_rebate": "samidare:block/joinery/karado_rebate",
+    "particle": "samidare:block/joinery/karado_frame"
+  },
+  "elements": [
+    {
+      "name": "deep lintel",
+      "from": [
+        0,
+        14.5,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            1,
+            16,
+            11.5
+          ]
+        },
+        "down": {
+          "texture": "#karado_rebate",
+          "uv": [
+            0,
+            11.5,
+            16,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "proud lintel nose",
+      "from": [
+        0,
+        15,
+        0.25
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            16,
+            0,
+            0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.25,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            1.0,
+            16,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower lintel quirk",
+      "from": [
+        0,
+        14.5,
+        0.625
+      ],
+      "to": [
+        16,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            16,
+            1,
+            0,
+            1.5
+          ]
+        },
+        "south": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            1,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            0.625,
+            16,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_bead_h",
+          "uv": [
+            0,
+            1.0,
+            16,
+            0.625
+          ]
+        }
+      }
+    }
+  ]
+}

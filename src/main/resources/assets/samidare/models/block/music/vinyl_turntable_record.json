@@ -1,0 +1,659 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "skin": "samidare:block/music/vinyl_turntable",
+    "particle": "samidare:block/music/vinyl_turntable"
+  },
+  "elements": [
+    {
+      "name": "Physical vinyl rim / positive U",
+      "from": [
+        10.47487373,
+        4.5,
+        6.5
+      ],
+      "to": [
+        10.97487373,
+        5.0,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.0,
+            8.25,
+            2.5,
+            8.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Physical vinyl rim / negative U",
+      "from": [
+        2.02512627,
+        4.5,
+        6.5
+      ],
+      "to": [
+        2.52512627,
+        5.0,
+        10.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.25,
+            8.5,
+            0.75,
+            8.5625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Physical vinyl rim / front",
+      "from": [
+        4.5,
+        4.5,
+        12.47487373
+      ],
+      "to": [
+        8.5,
+        5.0,
+        12.97487373
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7.25,
+            8.5,
+            7.75,
+            8.5625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Physical vinyl rim / rear",
+      "from": [
+        4.5,
+        4.5,
+        4.02512627
+      ],
+      "to": [
+        8.5,
+        5.0,
+        4.52512627
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.25,
+            8.5,
+            8.75,
+            8.5625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Physical vinyl rim / front upper chamfer",
+      "from": [
+        7.98743687,
+        4.5,
+        11.23743687
+      ],
+      "to": [
+        11.48743687,
+        5.0,
+        11.73743687
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.25,
+            8.5,
+            9.6875,
+            8.5625
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.73743687,
+          0,
+          11.73743687
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Physical vinyl rim / front lower chamfer",
+      "from": [
+        1.51256313,
+        4.5,
+        11.23743687
+      ],
+      "to": [
+        5.01256313,
+        5.0,
+        11.73743687
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.25,
+            8.5,
+            10.6875,
+            8.5625
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.26256313,
+          0,
+          11.73743687
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Physical vinyl rim / rear upper chamfer",
+      "from": [
+        7.98743687,
+        4.5,
+        5.26256313
+      ],
+      "to": [
+        11.48743687,
+        5.0,
+        5.76256313
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.25,
+            8.5,
+            11.6875,
+            8.5625
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.73743687,
+          0,
+          5.26256313
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Physical vinyl rim / rear lower chamfer",
+      "from": [
+        1.51256313,
+        4.5,
+        5.26256313
+      ],
+      "to": [
+        5.01256313,
+        5.0,
+        5.76256313
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.25,
+            8.5,
+            12.6875,
+            8.5625
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.26256313,
+          0,
+          5.26256313
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Grooves with no baked label / inset face",
+      "from": [
+        4.5,
+        4.735,
+        4.025126265847083
+      ],
+      "to": [
+        8.5,
+        4.985,
+        12.974873734152917
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13.5625,
+            8.503140783230885,
+            14.0625,
+            9.621859216769115
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Grooves with no baked label / side strip -1",
+      "from": [
+        2.025126265847083,
+        4.735,
+        6.5
+      ],
+      "to": [
+        4.5,
+        4.985,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13.253140783230885,
+            8.8125,
+            13.5625,
+            9.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Grooves with no baked label / side strip 1",
+      "from": [
+        8.5,
+        4.735,
+        6.5
+      ],
+      "to": [
+        10.974873734152917,
+        4.985,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            14.0625,
+            8.8125,
+            14.371859216769115,
+            9.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Grooves with no baked label / chamfer closure -1 -1",
+      "from": [
+        1.5125631329235416,
+        4.722,
+        5.262563132923542
+      ],
+      "to": [
+        5.012563132923542,
+        4.972,
+        7.012563132923542
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            15.0,
+            8.5,
+            15.4375,
+            8.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.2625631329235416,
+          4.985,
+          5.262563132923542
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Grooves with no baked label / chamfer closure -1 1",
+      "from": [
+        1.5125631329235416,
+        4.722,
+        9.987436867076458
+      ],
+      "to": [
+        5.012563132923542,
+        4.972,
+        11.737436867076458
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.0,
+            8.75,
+            3.4375,
+            9.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.2625631329235416,
+          4.985,
+          11.737436867076458
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Grooves with no baked label / chamfer closure 1 -1",
+      "from": [
+        7.987436867076458,
+        4.722,
+        5.262563132923542
+      ],
+      "to": [
+        11.487436867076458,
+        4.972,
+        7.012563132923542
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0,
+            8.75,
+            4.4375,
+            9.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.737436867076458,
+          4.985,
+          5.262563132923542
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Grooves with no baked label / chamfer closure 1 1",
+      "from": [
+        7.987436867076458,
+        4.722,
+        9.987436867076458
+      ],
+      "to": [
+        11.487436867076458,
+        4.972,
+        11.737436867076458
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.0,
+            8.75,
+            5.4375,
+            9.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.737436867076458,
+          4.985,
+          11.737436867076458
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "B-side grooves / inset face",
+      "from": [
+        4.5,
+        4.515,
+        4.025126265847083
+      ],
+      "to": [
+        8.5,
+        4.765,
+        12.974873734152917
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.5625,
+            9.003140783230885,
+            2.0625,
+            10.121859216769115
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "B-side grooves / side strip -1",
+      "from": [
+        2.025126265847083,
+        4.515,
+        6.5
+      ],
+      "to": [
+        4.5,
+        4.765,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.2531407832308854,
+            9.3125,
+            1.5625,
+            9.8125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "B-side grooves / side strip 1",
+      "from": [
+        8.5,
+        4.515,
+        6.5
+      ],
+      "to": [
+        10.974873734152917,
+        4.765,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2.0625,
+            9.3125,
+            2.3718592167691144,
+            9.8125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "B-side grooves / chamfer closure -1 -1",
+      "from": [
+        1.5125631329235416,
+        4.528,
+        5.262563132923542
+      ],
+      "to": [
+        5.012563132923542,
+        4.778,
+        7.012563132923542
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.0,
+            8.75,
+            6.4375,
+            9.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.2625631329235416,
+          4.515,
+          5.262563132923542
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "B-side grooves / chamfer closure -1 1",
+      "from": [
+        1.5125631329235416,
+        4.528,
+        9.987436867076458
+      ],
+      "to": [
+        5.012563132923542,
+        4.778,
+        11.737436867076458
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.25,
+            9.25,
+            0.6875,
+            9.5
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          3.2625631329235416,
+          4.515,
+          11.737436867076458
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "B-side grooves / chamfer closure 1 -1",
+      "from": [
+        7.987436867076458,
+        4.528,
+        5.262563132923542
+      ],
+      "to": [
+        11.487436867076458,
+        4.778,
+        7.012563132923542
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7.0,
+            9.25,
+            7.4375,
+            9.5
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.737436867076458,
+          4.515,
+          5.262563132923542
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "B-side grooves / chamfer closure 1 1",
+      "from": [
+        7.987436867076458,
+        4.528,
+        9.987436867076458
+      ],
+      "to": [
+        11.487436867076458,
+        4.778,
+        11.737436867076458
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            8.0,
+            9.25,
+            8.4375,
+            9.5
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          9.737436867076458,
+          4.515,
+          11.737436867076458
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      }
+    }
+  ],
+  "gui_light": "front"
+}

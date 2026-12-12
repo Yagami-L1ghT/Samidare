@@ -37,28 +37,12 @@
     },
     {
       "apply": {
-        "model": "samidare:block/fence/green_mesh_side_cutout"
-      },
-      "when": {
-        "north": "true"
-      }
-    },
-    {
-      "apply": {
         "model": "samidare:block/fence/green_mesh_side_cutout",
         "y": 90
       },
       "when": {
-        "east": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "samidare:block/fence/green_mesh_side_cutout",
-        "y": 180
-      },
-      "when": {
-        "south": "true"
+        "facing": "north",
+        "right_link": "true"
       }
     },
     {
@@ -67,7 +51,105 @@
         "y": 270
       },
       "when": {
-        "west": "true"
+        "facing": "north",
+        "left_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout"
+      },
+      "when": {
+        "facing": "north",
+        "front_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout",
+        "y": 180
+      },
+      "when": {
+        "facing": "east",
+        "right_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout"
+      },
+      "when": {
+        "facing": "east",
+        "left_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "front_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout",
+        "y": 270
+      },
+      "when": {
+        "facing": "south",
+        "right_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout",
+        "y": 90
+      },
+      "when": {
+        "facing": "south",
+        "left_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "front_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout"
+      },
+      "when": {
+        "facing": "west",
+        "right_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout",
+        "y": 180
+      },
+      "when": {
+        "facing": "west",
+        "left_link": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/fence/green_mesh_side_cutout",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "front_link": "true"
       }
     }
   ]

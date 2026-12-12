@@ -1,11 +1,16 @@
 package com.l1ght.samidare.block;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import static com.l1ght.samidare.block.Shape.b;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN;
@@ -27,6 +32,7 @@ public final class PhoneBoothBlock extends ExportedMultiBlock.Gate {
             b(2.78, 13.39, 10.14, 13.22, 14.03, 14.68),
             b(4, 14.03, 10.15, 12, 24.05, 14.54)
     };
+    private final Map<BlockState, VoxelShape> collision = new ConcurrentHashMap<>();
 
     public PhoneBoothBlock(Properties properties) {
         super(properties, 1, 2, true, false);
@@ -45,11 +51,32 @@ public final class PhoneBoothBlock extends ExportedMultiBlock.Gate {
     }
 
     @Override
+    protected VoxelShape computeShape(BlockState state) {
+        // Send a normal click on the in-cell hinge edge. Otherwise the client
+        // ray can report a point on the swung leaf too far outside its owning
+        // cell for the server to accept. The real collision still swings out.
+        return Shape.of(boxes(state), state.getValue(FACING), 0, 0);
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return collision.computeIfAbsent(state, s -> Shape.unclipped(boxes(s), s.getValue(FACING)));
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        // The handset and glass walls are fixed. Operate the front leaf from either side.
-        if (hit.getDirection().getAxis() != state.getValue(FACING).getAxis() && !state.getValue(OPEN)) {
-            return InteractionResult.PASS;
-        }
+        // Use the actual leaf, not a cardinal side of the enclosing cell. An open
+        // leaf is perpendicular to the front and extends beyond that cell.
+        var front = state.getValue(FACING);
+        var right = front.getClockWise();
+        var point = hit.getLocation().subtract(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
+        double x = 8 + 16 * (point.x * right.getStepX() + point.z * right.getStepZ());
+        double y = 16 * point.y + 16 * rowOf(state);
+        double z = 8 - 16 * (point.x * front.getStepX() + point.z * front.getStepZ());
+        double[] leaf = state.getValue(OPEN) ? OPEN_LEAF : CLOSED_LEAF;
+        // The handle and window frame may be a few pixels in front of the panel's plane.
+        if (x < leaf[0] - .7 || x > leaf[3] + .7 || y < leaf[1] - .4 || y > leaf[4] + .4
+                || z < leaf[2] - .7 || z > leaf[5] + .7) return InteractionResult.PASS;
         return super.useWithoutItem(state, level, pos, player, hit);
     }
 }

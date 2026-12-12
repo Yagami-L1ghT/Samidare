@@ -1,5 +1,4 @@
 {
-  "parent": "block/block",
   "elements": [
     {
       "faces": {
@@ -159,15 +158,6 @@
             5.375
           ]
         },
-        "up": {
-          "texture": "#body",
-          "uv": [
-            14.125,
-            5.125,
-            14.375,
-            5.375
-          ]
-        },
         "west": {
           "texture": "#body",
           "uv": [
@@ -186,8 +176,68 @@
       "name": "neck",
       "to": [
         9.0,
-        3.2,
+        4.7,
         9.4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#body",
+          "uv": [
+            5.125,
+            9.125,
+            5.375,
+            9.375
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            5.625,
+            9.125,
+            5.875,
+            9.375
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            4.125,
+            9.125,
+            4.375,
+            9.375
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            4.625,
+            9.125,
+            4.875,
+            9.375
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            5.625,
+            9.125,
+            5.875,
+            9.375
+          ]
+        }
+      },
+      "from": [
+        6.55,
+        4.45,
+        8.78
+      ],
+      "name": "neck_mount",
+      "to": [
+        9.45,
+        6.25,
+        9.48
       ]
     },
     {
@@ -1485,6 +1535,7 @@
       ]
     }
   ],
+  "parent": "block/block",
   "textures": {
     "body": "samidare:block/furniture/elec",
     "particle": "samidare:block/furniture/elec"

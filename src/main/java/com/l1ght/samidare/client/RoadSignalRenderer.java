@@ -44,7 +44,7 @@ final class RoadSignalRenderer implements BlockEntityRenderer<RoadSignalBlock.En
         var state = entity.getBlockState();
         long time = entity.getLevel().getGameTime();
         var block = (RoadSignalBlock) state.getBlock();
-        int lamp = RoadSignalBlock.lamp(time, state.getValue(RoadSignalBlock.FACING), block.pedestrian);
+        int lamp = block.currentLamp(state, time);
         if (lamp < 0) return;
         ModelResourceLocation location = block.pedestrian ? (lamp == 0 ? PED_GREEN : PED_RED)
                 : (lamp == 0 ? VEHICLE_GREEN : lamp == 1 ? VEHICLE_YELLOW : VEHICLE_RED);

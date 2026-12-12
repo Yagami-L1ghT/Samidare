@@ -43,7 +43,7 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
         pose.pushPose();
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
-        pose.translate(.5, 1, (b[2] - .05) / 16 - .5);
+        pose.translate(.5, 1, (b[2] - .05) / 16 - .5 + block.mountInset(sign.getLevel(), pos, state));
         pose.mulPose(Axis.ZP.rotationDegrees(180));
         if (vertical) drawColumn(sign, pose, buffers, x0, x1, y0, y1, color, lit);
         else drawLines(sign, pose, buffers, x0, x1, y0, y1, color, lit);
@@ -87,8 +87,13 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
     public AABB getRenderBoundingBox(WritableSignBlockEntity sign) {
         var pos = sign.getBlockPos();
         var state = sign.getBlockState();
-        if (!(state.getBlock() instanceof WritableSignBlock block) || block.run == WritableSignBlock.Run.NONE || sign.getLevel() == null)
+        if (!(state.getBlock() instanceof WritableSignBlock block) || sign.getLevel() == null)
             return new AABB(pos);
+        if (block.run == WritableSignBlock.Run.NONE) {
+            var front = state.getValue(HorizontalDirectionalBlock.FACING);
+            return block.mountInset(sign.getLevel(), pos, state) == 0 ? new AABB(pos)
+                    : new AABB(pos).minmax(new AABB(pos.relative(front.getOpposite())));
+        }
         return new AABB(pos).minmax(new AABB(pos.relative(block.forward(state), block.length(sign.getLevel(), pos, state) - 1)));
     }
 }

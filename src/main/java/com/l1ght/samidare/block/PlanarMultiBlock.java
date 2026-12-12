@@ -20,7 +20,7 @@ public class PlanarMultiBlock extends MultiBlock {
     private final boolean needsFloor;
 
     public PlanarMultiBlock(Properties properties, List<Cell> parts, boolean needsFloor, double[] box) {
-        super(properties, 1, 1, box);
+        super(properties, 1, 1, withReflection(), box);
         this.parts = parts;
         this.needsFloor = needsFloor;
         Cell root = parts.getFirst();
@@ -29,7 +29,7 @@ public class PlanarMultiBlock extends MultiBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, X, Z);
+        builder.add(FACING, X, Z, REFLECTED);
     }
 
     @Override
@@ -49,8 +49,9 @@ public class PlanarMultiBlock extends MultiBlock {
     public BlockPos anchorPos(BlockState state, BlockPos pos) {
         Direction facing = state.getValue(FACING);
         Cell root = parts.getFirst();
-        return pos.relative(facing.getClockWise(), root.x() - state.getValue(X))
-                .relative(facing.getOpposite(), root.z() - state.getValue(Z));
+        var offset = BlockPos.ZERO.relative(facing.getClockWise(), state.getValue(X) - root.x())
+                .relative(facing.getOpposite(), state.getValue(Z) - root.z());
+        return pos.subtract(memberOffset(state, offset));
     }
 
     @Override
@@ -75,12 +76,4 @@ public class PlanarMultiBlock extends MultiBlock {
         return Shape.of(boxes, state.getValue(FACING), 0, 0);
     }
 
-    @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
-        if (mirror == net.minecraft.world.level.block.Mirror.NONE) return state;
-        int max = parts.stream().mapToInt(Cell::x).max().orElse(0);
-        boolean symmetric = parts.stream().allMatch(cell -> parts.contains(new Cell(max - cell.x(), cell.z())));
-        if (!symmetric) return state;
-        return super.mirror(state, mirror).setValue(X, max - state.getValue(X));
-    }
 }

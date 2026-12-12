@@ -104,7 +104,7 @@ public abstract class AeroBarBlock extends FacingBlock {
             return side.getAxis().isHorizontal() ? connect(state, level, pos) : state;
         }
 
-        private BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
+        public BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
             Direction facing = state.getValue(FACING);
             Direction east = facing.getClockWise();
             Direction west = facing.getCounterClockWise();

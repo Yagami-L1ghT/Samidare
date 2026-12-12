@@ -55,11 +55,19 @@ public final class AutoDoorBlockEntity extends BlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide && getBlockState().getValue(BlockStateProperties.OPEN)) {
-            level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            AutoDoorBlock.register(server, worldPosition);
+            if (getBlockState().getValue(BlockStateProperties.OPEN)) {
+                server.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+            }
         }
     }
 
+    @Override
+    public void setRemoved() {
+        if (level instanceof net.minecraft.server.level.ServerLevel server) AutoDoorBlock.unregister(server, worldPosition);
+        super.setRemoved();
+    }
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);

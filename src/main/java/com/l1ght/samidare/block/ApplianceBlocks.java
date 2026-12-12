@@ -37,6 +37,7 @@ public final class ApplianceBlocks {
 
     private static final class KitchenSink extends UsableFurnitureBlock.Appliance implements BasinWater.Fixture {
         private final BasinWater.Basin basin;
+        private final double faucetX;
 
         KitchenSink(Properties properties, double x) {
             super(properties, "water", Shape.b(0, 0, 1.21, 16, 15.70, 16),
@@ -44,6 +45,18 @@ public final class ApplianceBlocks {
                     Shape.b(x-1.04, 15.70, 13.22, x+1.43, 20.99, 15.15),
                     Shape.b(x-.49, 19.93, 9.39, x+.49, 21.06, 13.22));
             basin = x == 8 ? BasinWater.Basin.DOUBLE_SINK : BasinWater.Basin.SINGLE_SINK;
+            faucetX = x;
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            var front = state.getValue(FACING);
+            var offset = hit.getLocation().subtract(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
+            var right = front.getClockWise();
+            double x = 8 + 16 * (offset.x * right.getStepX() + offset.z * right.getStepZ());
+            double z = 8 - 16 * (offset.x * front.getStepX() + offset.z * front.getStepZ());
+            if (offset.y < .91 || Math.abs(x - faucetX) > 2.1 || z < 8.85 || z > 15.6) return InteractionResult.PASS;
+            return super.useWithoutItem(state, level, pos, player, hit);
         }
 
         @Override
@@ -127,6 +140,7 @@ public final class ApplianceBlocks {
             if (!level.isClientSide && level.getBlockEntity(pos) == null) level.setBlockEntity(newBlockEntity(pos, state));
             if (!washer) return super.useWithoutItem(state, level, pos, player, hit);
             boolean open = state.getValue(OPEN);
+            if (!operatingFace(state, hit, open)) return InteractionResult.PASS;
             if (player.isShiftKeyDown() && open) return InteractionResult.sidedSuccess(level.isClientSide);
             return UsableFurnitureBlock.toggle(level, pos, "wash", () -> {
                 BlockState next = player.isShiftKeyDown() ? state.cycle(LIT)
@@ -159,6 +173,7 @@ public final class ApplianceBlocks {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!operatingFace(state, hit, state.getValue(OPEN))) return InteractionResult.PASS;
             BlockPos anchor = anchorPos(state, pos);
             if (!isComplete(level, state, anchor)) return InteractionResult.FAIL;
             return UsableFurnitureBlock.toggle(level, pos, "power", () -> {
@@ -212,8 +227,7 @@ public final class ApplianceBlocks {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (hit.getDirection() == net.minecraft.core.Direction.UP && !player.getMainHandItem().isEmpty())
-                return InteractionResult.PASS;
+            if (!operatingFace(state.setValue(FACING, modelFacing(state)), hit, state.getValue(OPEN))) return InteractionResult.PASS;
             var shape = state.getValue(conn());
             if (!shape.linear() && !shape.outer() && !state.getValue(OPEN)) return InteractionResult.PASS;
             return UsableFurnitureBlock.toggle(level, pos, "drawer",
@@ -232,6 +246,12 @@ public final class ApplianceBlocks {
                     : state.getValue(OPEN) ? new double[][]{body, drawer} : new double[][]{body};
             return Shape.unclipped(bounds, modelFacing(state));
         }
+    }
+
+    private static boolean operatingFace(BlockState state, BlockHitResult hit, boolean open) {
+        var front = state.getValue(FacingBlock.FACING);
+        var side = hit.getDirection();
+        return side == front || open && side.getAxis().isHorizontal() && side != front.getOpposite();
     }
 
     private ApplianceBlocks() {}

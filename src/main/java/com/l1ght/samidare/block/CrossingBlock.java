@@ -60,7 +60,7 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!player.isShiftKeyDown() || !player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof Entity crossing) {
             crossing.automatic = !crossing.automatic;
             crossing.setChanged();

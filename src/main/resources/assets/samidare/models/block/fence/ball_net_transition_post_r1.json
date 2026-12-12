@@ -1,0 +1,60 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "body": "samidare:block/fence/mesh_transition",
+    "particle": "samidare:block/fence/mesh_transition"
+  },
+  "elements": [
+    {
+      "name": "upright tube",
+      "from": [
+        6.5,
+        0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            4.5,
+            0.0,
+            5.25,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            4.5,
+            0.0,
+            5.25,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            4.5,
+            0.0,
+            5.25,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            4.5,
+            0.0,
+            5.25,
+            4.0
+          ]
+        }
+      }
+    }
+  ]
+}

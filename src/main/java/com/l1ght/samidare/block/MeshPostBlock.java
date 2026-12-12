@@ -1,5 +1,6 @@
 package com.l1ght.samidare.block;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -11,22 +12,33 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class MeshPostBlock extends FacingBlock {
-    private final String id;
+    private static final ThreadLocal<MeshPostLayout> CONSTRUCTING = new ThreadLocal<>();
+    private final MeshPostLayout sockets;
 
     public MeshPostBlock(Properties properties, String id, double[]... boxes) {
-        super(properties, boxes);
-        this.id = id;
+        this(properties, java.util.Objects.requireNonNull(MeshPostLayout.forId(id)), boxes);
+    }
+
+    private MeshPostBlock(Properties properties, MeshPostLayout sockets, double[]... boxes) {
+        super(layout(properties, sockets), boxes);
+        CONSTRUCTING.remove();
+        this.sockets = sockets;
+        var state = defaultBlockState();
+        for (var port : sockets.ports()) state = state.setValue(port.property(), false);
+        registerDefaultState(state);
+    }
+
+    private static Properties layout(Properties properties, MeshPostLayout sockets) {
+        CONSTRUCTING.set(sockets);
+        return properties;
     }
 
     boolean hasPort(BlockState state, Direction side) {
-        Direction facing = state.getValue(FACING);
-        Direction east = facing.getClockWise();
-        return switch (id) {
-            case "green_mesh_corner_post" -> side == east || side == facing.getOpposite();
-            case "green_mesh_end_post" -> side == east;
-            default -> side.getAxis() == east.getAxis();
-        };
+        return sockets.hasPort(state, side);
     }
+
+    @Override
+    protected MapCodec<MeshPostBlock> codec() { return simpleCodec(p -> new MeshPostBlock(p, sockets, boxes)); }
 
     @Override
     protected void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState previous, boolean moving) {
@@ -41,28 +53,38 @@ public final class MeshPostBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
-        return GuardrailBlock.rotateArms(super.rotate(state, rotation), GuardrailBlock.ARMS, rotation);
-    }
-
-    @Override
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
-        return GuardrailBlock.mirrorArms(super.mirror(state, mirror), GuardrailBlock.ARMS, mirror);
+        return sockets.mirror(state, mirror);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        GuardrailBlock.ARMS.values().forEach(builder::add);
+        builder.add(CONSTRUCTING.get().properties());
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = super.getStateForPlacement(context);
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            state = connect(state, side, context.getLevel().getBlockState(context.getClickedPos().relative(side)));
+        BlockState preferred = super.getStateForPlacement(context);
+        BlockState result = preferred;
+        int score = -1;
+        var front = preferred.getValue(FACING);
+        for (int turn = 0; turn < 4; turn++, front = front.getClockWise()) {
+            BlockState state = preferred.setValue(FACING, front);
+            int fits = 0;
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                if (!hasPort(state, side)) continue;
+                state = connect(state, side, context.getLevel().getBlockState(context.getClickedPos().relative(side)));
+                if (sockets.connected(state, side)) {
+                    fits += side == context.getClickedFace().getOpposite() ? 4 : 1;
+                }
+            }
+            if (fits > score) {
+                result = state;
+                score = fits;
+            }
         }
-        return state;
+        return result;
     }
 
     @Override
@@ -72,18 +94,20 @@ public final class MeshPostBlock extends FacingBlock {
     }
 
     BlockState connect(BlockState state, Direction side, BlockState neighbor) {
-        return state.setValue(GuardrailBlock.ARMS.get(side), hasPort(state, side) && (
+        return sockets.set(state, side,
                 neighbor.getBlock() instanceof ConnectedPanelBlock panel && panel.greenMesh() && panel.hasPort(neighbor, side.getOpposite())
                 || neighbor.getBlock() instanceof MeshPostBlock post && post.hasPort(neighbor, side.getOpposite())
+                || neighbor.getBlock() instanceof MeshTransitionPostBlock post
+                   && post.accepts(neighbor, ConnectedPanelBlock.Mesh.GREEN, side.getOpposite())
                 || neighbor.getBlock() instanceof ExportedMultiBlock.Gate gate
-                   && gate.connectsMesh(neighbor, ConnectedPanelBlock.Mesh.GREEN, side.getOpposite())));
+                   && gate.connectsMesh(neighbor, ConnectedPanelBlock.Mesh.GREEN, side.getOpposite()));
     }
 
     @Override
     protected VoxelShape computeShape(BlockState state) {
         VoxelShape shape = super.computeShape(state);
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (state.getValue(GuardrailBlock.ARMS.get(side))) {
+            if (sockets.connected(state, side)) {
                 shape = Shapes.or(shape, Shape.of(new double[][]{Shape.b(7.4, 0, 0, 8.6, 16, 8)}, side, 0, 0));
             }
         }

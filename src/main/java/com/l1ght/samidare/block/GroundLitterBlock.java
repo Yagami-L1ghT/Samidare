@@ -89,6 +89,10 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
             return layer(size() - 1);
         }
 
+        public Mound add(Material material) {
+            return new Mound(stack | ((material.ordinal() + 1) << (size() * 3)), surface);
+        }
+
         public int height(int quarter) {
             return (int) ((surface >>> (quarter * HEIGHT_BITS)) & HEIGHT_MASK);
         }
@@ -239,7 +243,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
             if (player == null || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())
                     || mound.size() >= MAX_LAYERS) return InteractionResult.FAIL;
             if (!level.isClientSide) {
-                entity.setMound(new Mound(mound.stack() | ((material.ordinal() + 1) << (mound.size() * 3)), mound.surface()));
+                entity.setMound(mound.add(material));
                 context.getItemInHand().consume(1, player);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
@@ -263,6 +267,12 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
         public Entity(BlockPos pos, BlockState state) {
             super(SamidareContent.GROUND_LITTER_BE.get(), pos, state);
             mound = new Mound(((GroundLitterBlock) state.getBlock()).initial.ordinal() + 1, FULL_SURFACE);
+        }
+
+        public static Entity preview(BlockPos pos, BlockState state, List<Material> layers) {
+            var entity = new Entity(pos, state);
+            for (int i = 1; i < layers.size(); i++) entity.mound = entity.mound.add(layers.get(i));
+            return entity;
         }
 
         public Mound mound() {

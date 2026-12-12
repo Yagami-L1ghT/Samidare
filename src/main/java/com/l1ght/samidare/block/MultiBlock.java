@@ -1,28 +1,84 @@
 package com.l1ght.samidare.block;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.Arrays;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.SupportType;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public class MultiBlock extends FacingBlock {
     public final int w, h;
+    public static final BooleanProperty REFLECTED = BooleanProperty.create("reflected");
+    private final java.util.Map<BlockState, VoxelShape> reflectedShapes = new ConcurrentHashMap<>();
 
     private record Layout(int width, int height, Property<?>[] extra) {}
 
     private static final ThreadLocal<Layout> CONSTRUCTING = new ThreadLocal<>();
     private static final Property<?>[] NO_EXTRA_STATES = {};
+    private record Removal(Level level, MultiBlock block, BlockPos anchor) {}
+    private static final ThreadLocal<Set<Removal>> REMOVING = ThreadLocal.withInitial(HashSet::new);
+
+    protected boolean canPrune(BlockState state) {
+        return false;
+    }
+
+    public static void allowPruning(PlayerInteractEvent.RightClickBlock event) {
+        if (!event.getEntity().isShiftKeyDown() || !event.getItemStack().is(net.minecraft.world.item.Items.SHEARS)
+                || event.getUseBlock() != net.neoforged.neoforge.common.util.TriState.DEFAULT) return;
+        var state = event.getLevel().getBlockState(event.getPos());
+        if (state.getBlock() instanceof MultiBlock assembly && assembly.canPrune(state)) {
+            event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
+        }
+    }
+
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state,
+            Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        if (!player.isShiftKeyDown() || !stack.is(net.minecraft.world.item.Items.SHEARS) || !canPrune(state)) {
+            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        if (level instanceof ServerLevel && player.mayBuild() && level.mayInteract(player, pos)
+                && player.mayUseItemAt(pos, hit.getDirection(), stack)) {
+            var active = REMOVING.get();
+            var removal = new Removal(level, this, anchorPos(state, pos));
+            if (active.add(removal)) {
+                try {
+                    if (level.setBlock(pos, Blocks.AIR.defaultBlockState(), UPDATE_ALL | UPDATE_SUPPRESS_DROPS)) {
+                        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.SHEEP_SHEAR, net.minecraft.sounds.SoundSource.BLOCKS, .5f, 1.15f);
+                        if (!player.isCreative() && player instanceof net.minecraft.server.level.ServerPlayer server) {
+                            stack.hurtAndBreak(1, server, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+                        }
+                    }
+                } finally {
+                    active.remove(removal);
+                    if (active.isEmpty()) REMOVING.remove();
+                }
+            }
+        }
+        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
 
     // Block calls createBlockStateDefinition before the instance fields are assigned.
     private static Properties layout(Properties p, int w, int h, Property<?>[] extra) {
@@ -42,7 +98,45 @@ public class MultiBlock extends FacingBlock {
         BlockState s = defaultBlockState();
         if (s.hasProperty(col())) s = s.setValue(col(), 0);
         if (s.hasProperty(rowProperty(h))) s = s.setValue(rowProperty(h), 0);
+        if (s.hasProperty(REFLECTED)) s = s.setValue(REFLECTED, false);
         registerDefaultState(s);
+    }
+
+    protected static Property<?>[] withReflection(Property<?>... extra) {
+        var out = Arrays.copyOf(extra, extra.length + 1);
+        out[extra.length] = REFLECTED;
+        return out;
+    }
+
+    public static boolean reflected(BlockState state) {
+        return state.hasProperty(REFLECTED) && state.getValue(REFLECTED);
+    }
+
+    protected static BlockPos memberOffset(BlockState state, BlockPos normal) {
+        if (!reflected(state)) return normal;
+        return state.getValue(FACING).getAxis() == Direction.Axis.Z
+                ? new BlockPos(-normal.getX(), normal.getY(), normal.getZ())
+                : new BlockPos(normal.getX(), normal.getY(), -normal.getZ());
+    }
+
+    protected static VoxelShape reflectShape(BlockState state, VoxelShape normal) {
+        if (!reflected(state) || normal.isEmpty()) return normal;
+        boolean flipX = state.getValue(FACING).getAxis() == Direction.Axis.Z;
+        VoxelShape result = Shapes.empty();
+        for (var box : normal.toAabbs()) {
+            var flipped = flipX
+                    ? Shapes.box(1 - box.maxX, box.minY, box.minZ, 1 - box.minX, box.maxY, box.maxZ)
+                    : Shapes.box(box.minX, box.minY, 1 - box.maxZ, box.maxX, box.maxY, 1 - box.minZ);
+            result = Shapes.joinUnoptimized(result, flipped, BooleanOp.OR);
+        }
+        return result.optimize();
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (!reflected(state)) return super.getShape(state, level, pos, context);
+        return reflectedShapes.computeIfAbsent(shapeKey(state),
+                s -> reflectShape(s, super.getShape(s.setValue(REFLECTED, false), level, pos, context)));
     }
 
     public static int rowOf(BlockState s) {
@@ -107,7 +201,9 @@ public class MultiBlock extends FacingBlock {
     }
 
     public List<BlockPos> cells(BlockState state, BlockPos anchor) {
-        return cells(state.getValue(FACING), anchor);
+        var normal = cells(state.getValue(FACING), anchor);
+        return reflected(state) ? normal.stream().map(pos -> anchor.offset(memberOffset(state, pos.subtract(anchor)))).toList()
+                : normal;
     }
 
     public BlockState member(BlockState state, int col, int row) {
@@ -121,7 +217,8 @@ public class MultiBlock extends FacingBlock {
     }
 
     public boolean memberMatches(BlockState state, BlockState group, BlockPos p, BlockPos anchor) {
-        return state.is(this) && state.getValue(FACING) == group.getValue(FACING) && anchorPos(state, p).equals(anchor);
+        return state.is(this) && state.getValue(FACING) == group.getValue(FACING)
+                && reflected(state) == reflected(group) && anchorPos(state, p).equals(anchor);
     }
 
     public boolean isComplete(Level level, BlockState state, BlockPos anchor) {
@@ -140,6 +237,10 @@ public class MultiBlock extends FacingBlock {
         return true;
     }
 
+    public boolean hasSupport(Level level, BlockPos anchor, BlockState state) {
+        return hasSupport(level, anchor, state.getValue(FACING));
+    }
+
     protected boolean needsSupport(int col) {
         return true;
     }
@@ -156,13 +257,44 @@ public class MultiBlock extends FacingBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         super.onRemove(state, level, pos, replacement, moved);
-        if (level.isClientSide || replacement.is(this)) return;
+        if (level.isClientSide || replacement.is(this) || moved) return;
         BlockPos anchor = anchorPos(state, pos);
-        for (BlockPos other : cells(state, anchor)) {
-            if (!other.equals(pos) && level.hasChunkAt(other)
-                    && memberMatches(level.getBlockState(other), state, other, anchor)) {
-                level.setBlock(other, Blocks.AIR.defaultBlockState(), UPDATE_ALL | UPDATE_SUPPRESS_DROPS);
+        var removal = new Removal(level, this, anchor);
+        var active = REMOVING.get();
+        if (!active.add(removal)) return;
+        try {
+            // Clearing each member calls onRemove again. One pass owns this assembly.
+            for (BlockPos other : cells(state, anchor)) {
+                if (other.equals(pos) || level.isOutsideBuildHeight(other)) continue;
+                if (!level.hasChunkAt(other)) {
+                    if (level instanceof ServerLevel server) MultiBlockCleanup.defer(server, other, state, anchor);
+                } else if (memberMatches(level.getBlockState(other), state, other, anchor)) {
+                    removeMember(level, other);
+                }
             }
+        } finally {
+            active.remove(removal);
+            if (active.isEmpty()) REMOVING.remove();
+        }
+    }
+
+    static void removeMember(Level level, BlockPos pos) {
+        boolean boundary = (pos.getX() & 15) == 0 || (pos.getX() & 15) == 15 || (pos.getZ() & 15) == 0 || (pos.getZ() & 15) == 15;
+        if (boundary && level instanceof ServerLevel server
+                && Direction.Plane.HORIZONTAL.stream().anyMatch(d -> !level.hasChunkAt(pos.relative(d)))) {
+            // Vanilla's ordinary neighbor broadcast reads all six neighbours and may load a missing chunk.
+            var before = level.getBlockState(pos);
+            var air = Blocks.AIR.defaultBlockState();
+            int flags = UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE | UPDATE_SUPPRESS_DROPS;
+            if (!level.setBlock(pos, air, flags)) return;
+            for (Direction side : Direction.values()) {
+                var near = pos.relative(side);
+                if (!level.hasChunkAt(near)) continue;
+                server.neighborChanged(near, before.getBlock(), pos);
+                server.neighborShapeChanged(side.getOpposite(), air, near, pos, UPDATE_CLIENTS | UPDATE_SUPPRESS_DROPS, 32);
+            }
+        } else {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), UPDATE_ALL | UPDATE_SUPPRESS_DROPS);
         }
     }
 
@@ -188,8 +320,9 @@ public class MultiBlock extends FacingBlock {
 
     @Override
     protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
-        BlockState out = super.mirror(state, mirror);
-        return mirror == net.minecraft.world.level.block.Mirror.NONE || !state.hasProperty(col()) ? out
-                : out.setValue(col(), w - 1 - colOf(state));
+        if (mirror == net.minecraft.world.level.block.Mirror.NONE) return state;
+        BlockState out = state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
+        if (state.hasProperty(REFLECTED)) return out.cycle(REFLECTED);
+        return state.hasProperty(col()) ? out.setValue(col(), w - 1 - colOf(state)) : out;
     }
 }

@@ -1,8 +1,8 @@
 package com.l1ght.samidare.board;
 
-import com.l1ght.samidare.block.Conn;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Props;
+import com.l1ght.samidare.urban.StreetBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class WritableSignBlock extends FacingBlock implements EntityBlock {
     public enum Run { NONE, HORIZONTAL, VERTICAL }
@@ -30,6 +32,7 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     public final boolean powered;
     public final double[] face;
     public double[] plane;
+    private boolean nameplate;
     public int ink = Board.PALETTE[10];
 
     public WritableSignBlock(Properties properties, Run run, boolean powered, double[] face) {
@@ -49,6 +52,7 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     }
 
     public WritableSignBlock plane(String id) {
+        nameplate = id.startsWith("nameplate_");
         plane = switch (id) {
             case "menu_board" -> new double[]{2, 2, 14.9, 14, 14, 16};
             case "building_number" -> new double[]{5.4, 4.6, 14.9, 10.6, 11.4, 16};
@@ -58,6 +62,37 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
         };
         if (id.equals("menu_board") || id.equals("building_number") || id.equals("floor_sign")) ink = Board.PALETTE[13];
         return this;
+    }
+
+    public double mountInset(BlockGetter level, BlockPos pos, BlockState state) {
+        if (!nameplate) return 0;
+        Direction front = state.getValue(FACING);
+        BlockPos backing = pos.relative(front.getOpposite());
+        BlockState support = level.getBlockState(backing);
+        if (!(support.getBlock() instanceof StreetBlock wall) || !wall.connectsGardenWall()) return 0;
+        VoxelShape shape = support.getShape(level, backing);
+        Direction transverse = front.getClockWise();
+        double across0 = (transverse.getAxisDirection() == Direction.AxisDirection.POSITIVE ? face[0] : 16 - face[3]) / 16;
+        double across1 = (transverse.getAxisDirection() == Direction.AxisDirection.POSITIVE ? face[3] : 16 - face[0]) / 16;
+        double inset = 1;
+        // Backed by the closest part of the wall that overlaps the sign's footprint.
+        for (var box : shape.toAabbs()) {
+            if (box.maxY <= face[1] / 16 || box.minY >= face[4] / 16
+                    || box.max(transverse.getAxis()) <= across0 || box.min(transverse.getAxis()) >= across1) continue;
+            var axis = front.getAxis();
+            double depth = front.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 - box.max(axis) : box.min(axis);
+            inset = Math.min(inset, depth);
+        }
+        return inset < 1 ? Math.max(0, inset - .0005) : 0;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        var shape = super.getShape(state, level, pos, context);
+        double inset = mountInset(level, pos, state);
+        if (inset == 0) return shape;
+        var back = state.getValue(FACING).getOpposite();
+        return shape.move(inset * back.getStepX(), 0, inset * back.getStepZ());
     }
 
     @Override
@@ -81,14 +116,32 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     }
 
     public boolean linked(BlockGetter level, BlockPos pos, BlockState state, Direction side) {
-        BlockState other = level.getBlockState(pos.relative(side));
-        return other.is(this) && other.getValue(FACING) == state.getValue(FACING);
+        var next = pos.relative(side);
+        if (level instanceof net.minecraft.world.level.LevelReader reader && !reader.hasChunkAt(next)) return false;
+        BlockState other = level.getBlockState(next);
+        if (!other.is(this) || other.getValue(FACING) != state.getValue(FACING)) return false;
+        return compatible(content(level, pos), content(level, next));
+    }
+
+    private static WritableSignBlockEntity content(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof WritableSignBlockEntity sign && !sign.text.isEmpty() ? sign : null;
+    }
+
+    private static boolean compatible(WritableSignBlockEntity a, WritableSignBlockEntity b) {
+        return a == null || b == null || a.sameContent(b);
     }
 
     public BlockPos anchor(BlockGetter level, BlockPos pos, BlockState state) {
         if (run == Run.NONE) return pos;
         Direction back = forward(state).getOpposite();
-        for (int i = 0; i < MAX_RUN && linked(level, pos, state, back); i++) pos = pos.relative(back);
+        var artwork = content(level, pos);
+        for (int i = 1; i < MAX_RUN && linked(level, pos, state, back); i++) {
+            var candidate = pos.relative(back);
+            var sign = content(level, candidate);
+            if (!compatible(artwork, sign)) break;
+            if (sign != null) artwork = sign;
+            pos = candidate;
+        }
         return pos;
     }
 
@@ -96,13 +149,23 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
         if (run == Run.NONE) return 1;
         Direction next = forward(state);
         int n = 1;
-        while (n < MAX_RUN && linked(level, anchor.relative(next, n - 1), state, next)) n++;
+        var artwork = content(level, anchor);
+        while (n < MAX_RUN && linked(level, anchor.relative(next, n - 1), state, next)) {
+            var sign = content(level, anchor.relative(next, n));
+            if (!compatible(artwork, sign)) break;
+            if (sign != null) artwork = sign;
+            n++;
+        }
         return n;
     }
 
     private BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
         if (run == Run.NONE) return state;
-        if (run == Run.HORIZONTAL) return state.setValue(Props.CONN4, Conn.line(level, pos, this, state.getValue(FACING)));
+        if (run == Run.HORIZONTAL) {
+            var front = state.getValue(FACING);
+            return state.setValue(Props.CONN4, Props.Conn.of(linked(level, pos, state, front.getClockWise()),
+                    linked(level, pos, state, front.getCounterClockWise())));
+        }
         return state.setValue(Props.CONN4, Props.Conn.of(linked(level, pos, state, Direction.UP), linked(level, pos, state, Direction.DOWN)));
     }
 
@@ -116,6 +179,63 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     @Override
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return connect(state, level, pos);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
+        super.onPlace(state, level, pos, previous, moved);
+        if (!level.isClientSide && run != Run.NONE && !previous.is(this)) level.scheduleTick(pos, this, 1);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (!level.isClientSide && run != Run.NONE && !replacement.is(this) && !moved) {
+            var artwork = content(level, pos);
+            var along = forward(state);
+            for (var side : new Direction[]{along, along.getOpposite()}) {
+                for (int index = 1; index < MAX_RUN; index++) {
+                    var at = pos.relative(side, index);
+                    if (!level.hasChunkAt(at)) break;
+                    var neighbor = level.getBlockState(at);
+                    if (!neighbor.is(this) || neighbor.getValue(FACING) != state.getValue(FACING)
+                            || !(level.getBlockEntity(at) instanceof WritableSignBlockEntity sign)) break;
+                    if (artwork == null || !sign.text.isEmpty()) break;
+                    sign.copyContent(artwork);
+                }
+                var at = pos.relative(side);
+                if (level.hasChunkAt(at) && level.getBlockState(at).is(this)) level.scheduleTick(at, this, 1);
+            }
+        }
+        super.onRemove(state, level, pos, replacement, moved);
+    }
+
+    @Override
+    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        var root = anchor(level, pos, state);
+        int length = length(level, root, state);
+        var direction = forward(state);
+        WritableSignBlockEntity source = null;
+        for (int i = 0; i < length; i++) {
+            source = content(level, root.relative(direction, i));
+            if (source != null) break;
+        }
+        if (source != null) applyContent(level, root, state, length, source);
+    }
+
+    void applyContent(Level level, BlockPos root, BlockState state, int length, WritableSignBlockEntity artwork) {
+        var along = forward(state);
+        for (int i = 0; i < length; i++) {
+            var at = root.relative(along, i);
+            if (level.getBlockEntity(at) instanceof WritableSignBlockEntity sign && sign != artwork) sign.copyContent(artwork);
+        }
+        for (int i = -1; i <= length; i++) {
+            var at = root.relative(along, i);
+            if (!level.hasChunkAt(at)) continue;
+            var part = level.getBlockState(at);
+            if (!part.is(this) || part.getValue(FACING) != state.getValue(FACING)) continue;
+            var connected = connect(part, level, at);
+            if (part != connected) level.setBlock(at, connected, UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE);
+        }
     }
 
     @Override

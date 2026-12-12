@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -17,8 +18,12 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ShiftPanelBlock extends ConnectedPanelBlock {
-    public ShiftPanelBlock(Properties properties, int height, double[]... postBoxes) {
+    private final boolean noiseWall, noiseCap;
+
+    public ShiftPanelBlock(Properties properties, String id, int height, double[]... postBoxes) {
         super(properties, height, false, false, postBoxes);
+        noiseWall = id.equals("noise_wall_clear") || id.equals("noise_wall_metal");
+        noiseCap = id.equals("noise_wall_top");
         registerDefaultState(defaultBlockState().setValue(GuardrailBlock.NX, 1).setValue(GuardrailBlock.NZ, 1));
     }
 
@@ -26,6 +31,22 @@ public class ShiftPanelBlock extends ConnectedPanelBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(GuardrailBlock.NX, GuardrailBlock.NZ);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+        if (!noiseCap) return state;
+        var pos = context.getClickedPos();
+        var below = context.getLevel().getBlockState(pos.below());
+        if (!(below.getBlock() instanceof ShiftPanelBlock wall) || !wall.noiseWall) return state;
+        return connect(state.setValue(GuardrailBlock.NX, below.getValue(GuardrailBlock.NX))
+                .setValue(GuardrailBlock.NZ, below.getValue(GuardrailBlock.NZ)), context.getLevel(), pos);
+    }
+
+    @Override
+    protected boolean samePanel(BlockState neighbor) {
+        return super.samePanel(neighbor) || noiseWall && neighbor.getBlock() instanceof ShiftPanelBlock wall && wall.noiseWall;
     }
 
     private static IntegerProperty cross(Direction direction) {

@@ -65,7 +65,7 @@ public final class ResidentialAutoDoorBlock extends BuildingDoorBlock implements
     }
 
     private void activate(ServerLevel level, BlockPos pos, BlockState state) {
-        if (!isComplete(level, state, pos)
+        if (!state.is(this) || !isComplete(level, state, pos)
                 || !(level.getChunkAt(pos).getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE)
                 instanceof AutoDoorBlockEntity door)) return;
         door.holdOpen(level.getGameTime());

@@ -1,0 +1,61 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "karado_frame_h": "samidare:block/joinery/karado_frame_h",
+    "karado_oiled_h": "samidare:block/joinery/karado_oiled_h",
+    "particle": "samidare:block/joinery/karado_frame"
+  },
+  "elements": [
+    {
+      "name": "worn timber threshold",
+      "from": [
+        0,
+        0,
+        0.75
+      ],
+      "to": [
+        16,
+        0.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            16,
+            15.5,
+            0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            15.5,
+            16,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#karado_oiled_h",
+          "uv": [
+            0,
+            0.75,
+            16,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#karado_frame_h",
+          "uv": [
+            0,
+            12.0,
+            16,
+            0.75
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -2,9 +2,9 @@ package com.l1ght.samidare.block;
 
 import com.l1ght.samidare.registry.ParkAssets;
 import com.l1ght.samidare.registry.SamidareContent;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -39,7 +40,9 @@ public final class GardenTreeBlock extends MultiBlock {
 
     private final List<Part> parts;
     private final IntegerProperty partIndex;
-    private final Map<BlockState, VoxelShape> trunkShapes;
+    private final int[] sharedOutlines;
+    private final int[] sharedTrunks;
+    private final Map<BlockState, VoxelShape> trunkShapes = new ConcurrentHashMap<>();
 
     public GardenTreeBlock(Properties properties, List<Part> parts) {
         // The existing indices keep their saved meaning. Extra indices vary only the base.
@@ -47,18 +50,12 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     private GardenTreeBlock(Properties properties, List<Part> parts, IntegerProperty partIndex) {
-        super(properties, 1, 1, new Property<?>[]{partIndex});
+        super(properties, 1, 1, withReflection(partIndex));
         this.parts = List.copyOf(parts);
         this.partIndex = partIndex;
+        sharedOutlines = Shape.representatives(parts.size(), index -> new double[][]{parts.get(index).outline()});
+        sharedTrunks = Shape.representatives(parts.size(), index -> new double[][]{parts.get(index).trunk()});
         registerDefaultState(defaultBlockState().setValue(partIndex, 0));
-        Map<BlockState, VoxelShape> shapes = new HashMap<>();
-        for (BlockState state : getStateDefinition().getPossibleStates()) {
-            double[] trunk = part(state).trunk();
-            if (trunk != null) {
-                shapes.put(state, Shape.clipped(new double[][]{trunk}, state.getValue(FACING), 0, 0, 0));
-            }
-        }
-        trunkShapes = Map.copyOf(shapes);
     }
 
     private Part part(BlockState state) {
@@ -78,7 +75,7 @@ public final class GardenTreeBlock extends MultiBlock {
 
     @Override
     public BlockPos anchorPos(BlockState state, BlockPos pos) {
-        return pos.subtract(part(state).rotatedOffset(state.getValue(FACING)));
+        return pos.subtract(memberOffset(state, part(state).rotatedOffset(state.getValue(FACING))));
     }
 
     @Override
@@ -99,6 +96,12 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     @Override
+    protected BlockState shapeKey(BlockState state) {
+        int index = state.getValue(partIndex);
+        return index < parts.size() ? state.setValue(partIndex, sharedOutlines[index]) : state;
+    }
+
+    @Override
     protected VoxelShape computeShape(BlockState state) {
         Direction facing = state.getValue(FACING);
         var trunk = Shape.clipped(new double[][]{part(state).outline()}, facing, 0, 0, 0);
@@ -111,23 +114,37 @@ public final class GardenTreeBlock extends MultiBlock {
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         // The lower trunk blocks walking. The branches and foliage can be approached from below.
-        return trunkShapes.getOrDefault(state, Shapes.empty());
+        double[] trunk = part(state).trunk();
+        if (trunk == null) return Shapes.empty();
+        int index = state.getValue(partIndex);
+        BlockState shape = state.setValue(partIndex, sharedTrunks[index < parts.size() ? index : 0]);
+        return trunkShapes.computeIfAbsent(shape, key -> reflectShape(key,
+                Shape.clipped(new double[][]{trunk}, key.getValue(FACING), 0, 0, 0)));
+    }
+
+    @Override
+    protected boolean canPrune(BlockState state) {
+        return part(state) != parts.getFirst() && part(state).trunk() == null;
     }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
-        if (!(stack.getItem() instanceof BlockItem item) || part(state) != parts.getFirst()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        int index = FITTINGS.indexOf(BuiltInRegistries.BLOCK.getKey(item.getBlock()).getPath());
-        if (index < 0 || item.getBlock() != SamidareContent.BLOCKS_BY_ID.get(FITTINGS.get(index)).get()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        BlockState next = state.setValue(partIndex, parts.size() + index);
+        if (!(stack.getItem() instanceof BlockItem item)) return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        BlockState next = withFitting(state, item.getBlock());
+        if (next == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (state != next && !level.isClientSide && level.setBlock(pos, next, UPDATE_CLIENTS)) {
             if (!player.isCreative()) dropFitting(level, pos, state);
             stack.consume(1, player);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    public BlockState withFitting(BlockState state, Block fitting) {
+        if (part(state) != parts.getFirst()) return null;
+        int index = FITTINGS.indexOf(BuiltInRegistries.BLOCK.getKey(fitting).getPath());
+        return index >= 0 && fitting == SamidareContent.BLOCKS_BY_ID.get(FITTINGS.get(index)).get()
+                ? state.setValue(partIndex, parts.size() + index) : null;
     }
 
     @Override

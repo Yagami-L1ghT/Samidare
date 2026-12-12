@@ -99,6 +99,9 @@ public final class BoardPackets {
         entity.size = payload.size;
         entity.w = target.rect.w();
         entity.h = target.rect.h();
+        if (entity.getBlockState().getBlock() instanceof BoardBlock) {
+            Board.syncArtwork(player.serverLevel(), target.rect, entity);
+        }
         if (target.kind == Board.Kind.SIGN) Board.syncSign(player.serverLevel(), target.rect, entity);
         if (entity.getBlockState().getBlock() instanceof ClassroomBoardBlock classroom) {
             classroom.setAll(player.serverLevel(), entity.getBlockState(), entity.getBlockPos(),
@@ -150,7 +153,7 @@ public final class BoardPackets {
             }
         } else return null;
         if (rect.cells().stream().anyMatch(cell -> !level.mayInteract(player, cell))) return null;
-        if (state.getBlock() instanceof BoardBlock) Board.refresh(level, pos, kind);
+        if (state.getBlock() instanceof BoardBlock) rect = Board.refresh(level, pos, kind);
         return level.getBlockEntity(rect.topLeft()) instanceof BoardBlockEntity board ? new Target(kind, rect, board) : null;
     }
 

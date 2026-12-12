@@ -12,6 +12,7 @@ public final class TimberFenceGateBlock extends ExportedMultiBlock.Gate {
 
     public TimberFenceGateBlock(Properties properties, String id, int height, double[][] closed) {
         super(properties, 1, height);
+        woodenSound();
         fenceId = id.substring(0, id.length() - "_gate".length());
         this.closed = closed;
         top = id.contains("kenninji") ? 10.1 : 12.15;

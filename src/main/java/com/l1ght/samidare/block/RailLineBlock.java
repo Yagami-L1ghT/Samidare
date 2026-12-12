@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -42,6 +43,16 @@ public class RailLineBlock extends ConnBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         super.createBlockStateDefinition(b);
         b.add(Props.OFFSET);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = EdgePlacement.extend(context,
+                defaultBlockState().setValue(FACING, EdgePlacement.front(context)),
+                (neighbor, side) -> neighbor.is(this),
+                neighbor -> defaultBlockState().setValue(FACING, neighbor.getValue(FACING))
+                        .setValue(Props.OFFSET, neighbor.getValue(Props.OFFSET)));
+        return connect(state, context.getLevel(), context.getClickedPos());
     }
 
     @Override

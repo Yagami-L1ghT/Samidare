@@ -23,6 +23,7 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
 
     public HousingGateBlock(Properties properties, String id, int height) {
         super(properties, 1, height, true, false);
+        if (id.equals("fusuma") || id.equals("oshiire")) woodenSound();
         closed = localRows(assembly(id, false, height), height);
         open = localRows(assembly(id, true, height), height);
     }

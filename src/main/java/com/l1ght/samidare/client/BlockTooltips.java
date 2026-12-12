@@ -15,6 +15,8 @@ import com.l1ght.samidare.board.StationSignBlock;
 import com.l1ght.samidare.board.WritableSignBlock;
 import com.l1ght.samidare.screen.ScreenBlock;
 import com.l1ght.samidare.screen.BillboardBlock;
+import com.l1ght.samidare.urban.StreetKit;
+import com.l1ght.samidare.urban.StreetTooltips;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -36,9 +38,18 @@ public final class BlockTooltips {
 
     @SubscribeEvent
     public static void tooltip(ItemTooltipEvent event) {
-        if (!(event.getItemStack().getItem() instanceof BlockItem item)) return;
-        List<Component> lines = CACHE.computeIfAbsent(item, key -> lines(item.getBlock()));
+        Item item = event.getItemStack().getItem();
+        List<Component> lines = CACHE.computeIfAbsent(item, key -> {
+            if (key instanceof BlockItem blockItem) return lines(blockItem.getBlock());
+            if (key == com.l1ght.samidare.registry.ShrineContent.COIN.get()) return List.of(shrineTooltip("coin"));
+            if (key == com.l1ght.samidare.registry.ShrineContent.INCENSE.get()) return List.of(shrineTooltip("incense_item"));
+            return List.of();
+        });
         event.getToolTip().addAll(lines);
+    }
+
+    private static Component shrineTooltip(String key) {
+        return Component.translatable("tooltip.samidare.shrine." + key).withStyle(ChatFormatting.GRAY);
     }
 
     private static List<Component> lines(Block block) {
@@ -51,20 +62,54 @@ public final class BlockTooltips {
     }
 
     private static List<String> keys(Block block, String id) {
+        if (block instanceof JoineryDoorBlock) return List.of("joinery.use", "joinery." + id);
+        if (id.startsWith("shrine_")) {
+            for (var fixture : com.l1ght.samidare.registry.ShrineContent.FIXTURES) {
+                if (!fixture.id().equals(id)) continue;
+                return switch (fixture.kind()) {
+                    case WALL -> List.of("shrine.ema_hang", "shrine.ema_read", "shrine.ema_remove");
+                    case OFFERING -> List.of("shrine.offering");
+                    case FORTUNE -> List.of("shrine.fortune");
+                    case BELL -> List.of("shrine.bell");
+                    case INCENSE -> List.of("shrine.incense");
+                    case LANTERN -> List.of("shrine.lantern");
+                    case BASIN -> List.of("shrine.basin");
+                    case RACK -> List.of("shrine.rack", "shrine.rack_join");
+                    case ROOF -> List.of("shrine.roof", "roof_wall_material");
+                    case ROPE -> List.of("shrine.rope");
+                    case PERIMETER_WALL, PERIMETER_CORNER -> List.of("shrine.perimeter_stack");
+                    case PERIMETER_POST -> List.of("shrine.perimeter_stack", "shrine.perimeter_post_join");
+                    default -> List.of();
+                };
+            }
+        }
+        var street = StreetKit.blocks().get(id);
+        if (street != null) return StreetTooltips.keys(id, street);
+        if (block instanceof com.l1ght.samidare.board.DirectionBoardBlock) return List.of("direction_board.mount", "direction_board.edit");
+        if (block instanceof OfficeDeskBlock) return List.of("street.office_desk");
+        if (block instanceof com.l1ght.samidare.city.CityFixtureBlock fixture)
+            return com.l1ght.samidare.city.CityFixtureText.tooltips(fixture.spec());
         if (block instanceof CabConsoleBlock) return List.of("cab_console");
         if (CabSeat.isDriverSeat(id)) return List.of("sit");
         if (block instanceof SeawallFenceBlock) return List.of("seawall", "offset");
         if (block instanceof RampRailBlock) return List.of("ramp", "offset");
+        if (block instanceof ParkAccessRailBlock) return List.of("park_access_handrail");
+        if (block instanceof com.l1ght.samidare.block.ParkRampBlock) return List.of("park_ramp_segments");
+        if (block instanceof ParkShrubPlanterBlock) return List.of("connect_corner");
+        if (block instanceof EdgeLineBlock.CurtainWall) return List.of("curtain_wall_stack");
+        if (EdgeLineBlock.platformWall(block.defaultBlockState())) return List.of("platform_wall_join");
+        if (block instanceof EdgeLineBlock) return List.of("corridor_rail_join");
         if (block instanceof RedRailBlock) return id.equals("rail_red_straight") ? List.of("rail_corner", "offset") : List.of("offset");
         if (block instanceof GuardrailBlock) return List.of("connect_corner", "guardrail_shift");
         if (block instanceof ShiftPanelBlock) return List.of("connect_corner", "offset");
         if (block instanceof RailLineBlock) return List.of("connect", "offset");
+        if (block instanceof com.l1ght.samidare.block.MeshTransitionPostBlock) return List.of("mesh_transition");
         if (block instanceof ConnectedPanelBlock && (id.startsWith("ball_net") || id.startsWith("green_mesh")))
             return List.of("mesh_height");
         if (block instanceof ConnectedPanelBlock) return List.of(id.startsWith("traffic_cone") ? "cone" : "connect_corner");
         if (block instanceof MeshPostBlock) return List.of("mesh_post");
         if (block instanceof ParasolBlock) return List.of("parasol", "colour");
-        if (block instanceof ColorMultiBlock) return List.of("colour");
+        if (block instanceof ColorMultiBlock) return id.startsWith("vending_machine") ? List.of("colour", "vending_display_only") : List.of("colour");
         if (block instanceof AeroChairBlock) return List.of("sit", "colour");
         if (block instanceof AeroJellyGlassBlock) return List.of("aero_jelly_join", "colour");
         if (SamidareContent.AURORA_GLASS.contains(id)) return List.of("aero_aurora_join");
@@ -75,6 +120,7 @@ public final class BlockTooltips {
         if (block instanceof GardenPlanterBlock) return List.of("garden_planter");
         if (block instanceof GardenPlantBlock.WallVine) return List.of("wall_vine_growth");
         if (id.equals("garden_tree_pit_open") || id.startsWith("garden_tree_support_")) return List.of("garden_tree_fit");
+        if (block instanceof com.l1ght.samidare.block.GardenTreeBlock) return List.of("tree_prune");
         if (block instanceof GroundLitterBlock) return List.of("ground_litter");
         if (id.startsWith("construction_mesh_")) return List.of("mesh_snap");
         if (id.startsWith("torii_") && id.endsWith("_beam")) return List.of("torii_beam");
@@ -88,8 +134,12 @@ public final class BlockTooltips {
         if (block instanceof com.l1ght.samidare.block.BalconyDeckBlock.Drain) return List.of("balcony_flush");
         if (block instanceof CounterBlock)
             return id.equals("kitchen_base_cabinet") ? List.of("connect_corner", "drawer") : List.of("connect_corner");
-        if (block instanceof RoofBlock.Line) return List.of("connect", "form");
-        if (block instanceof RoofBlock) return List.of(id.startsWith("kawara_") ? "kawara_wall" : "form");
+        if (block instanceof RoofBlock.Line) return RoofBlock.inheritsWall(id)
+                ? List.of("connect", "form", "roof_wall_material") : List.of("connect", "form");
+        if (block instanceof RoofBlock) {
+            if (id.startsWith("kawara_")) return List.of("kawara_wall", "roof_wall_material");
+            return RoofBlock.inheritsWall(id) ? List.of("form", "roof_wall_material") : List.of("form");
+        }
         if (block instanceof SchoolGateBlock) return List.of("connect", "open_row");
         if (block instanceof DoorBlock door) return switch (door.kind) {
             case AUTO -> List.of("auto_door");
@@ -117,12 +167,20 @@ public final class BlockTooltips {
             return id.startsWith("toilet") ? List.of("use", "toilet") : List.of("use");
         if (block instanceof BathtubBlock) return List.of("sit", "bath");
         if (block instanceof FurnitureBedBlock) return List.of("sleep");
-        if (block instanceof WritableSignBlock sign) return sign.powered ? List.of("sign_lit") : List.of("edit");
+        if (block instanceof WritableSignBlock sign) {
+            var edit = sign.powered ? "sign_lit" : "edit";
+            return id.startsWith("nameplate_") ? List.of(edit, "street.nameplate_mount") : List.of(edit);
+        }
         if (block instanceof BoardBlock) return List.of("edit", "board_merge");
         if (block instanceof StandingBoardBlock || block instanceof ClassroomBoardBlock || block instanceof StationSignBlock) return List.of("edit");
         if (block instanceof BillboardBlock) return List.of("billboard_wall", "screen");
         if (block instanceof ScreenBlock) return List.of("screen");
-        if (block instanceof com.l1ght.samidare.block.CrossingBlock) return List.of("crossing_power");
+        if (block instanceof com.l1ght.samidare.block.CrossingBlock) return List.of("crossing_power", "barrier_visual");
+        if (block instanceof com.l1ght.samidare.block.ParkingGateBlock) return List.of("parking_control", "barrier_visual");
+        if (block instanceof com.l1ght.samidare.block.SignalButtonBlock) {
+            return List.of(id.equals("road_signal_controller") ? "signal_controller" : "signal_button");
+        }
+        if (block instanceof com.l1ght.samidare.block.RoadSignalBlock) return List.of("signal_wired");
         if (id.startsWith("downpipe_horizontal")) return List.of("pipe_ports");
         if (id.equals("konbini_fascia_corner")) return List.of("fascia_corner");
         if (id.equals("konbini_facade_trim")) return List.of("fascia_trim");

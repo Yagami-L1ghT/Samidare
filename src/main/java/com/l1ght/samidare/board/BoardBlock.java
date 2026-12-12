@@ -70,6 +70,7 @@ public class BoardBlock extends FacingBlock implements EntityBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof BoardBlockEntity lead) Board.migrateArtwork(level, state, lead);
         Board.Rect rect = Board.refresh(level, pos, kind);
         if (kind == Board.Kind.SIGN && rect.full() && level.getBlockEntity(rect.topLeft()) instanceof BoardBlockEntity board) {
             Board.syncSign(level, rect, board);
@@ -78,6 +79,9 @@ public class BoardBlock extends FacingBlock implements EntityBlock {
 
     @Override
     protected void onRemove(BlockState s, Level l, BlockPos p, BlockState ns, boolean moved) {
+        if (!l.isClientSide && !ns.is(this) && l.getBlockEntity(p) instanceof BoardBlockEntity lead) {
+            Board.migrateArtwork(l, s, lead);
+        }
         super.onRemove(s, l, p, ns, moved);
         if (l.isClientSide || ns.is(this)) return;
         Direction r = Board.right(s.getValue(FACING));

@@ -1,0 +1,3202 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "skin": "samidare:item/music/portable_mp3",
+    "particle": "samidare:item/music/portable_mp3"
+  },
+  "elements": [
+    {
+      "name": "Long octagonal tube / positive U",
+      "from": [
+        -4.5,
+        9.81066017,
+        6.75
+      ],
+      "to": [
+        17.5,
+        10.31066017,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.25,
+            0.25,
+            3.0,
+            0.5625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Long octagonal tube / front",
+      "from": [
+        -4.5,
+        6.75,
+        9.81066017
+      ],
+      "to": [
+        17.5,
+        9.25,
+        10.31066017
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6.75,
+            0.25,
+            9.5,
+            0.5625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Long octagonal tube / front upper chamfer",
+      "from": [
+        -4.5,
+        9.03033009,
+        9.28033009
+      ],
+      "to": [
+        17.5,
+        10.53033009,
+        9.78033009
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.25,
+            1.25,
+            3.0,
+            1.4375
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.78033009,
+          9.78033009
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Long octagonal tube / front lower chamfer",
+      "from": [
+        -4.5,
+        5.46966991,
+        9.28033009
+      ],
+      "to": [
+        17.5,
+        6.96966991,
+        9.78033009
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3.5,
+            1.25,
+            6.25,
+            1.4375
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.21966991,
+          9.78033009
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Display key",
+      "from": [
+        7.5,
+        7.5,
+        10.310660171779821
+      ],
+      "to": [
+        8.5,
+        8.5,
+        10.810660171779821
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13.25,
+            0.25,
+            13.375,
+            0.375
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            14.0,
+            0.25,
+            14.125,
+            0.3125
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            14.75,
+            0.25,
+            14.875,
+            0.3125
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            15.5,
+            0.25,
+            15.5625,
+            0.375
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            13.25,
+            1.0,
+            13.3125,
+            1.125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Track rocker",
+      "from": [
+        9.0,
+        7.5,
+        10.310660171779821
+      ],
+      "to": [
+        12.5,
+        8.5,
+        10.810660171779821
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            14.0,
+            1.0,
+            14.4375,
+            1.125
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            15.0,
+            1.0,
+            15.4375,
+            1.0625
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            13.25,
+            1.75,
+            13.6875,
+            1.8125
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            14.25,
+            1.75,
+            14.3125,
+            1.875
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            15.0,
+            1.75,
+            15.0625,
+            1.875
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Play and pause key",
+      "from": [
+        13.0,
+        7.5,
+        10.310660171779821
+      ],
+      "to": [
+        16.5,
+        8.5,
+        10.810660171779821
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.25,
+            2.0,
+            0.6875,
+            2.125
+          ],
+          "texture": "#skin"
+        },
+        "up": {
+          "uv": [
+            1.25,
+            2.0,
+            1.6875,
+            2.0625
+          ],
+          "texture": "#skin"
+        },
+        "down": {
+          "uv": [
+            2.25,
+            2.0,
+            2.6875,
+            2.0625
+          ],
+          "texture": "#skin"
+        },
+        "east": {
+          "uv": [
+            15.5,
+            0.25,
+            15.5625,
+            0.375
+          ],
+          "texture": "#skin"
+        },
+        "west": {
+          "uv": [
+            13.25,
+            1.0,
+            13.3125,
+            1.125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Long octagonal tube / negative U",
+      "from": [
+        -4.5,
+        5.68933983,
+        6.75
+      ],
+      "to": [
+        17.5,
+        6.18933983,
+        9.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.5,
+            0.25,
+            6.25,
+            0.5625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Long octagonal tube / rear",
+      "from": [
+        -4.5,
+        6.75,
+        5.68933983
+      ],
+      "to": [
+        17.5,
+        9.25,
+        6.18933983
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            0.25,
+            12.75,
+            0.5625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Long octagonal tube / rear upper chamfer",
+      "from": [
+        -4.5,
+        9.03033009,
+        6.21966991
+      ],
+      "to": [
+        17.5,
+        10.53033009,
+        6.71966991
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.75,
+            1.25,
+            9.5,
+            1.4375
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.78033009,
+          6.21966991
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Long octagonal tube / rear lower chamfer",
+      "from": [
+        -4.5,
+        5.46966991,
+        6.21966991
+      ],
+      "to": [
+        17.5,
+        6.96966991,
+        6.71966991
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            1.25,
+            12.75,
+            1.4375
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.21966991,
+          6.21966991
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left bright rim / positive U",
+      "from": [
+        -6.0,
+        10.16421356,
+        6.75
+      ],
+      "to": [
+        -5.5,
+        10.66421356,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.25,
+            2.0,
+            3.3125,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left bright rim / negative U",
+      "from": [
+        -6.0,
+        5.33578644,
+        6.75
+      ],
+      "to": [
+        -5.5,
+        5.83578644,
+        9.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4.0,
+            2.0,
+            4.0625,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left bright rim / front",
+      "from": [
+        -6.0,
+        6.75,
+        10.16421356
+      ],
+      "to": [
+        -5.5,
+        9.25,
+        10.66421356
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4.75,
+            2.0,
+            4.8125,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left bright rim / rear",
+      "from": [
+        -6.0,
+        6.75,
+        5.33578644
+      ],
+      "to": [
+        -5.5,
+        9.25,
+        5.83578644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            2.0,
+            5.5625,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left bright rim / front upper chamfer",
+      "from": [
+        -6.0,
+        8.95710678,
+        9.45710678
+      ],
+      "to": [
+        -5.5,
+        10.95710678,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6.25,
+            2.0,
+            6.3125,
+            2.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left bright rim / front lower chamfer",
+      "from": [
+        -6.0,
+        5.04289322,
+        9.45710678
+      ],
+      "to": [
+        -5.5,
+        7.04289322,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7.0,
+            2.0,
+            7.0625,
+            2.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left bright rim / rear upper chamfer",
+      "from": [
+        -6.0,
+        8.95710678,
+        6.04289322
+      ],
+      "to": [
+        -5.5,
+        10.95710678,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.75,
+            2.0,
+            7.8125,
+            2.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left bright rim / rear lower chamfer",
+      "from": [
+        -6.0,
+        5.04289322,
+        6.04289322
+      ],
+      "to": [
+        -5.5,
+        7.04289322,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            2.0,
+            8.5625,
+            2.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap / positive U",
+      "from": [
+        -5.5,
+        10.16421356,
+        6.75
+      ],
+      "to": [
+        -4.5,
+        10.66421356,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9.25,
+            2.0,
+            9.375,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left spun end cap / negative U",
+      "from": [
+        -5.5,
+        5.33578644,
+        6.75
+      ],
+      "to": [
+        -4.5,
+        5.83578644,
+        9.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            10.0,
+            2.0,
+            10.125,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left spun end cap / front",
+      "from": [
+        -5.5,
+        6.75,
+        10.16421356
+      ],
+      "to": [
+        -4.5,
+        9.25,
+        10.66421356
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.75,
+            2.0,
+            10.875,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left spun end cap / rear",
+      "from": [
+        -5.5,
+        6.75,
+        5.33578644
+      ],
+      "to": [
+        -4.5,
+        9.25,
+        5.83578644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.5,
+            2.0,
+            11.625,
+            2.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left spun end cap / front upper chamfer",
+      "from": [
+        -5.5,
+        8.95710678,
+        9.45710678
+      ],
+      "to": [
+        -4.5,
+        10.95710678,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12.25,
+            2.0,
+            12.375,
+            2.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap / front lower chamfer",
+      "from": [
+        -5.5,
+        5.04289322,
+        9.45710678
+      ],
+      "to": [
+        -4.5,
+        7.04289322,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13.0,
+            2.5,
+            13.125,
+            2.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap / rear upper chamfer",
+      "from": [
+        -5.5,
+        8.95710678,
+        6.04289322
+      ],
+      "to": [
+        -4.5,
+        10.95710678,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.75,
+            2.5,
+            13.875,
+            2.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap / rear lower chamfer",
+      "from": [
+        -5.5,
+        5.04289322,
+        6.04289322
+      ],
+      "to": [
+        -4.5,
+        7.04289322,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            2.5,
+            14.625,
+            2.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap shoulder / inset face",
+      "from": [
+        -4.765,
+        6.75,
+        5.335786437626905
+      ],
+      "to": [
+        -4.515,
+        9.25,
+        10.664213562373096
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.26072330470336313,
+            2.9375,
+            0.9267766952966369,
+            3.25
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left spun end cap shoulder / side strip -1",
+      "from": [
+        -4.765,
+        5.335786437626905,
+        6.75
+      ],
+      "to": [
+        -4.515,
+        6.75,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.4375,
+            3.25,
+            0.75,
+            3.426776695296637
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left spun end cap shoulder / side strip 1",
+      "from": [
+        -4.765,
+        9.25,
+        6.75
+      ],
+      "to": [
+        -4.515,
+        10.664213562373096,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.4375,
+            2.760723304703363,
+            0.75,
+            2.9375
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left spun end cap shoulder / chamfer closure -1 -1",
+      "from": [
+        -4.778,
+        5.042893218813452,
+        6.042893218813452
+      ],
+      "to": [
+        -4.528,
+        7.042893218813452,
+        7.042893218813452
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.25,
+            2.5,
+            15.375,
+            2.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -4.515,
+          6.042893218813452,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap shoulder / chamfer closure -1 1",
+      "from": [
+        -4.778,
+        5.042893218813452,
+        8.957106781186548
+      ],
+      "to": [
+        -4.528,
+        7.042893218813452,
+        9.957106781186548
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.25,
+            2.5,
+            15.375,
+            2.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -4.515,
+          6.042893218813452,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap shoulder / chamfer closure 1 -1",
+      "from": [
+        -4.778,
+        8.957106781186548,
+        6.042893218813452
+      ],
+      "to": [
+        -4.528,
+        10.957106781186548,
+        7.042893218813452
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.25,
+            2.5,
+            15.375,
+            2.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -4.515,
+          9.957106781186548,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left spun end cap shoulder / chamfer closure 1 1",
+      "from": [
+        -4.778,
+        8.957106781186548,
+        8.957106781186548
+      ],
+      "to": [
+        -4.528,
+        10.957106781186548,
+        9.957106781186548
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            15.25,
+            2.5,
+            15.375,
+            2.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -4.515,
+          9.957106781186548,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right insulating gasket / positive U",
+      "from": [
+        17.5,
+        9.81066017,
+        6.75
+      ],
+      "to": [
+        18.0,
+        10.31066017,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.5,
+            2.75,
+            1.5625,
+            3.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right insulating gasket / negative U",
+      "from": [
+        17.5,
+        5.68933983,
+        6.75
+      ],
+      "to": [
+        18.0,
+        6.18933983,
+        9.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2.25,
+            2.75,
+            2.3125,
+            3.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right insulating gasket / front",
+      "from": [
+        17.5,
+        6.75,
+        9.81066017
+      ],
+      "to": [
+        18.0,
+        9.25,
+        10.31066017
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6.25,
+            2.75,
+            6.3125,
+            3.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right insulating gasket / rear",
+      "from": [
+        17.5,
+        6.75,
+        5.68933983
+      ],
+      "to": [
+        18.0,
+        9.25,
+        6.18933983
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.0,
+            2.75,
+            7.0625,
+            3.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right insulating gasket / front upper chamfer",
+      "from": [
+        17.5,
+        9.03033009,
+        9.28033009
+      ],
+      "to": [
+        18.0,
+        10.53033009,
+        9.78033009
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            7.75,
+            2.75,
+            7.8125,
+            2.9375
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.78033009,
+          9.78033009
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right insulating gasket / front lower chamfer",
+      "from": [
+        17.5,
+        5.46966991,
+        9.28033009
+      ],
+      "to": [
+        18.0,
+        6.96966991,
+        9.78033009
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            8.5,
+            2.75,
+            8.5625,
+            2.9375
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.21966991,
+          9.78033009
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right insulating gasket / rear upper chamfer",
+      "from": [
+        17.5,
+        9.03033009,
+        6.21966991
+      ],
+      "to": [
+        18.0,
+        10.53033009,
+        6.71966991
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.25,
+            2.75,
+            12.3125,
+            2.9375
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.78033009,
+          6.21966991
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right insulating gasket / rear lower chamfer",
+      "from": [
+        17.5,
+        5.46966991,
+        6.21966991
+      ],
+      "to": [
+        18.0,
+        6.96966991,
+        6.71966991
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            3.0,
+            3.0625,
+            3.1875
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.21966991,
+          6.21966991
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / positive U",
+      "from": [
+        18.0,
+        10.16421356,
+        6.75
+      ],
+      "to": [
+        20.5,
+        10.66421356,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.75,
+            3.0,
+            4.0625,
+            3.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / negative U",
+      "from": [
+        18.0,
+        5.33578644,
+        6.75
+      ],
+      "to": [
+        20.5,
+        5.83578644,
+        9.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4.75,
+            3.0,
+            5.0625,
+            3.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / front",
+      "from": [
+        18.0,
+        6.75,
+        10.16421356
+      ],
+      "to": [
+        20.5,
+        9.25,
+        10.66421356
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.25,
+            3.0,
+            9.5625,
+            3.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / rear",
+      "from": [
+        18.0,
+        6.75,
+        5.33578644
+      ],
+      "to": [
+        20.5,
+        9.25,
+        5.83578644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.25,
+            3.0,
+            10.5625,
+            3.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / front upper chamfer",
+      "from": [
+        18.0,
+        8.95710678,
+        9.45710678
+      ],
+      "to": [
+        20.5,
+        10.95710678,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            11.25,
+            3.0,
+            11.5625,
+            3.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / front lower chamfer",
+      "from": [
+        18.0,
+        5.04289322,
+        9.45710678
+      ],
+      "to": [
+        20.5,
+        7.04289322,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13.0,
+            3.25,
+            13.3125,
+            3.5
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / rear upper chamfer",
+      "from": [
+        18.0,
+        8.95710678,
+        6.04289322
+      ],
+      "to": [
+        20.5,
+        10.95710678,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.0,
+            3.25,
+            14.3125,
+            3.5
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip / rear lower chamfer",
+      "from": [
+        18.0,
+        5.04289322,
+        6.04289322
+      ],
+      "to": [
+        20.5,
+        7.04289322,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0,
+            3.25,
+            15.3125,
+            3.5
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip shoulder / inset face",
+      "from": [
+        18.015,
+        6.75,
+        5.335786437626905
+      ],
+      "to": [
+        18.265,
+        9.25,
+        10.664213562373096
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.7607233047033635,
+            3.6875,
+            8.426776695296637,
+            4.0
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip shoulder / side strip -1",
+      "from": [
+        18.015,
+        5.335786437626905,
+        6.75
+      ],
+      "to": [
+        18.265,
+        6.75,
+        9.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.9375,
+            4.0,
+            8.25,
+            4.1767766952966365
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip shoulder / side strip 1",
+      "from": [
+        18.015,
+        9.25,
+        6.75
+      ],
+      "to": [
+        18.265,
+        10.664213562373096,
+        9.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.9375,
+            3.510723304703363,
+            8.25,
+            3.6875
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip shoulder / chamfer closure -1 -1",
+      "from": [
+        18.028000000000002,
+        5.042893218813452,
+        6.042893218813452
+      ],
+      "to": [
+        18.278000000000002,
+        7.042893218813452,
+        7.042893218813452
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          18.015,
+          6.042893218813452,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip shoulder / chamfer closure -1 1",
+      "from": [
+        18.028000000000002,
+        5.042893218813452,
+        8.957106781186548
+      ],
+      "to": [
+        18.278000000000002,
+        7.042893218813452,
+        9.957106781186548
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          18.015,
+          6.042893218813452,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip shoulder / chamfer closure 1 -1",
+      "from": [
+        18.028000000000002,
+        8.957106781186548,
+        6.042893218813452
+      ],
+      "to": [
+        18.278000000000002,
+        10.957106781186548,
+        7.042893218813452
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          18.015,
+          9.957106781186548,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip shoulder / chamfer closure 1 1",
+      "from": [
+        18.028000000000002,
+        8.957106781186548,
+        8.957106781186548
+      ],
+      "to": [
+        18.278000000000002,
+        10.957106781186548,
+        9.957106781186548
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          18.015,
+          9.957106781186548,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip lip stop / inset face",
+      "from": [
+        20.235,
+        6.75,
+        5.335786437626905
+      ],
+      "to": [
+        20.485,
+        9.25,
+        10.664213562373096
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1.510723304703363,
+            3.9375,
+            2.176776695296637,
+            4.25
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip lip stop / side strip -1",
+      "from": [
+        20.235,
+        5.335786437626905,
+        6.75
+      ],
+      "to": [
+        20.485,
+        6.75,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1.6875,
+            4.25,
+            2.0,
+            4.4267766952966365
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip lip stop / side strip 1",
+      "from": [
+        20.235,
+        9.25,
+        6.75
+      ],
+      "to": [
+        20.485,
+        10.664213562373096,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1.6875,
+            3.760723304703363,
+            2.0,
+            3.9375
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / knurled grip lip stop / chamfer closure -1 -1",
+      "from": [
+        20.221999999999998,
+        5.042893218813452,
+        6.042893218813452
+      ],
+      "to": [
+        20.471999999999998,
+        7.042893218813452,
+        7.042893218813452
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.75,
+            3.75,
+            2.875,
+            4.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          20.485,
+          6.042893218813452,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip lip stop / chamfer closure -1 1",
+      "from": [
+        20.221999999999998,
+        5.042893218813452,
+        8.957106781186548
+      ],
+      "to": [
+        20.471999999999998,
+        7.042893218813452,
+        9.957106781186548
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.75,
+            3.75,
+            2.875,
+            4.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          20.485,
+          6.042893218813452,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip lip stop / chamfer closure 1 -1",
+      "from": [
+        20.221999999999998,
+        8.957106781186548,
+        6.042893218813452
+      ],
+      "to": [
+        20.471999999999998,
+        10.957106781186548,
+        7.042893218813452
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.75,
+            3.75,
+            2.875,
+            4.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          20.485,
+          9.957106781186548,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / knurled grip lip stop / chamfer closure 1 1",
+      "from": [
+        20.221999999999998,
+        8.957106781186548,
+        8.957106781186548
+      ],
+      "to": [
+        20.471999999999998,
+        10.957106781186548,
+        9.957106781186548
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.75,
+            3.75,
+            2.875,
+            4.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          20.485,
+          9.957106781186548,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / positive U",
+      "from": [
+        20.5,
+        9.81066017,
+        6.75
+      ],
+      "to": [
+        21.0,
+        10.31066017,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.75,
+            3.75,
+            5.8125,
+            4.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / negative U",
+      "from": [
+        20.5,
+        5.68933983,
+        6.75
+      ],
+      "to": [
+        21.0,
+        6.18933983,
+        9.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.5,
+            3.75,
+            6.5625,
+            4.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / front",
+      "from": [
+        20.5,
+        6.75,
+        9.81066017
+      ],
+      "to": [
+        21.0,
+        9.25,
+        10.31066017
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            11.25,
+            3.75,
+            11.3125,
+            4.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / rear",
+      "from": [
+        20.5,
+        6.75,
+        5.68933983
+      ],
+      "to": [
+        21.0,
+        9.25,
+        6.18933983
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.25,
+            4.0,
+            0.3125,
+            4.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / front upper chamfer",
+      "from": [
+        20.5,
+        9.03033009,
+        9.28033009
+      ],
+      "to": [
+        21.0,
+        10.53033009,
+        9.78033009
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3.5,
+            4.0,
+            3.5625,
+            4.1875
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.78033009,
+          9.78033009
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / front lower chamfer",
+      "from": [
+        20.5,
+        5.46966991,
+        9.28033009
+      ],
+      "to": [
+        21.0,
+        6.96966991,
+        9.78033009
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            4.25,
+            4.0,
+            4.3125,
+            4.1875
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.21966991,
+          9.78033009
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / rear upper chamfer",
+      "from": [
+        20.5,
+        9.03033009,
+        6.21966991
+      ],
+      "to": [
+        21.0,
+        10.53033009,
+        6.71966991
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            4.0,
+            5.0625,
+            4.1875
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.78033009,
+          6.21966991
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right cap / isolation seam / rear lower chamfer",
+      "from": [
+        20.5,
+        5.46966991,
+        6.21966991
+      ],
+      "to": [
+        21.0,
+        6.96966991,
+        6.71966991
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0,
+            4.0,
+            9.0625,
+            4.1875
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.21966991,
+          6.21966991
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge / positive U",
+      "from": [
+        21.0,
+        10.16421356,
+        6.75
+      ],
+      "to": [
+        22.0,
+        10.66421356,
+        9.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9.75,
+            4.0,
+            9.875,
+            4.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right rolled edge / negative U",
+      "from": [
+        21.0,
+        5.33578644,
+        6.75
+      ],
+      "to": [
+        22.0,
+        5.83578644,
+        9.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            10.5,
+            4.0,
+            10.625,
+            4.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right rolled edge / front",
+      "from": [
+        21.0,
+        6.75,
+        10.16421356
+      ],
+      "to": [
+        22.0,
+        9.25,
+        10.66421356
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            13.0,
+            4.0,
+            13.125,
+            4.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right rolled edge / rear",
+      "from": [
+        21.0,
+        6.75,
+        5.33578644
+      ],
+      "to": [
+        22.0,
+        9.25,
+        5.83578644
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.75,
+            4.0,
+            13.875,
+            4.3125
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right rolled edge / front upper chamfer",
+      "from": [
+        21.0,
+        8.95710678,
+        9.45710678
+      ],
+      "to": [
+        22.0,
+        10.95710678,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            14.5,
+            4.0,
+            14.625,
+            4.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge / front lower chamfer",
+      "from": [
+        21.0,
+        5.04289322,
+        9.45710678
+      ],
+      "to": [
+        22.0,
+        7.04289322,
+        9.95710678
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            15.25,
+            4.0,
+            15.375,
+            4.25
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          9.95710678
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge / rear upper chamfer",
+      "from": [
+        21.0,
+        8.95710678,
+        6.04289322
+      ],
+      "to": [
+        22.0,
+        10.95710678,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            4.25,
+            12.125,
+            4.5
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          9.95710678,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge / rear lower chamfer",
+      "from": [
+        21.0,
+        5.04289322,
+        6.04289322
+      ],
+      "to": [
+        22.0,
+        7.04289322,
+        6.54289322
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.75,
+            4.5,
+            2.875,
+            4.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          6.04289322,
+          6.04289322
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge shoulder / inset face",
+      "from": [
+        21.015,
+        6.75,
+        5.335786437626905
+      ],
+      "to": [
+        21.265,
+        9.25,
+        10.664213562373096
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.7607233047033635,
+            3.6875,
+            8.426776695296637,
+            4.0
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right rolled edge shoulder / side strip -1",
+      "from": [
+        21.015,
+        5.335786437626905,
+        6.75
+      ],
+      "to": [
+        21.265,
+        6.75,
+        9.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.9375,
+            4.0,
+            8.25,
+            4.1767766952966365
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right rolled edge shoulder / side strip 1",
+      "from": [
+        21.015,
+        9.25,
+        6.75
+      ],
+      "to": [
+        21.265,
+        10.664213562373096,
+        9.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            7.9375,
+            3.510723304703363,
+            8.25,
+            3.6875
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Right rolled edge shoulder / chamfer closure -1 -1",
+      "from": [
+        21.028000000000002,
+        5.042893218813452,
+        6.042893218813452
+      ],
+      "to": [
+        21.278000000000002,
+        7.042893218813452,
+        7.042893218813452
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.015,
+          6.042893218813452,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge shoulder / chamfer closure -1 1",
+      "from": [
+        21.028000000000002,
+        5.042893218813452,
+        8.957106781186548
+      ],
+      "to": [
+        21.278000000000002,
+        7.042893218813452,
+        9.957106781186548
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.015,
+          6.042893218813452,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge shoulder / chamfer closure 1 -1",
+      "from": [
+        21.028000000000002,
+        8.957106781186548,
+        6.042893218813452
+      ],
+      "to": [
+        21.278000000000002,
+        10.957106781186548,
+        7.042893218813452
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.015,
+          9.957106781186548,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Right rolled edge shoulder / chamfer closure 1 1",
+      "from": [
+        21.028000000000002,
+        8.957106781186548,
+        8.957106781186548
+      ],
+      "to": [
+        21.278000000000002,
+        10.957106781186548,
+        9.957106781186548
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.25,
+            3.5,
+            12.375,
+            3.75
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.015,
+          9.957106781186548,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left brushed closed base / inset face",
+      "from": [
+        -5.94,
+        6.75,
+        5.335786437626905
+      ],
+      "to": [
+        -5.69,
+        9.25,
+        10.664213562373096
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3.510723304703363,
+            4.9375,
+            4.1767766952966365,
+            5.25
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left brushed closed base / side strip -1",
+      "from": [
+        -5.94,
+        5.335786437626905,
+        6.75
+      ],
+      "to": [
+        -5.69,
+        6.75,
+        9.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3.6875,
+            5.25,
+            4.0,
+            5.4267766952966365
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left brushed closed base / side strip 1",
+      "from": [
+        -5.94,
+        9.25,
+        6.75
+      ],
+      "to": [
+        -5.69,
+        10.664213562373096,
+        9.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3.6875,
+            4.7607233047033635,
+            4.0,
+            4.9375
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Left brushed closed base / chamfer closure -1 -1",
+      "from": [
+        -5.9270000000000005,
+        5.042893218813452,
+        6.042893218813452
+      ],
+      "to": [
+        -5.6770000000000005,
+        7.042893218813452,
+        7.042893218813452
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            4.75,
+            4.75,
+            4.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -5.94,
+          6.042893218813452,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left brushed closed base / chamfer closure -1 1",
+      "from": [
+        -5.9270000000000005,
+        5.042893218813452,
+        8.957106781186548
+      ],
+      "to": [
+        -5.6770000000000005,
+        7.042893218813452,
+        9.957106781186548
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            4.75,
+            4.75,
+            4.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -5.94,
+          6.042893218813452,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left brushed closed base / chamfer closure 1 -1",
+      "from": [
+        -5.9270000000000005,
+        8.957106781186548,
+        6.042893218813452
+      ],
+      "to": [
+        -5.6770000000000005,
+        10.957106781186548,
+        7.042893218813452
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            4.75,
+            4.75,
+            4.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -5.94,
+          9.957106781186548,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Left brushed closed base / chamfer closure 1 1",
+      "from": [
+        -5.9270000000000005,
+        8.957106781186548,
+        8.957106781186548
+      ],
+      "to": [
+        -5.6770000000000005,
+        10.957106781186548,
+        9.957106781186548
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            4.75,
+            4.75,
+            4.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          -5.94,
+          9.957106781186548,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Recessed audio jack plate and entry / inset face",
+      "from": [
+        21.69,
+        6.75,
+        5.335786437626905
+      ],
+      "to": [
+        21.94,
+        9.25,
+        10.664213562373096
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5.5107233047033635,
+            4.9375,
+            6.1767766952966365,
+            5.25
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Recessed audio jack plate and entry / side strip -1",
+      "from": [
+        21.69,
+        5.335786437626905,
+        6.75
+      ],
+      "to": [
+        21.94,
+        6.75,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5.6875,
+            5.25,
+            6.0,
+            5.4267766952966365
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Recessed audio jack plate and entry / side strip 1",
+      "from": [
+        21.69,
+        9.25,
+        6.75
+      ],
+      "to": [
+        21.94,
+        10.664213562373096,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5.6875,
+            4.7607233047033635,
+            6.0,
+            4.9375
+          ],
+          "texture": "#skin"
+        }
+      }
+    },
+    {
+      "name": "Recessed audio jack plate and entry / chamfer closure -1 -1",
+      "from": [
+        21.677,
+        5.042893218813452,
+        6.042893218813452
+      ],
+      "to": [
+        21.927,
+        7.042893218813452,
+        7.042893218813452
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6.75,
+            4.75,
+            6.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.94,
+          6.042893218813452,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Recessed audio jack plate and entry / chamfer closure -1 1",
+      "from": [
+        21.677,
+        5.042893218813452,
+        8.957106781186548
+      ],
+      "to": [
+        21.927,
+        7.042893218813452,
+        9.957106781186548
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6.75,
+            4.75,
+            6.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.94,
+          6.042893218813452,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Recessed audio jack plate and entry / chamfer closure 1 -1",
+      "from": [
+        21.677,
+        8.957106781186548,
+        6.042893218813452
+      ],
+      "to": [
+        21.927,
+        10.957106781186548,
+        7.042893218813452
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6.75,
+            4.75,
+            6.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.94,
+          9.957106781186548,
+          6.042893218813452
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Recessed audio jack plate and entry / chamfer closure 1 1",
+      "from": [
+        21.677,
+        8.957106781186548,
+        8.957106781186548
+      ],
+      "to": [
+        21.927,
+        10.957106781186548,
+        9.957106781186548
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6.75,
+            4.75,
+            6.875,
+            5.0
+          ],
+          "texture": "#skin"
+        }
+      },
+      "rotation": {
+        "origin": [
+          21.94,
+          9.957106781186548,
+          9.957106781186548
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": false
+      }
+    },
+    {
+      "name": "Dark inner audio jack bore",
+      "from": [
+        21.07,
+        6.75,
+        6.75
+      ],
+      "to": [
+        21.32,
+        9.25,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7.5,
+            4.75,
+            7.8125,
+            5.0625
+          ],
+          "texture": "#skin"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        17,
+        -24,
+        -28
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    },
+    "ground": {
+      "rotation": [
+        70,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.31,
+        0.31,
+        0.31
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -15.8,
+        -27.1,
+        73.77
+      ],
+      "translation": [
+        -1.6,
+        7.05,
+        1.5
+      ],
+      "scale": [
+        0.43,
+        0.43,
+        0.43
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -15.8,
+        -27.1,
+        -106.23
+      ],
+      "translation": [
+        -1.6,
+        7.05,
+        1.5
+      ],
+      "scale": [
+        0.43,
+        0.43,
+        0.43
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        72
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.26,
+        0.26,
+        0.26
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        -108
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.26,
+        0.26,
+        0.26
+      ]
+    }
+  }
+}

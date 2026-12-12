@@ -1,7 +1,16 @@
 package com.l1ght.samidare.block;
 
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -20,25 +29,28 @@ public class RoofBlock extends FacingBlock {
     private static final Set<String> GLASS = Set.of("roof_glass_tile", "roof_shape_skylight", "roof_shape_dormer",
             "roof_shape_light_strip");
     private static final Set<String> TILE_EAVES = Set.of("tile_eave", "tile_eave_drip");
-    private static final VoxelShape TILE_EAVE_WALL = Block.box(0, 0, 0, 16, 8.85, 16);
+    private static final Set<String> BACKING_PARTS = Set.of("wall_course", "fascia", "drip_face", "drip_kick");
     private static final ThreadLocal<Boolean> KAWARA = new ThreadLocal<>();
     public static final BooleanProperty FULL_WALL = BooleanProperty.create("full_wall");
+    private record WallShape(String model, Direction facing) {}
+    private static final ConcurrentHashMap<WallShape, VoxelShape> BACKING_SHAPES = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<String, double[][]> BACKING_COURSES = new ConcurrentHashMap<>();
 
-    private final boolean bare, glass, oni, tileEave, placeBare;
-    private final VoxelShape fullWall;
+    private final boolean bare, glass, oni, placeBare;
+    private final String kawara, tileEave;
 
     public RoofBlock(Properties p, String id, double[]... boxes) {
         super(kawaraProperties(p, id), boxes);
         KAWARA.remove();
         bare = bare(id);
         glass = glass(id);
-        boolean kawara = id.startsWith("kawara_");
-        oni = kawara && id.contains("_oni_");
-        tileEave = TILE_EAVES.contains(id);
-        placeBare = kawara || tileEave;
-        fullWall = kawara ? Block.box(0, 0, 0, 16, wallHeight(id), 16) : Shapes.empty();
-        var state = defaultBlockState().setValue(Props.BARE, tileEave);
-        registerDefaultState(kawara ? state.setValue(FULL_WALL, false) : state.setValue(Props.CLEAR, false));
+        boolean tile = id.startsWith("kawara_");
+        kawara = tile ? id : null;
+        oni = tile && id.contains("_oni_");
+        tileEave = TILE_EAVES.contains(id) ? id : null;
+        placeBare = tile || tileEave != null;
+        var state = defaultBlockState().setValue(Props.BARE, tileEave != null);
+        registerDefaultState(tile ? state.setValue(FULL_WALL, false) : state.setValue(Props.CLEAR, false));
     }
 
     private static Properties kawaraProperties(Properties p, String id) {
@@ -46,8 +58,43 @@ public class RoofBlock extends FacingBlock {
         return p;
     }
 
-    public static int wallHeight(String id) {
-        return id.endsWith("_high") ? 12 : 4;
+    public static String backingModel(String id, int hip) {
+        String profile;
+        if (ridge(id) || id.contains("_oni_")) {
+            profile = switch (hip) {
+                case 1 -> "ridge_e";
+                case 2 -> "ridge_w";
+                case 3 -> "ridge_ew";
+                default -> "ridge";
+            };
+        } else if (id.contains("_hip_")) profile = "hip";
+        else if (id.contains("_valley_")) profile = "valley";
+        else profile = "slope";
+        return "kawara_backing_" + profile + (id.endsWith("_high") ? "_high" : "_low");
+    }
+
+    private static double[][] readBacking(String model) {
+        String resource = "/assets/samidare/models/block/structure/" + model + ".json";
+        try (var reader = new InputStreamReader(Objects.requireNonNull(RoofBlock.class.getResourceAsStream(resource), resource),
+                StandardCharsets.UTF_8)) {
+            var elements = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("elements");
+            var boxes = new ArrayList<double[]>();
+            for (var value : elements) {
+                var element = value.getAsJsonObject();
+                if (element.has("rotation") || !BACKING_PARTS.contains(element.get("name").getAsString())) continue;
+                var from = element.getAsJsonArray("from");
+                var to = element.getAsJsonArray("to");
+                var box = new double[6];
+                for (int axis = 0; axis < 3; axis++) {
+                    box[axis] = from.get(axis).getAsDouble();
+                    box[axis + 3] = to.get(axis).getAsDouble();
+                }
+                boxes.add(box);
+            }
+            return boxes.toArray(double[][]::new);
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
     }
 
     public static boolean bare(String id) {
@@ -60,6 +107,37 @@ public class RoofBlock extends FacingBlock {
 
     public static boolean roof(String id) {
         return bare(id) || glass(id);
+    }
+
+    public static boolean inheritsWall(String id) {
+        return bare(id) || id.startsWith("shrine_roof_");
+    }
+
+    public boolean hasBacking(BlockState state) {
+        return state.hasProperty(FULL_WALL) && state.getValue(FULL_WALL) || bare && !state.getValue(Props.BARE);
+    }
+
+    @Override
+    public net.minecraft.world.item.ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult hit,
+            net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
+        var stack = super.getCloneItemStack(state, hit, level, pos, player);
+        keepWall(state, stack);
+        return stack;
+    }
+
+    @Override
+    protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder parts) {
+        var drops = super.getDrops(state, parts);
+        if (state.hasProperty(FULL_WALL)) for (var stack : drops) if (stack.is(asItem())) keepWall(state, stack);
+        return drops;
+    }
+
+    private static void keepWall(BlockState state, net.minecraft.world.item.ItemStack stack) {
+        if (!state.hasProperty(FULL_WALL) || state.getValue(Props.BARE)) return;
+        var appearance = net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(Props.BARE, false);
+        if (state.getValue(FULL_WALL)) appearance = appearance.with(FULL_WALL, true);
+        stack.set(net.minecraft.core.component.DataComponents.BLOCK_STATE, appearance);
     }
 
     public static String model(String id, String model, BlockState s) {
@@ -128,9 +206,20 @@ public class RoofBlock extends FacingBlock {
 
     @Override
     protected VoxelShape computeShape(BlockState s) {
+        Direction front = s.getValue(FACING);
+        // The bare eave uses its old hanging outline. The backed eave is solid
+        // only to the underside of the slate, not the old flat bounding cuboid.
+        if (tileEave != null && !s.getValue(Props.BARE)) return backingShape(tileEave, front);
         VoxelShape shape = super.computeShape(s);
-        if (s.hasProperty(FULL_WALL) && s.getValue(FULL_WALL)) return Shapes.or(shape, fullWall);
-        return tileEave && !s.getValue(Props.BARE) ? Shapes.or(shape, TILE_EAVE_WALL) : shape;
+        if (kawara != null && s.getValue(FULL_WALL)) {
+            return Shapes.or(shape, backingShape(backingModel(kawara, s.hasProperty(HIP) ? s.getValue(HIP) : 0), front));
+        }
+        return shape;
+    }
+
+    private static VoxelShape backingShape(String model, Direction facing) {
+        return BACKING_SHAPES.computeIfAbsent(new WallShape(model, facing), key -> Shape.clipped(
+                BACKING_COURSES.computeIfAbsent(key.model(), RoofBlock::readBacking), key.facing(), 0, 0, 0));
     }
 
     public static boolean ridge(String id) {
@@ -191,6 +280,10 @@ public class RoofBlock extends FacingBlock {
             bare = bare(id);
             glass = glass(id);
             registerDefaultState(defaultBlockState().setValue(Props.BARE, false).setValue(Props.CLEAR, false));
+        }
+
+        public boolean hasBacking(BlockState state) {
+            return bare && !state.getValue(Props.BARE);
         }
 
         @Override

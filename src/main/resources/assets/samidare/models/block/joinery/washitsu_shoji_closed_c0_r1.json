@@ -1,0 +1,1915 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "shoji_bead": "samidare:block/joinery/shoji_bead",
+    "shoji_bead_h": "samidare:block/joinery/shoji_bead_h",
+    "shoji_hinoki": "samidare:block/joinery/shoji_hinoki",
+    "shoji_hinoki_h": "samidare:block/joinery/shoji_hinoki_h",
+    "shoji_paper": "samidare:block/joinery/shoji_paper",
+    "shoji_paper_edge": "samidare:block/joinery/shoji_paper_edge",
+    "shoji_track_h": "samidare:block/joinery/shoji_track_h",
+    "wood_end": "samidare:block/joinery/wood_end",
+    "particle": "samidare:block/joinery/shoji_hinoki"
+  },
+  "elements": [
+    {
+      "name": "hinoki portal jamb",
+      "from": [
+        0,
+        0,
+        3.75
+      ],
+      "to": [
+        2,
+        16,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            2,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            3.75,
+            0,
+            12.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            12.25,
+            0,
+            3.75,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            0,
+            3.75,
+            2,
+            12.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "jamb beading",
+      "from": [
+        0,
+        0,
+        3.25
+      ],
+      "to": [
+        1.25,
+        16,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead",
+          "uv": [
+            1.25,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead",
+          "uv": [
+            0,
+            0,
+            1.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_bead",
+          "uv": [
+            3.25,
+            0,
+            3.75,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_bead",
+          "uv": [
+            3.75,
+            0,
+            3.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            0,
+            3.25,
+            1.25,
+            3.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "jamb beading",
+      "from": [
+        0,
+        0,
+        12.25
+      ],
+      "to": [
+        1.25,
+        16,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead",
+          "uv": [
+            1.25,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead",
+          "uv": [
+            0,
+            0,
+            1.25,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_bead",
+          "uv": [
+            12.25,
+            0,
+            12.75,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_bead",
+          "uv": [
+            12.75,
+            0,
+            12.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            0,
+            12.25,
+            1.25,
+            12.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "head channel shoulder",
+      "from": [
+        2,
+        14,
+        3.75
+      ],
+      "to": [
+        16,
+        14.75,
+        4.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            16,
+            1.25,
+            2,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            1.25,
+            16,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            3.75,
+            1.25,
+            4.75,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            3.75,
+            16,
+            4.75
+          ]
+        },
+        "down": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            4.75,
+            16,
+            3.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "head channel shoulder",
+      "from": [
+        2,
+        14,
+        7.5
+      ],
+      "to": [
+        16,
+        14.75,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            16,
+            1.25,
+            2,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            1.25,
+            16,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            7.5,
+            1.25,
+            8.5,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            7.5,
+            16,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            8.5,
+            16,
+            7.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "head channel shoulder",
+      "from": [
+        2,
+        14,
+        11.25
+      ],
+      "to": [
+        16,
+        14.75,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            16,
+            1.25,
+            2,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            1.25,
+            16,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            11.25,
+            1.25,
+            12.25,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            11.25,
+            16,
+            12.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            12.25,
+            16,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "grooved head member",
+      "from": [
+        2,
+        14.75,
+        3.75
+      ],
+      "to": [
+        16,
+        16,
+        12.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            16,
+            0,
+            2,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            2,
+            0,
+            16,
+            1.25
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            3.75,
+            0,
+            12.25,
+            1.25
+          ]
+        },
+        "up": {
+          "texture": "#shoji_track_h",
+          "uv": [
+            2,
+            3.75,
+            16,
+            12.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_track_h",
+          "uv": [
+            2,
+            12.25,
+            16,
+            3.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "full depth sliding stile",
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        4,
+        14.75,
+        7.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            4,
+            1.25,
+            2,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            2,
+            1.25,
+            4,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            5,
+            1.25,
+            7.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            7.25,
+            1.25,
+            5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            2,
+            5,
+            4,
+            7.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "finger-pull stile edge",
+      "from": [
+        15,
+        0,
+        5
+      ],
+      "to": [
+        15.5,
+        14.75,
+        7.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15.5,
+            1.25,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15,
+            1.25,
+            15.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            5,
+            1.25,
+            7.25,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            7.25,
+            1.25,
+            5,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            15,
+            5,
+            15.5,
+            7.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "finger-pull stile core",
+      "from": [
+        15.5,
+        0,
+        5
+      ],
+      "to": [
+        16,
+        14.75,
+        7.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15.5,
+            1.25,
+            15.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15.0,
+            1.25,
+            15.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            5,
+            1.25,
+            7.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            15.0,
+            5,
+            15.5,
+            7.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised screen rail",
+      "from": [
+        4,
+        13.25,
+        5
+      ],
+      "to": [
+        15,
+        14.75,
+        7.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            15,
+            1.25,
+            4,
+            2.75
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            4,
+            1.25,
+            15,
+            2.75
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            5,
+            1.25,
+            7.25,
+            2.75
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            7.25,
+            1.25,
+            5,
+            2.75
+          ]
+        },
+        "up": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            4,
+            5,
+            15,
+            7.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_hinoki_h",
+          "uv": [
+            4,
+            7.25,
+            15,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "standing kumiko",
+      "from": [
+        7.375,
+        0,
+        5.25
+      ],
+      "to": [
+        7.875,
+        13.25,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead",
+          "uv": [
+            7.875,
+            2.75,
+            7.375,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead",
+          "uv": [
+            7.375,
+            2.75,
+            7.875,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_bead",
+          "uv": [
+            5.25,
+            2.75,
+            7.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_bead",
+          "uv": [
+            7.0,
+            2.75,
+            5.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            7.375,
+            5.25,
+            7.875,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "standing kumiko",
+      "from": [
+        11.125,
+        0,
+        5.25
+      ],
+      "to": [
+        11.625,
+        13.25,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead",
+          "uv": [
+            11.625,
+            2.75,
+            11.125,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead",
+          "uv": [
+            11.125,
+            2.75,
+            11.625,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_bead",
+          "uv": [
+            5.25,
+            2.75,
+            7.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_bead",
+          "uv": [
+            7.0,
+            2.75,
+            5.25,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            11.125,
+            5.25,
+            11.625,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        4,
+        0,
+        6
+      ],
+      "to": [
+        7.375,
+        1.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            12.375,
+            3.25,
+            9,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            9,
+            3.25,
+            12.375,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            11,
+            3.25,
+            11.25,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            11.25,
+            3.25,
+            11,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            9,
+            11,
+            12.375,
+            11.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised horizontal kumiko",
+      "from": [
+        4,
+        1.75,
+        5.25
+      ],
+      "to": [
+        7.375,
+        2.375,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.375,
+            13.625,
+            4,
+            14.25
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            4,
+            13.625,
+            7.375,
+            14.25
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            13.625,
+            7.0,
+            14.25
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            7.0,
+            13.625,
+            5.25,
+            14.25
+          ]
+        },
+        "up": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            4,
+            5.25,
+            7.375,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            4,
+            7.0,
+            7.375,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        4,
+        2.375,
+        6
+      ],
+      "to": [
+        7.375,
+        7.25,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            16.0,
+            2.75,
+            12.625,
+            7.625
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            12.625,
+            2.75,
+            16.0,
+            7.625
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            0,
+            2.75,
+            0.25,
+            7.625
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            0.25,
+            2.75,
+            0,
+            7.625
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            12.625,
+            0,
+            16.0,
+            0.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            12.625,
+            0.25,
+            16.0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised horizontal kumiko",
+      "from": [
+        4,
+        7.25,
+        5.25
+      ],
+      "to": [
+        7.375,
+        7.875,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.375,
+            8.125,
+            4,
+            8.75
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            4,
+            8.125,
+            7.375,
+            8.75
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            8.125,
+            7.0,
+            8.75
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            7.0,
+            8.125,
+            5.25,
+            8.75
+          ]
+        },
+        "up": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            4,
+            5.25,
+            7.375,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            4,
+            7.0,
+            7.375,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        4,
+        7.875,
+        6
+      ],
+      "to": [
+        7.375,
+        13.25,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            6.375,
+            1.75,
+            3,
+            7.125
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            3,
+            1.75,
+            6.375,
+            7.125
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            5,
+            1.75,
+            5.25,
+            7.125
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            5.25,
+            1.75,
+            5,
+            7.125
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            3,
+            5,
+            6.375,
+            5.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            3,
+            5.25,
+            6.375,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        7.875,
+        0,
+        6
+      ],
+      "to": [
+        11.125,
+        1.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            16.0,
+            7.25,
+            12.75,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            12.75,
+            7.25,
+            16.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            14,
+            7.25,
+            14.25,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            14.25,
+            7.25,
+            14,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            12.75,
+            15,
+            16.0,
+            15.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised horizontal kumiko",
+      "from": [
+        7.875,
+        1.75,
+        5.25
+      ],
+      "to": [
+        11.125,
+        2.375,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.125,
+            13.625,
+            7.875,
+            14.25
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.875,
+            13.625,
+            11.125,
+            14.25
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            13.625,
+            7.0,
+            14.25
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            7.0,
+            13.625,
+            5.25,
+            14.25
+          ]
+        },
+        "up": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.875,
+            5.25,
+            11.125,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.875,
+            7.0,
+            11.125,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        7.875,
+        2.375,
+        6
+      ],
+      "to": [
+        11.125,
+        7.25,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            8.125,
+            6.75,
+            4.875,
+            11.625
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            4.875,
+            6.75,
+            8.125,
+            11.625
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            3,
+            6.75,
+            3.25,
+            11.625
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            3.25,
+            6.75,
+            3,
+            11.625
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            4.875,
+            4,
+            8.125,
+            4.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            4.875,
+            4.25,
+            8.125,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised horizontal kumiko",
+      "from": [
+        7.875,
+        7.25,
+        5.25
+      ],
+      "to": [
+        11.125,
+        7.875,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.125,
+            8.125,
+            7.875,
+            8.75
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.875,
+            8.125,
+            11.125,
+            8.75
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            8.125,
+            7.0,
+            8.75
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            7.0,
+            8.125,
+            5.25,
+            8.75
+          ]
+        },
+        "up": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.875,
+            5.25,
+            11.125,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            7.875,
+            7.0,
+            11.125,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        7.875,
+        7.875,
+        6
+      ],
+      "to": [
+        11.125,
+        13.25,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            13.125,
+            5.75,
+            9.875,
+            11.125
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            9.875,
+            5.75,
+            13.125,
+            11.125
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            8,
+            5.75,
+            8.25,
+            11.125
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            8.25,
+            5.75,
+            8,
+            11.125
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            9.875,
+            9,
+            13.125,
+            9.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            9.875,
+            9.25,
+            13.125,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        11.625,
+        0,
+        6
+      ],
+      "to": [
+        15,
+        1.75,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            10.0,
+            11.25,
+            6.625,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            6.625,
+            11.25,
+            10.0,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            1,
+            11.25,
+            1.25,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            1.25,
+            11.25,
+            1,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            6.625,
+            3,
+            10.0,
+            3.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised horizontal kumiko",
+      "from": [
+        11.625,
+        1.75,
+        5.25
+      ],
+      "to": [
+        15,
+        2.375,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            15.0,
+            13.625,
+            11.625,
+            14.25
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.625,
+            13.625,
+            15.0,
+            14.25
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            13.625,
+            7.0,
+            14.25
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            7.0,
+            13.625,
+            5.25,
+            14.25
+          ]
+        },
+        "up": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.625,
+            5.25,
+            15.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.625,
+            7.0,
+            15.0,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        11.625,
+        2.375,
+        6
+      ],
+      "to": [
+        15,
+        7.25,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            15.0,
+            10.75,
+            11.625,
+            15.625
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            11.625,
+            10.75,
+            15.0,
+            15.625
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            6,
+            10.75,
+            6.25,
+            15.625
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            6.25,
+            10.75,
+            6,
+            15.625
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            11.625,
+            8,
+            15.0,
+            8.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            11.625,
+            8.25,
+            15.0,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "mortised horizontal kumiko",
+      "from": [
+        11.625,
+        7.25,
+        5.25
+      ],
+      "to": [
+        15,
+        7.875,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            15.0,
+            8.125,
+            11.625,
+            8.75
+          ]
+        },
+        "south": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.625,
+            8.125,
+            15.0,
+            8.75
+          ]
+        },
+        "west": {
+          "texture": "#wood_end",
+          "uv": [
+            5.25,
+            8.125,
+            7.0,
+            8.75
+          ]
+        },
+        "east": {
+          "texture": "#wood_end",
+          "uv": [
+            7.0,
+            8.125,
+            5.25,
+            8.75
+          ]
+        },
+        "up": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.625,
+            5.25,
+            15.0,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#shoji_bead_h",
+          "uv": [
+            11.625,
+            7.0,
+            15.0,
+            5.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "inlaid washi field",
+      "from": [
+        11.625,
+        7.875,
+        6
+      ],
+      "to": [
+        15,
+        13.25,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_paper",
+          "uv": [
+            4.0,
+            9.75,
+            0.625,
+            15.125
+          ]
+        },
+        "south": {
+          "texture": "#shoji_paper",
+          "uv": [
+            0.625,
+            9.75,
+            4.0,
+            15.125
+          ]
+        },
+        "west": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            11,
+            9.75,
+            11.25,
+            15.125
+          ]
+        },
+        "east": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            11.25,
+            9.75,
+            11,
+            15.125
+          ]
+        },
+        "up": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            0.625,
+            13,
+            4.0,
+            13.25
+          ]
+        },
+        "down": {
+          "texture": "#shoji_paper_edge",
+          "uv": [
+            0.625,
+            13.25,
+            4.0,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "finger-pull stile edge",
+      "from": [
+        15,
+        0,
+        8.75
+      ],
+      "to": [
+        15.5,
+        14.75,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15.5,
+            1.25,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15,
+            1.25,
+            15.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            8.75,
+            1.25,
+            11.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            11.0,
+            1.25,
+            8.75,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            15,
+            8.75,
+            15.5,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "finger-pull stile core",
+      "from": [
+        15.5,
+        0,
+        8.75
+      ],
+      "to": [
+        16,
+        14.75,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15.5,
+            1.25,
+            15.0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            15.0,
+            1.25,
+            15.5,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#shoji_hinoki",
+          "uv": [
+            8.75,
+            1.25,
+            11.0,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#wood_end",
+          "uv": [
+            15.0,
+            8.75,
+            15.5,
+            11.0
+          ]
+        }
+      }
+    }
+  ]
+}

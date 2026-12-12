@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.l1ght.samidare.city.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["NursingBedPositionMixin", "AccessSupportRefreshMixin", "StructureTemplatePaletteAccess", "AssemblyStateCodecMixin", "AssemblyStateNbtMixin"],
+  "client": ["NursingBedRendererMixin", "RoofBackingRefreshMixin"],
+  "injectors": {"defaultRequire": 1}
+}
