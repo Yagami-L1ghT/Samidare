@@ -68,7 +68,7 @@ public final class RevolvingDoorBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return state;
     }
@@ -89,7 +89,7 @@ public final class RevolvingDoorBlock extends MultiBlock {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         // The stepped hand-operated rotor can turn through a player. Only the fixed assembly blocks movement.
         return housingShape(state);
     }
@@ -160,7 +160,7 @@ public final class RevolvingDoorBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return mirror == Mirror.NONE ? out : out.setValue(X, SIZE - 1 - state.getValue(X));
     }

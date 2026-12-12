@@ -25,30 +25,34 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.extensions.IBlockExtension;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.extensions.IForgeBlock;
+import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public final class BasinWater extends Fluid {
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, Samidare.MOD_ID);
     private static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(
-            NeoForgeRegistries.Keys.FLUID_TYPES, Samidare.MOD_ID);
-    public static final DeferredHolder<FluidType, FluidType> TYPE =
+            ForgeRegistries.Keys.FLUID_TYPES, Samidare.MOD_ID);
+    public static final RegistryObject<FluidType> TYPE =
             TYPES.register("basin_water", () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("block.minecraft.water").canPushEntity(false).canSwim(false).canDrown(false)));
-    public static final DeferredHolder<Fluid, BasinWater> WATER = FLUIDS.register("basin_water", BasinWater::new);
+                    .descriptionId("block.minecraft.water").canPushEntity(false).canSwim(false).canDrown(false)) {
+                @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions> out) {
+                    out.accept(new com.l1ght.samidare.client.BasinWaterRenderer());
+                }
+            });
+    public static final RegistryObject<BasinWater> WATER = FLUIDS.register("basin_water", BasinWater::new);
     private static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final EnumProperty<Basin> BASIN = EnumProperty.create("basin", Basin.class);
 
-    public interface Fixture extends IBlockExtension {
+    public interface Fixture extends IForgeBlock {
         @Override
         default boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
                 boolean willHarvest, FluidState fluid) {
             if (fluid.getType() != WATER.get()) {
-                return IBlockExtension.super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+                return IForgeBlock.super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
             }
             return level.setBlock(pos, Blocks.AIR.defaultBlockState(),
                     level.isClientSide ? Block.UPDATE_ALL_IMMEDIATE : Block.UPDATE_ALL);
@@ -152,7 +156,7 @@ public final class BasinWater extends Fluid {
 
     @Override
     public float getOwnHeight(FluidState state) {
-        return (float) (basin(state).surfaces().getFirst().y() / 16);
+        return (float) (basin(state).surfaces().get(0).y() / 16);
     }
 
     @Override

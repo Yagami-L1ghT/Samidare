@@ -7,13 +7,12 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.l1ght.samidare.platform.StreamCodec;
+import com.l1ght.samidare.platform.Message;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import com.l1ght.samidare.platform.Messages;
 
 public final class CityFixturePackets {
     private static final int MAX_FIELDS = 6;
@@ -22,26 +21,26 @@ public final class CityFixturePackets {
     public record Field(String key, int limit, boolean numeric, boolean allowBlank) {}
     public record EditData(BlockPos pos, String blockId, UUID instance, int revision, List<String> fields) {}
 
-    public record Open(EditData data) implements CustomPacketPayload {
+    public record Open(EditData data) implements Message {
         static final Type<Open> TYPE = new Type<>(CityFixtures.id("city_fixture_open"));
         static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of(
                 (buffer, value) -> write(buffer, value.data), buffer -> new Open(read(buffer)));
         @Override public Type<Open> type() { return TYPE; }
     }
 
-    public record Save(EditData data) implements CustomPacketPayload {
+    public record Save(EditData data) implements Message {
         static final Type<Save> TYPE = new Type<>(CityFixtures.id("city_fixture_save"));
         static final StreamCodec<FriendlyByteBuf, Save> CODEC = StreamCodec.of(
                 (buffer, value) -> write(buffer, value.data), buffer -> new Save(read(buffer)));
         @Override public Type<Save> type() { return TYPE; }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
-        registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> {
+    public static void register(Messages event) {
+        var registrar = event;
+        registrar.playToClient(Open.TYPE, Open.class, Open.CODEC, (payload, context) -> {
             if (FMLEnvironment.dist.isClient()) CityFixtureEditor.open(payload.data);
         });
-        registrar.playToServer(Save.TYPE, Save.CODEC, (payload, context) -> {
+        registrar.playToServer(Save.TYPE, Save.class, Save.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) save(player, payload.data);
         });
     }
@@ -107,7 +106,7 @@ public final class CityFixturePackets {
         var block = (CityFixtureBlock) state.getBlock();
         String id = block.spec().id();
         List<String> values = data.hasCustomText() ? data.text() : defaults(id, block.pose(state));
-        PacketDistributor.sendToPlayer(player, new Open(new EditData(pos, id, data.instance(), data.revision(), values)));
+        Messages.sendToPlayer(player, new Open(new EditData(pos, id, data.instance(), data.revision(), values)));
     }
 
     static void save(ServerPlayer player, EditData request) {

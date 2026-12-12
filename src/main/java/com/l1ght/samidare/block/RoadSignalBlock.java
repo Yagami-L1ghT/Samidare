@@ -1,9 +1,10 @@
 package com.l1ght.samidare.block;
 
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -56,7 +57,7 @@ public final class RoadSignalBlock extends SignalMountBlock implements EntityBlo
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
         if (!level.isClientSide && state.getValue(WIRED)) {
             var next = state.setValue(POWERED, level.hasNeighborSignal(pos));
             if (next != state) level.setBlock(pos, next, UPDATE_CLIENTS);
@@ -90,6 +91,11 @@ public final class RoadSignalBlock extends SignalMountBlock implements EntityBlo
     }
 
     public static final class Entity extends BlockEntity {
+        @Override
+        public AABB getRenderBoundingBox() {
+            return new AABB(this.getBlockPos());
+        }
+
         public Entity(BlockPos pos, BlockState state) {
             super(SamidareContent.ROAD_SIGNAL_BE.get(), pos, state);
         }

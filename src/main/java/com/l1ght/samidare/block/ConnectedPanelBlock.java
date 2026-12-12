@@ -66,13 +66,13 @@ public class ConnectedPanelBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
         var rotated = super.rotate(state, rotation);
         return sockets == null ? GuardrailBlock.rotateArms(rotated, GuardrailBlock.ARMS, rotation) : rotated;
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         return sockets == null ? GuardrailBlock.mirrorFacingArms(state, mirror) : sockets.mirror(state, mirror);
     }
 
@@ -104,19 +104,19 @@ public class ConnectedPanelBlock extends MultiBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState previous, boolean moving) {
+    public void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState previous, boolean moving) {
         super.onPlace(state, level, pos, previous, moving);
         if (!level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+    public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
             net.minecraft.util.RandomSource random) {
         PanelChunkRefresh.refreshPlacement(level, pos);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         var next = super.updateShape(state, side, neighbor, level, pos, neighborPos);
         return next.is(this) ? connect(next, level, pos, side, neighbor) : next;

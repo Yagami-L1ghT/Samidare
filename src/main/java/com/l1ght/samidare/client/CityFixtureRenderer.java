@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity> {
@@ -127,13 +126,13 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
             var faces = model.movingBetween(from,phase,group,alpha,layer);
             if (faces.isEmpty()) continue;
             var out = buffers.getBuffer(CityFixtureModel.ENTITY_LAYERS.get(layer));
-            for (var face : faces) out.putBulkData(pose.last(),face,1,1,1,1,light,overlay);
+            for (var face : faces) out.putBulkData(pose.last(),face,1,1,1,light,overlay);
         }
     }
 
     private void drawText(String fixture, String phase, List<String> fields, PoseStack pose, MultiBufferSource out, int light) {
         switch (fixture) {
-            case "tram_arrival_display" -> text(fields.getFirst(),16,5.87,6.24,24,2.8,
+            case "tram_arrival_display" -> text(fields.get(0),16,5.87,6.24,24,2.8,
                     switch (phase) { case "express" -> 0xffffcd75; case "delay" -> 0xffff8b6a; default -> 0xffa1eab6; },
                     pose,out,LightTexture.FULL_BRIGHT);
             case "sports_scoreboard" -> {
@@ -141,7 +140,7 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
                 text(digits(fields.get(1)),8.54,19.53,6.19,8.2,6.3,0xffe7a865,pose,out,LightTexture.FULL_BRIGHT);
             }
             case "school_duty_roster" -> {
-                text(fields.getFirst(),8,12.27,14.68,10.8,1.87,0xfff2f1e0,pose,out,light);
+                text(fields.get(0),8,12.27,14.68,10.8,1.87,0xfff2f1e0,pose,out,light);
                 for (int i = 0; i < 5; i++) {
                     text(fields.get(i+1),14.69-13.38*(.141+.176*i),7.75,14.68,1.87,1.05,0xff344f48,pose,out,light);
                 }
@@ -172,12 +171,5 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
         pose.popPose();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(CityFixtureEntity data) {
-        var state = data.getBlockState();
-        if (!(state.getBlock() instanceof CityFixtureBlock block)) return new AABB(data.getBlockPos());
-        AABB bounds = new AABB(data.getBlockPos());
-        for (var cell : block.cells(state, data.getBlockPos())) bounds = bounds.minmax(new AABB(cell));
-        return bounds.inflate(.25);
-    }
+
 }

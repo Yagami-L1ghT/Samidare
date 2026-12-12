@@ -15,11 +15,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.QuadTransformers;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.model.BakedModelWrapper;
+import net.minecraftforge.client.model.QuadTransformers;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 import org.joml.Vector3f;
 
 final class NameplateMountModel extends BakedModelWrapper<BakedModel> {
@@ -32,8 +32,8 @@ final class NameplateMountModel extends BakedModelWrapper<BakedModel> {
     }
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
-        event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals(Samidare.MOD_ID)
-                && id.id().getPath().startsWith("nameplate_") && !id.variant().equals("inventory")
+        event.getModels().replaceAll((id, model) -> id.getNamespace().equals(Samidare.MOD_ID)
+                && id.getPath().startsWith("nameplate_") && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory"))
                 ? new NameplateMountModel(model) : model);
     }
 

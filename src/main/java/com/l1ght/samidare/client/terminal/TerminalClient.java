@@ -22,22 +22,22 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.util.Mth;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.client.settings.IKeyConflictContext;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.client.settings.IKeyConflictContext;
+import com.l1ght.samidare.platform.Messages;
 import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
 
@@ -108,7 +108,7 @@ public final class TerminalClient {
     }
 
     static void stop(TerminalNetwork.Open open) {
-        PacketDistributor.sendToServer(new TerminalNetwork.StopGuide(open.session()));
+        Messages.sendToServer(new TerminalNetwork.StopGuide(open.session()));
     }
 
     private static void restoreGuide(ClientLevel world, TerminalNetwork.Guide data) {
@@ -168,10 +168,9 @@ public final class TerminalClient {
             return;
         }
         sendingOrigin = true;
-        PacketDistributor.sendToServer(new TerminalNetwork.Follow(site.session, site.example.id(), site.direction, support));
+        Messages.sendToServer(new TerminalNetwork.Follow(site.session, site.example.id(), site.direction, support));
     }
 
-    @SubscribeEvent
     public static void models(ModelEvent.RegisterAdditional event) {
         for (var device : Terminals.Device.values()) {
             for (String id : TerminalGraphics.geometry(device).models()) event.register(TerminalGraphics.model(id));
@@ -180,10 +179,8 @@ public final class TerminalClient {
                 .forEach(key -> event.register(TerminalGraphics.model("phone_key_" + key)));
     }
 
-    @SubscribeEvent
     public static void keyMappings(RegisterKeyMappingsEvent event) { event.register(ROTATE_SITE); }
 
-    @SubscribeEvent
     public static void reload(RegisterClientReloadListenersEvent event) { event.registerReloadListener(new TerminalCatalog.Languages()); }
 
     @SubscribeEvent
@@ -198,12 +195,10 @@ public final class TerminalClient {
         restoreGuide(null, null);
     }
 
-    @SubscribeEvent
     public static void laptopModel(ModelEvent.ModifyBakingResult event) {
         LaptopModel.wrap(event);
     }
 
-    @SubscribeEvent
     public static void property(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ItemProperties.register(Terminals.tablet.get(), Terminals.id("guide_step"),
                 (stack, world, player, seed) -> player == Minecraft.getInstance().player
@@ -216,8 +211,8 @@ public final class TerminalClient {
     }
 
     @SubscribeEvent
-    public static void crosshair(RenderGuiLayerEvent.Pre event) {
-        if (event.getName().equals(VanillaGuiLayers.CROSSHAIR)
+    public static void crosshair(RenderGuiOverlayEvent.Pre event) {
+        if (event.getOverlay().id().equals(VanillaGuiOverlay.CROSSHAIR.id())
                 && Minecraft.getInstance().screen instanceof TerminalScreen) event.setCanceled(true);
     }
 
@@ -271,7 +266,7 @@ public final class TerminalClient {
         var mc = Minecraft.getInstance();
         var camera = event.getCamera().getPosition();
         var pose = new PoseStack();
-        pose.mulPose(event.getModelViewMatrix());
+        pose.mulPoseMatrix(event.getPoseStack().last().pose());
         // Keep line vertices camera-relative before narrowing to floats.
         var offset = camera.scale(-1);
         var buffers = mc.renderBuffers().bufferSource();
@@ -294,10 +289,10 @@ public final class TerminalClient {
                     var tangent = edge.b().subtract(edge.a()).normalize();
                     var a = edge.a().add(offset);
                     var b = edge.b().add(offset);
-                    line.addVertex(frame, (float)a.x, (float)a.y, (float)a.z)
-                            .setColor(GuideFace.WORLD_INK).setNormal(frame, (float)tangent.x, (float)tangent.y, (float)tangent.z);
-                    line.addVertex(frame, (float)b.x, (float)b.y, (float)b.z)
-                            .setColor(GuideFace.WORLD_INK).setNormal(frame, (float)tangent.x, (float)tangent.y, (float)tangent.z);
+                    line.vertex(frame.pose(), (float)a.x, (float)a.y, (float)a.z)
+                            .color(GuideFace.WORLD_INK).normal(frame.normal(), (float)tangent.x, (float)tangent.y, (float)tangent.z).endVertex();
+                    line.vertex(frame.pose(), (float)b.x, (float)b.y, (float)b.z)
+                            .color(GuideFace.WORLD_INK).normal(frame.normal(), (float)tangent.x, (float)tangent.y, (float)tangent.z).endVertex();
                 }
             }
         }
@@ -313,9 +308,9 @@ public final class TerminalClient {
     }
 
     @SubscribeEvent
-    public static void guideHint(RenderGuiLayerEvent.Post event) {
+    public static void guideHint(RenderGuiOverlayEvent.Post event) {
         var mc = Minecraft.getInstance();
-        if (!event.getName().equals(VanillaGuiLayers.OVERLAY_MESSAGE) || mc.screen != null || mc.player == null) return;
+        if (!event.getOverlay().id().equals(VanillaGuiOverlay.RECORD_OVERLAY.id()) || mc.screen != null || mc.player == null) return;
         var gui = event.getGuiGraphics();
         if (site != null) {
             var direction = t("direction." + site.direction.getName());
@@ -351,11 +346,14 @@ public final class TerminalClient {
     private static void drawHint(net.minecraft.client.gui.GuiGraphics gui, Component text, int y, int color) {
         var font = Minecraft.getInstance().font;
         int width = font.width(text);
-        gui.drawStringWithBackdrop(font, text, (gui.guiWidth() - width) / 2, y, width, color);
+        int x = (gui.guiWidth() - width) / 2;
+        gui.fill(x - 2, y - 2, x + width + 2, y + font.lineHeight + 2, 0x60000000);
+        gui.drawString(font, text, x, y, color);
     }
 
     @SubscribeEvent
-    public static void tick(ClientTickEvent.Post event) {
+    public static void tick(ClientTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
         var mc = Minecraft.getInstance();
         var world = mc.level;
         if (guide != null && guide.world != world) restoreGuide(world, null);

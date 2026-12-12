@@ -87,7 +87,7 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         var shape = super.getShape(state, level, pos, context);
         double inset = mountInset(level, pos, state);
         if (inset == 0) return shape;
@@ -177,18 +177,18 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return connect(state, level, pos);
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state, level, pos, previous, moved);
         if (!level.isClientSide && run != Run.NONE && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         if (!level.isClientSide && run != Run.NONE && !replacement.is(this) && !moved) {
             var artwork = content(level, pos);
             var along = forward(state);
@@ -210,7 +210,7 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+    public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
         var root = anchor(level, pos, state);
         int length = length(level, root, state);
         var direction = forward(state);

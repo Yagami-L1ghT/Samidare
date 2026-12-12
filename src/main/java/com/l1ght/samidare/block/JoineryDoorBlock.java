@@ -28,12 +28,12 @@ public final class JoineryDoorBlock extends ExportedMultiBlock.Gate {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return super.mirror(state, mirror).setValue(FACING, mirror.mirror(state.getValue(FACING)));
     }
 }

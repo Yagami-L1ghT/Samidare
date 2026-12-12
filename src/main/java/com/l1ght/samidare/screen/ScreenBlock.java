@@ -27,9 +27,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.TickEvent.LevelTickEvent;
 
 @EventBusSubscriber(modid = "samidare")
 public class ScreenBlock extends FacingBlock implements EntityBlock {
@@ -127,7 +127,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return connect(state, level, pos);
     }
 
@@ -143,7 +143,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
         if (level instanceof ServerLevel server && !old.is(this)) {
             refreshCorners(level, pos, state.getValue(FACING));
@@ -152,7 +152,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         super.onRemove(state, level, pos, next, moving);
         if (!(level instanceof ServerLevel server) || next.is(this)) return;
         refreshCorners(level, pos, state.getValue(FACING));
@@ -202,8 +202,9 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     }
 
     @SubscribeEvent
-    public static void processLayouts(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel world)) return;
+    public static void processLayouts(LevelTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
+        if (!(event.level instanceof ServerLevel world)) return;
         var dirty = DIRTY.get(world);
         if (dirty == null) return;
         // Merge same-sheet work for an entire tick, and spread bulk placements across ticks.

@@ -1,5 +1,7 @@
 package com.l1ght.samidare.screen;
 
+import com.l1ght.samidare.screen.BillboardBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -11,6 +13,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ScreenBlockEntity extends BlockEntity {
+    @Override
+    public AABB getRenderBoundingBox() {
+        var box = new AABB(this.getBlockPos());
+        return this.getBlockState().getBlock() instanceof BillboardBlock ? box.inflate(4) : box;
+    }
+
     public static final int[] PRECISIONS = {8, 16, 32, 64};
     public String image = "";
     public int precision = 32, fit, u, v, w, h;
@@ -58,8 +66,8 @@ public class ScreenBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putString("image", image);
         tag.putInt("precision", precision);
         tag.putInt("fit", fit);
@@ -67,13 +75,13 @@ public class ScreenBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         String id = tag.getString("image");
         image = validImage(id) ? id : "";
         int value = tag.getInt("precision");
         precision = validPrecision(value) ? value : 32;
-        fit = Math.clamp(tag.getInt("fit"), 0, 2);
+        fit = net.minecraft.util.Mth.clamp(tag.getInt("fit"), 0, 2);
         int[] cell = tag.getIntArray("cell");
         boolean ok = cell.length == 4 && cell[2] > 0 && cell[3] > 0
                 && (long) cell[2] * cell[3] <= ScreenBlock.MAX_CELLS
@@ -85,8 +93,8 @@ public class ScreenBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

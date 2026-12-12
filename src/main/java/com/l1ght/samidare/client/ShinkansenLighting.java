@@ -4,7 +4,7 @@ import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 
 final class ShinkansenLighting {
     private ShinkansenLighting() {}

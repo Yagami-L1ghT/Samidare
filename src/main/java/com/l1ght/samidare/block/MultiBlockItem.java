@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.minecraftforge.common.util.BlockSnapshot;
 
 public class MultiBlockItem extends BlockItem {
     private final MultiBlock multi;
@@ -56,7 +56,7 @@ public class MultiBlockItem extends BlockItem {
             snapshots.add(BlockSnapshot.create(level.dimension(), level, pos));
             if (!level.setBlock(pos, members.get(index), Block.UPDATE_ALL)) {
                 for (int restore = snapshots.size() - 2; restore >= 0; restore--) {
-                    snapshots.get(restore).restore(Block.UPDATE_ALL);
+                    snapshots.get(restore).restore(true, true);
                 }
                 return false;
             }

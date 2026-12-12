@@ -8,17 +8,16 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.l1ght.samidare.platform.StreamCodec;
+import com.l1ght.samidare.platform.Message;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import com.l1ght.samidare.platform.Messages;
 
 public final class DirectionBoardPackets {
-    public record Edit(BlockPos clicked, UUID revision, Text text) implements CustomPacketPayload {
+    public record Edit(BlockPos clicked, UUID revision, Text text) implements Message {
         private static final Type<Edit> TYPE = new Type<>(id("direction_board_edit"));
         private static final StreamCodec<FriendlyByteBuf, Edit> CODEC = StreamCodec.of(
                 (buf, edit) -> writeText(buf.writeBlockPos(edit.clicked).writeUUID(edit.revision), edit.text),
@@ -27,7 +26,7 @@ public final class DirectionBoardPackets {
         @Override public Type<Edit> type() { return TYPE; }
     }
 
-    public record Open(BlockPos clicked, int width, int height, UUID revision, Text text) implements CustomPacketPayload {
+    public record Open(BlockPos clicked, int width, int height, UUID revision, Text text) implements Message {
         private static final Type<Open> TYPE = new Type<>(id("direction_board_open"));
         private static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of(
                 (buf, open) -> {
@@ -39,12 +38,12 @@ public final class DirectionBoardPackets {
         @Override public Type<Open> type() { return TYPE; }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("2");
-        registrar.playToServer(Edit.TYPE, Edit.CODEC, (payload, context) -> {
+    public static void register(Messages event) {
+        var registrar = event;
+        registrar.playToServer(Edit.TYPE, Edit.class, Edit.CODEC, (payload, context) -> {
             if (context.player() instanceof ServerPlayer player) apply(player, payload);
         });
-        registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> {
+        registrar.playToClient(Open.TYPE, Open.class, Open.CODEC, (payload, context) -> {
             if (FMLEnvironment.dist.isClient()) DirectionBoardEditor.open(payload);
         });
     }
@@ -52,7 +51,7 @@ public final class DirectionBoardPackets {
     static void open(ServerPlayer player, BlockPos clicked) {
         var sign = target(player, clicked);
         if (sign != null && sign.getBlockState().getBlock() instanceof DirectionBoardBlock board) {
-            PacketDistributor.sendToPlayer(player, new Open(clicked, board.w, board.h, sign.revision(), sign.text()));
+            Messages.sendToPlayer(player, new Open(clicked, board.w, board.h, sign.revision(), sign.text()));
         }
     }
 
@@ -111,7 +110,7 @@ public final class DirectionBoardPackets {
     }
 
     private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path);
+        return new ResourceLocation(Samidare.MOD_ID, path);
     }
 
     private DirectionBoardPackets() {}

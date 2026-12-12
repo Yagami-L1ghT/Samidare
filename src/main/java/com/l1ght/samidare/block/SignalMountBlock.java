@@ -75,7 +75,7 @@ public class SignalMountBlock extends FacingBlock {
         }
 
         @Override
-        protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+        public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
             return context.replacingClickedOnBlock() && context.getClickedFace().getAxis().isHorizontal()
                     && context.getItemInHand().getItem() instanceof BlockItem item
                     && (item.getBlock() instanceof RoadSignBlock

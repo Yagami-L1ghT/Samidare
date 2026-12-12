@@ -104,7 +104,7 @@ public class WindowBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         return connect(s, l, p);
     }
 }

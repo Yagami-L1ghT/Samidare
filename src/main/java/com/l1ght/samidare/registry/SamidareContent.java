@@ -75,16 +75,14 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.GlassBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
 
 public final class SamidareContent {
     public static final List<String> AERO_RIBBON_TILES = List.of("aero_ribbon_straight", "aero_ribbon_end",
@@ -93,94 +91,94 @@ public final class SamidareContent {
 
     private static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.ENTITY_TYPE, Samidare.MOD_ID);
-    public static final DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<FurnitureSeat>> FURNITURE_SEAT =
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<FurnitureSeat>> FURNITURE_SEAT =
             ENTITIES.register("furniture_seat", () -> net.minecraft.world.entity.EntityType.Builder
                     .<FurnitureSeat>of(FurnitureSeat::new, net.minecraft.world.entity.MobCategory.MISC)
                     .sized(.1f, .1f).noSave().noSummon().clientTrackingRange(4).build("samidare:furniture_seat"));
     public static final net.minecraft.resources.ResourceLocation SHELF_GOODS =
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "shelf_goods");
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Samidare.MOD_ID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Samidare.MOD_ID);
+            new net.minecraft.resources.ResourceLocation(Samidare.MOD_ID, "shelf_goods");
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, Samidare.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Samidare.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Samidare.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Samidare.MOD_ID);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GroundLitterBlock.Entity>> GROUND_LITTER_BE =
+    public static final RegistryObject<BlockEntityType<GroundLitterBlock.Entity>> GROUND_LITTER_BE =
             BLOCK_ENTITY_TYPES.register("ground_litter", () -> BlockEntityType.Builder.of(GroundLitterBlock.Entity::new,
                     java.util.Arrays.stream(GroundLitterBlock.Material.values())
                             .map(material -> SamidareContent.BLOCKS_BY_ID.get(material.id()).get())
                             .toArray(Block[]::new)).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.FanBlock.RotorEntity>> FAN_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.block.FanBlock.RotorEntity>> FAN_BE =
             BLOCK_ENTITY_TYPES.register("fan_rotor", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.FanBlock.RotorEntity::new,
                     SamidareContent.BLOCKS_BY_ID.get("fan_desk").get(), SamidareContent.BLOCKS_BY_ID.get("air_conditioner_outdoor").get(),
                     SamidareContent.BLOCKS_BY_ID.get("fan_floor").get(), SamidareContent.BLOCKS_BY_ID.get("fan_wall").get(),
                     SamidareContent.BLOCKS_BY_ID.get("washing_machine").get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.CrossingBlock.Entity>> CROSSING_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.block.CrossingBlock.Entity>> CROSSING_BE =
             BLOCK_ENTITY_TYPES.register("rail_crossing", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.CrossingBlock.Entity::new,
                     SamidareContent.BLOCKS_BY_ID.get("rail_crossing_barrier").get(), SamidareContent.BLOCKS_BY_ID.get("rail_crossing_warning_light").get(),
                     SamidareContent.BLOCKS_BY_ID.get("rail_crossing_warning_light_mount").get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.RoadSignalBlock.Entity>> ROAD_SIGNAL_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.block.RoadSignalBlock.Entity>> ROAD_SIGNAL_BE =
             BLOCK_ENTITY_TYPES.register("road_signal", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.RoadSignalBlock.Entity::new,
                     SamidareContent.BLOCKS_BY_ID.get("road_signal_vehicle").get(), SamidareContent.BLOCKS_BY_ID.get("road_signal_pedestrian").get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.ParkingGateBlock.Entity>> PARKING_GATE_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.block.ParkingGateBlock.Entity>> PARKING_GATE_BE =
             BLOCK_ENTITY_TYPES.register("parking_gate", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.ParkingGateBlock.Entity::new,
                     SamidareContent.BLOCKS_BY_ID.get("parking_barrier_gate").get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.block.ShowerBlock.Entity>> SHOWER_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.block.ShowerBlock.Entity>> SHOWER_BE =
             BLOCK_ENTITY_TYPES.register("shower", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.ShowerBlock.Entity::new,
                     SamidareContent.BLOCKS_BY_ID.get("shower_fixture").get()).build(null));
-    public static final DeferredBlock<StreetLampLightBlock> STREET_LAMP_LIGHT = BLOCKS.register("street_lamp_light",
+    public static final RegistryObject<StreetLampLightBlock> STREET_LAMP_LIGHT = BLOCKS.register("street_lamp_light",
             () -> new StreetLampLightBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion().replaceable().noLootTable()
                     .lightLevel(state -> 15).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-    public static final Map<String, DeferredBlock<? extends Block>> BLOCKS_BY_ID = new LinkedHashMap<>();
-    public static final Map<String, DeferredItem<? extends Item>> ITEMS_BY_ID = new LinkedHashMap<>();
-    public static final Map<String, List<DeferredItem<? extends Item>>> TAB_ITEMS = new LinkedHashMap<>();
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.city.CityFixtureEntity>> CITY_FIXTURE_BE =
+    public static final Map<String, RegistryObject<? extends Block>> BLOCKS_BY_ID = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<? extends Item>> ITEMS_BY_ID = new LinkedHashMap<>();
+    public static final Map<String, List<RegistryObject<? extends Item>>> TAB_ITEMS = new LinkedHashMap<>();
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.city.CityFixtureEntity>> CITY_FIXTURE_BE =
             BLOCK_ENTITY_TYPES.register("city_fixture", () -> BlockEntityType.Builder.of(com.l1ght.samidare.city.CityFixtureEntity::new,
                     com.l1ght.samidare.city.CityFixtures.ALL.stream().filter(com.l1ght.samidare.city.CityFixtures.Spec::needsEntity)
                             .map(spec -> BLOCKS_BY_ID.get(spec.id()).get()).toArray(Block[]::new)).build(null));
-    public static final List<DeferredBlock<? extends Block>> TRAM_DOORS = new ArrayList<>();
-    public static final DeferredBlock<AutoDoorBlock> AUTO_DOOR = BLOCKS.register("konbini_auto_door",
+    public static final List<RegistryObject<? extends Block>> TRAM_DOORS = new ArrayList<>();
+    public static final RegistryObject<AutoDoorBlock> AUTO_DOOR = BLOCKS.register("konbini_auto_door",
             () -> new AutoDoorBlock(decoration()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AutoDoorBlockEntity>> AUTO_DOOR_BE =
+    public static final RegistryObject<BlockEntityType<AutoDoorBlockEntity>> AUTO_DOOR_BE =
             BLOCK_ENTITY_TYPES.register("auto_door", () -> BlockEntityType.Builder.of(AutoDoorBlockEntity::new,
                     AUTO_DOOR.get(), BLOCKS_BY_ID.get("door_sliding_automatic").get()).build(null));
 
-    public static final DeferredBlock<Block> BOARD_SIGN = BLOCKS.register("shop_signboard", () -> new BoardBlock(
+    public static final RegistryObject<Block> BOARD_SIGN = BLOCKS.register("shop_signboard", () -> new BoardBlock(
             decoration().lightLevel(state -> state.getValue(BoardBlock.GLOWING) ? 8 : 0), Board.Kind.SIGN));
-    public static final DeferredBlock<Block> BOARD_BLACK = BLOCKS.register("blackboard_wall_panel", () -> new BoardBlock(wood().noOcclusion(), Board.Kind.BLACK));
-    public static final DeferredBlock<Block> BOARD_WHITE = BLOCKS.register("whiteboard_wall_panel", () -> new BoardBlock(decoration(), Board.Kind.WHITE));
-    public static final DeferredBlock<Block> STANDING_BLACK = BLOCKS.register("blackboard_standing", () -> new StandingBoardBlock(wood().noOcclusion(), Board.Kind.BLACK));
-    public static final DeferredBlock<Block> STANDING_WHITE = BLOCKS.register("whiteboard_standing", () -> new StandingBoardBlock(decoration(), Board.Kind.WHITE));
-    private static final DeferredBlock<ClassroomBoardBlock> CLASSROOM_BOARD = BLOCKS.register("classroom_blackboard",
+    public static final RegistryObject<Block> BOARD_BLACK = BLOCKS.register("blackboard_wall_panel", () -> new BoardBlock(wood().noOcclusion(), Board.Kind.BLACK));
+    public static final RegistryObject<Block> BOARD_WHITE = BLOCKS.register("whiteboard_wall_panel", () -> new BoardBlock(decoration(), Board.Kind.WHITE));
+    public static final RegistryObject<Block> STANDING_BLACK = BLOCKS.register("blackboard_standing", () -> new StandingBoardBlock(wood().noOcclusion(), Board.Kind.BLACK));
+    public static final RegistryObject<Block> STANDING_WHITE = BLOCKS.register("whiteboard_standing", () -> new StandingBoardBlock(decoration(), Board.Kind.WHITE));
+    private static final RegistryObject<ClassroomBoardBlock> CLASSROOM_BOARD = BLOCKS.register("classroom_blackboard",
             () -> new ClassroomBoardBlock(wood().noOcclusion(), false));
-    private static final DeferredBlock<ClassroomBoardBlock> CLASSROOM_BLANK = BLOCKS.register("classroom_blackboard_blank",
+    private static final RegistryObject<ClassroomBoardBlock> CLASSROOM_BLANK = BLOCKS.register("classroom_blackboard_blank",
             () -> new ClassroomBoardBlock(wood().noOcclusion(), true));
-    private static final DeferredBlock<StationSignBlock> STATION_SIGN = BLOCKS.register("tram_station_name_sign",
+    private static final RegistryObject<StationSignBlock> STATION_SIGN = BLOCKS.register("tram_station_name_sign",
             () -> new StationSignBlock(decoration(), false));
-    private static final DeferredBlock<StationSignBlock> HANGING_STATION_SIGN = BLOCKS.register("tram_station_name_sign_hanging",
+    private static final RegistryObject<StationSignBlock> HANGING_STATION_SIGN = BLOCKS.register("tram_station_name_sign_hanging",
             () -> new StationSignBlock(decoration(), true));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoardBlockEntity>> BOARD_BE =
+    public static final RegistryObject<BlockEntityType<BoardBlockEntity>> BOARD_BE =
             BLOCK_ENTITY_TYPES.register("board", () -> BlockEntityType.Builder.of(BoardBlockEntity::new,
                     BOARD_SIGN.get(), BOARD_BLACK.get(), BOARD_WHITE.get(), STANDING_BLACK.get(), STANDING_WHITE.get(),
                     CLASSROOM_BOARD.get(), CLASSROOM_BLANK.get(), STATION_SIGN.get(), HANGING_STATION_SIGN.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.board.WritableSignBlockEntity>> WRITABLE_SIGN_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.board.WritableSignBlockEntity>> WRITABLE_SIGN_BE =
             BLOCK_ENTITY_TYPES.register("writable_sign", () -> BlockEntityType.Builder.of(com.l1ght.samidare.board.WritableSignBlockEntity::new,
-                    BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
+                    BLOCKS_BY_ID.values().stream().map(RegistryObject::get)
                             .filter(block -> block instanceof com.l1ght.samidare.board.WritableSignBlock).toArray(Block[]::new)).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DirectionBoardBlock.Entity>> DIRECTION_BOARD_BE =
+    public static final RegistryObject<BlockEntityType<DirectionBoardBlock.Entity>> DIRECTION_BOARD_BE =
             BLOCK_ENTITY_TYPES.register("direction_board", () -> BlockEntityType.Builder.of(DirectionBoardBlock.Entity::new,
-                    BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
+                    BLOCKS_BY_ID.values().stream().map(RegistryObject::get)
                             .filter(DirectionBoardBlock.class::isInstance).toArray(Block[]::new)).build(null));
-    public static final DeferredBlock<com.l1ght.samidare.screen.ScreenBlock> SHIBUYA_SCREEN = BLOCKS.register("shibuya_screen",
+    public static final RegistryObject<com.l1ght.samidare.screen.ScreenBlock> SHIBUYA_SCREEN = BLOCKS.register("shibuya_screen",
             () -> new com.l1ght.samidare.screen.ScreenBlock(decoration().lightLevel(state -> state.getValue(com.l1ght.samidare.screen.ScreenBlock.LIT) ? 12 : 0)));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.screen.ScreenBlockEntity>> SCREEN_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.screen.ScreenBlockEntity>> SCREEN_BE =
             BLOCK_ENTITY_TYPES.register("screen", () -> BlockEntityType.Builder.of(com.l1ght.samidare.screen.ScreenBlockEntity::new,
-                    java.util.stream.Stream.concat(java.util.stream.Stream.of(SHIBUYA_SCREEN.get()), BLOCKS_BY_ID.values().stream().map(DeferredBlock::get)
+                    java.util.stream.Stream.concat(java.util.stream.Stream.of(SHIBUYA_SCREEN.get()), BLOCKS_BY_ID.values().stream().map(RegistryObject::get)
                             .filter(block -> block instanceof com.l1ght.samidare.screen.BillboardBlock)).toArray(Block[]::new)).build(null));
-    public static final DeferredBlock<com.l1ght.samidare.urban.UrbanBlock> URBAN_PART_CELL = BLOCKS.register("urban_part_cell",
+    public static final RegistryObject<com.l1ght.samidare.urban.UrbanBlock> URBAN_PART_CELL = BLOCKS.register("urban_part_cell",
             () -> new com.l1ght.samidare.urban.UrbanBlock(decoration(), "urban_part_cell"));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.l1ght.samidare.urban.UrbanCell>> URBAN_CELL_BE =
+    public static final RegistryObject<BlockEntityType<com.l1ght.samidare.urban.UrbanCell>> URBAN_CELL_BE =
             BLOCK_ENTITY_TYPES.register("urban_part_cell", () -> BlockEntityType.Builder.of(com.l1ght.samidare.urban.UrbanCell::new,
                     java.util.stream.Stream.concat(java.util.stream.Stream.of(URBAN_PART_CELL.get()), BLOCKS_BY_ID.values().stream()
-                            .map(DeferredBlock::get).filter(block -> block instanceof com.l1ght.samidare.urban.UrbanBlock))
+                            .map(RegistryObject::get).filter(block -> block instanceof com.l1ght.samidare.urban.UrbanBlock))
                             .toArray(Block[]::new)).build(null));
 
     private SamidareContent() {}
@@ -222,7 +220,7 @@ public final class SamidareContent {
             var staticBogey = BLOCKS.register(id + "_static",
                     () -> new com.l1ght.samidare.block.RailBogeyBlock(decoration().sound(SoundType.METAL), id));
             BLOCKS_BY_ID.put(id + "_static", staticBogey);
-            if (!net.neoforged.fml.ModList.get().isLoaded("create")) {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("create")) {
                 var item = ITEMS.register(id, () -> new BlockItem(staticBogey.get(), new Item.Properties()));
                 ITEMS_BY_ID.put(id, item);
                 TAB_ITEMS.get("rail_trams").add(item);
@@ -257,7 +255,7 @@ public final class SamidareContent {
             var before = previous;
             previous = TABS.register("tab_" + id, () -> {
                 var builder = CreativeModeTab.builder().title(Component.translatable("itemGroup.samidare." + id))
-                        .icon(() -> new ItemStack(TAB_ITEMS.get(id).getFirst().get()))
+                        .icon(() -> new ItemStack(TAB_ITEMS.get(id).get(0).get()))
                         .displayItems((parameters, output) -> TAB_ITEMS.get(id).forEach(item -> {
                             if (com.l1ght.samidare.urban.StreetKit.legacyItem(item.getId().getPath())) return;
                             // Shelf stock is changed on the placed shelf, not bought as separate items.
@@ -272,24 +270,24 @@ public final class SamidareContent {
     private static void registerFloors() {
         for (String[] material : FloorMaterials.ALL) {
             String id = material[0];
-            DeferredBlock<Block> base = BLOCKS.register(id, () -> new Block(materialProperties(id)));
+            RegistryObject<Block> base = BLOCKS.register(id, () -> new Block(materialProperties(id)));
             BLOCKS_BY_ID.put(id, base);
             addItem(id, base, FloorMaterials.tab(id));
-            DeferredBlock<SlabBlock> slab = BLOCKS.register(id + "_slab", () -> new SlabBlock(materialProperties(id)));
+            RegistryObject<SlabBlock> slab = BLOCKS.register(id + "_slab", () -> new SlabBlock(materialProperties(id)));
             addItem(id + "_slab", slab, FloorMaterials.tab(id));
-            DeferredBlock<StairBlock> stairs = BLOCKS.register(id + "_stairs", () -> new StairBlock(base.get().defaultBlockState(), materialProperties(id)));
+            RegistryObject<StairBlock> stairs = BLOCKS.register(id + "_stairs", () -> new StairBlock(base.get().defaultBlockState(), materialProperties(id)));
             addItem(id + "_stairs", stairs, FloorMaterials.tab(id));
-            DeferredBlock<WallBlock> wall = BLOCKS.register(id + "_wall", () -> new WallBlock(materialProperties(id)));
+            RegistryObject<WallBlock> wall = BLOCKS.register(id + "_wall", () -> new WallBlock(materialProperties(id)));
             addItem(id + "_wall", wall, FloorMaterials.tab(id));
-            DeferredBlock<FloorPlateBlock> plate = BLOCKS.register(id + "_plate", () -> new FloorPlateBlock(materialProperties(id)));
+            RegistryObject<FloorPlateBlock> plate = BLOCKS.register(id + "_plate", () -> new FloorPlateBlock(materialProperties(id)));
             addItem(id + "_plate", plate, FloorMaterials.tab(id));
-            DeferredBlock<FloorColumnBlock> column = BLOCKS.register(id + "_column", () -> new FloorColumnBlock(materialProperties(id)));
+            RegistryObject<FloorColumnBlock> column = BLOCKS.register(id + "_column", () -> new FloorColumnBlock(materialProperties(id)));
             addItem(id + "_column", column, FloorMaterials.tab(id));
-            DeferredBlock<FloorShapeBlock> coping = BLOCKS.register(id + "_coping", () -> new FloorShapeBlock(materialProperties(id), false, FloorShapeBlock.COPING));
+            RegistryObject<FloorShapeBlock> coping = BLOCKS.register(id + "_coping", () -> new FloorShapeBlock(materialProperties(id), false, FloorShapeBlock.COPING));
             addItem(id + "_coping", coping, FloorMaterials.tab(id));
-            DeferredBlock<FloorShapeBlock> skirting = BLOCKS.register(id + "_skirting", () -> new FloorShapeBlock(materialProperties(id), true, FloorShapeBlock.SKIRTING));
+            RegistryObject<FloorShapeBlock> skirting = BLOCKS.register(id + "_skirting", () -> new FloorShapeBlock(materialProperties(id), true, FloorShapeBlock.SKIRTING));
             addItem(id + "_skirting", skirting, FloorMaterials.tab(id));
-            DeferredBlock<FloorShapeBlock> end = BLOCKS.register(id + "_end", () -> new FloorShapeBlock(materialProperties(id), false, FloorShapeBlock.END));
+            RegistryObject<FloorShapeBlock> end = BLOCKS.register(id + "_end", () -> new FloorShapeBlock(materialProperties(id), false, FloorShapeBlock.END));
             addItem(id + "_end", end, FloorMaterials.tab(id));
         }
     }
@@ -311,7 +309,7 @@ public final class SamidareContent {
         registerBlock("aero_aquarium", () -> new AeroAquariumBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
         registerBlock("aero_soda_glass", () -> new FacingBlock(decoration().noCollission().strength(.1f).sound(SoundType.GLASS),
                 Shape.b(6.25, 0, 6.25, 9.75, 4.5, 9.75), Shape.b(7.5, 4.5, 7.3, 10.3, 5.8, 8.2)), tab);
-        registerBlock("aero_jelly_glass_brick", () -> new TransparentBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
+        registerBlock("aero_jelly_glass_brick", () -> new GlassBlock(decoration().strength(.3f).sound(SoundType.GLASS)) {}, tab);
         registerBlock("aero_microcement", () -> new Block(common()), tab);
         for (String id : AERO_RIBBON_TILES) {
             registerBlock(id, () -> new FacingBlock(common(), Shape.b(0, 0, 0, 16, 16, 16)), tab);
@@ -400,10 +398,10 @@ public final class SamidareContent {
                 case "shinkansen_n700s_cab_door" -> "shinkansen_n700s_nose_z7_r0";
                 default -> null;
             };
-            var sill = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, car + "_side_skirt");
+            var sill = new net.minecraft.resources.ResourceLocation(Samidare.MOD_ID, car + "_side_skirt");
             var sills = support == null ? new net.minecraft.resources.ResourceLocation[] {sill}
                     : new net.minecraft.resources.ResourceLocation[] {sill,
-                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, support)};
+                        new net.minecraft.resources.ResourceLocation(Samidare.MOD_ID, support)};
             TRAM_DOORS.add(registerBlock(id, () -> new com.l1ght.samidare.block.TramDoorBlock(decoration(), sills), "rail_trams"));
         }
         for (String[] console : ShinkansenKit.CONSOLE_NAMES) {
@@ -510,7 +508,7 @@ public final class SamidareContent {
         if (asset.id().equals("shower_fixture")) return new com.l1ght.samidare.block.ShowerBlock(properties, asset.boxes());
         if (TramKit.bench(asset.id())) {
             boolean driver = com.l1ght.samidare.block.CabSeat.isDriverSeat(asset.id());
-            return net.neoforged.fml.ModList.get().isLoaded("create")
+            return net.minecraftforge.fml.ModList.get().isLoaded("create")
                     ? com.l1ght.samidare.compat.create.CreateCompat.bench(properties, driver, asset.boxes())
                     : new UsableFurnitureBlock.Line(properties, new UsableFurnitureBlock.Seat(.45, driver ? .5 : .45), asset.boxes(), driver);
         }
@@ -666,20 +664,21 @@ public final class SamidareContent {
         };
     }
 
-    public static <T extends Block> DeferredBlock<T> registerBlock(String id, java.util.function.Supplier<T> block, String tab) {
-        DeferredBlock<T> registered = BLOCKS.register(id, block);
+    public static <T extends Block> RegistryObject<T> registerBlock(String id, java.util.function.Supplier<T> block, String tab) {
+        RegistryObject<T> registered = BLOCKS.register(id, block);
         addItem(id, registered, tab);
         return registered;
     }
 
-    private static <T extends Block> void addItem(String id, DeferredBlock<T> block, String tab) {
+    private static <T extends Block> void addItem(String id, RegistryObject<T> block, String tab) {
         BLOCKS_BY_ID.put(id, block);
-        DeferredItem<BlockItem> item = ITEMS.register(id, () -> switch (block.get()) {
-            case com.l1ght.samidare.urban.StreetBlock street -> street.createItem();
-            case MultiBlock multi -> new MultiBlockItem(multi);
-            case GroundLitterBlock litter -> new GroundLitterBlock.LitterItem(litter);
-            case com.l1ght.samidare.block.ParkAccessRailBlock rail -> new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);
-            default -> new BlockItem(block.get(), new Item.Properties());
+        RegistryObject<BlockItem> item = ITEMS.register(id, () -> {
+            Block value = block.get();
+            if (value instanceof com.l1ght.samidare.urban.StreetBlock street) return street.createItem();
+            if (value instanceof MultiBlock multi) return new MultiBlockItem(multi);
+            if (value instanceof GroundLitterBlock litter) return new GroundLitterBlock.LitterItem(litter);
+            if (value instanceof com.l1ght.samidare.block.ParkAccessRailBlock rail) return new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);
+            return new BlockItem(value, new Item.Properties());
         });
         ITEMS_BY_ID.put(id, item);
         if (tab != null) TAB_ITEMS.get(tab).add(item);

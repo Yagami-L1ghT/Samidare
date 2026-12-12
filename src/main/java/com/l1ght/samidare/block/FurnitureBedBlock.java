@@ -56,7 +56,7 @@ public final class FurnitureBedBlock extends PlanarMultiBlock {
     }
 
     @Override
-    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity entity) {
+    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
         return true;
     }
 
@@ -76,9 +76,8 @@ public final class FurnitureBedBlock extends PlanarMultiBlock {
     }
 
     @Override
-    public Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState state, EntityType<?> type,
-            LevelReader level, BlockPos pos, float angle) {
-        return BedBlock.findStandUpPosition(type, level, pos, state.getValue(FACING), angle)
-                .map(location -> new ServerPlayer.RespawnPosAngle(location, angle));
+    public Optional<net.minecraft.world.phys.Vec3> getRespawnPosition(BlockState state, EntityType<?> type,
+            LevelReader level, BlockPos pos, float angle, LivingEntity entity) {
+        return BedBlock.findStandUpPosition(type, level, pos, state.getValue(FACING), angle);
     }
 }

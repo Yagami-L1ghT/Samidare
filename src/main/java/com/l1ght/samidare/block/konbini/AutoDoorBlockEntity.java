@@ -1,5 +1,6 @@
 package com.l1ght.samidare.block.konbini;
 
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -10,6 +11,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public final class AutoDoorBlockEntity extends BlockEntity {
+    @Override
+    public AABB getRenderBoundingBox() {
+        var pos = this.getBlockPos();
+        return new AABB(pos).inflate(1, 0, 1).expandTowards(0, 1, 0);
+    }
+
     static final int TRAVEL_TICKS = 8;
     private static final int HOLD_TICKS = 18;
 
@@ -25,7 +32,7 @@ public final class AutoDoorBlockEntity extends BlockEntity {
     }
 
     public float progress(long now, float partialTick) {
-        float t = Math.clamp((now - start + partialTick) / TRAVEL_TICKS, 0, 1);
+        float t = net.minecraft.util.Mth.clamp((now - start + partialTick) / TRAVEL_TICKS, 0, 1);
         return from + ((opening ? 1 : 0) - from) * t * t * (3 - 2 * t);
     }
 
@@ -69,24 +76,24 @@ public final class AutoDoorBlockEntity extends BlockEntity {
         super.setRemoved();
     }
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putLong("start", start);
         tag.putFloat("from", from);
         tag.putBoolean("opening", opening);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         start = tag.getLong("start");
         from = tag.getFloat("from");
         opening = tag.getBoolean("opening");
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

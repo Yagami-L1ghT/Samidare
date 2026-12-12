@@ -1,5 +1,11 @@
 package com.l1ght.samidare.board;
 
+import com.l1ght.samidare.board.Board;
+import com.l1ght.samidare.board.ClassroomBoardBlock;
+import com.l1ght.samidare.board.StandingBoardBlock;
+import com.l1ght.samidare.board.StationSignBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -11,6 +17,24 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BoardBlockEntity extends BlockEntity {
+    @Override
+    public AABB getRenderBoundingBox() {
+        var pos = this.getBlockPos();
+        var state = this.getBlockState();
+        if (state.getBlock() instanceof StationSignBlock) {
+            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
+            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise()).above()));
+        }
+        if (state.getBlock() instanceof ClassroomBoardBlock) {
+            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
+            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise(), 2).above()));
+        }
+        boolean standing = state.getBlock() instanceof StandingBoardBlock;
+        var right = Board.right(state.getValue(HorizontalDirectionalBlock.FACING));
+        var last = pos.relative(right, Math.max(0, this.w - 1)).above(standing ? 2 : 0).below(standing ? 0 : Math.max(0, this.h - 1));
+        return new AABB(pos).minmax(new AABB(last));
+    }
+
     public String text = "";
     public int color = Board.PALETTE[0];
     public boolean bg = true;
@@ -43,8 +67,8 @@ public class BoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.saveAdditional(t, r);
+    protected void saveAdditional(CompoundTag t) {
+        super.saveAdditional(t);
         t.putString("text", text);
         t.putInt("color", color);
         t.putBoolean("bg", bg);
@@ -56,21 +80,21 @@ public class BoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.loadAdditional(t, r);
+    public void load(CompoundTag t) {
+        super.load(t);
         text = BoardPackets.clip(t.getString("text"));
         color = t.getInt("color");
         bg = !t.contains("bg") || t.getBoolean("bg");
         glowing = t.getBoolean("glowing");
         size = t.contains("size") ? t.getFloat("size") : 0.8f;
         span = Math.max(1, t.getInt("span"));
-        w = t.contains("w") ? Math.clamp(t.getInt("w"), 0, 20) : 1;
-        h = t.contains("h") ? Math.clamp(t.getInt("h"), 0, 8) : 1;
+        w = t.contains("w") ? net.minecraft.util.Mth.clamp(t.getInt("w"), 0, 20) : 1;
+        h = t.contains("h") ? net.minecraft.util.Mth.clamp(t.getInt("h"), 0, 8) : 1;
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider r) {
-        return saveWithoutMetadata(r);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

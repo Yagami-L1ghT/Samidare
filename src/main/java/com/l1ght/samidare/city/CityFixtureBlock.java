@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import com.l1ght.samidare.block.FacingBlock.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -66,7 +66,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
                     ? IntStream.range(0, grid.cells()).boxed().toList() : List.copyOf(parts));
         }
 
-        int root() { return parts.getFirst(); }
+        int root() { return parts.get(0); }
 
         BlockPos offset(int part, Direction front) {
             return grid.offset(part, front).subtract(grid.offset(root(), front));
@@ -112,10 +112,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
         return list.toArray(Property<?>[]::new);
     }
 
-    @Override
-    protected MapCodec<CityFixtureBlock> codec() {
-        return simpleCodec(properties -> new CityFixtureBlock(properties, spec));
-    }
+
 
     public CityFixtures.Spec spec() {
         return spec;
@@ -216,7 +213,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         var result = super.mirror(state, mirror);
         int index = part(state);
         var layout = layout(state);
@@ -305,7 +302,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (isVacantMember(state)) return state;
         return side == supportSide(state, part(state)) &&
@@ -314,12 +311,12 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         return isVacantMember(state) || super.canBeReplaced(state, context);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         // Removing a placeholder from an old save must not take the real goal with it.
         if (!isVacantMember(state)) super.onRemove(state, level, pos, replacement, moved);
     }
@@ -356,7 +353,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Visual model = appearance(level, pos, state);
         VoxelShape fixed = shape(part(state), model);
         if (!spec.id().equals("clinic_privacy_curtain")) return fixed;
@@ -373,7 +370,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shape(part(state), appearance(level, pos, state));
     }
 
@@ -429,7 +426,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, LivingEntity entity) {
+    public boolean isBed(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
         return spec.id().equals("hospital_nursing_bed") && part(state) == 1;
     }
 
@@ -447,7 +444,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (part(state) != footprint(state).root()) return;
         if (spec.id().equals("station_platform_gate") && CityFixtureUses.gateAlreadyUpdated(level, pos)) return;
         if (!isComplete(level, state, pos)) {
@@ -458,24 +455,24 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
         super.onPlace(state, level, pos, oldState, moving);
         if (!level.isClientSide && state.getBlock() != oldState.getBlock()
                 && spec.id().equals("station_platform_gate")) level.scheduleTick(anchorPos(state, pos), this, 1);
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean moving) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean moving) {
         if (!level.isClientSide && spec.id().equals("station_platform_gate")) level.scheduleTick(anchorPos(state, pos), this, 1);
     }
 
     @Override
-    protected boolean isSignalSource(BlockState state) {
+    public boolean isSignalSource(BlockState state) {
         return spec.id().equals("station_ic_reader") || spec.id().equals("hospital_nurse_call");
     }
 
     @Override
-    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return isSignalSource(state) && (pose(state).equals("accepted") || pose(state).equals("calling")) ? 15 : 0;
     }
 
@@ -489,7 +486,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected FluidState getFluidState(BlockState state) {
+    public FluidState getFluidState(BlockState state) {
         if (spec != null && pose(state).equals("flowing")) {
             if (spec.id().equals("public_drinking_fountain")) return BasinWater.state(BasinWater.Basin.CITY_FOUNTAIN, state.getValue(FACING));
             if (spec.id().equals("school_lab_bench") && layout(state).x(part(state)) == 1) {
@@ -500,7 +497,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         if (spec == null) return super.propagatesSkylightDown(state, level, pos);
         // The lighting worker can reach a fixture while adjacent chunks are still loading.
         // Its opacity depends on the fixed fixture body, which can be read directly from the state.

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Minecraft Java 1.21.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 21 &nbsp;·&nbsp; <code>samidare</code>
+  <strong>Minecraft Java 1.20.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
 </p>
 
 五月雨は、**現代日本の街並み**をクリエイティブモードで作るための建築 Mod です。打ち放しコンクリートや瓦で建物を作り、点字ブロックや縁石、信号機で交差点を組み立てます。コンビニの内装から路面電車の停留場まで、街の表通りと建物の中を一つのワールドで作れます。
@@ -91,9 +91,9 @@
 
 ### ゲームに導入する
 
-1. **Minecraft Java 1.21.1** の **NeoForge** インスタンスを作成し、**Java 21** を使用します。
-2. 五月雨の JAR をインスタンスの `mods/` に入れ、クリエイティブモードでワールドを開きます。
-3. Mod 一覧に **五月雨** が表示されることを確認し、クリエイティブインベントリでカテゴリを選びます。車両連携には任意で Create を導入できます。
+1. **Minecraft Java 1.20.1** の環境に **Java 17** と **NeoForge 47.1.106** を用意します。
+2. `samidare-0.1.5-neoforge-1.20.1.jar` を `mods/` に入れます。マルチプレイではサーバーと各クライアントで同じビルドを使用してください。
+3. クリエイティブモードでインベントリの「五月雨」タブを開きます。 車両を組み立てて運転する場合は **Create 6.0.8** も導入してください。
 
 ### Create で車両を運行する
 
@@ -107,7 +107,7 @@ Create の直線線路に車両設置ツールを使います。最前部の台�
 
 ### GitHub のソースをビルドする
 
-JDK 21 を用意し、このリポジトリをクローンしてルートで実行します。初回は Gradle Wrapper が Gradle とコンパイル用の依存関係を取得します。
+JDK 21 (Gradle) + JDK 17 (Minecraft) を用意し、`neoforge-1.20.1` ブランチのルートで実行します。
 
 ```powershell
 .\gradlew.bat build
@@ -117,11 +117,11 @@ JDK 21 を用意し、このリポジトリをクローンしてルートで実�
 ./gradlew build
 ```
 
-JAR は `build/libs/` に出力されます。開発用クライアントは `runClient`、ブロックステートや翻訳の再生成は `runData` を使います。
+配布用ファイルは `build/libs/samidare-0.1.5-neoforge-1.20.1.jar` です。開発用クライアントは `runClient` で起動します。
 
 | パス | 内容 |
 | --- | --- |
-| `src/main/java` | ブロックの挙動、操作、描画、データ生成 |
+| `src/main/java` | ブロックの挙動、操作、描画 |
 | `src/main/resources` | ゲームで使うモデル、テクスチャ、構造物、Mod アイコン |
 | `src/generated/resources` | 生成されたブロックステート、派生モデル、アイテムモデル、翻訳、ルートテーブル |
 | `gradle/wrapper` | プロジェクトのバージョンに固定された Gradle Wrapper |

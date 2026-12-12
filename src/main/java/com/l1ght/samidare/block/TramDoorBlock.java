@@ -14,12 +14,15 @@ public final class TramDoorBlock extends DoorBlock {
     private final Set<ResourceLocation> sills;
 
     public TramDoorBlock(Properties properties, ResourceLocation... sills) {
-        super(BlockSetType.COPPER, properties);
+        super(properties, new BlockSetType("samidare:tram", true, BlockSetType.IRON.soundType(),
+                BlockSetType.IRON.doorClose(), BlockSetType.IRON.doorOpen(), BlockSetType.IRON.trapdoorClose(),
+                BlockSetType.IRON.trapdoorOpen(), BlockSetType.IRON.pressurePlateClickOff(), BlockSetType.IRON.pressurePlateClickOn(),
+                BlockSetType.IRON.buttonClickOff(), BlockSetType.IRON.buttonClickOn()));
         this.sills = Set.of(sills);
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (state.getValue(HALF) == DoubleBlockHalf.LOWER) {
             // The car skirt includes a raised threshold rather than a full block top.
             BlockState support = level.getBlockState(pos.below());

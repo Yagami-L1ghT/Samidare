@@ -19,14 +19,14 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.sound.sampled.spi.AudioFileReader;
 import javax.sound.sampled.spi.FormatConversionProvider;
 import net.minecraft.client.sounds.AudioStream;
-import net.minecraft.client.sounds.JOrbisAudioStream;
+import com.mojang.blaze3d.audio.OggAudioStream;
 import org.apache.http.client.methods.HttpGet;
 
 /** Bounded producer/consumer buffer: OpenAL never waits on disk, DNS or a decoder. */
 final class RemotePcm implements AudioStream {
     private static final int PCM_BLOCK = 32768;
     private static final ThreadPoolExecutor WORKERS = new ThreadPoolExecutor(3, 3, 20, TimeUnit.SECONDS,
-            new ArrayBlockingQueue<>(4), task -> Thread.ofPlatform().daemon().name("Samidare audio").unstarted(task));
+            new ArrayBlockingQueue<>(4), task -> { var worker = new Thread(task, "Samidare audio"); worker.setDaemon(true); return worker; });
     private static final String NETMUSIC = "com.github.tartaricacid.netmusic.client.audio.";
     private final ArrayBlockingQueue<ByteBuffer> pcm = new ArrayBlockingQueue<>(64);
     private final CompletableFuture<AudioStream> ready = new CompletableFuture<>();
@@ -67,7 +67,7 @@ final class RemotePcm implements AudioStream {
             byte[] head = input.readNBytes(4);
             input.reset();
             try (AudioStream decoder = head.length == 4 && head[0] == 'O' && head[1] == 'g'
-                    && head[2] == 'g' && head[3] == 'S' ? new JOrbisAudioStream(input) : javaSound(input)) {
+                    && head[2] == 'g' && head[3] == 'S' ? new OggAudioStream(input) : javaSound(input)) {
                 var source = decoder.getFormat();
                 if (source.getSampleSizeInBits() != 16 || source.getChannels() < 1 || source.getChannels() > 2
                         || !Float.isFinite(source.getSampleRate()) || source.getSampleRate() < 8000 || source.getSampleRate() > 96000) {

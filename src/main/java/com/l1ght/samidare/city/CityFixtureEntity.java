@@ -1,5 +1,7 @@
 package com.l1ght.samidare.city;
 
+import com.l1ght.samidare.city.CityFixtureBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +18,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class CityFixtureEntity extends BlockEntity {
+    @Override
+    public AABB getRenderBoundingBox() {
+        var state = this.getBlockState();
+        if (!(state.getBlock() instanceof CityFixtureBlock block)) return new AABB(this.getBlockPos());
+        AABB bounds = new AABB(this.getBlockPos());
+        for (var cell : block.cells(state, this.getBlockPos())) bounds = bounds.minmax(new AABB(cell));
+        return bounds.inflate(.25);
+    }
+
     private List<String> text = List.of();
     private final UUID instance = UUID.randomUUID();
     private int revision;
@@ -112,8 +123,8 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.saveAdditional(tag, lookup);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         var fields = new ListTag();
         text.forEach(value -> fields.add(StringTag.valueOf(value)));
         if (!fields.isEmpty()) tag.put("fields", fields);
@@ -125,8 +136,8 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.loadAdditional(tag, lookup);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         var fields = tag.getList("fields", Tag.TAG_STRING);
         var values = new ArrayList<String>(fields.size());
         for (int i = 0; i < fields.size(); i++) values.add(fields.getString(i));
@@ -140,8 +151,8 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
-        CompoundTag tag = saveWithoutMetadata(lookup);
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = saveWithoutMetadata();
         tag.putInt("seats", seats);
         return tag;
     }
@@ -152,9 +163,8 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     @Override
-    public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet,
-            HolderLookup.Provider lookup) {
-        super.onDataPacket(connection, packet, lookup);
+    public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet) {
+        super.onDataPacket(connection, packet);
         if (level == null || !(getBlockState().getBlock() instanceof CityFixtureBlock block) || !block.spec().editable()) return;
         for (BlockPos pos : block.cells(getBlockState(), worldPosition)) {
             BlockState state = level.getBlockState(pos);

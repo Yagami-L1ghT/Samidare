@@ -1,5 +1,7 @@
 package com.l1ght.samidare.board;
 
+import com.l1ght.samidare.board.DirectionBoardBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.registry.SamidareContent;
@@ -53,14 +55,14 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (rowOf(state) != 0 || colOf(state) > 0 && colOf(state) < w - 1) return true;
         BlockPos backing = pos.relative(state.getValue(FACING).getOpposite());
         return !level.hasChunkAt(backing) || supports(level, backing, state);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return side == state.getValue(FACING).getOpposite() && level.hasChunkAt(neighborPos)
                 && !canSurvive(state, level, pos)
@@ -138,6 +140,15 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
     }
 
     public static final class Entity extends BlockEntity {
+        @Override
+        public AABB getRenderBoundingBox() {
+            var pos = this.getBlockPos();
+            var state = this.getBlockState();
+            if (!(state.getBlock() instanceof DirectionBoardBlock block)) return new AABB(pos);
+            var right = state.getValue(DirectionBoardBlock.FACING).getCounterClockWise();
+            return new AABB(pos).minmax(new AABB(pos.relative(right, block.w - 1).above(block.h - 1)));
+        }
+
         private Text text = Text.EMPTY;
         private UUID revision = UUID.randomUUID();
 
@@ -156,8 +167,8 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(CompoundTag tag) {
+            super.saveAdditional(tag);
             tag.putString("primary", text.primary());
             if (!text.secondary().isEmpty()) tag.putString("secondary", text.secondary());
             tag.putString("english", text.english());
@@ -165,8 +176,8 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
+        public void load(CompoundTag tag) {
+            super.load(tag);
             String arrowId = tag.getString("arrow");
             Arrow arrow = Arrow.NONE;
             for (Arrow candidate : Arrow.values()) {
@@ -182,8 +193,8 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
         }
 
         @Override
-        public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            return saveWithoutMetadata(registries);
+        public CompoundTag getUpdateTag() {
+            return saveWithoutMetadata();
         }
 
         @Override

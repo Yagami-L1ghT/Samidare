@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 public final class CreateCompat {
     private CreateCompat() {
@@ -26,8 +26,8 @@ public final class CreateCompat {
 
     public static void init(IEventBus modBus) {
         SamidareBogey.init(modBus);
-        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) CabConsoleMovement.loadModels();
-        modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) CabConsoleMovement.loadModels();
+        modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             var controls = new ControlsInteractionBehaviour();
             var movement = new CabConsoleMovement();
             for (String[] console : ShinkansenKit.CONSOLE_NAMES) {

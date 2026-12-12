@@ -17,11 +17,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.QuadTransformers;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.model.BakedModelWrapper;
+import net.minecraftforge.client.model.QuadTransformers;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 import org.joml.Vector3f;
 
 final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
@@ -39,8 +39,8 @@ final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
         Map<ShiftedQuad, BakedQuad> shifted = new ConcurrentHashMap<>();
-        event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals(Samidare.MOD_ID)
-                && ROOTED.contains(id.id().getPath()) && !id.variant().equals("inventory")
+        event.getModels().replaceAll((id, model) -> id.getNamespace().equals(Samidare.MOD_ID)
+                && ROOTED.contains(id.getPath()) && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory"))
                 ? new GardenPlantModel(model, shifted) : model);
     }
 

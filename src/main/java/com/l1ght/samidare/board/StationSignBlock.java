@@ -66,7 +66,7 @@ public final class StationSignBlock extends ExportedMultiBlock implements Entity
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (!hanging) return super.updateShape(state, direction, neighbor, level, pos, neighborPos);
         if (direction == Direction.UP && com.l1ght.samidare.block.MultiBlock.rowOf(state) == h - 1
@@ -92,7 +92,7 @@ public final class StationSignBlock extends ExportedMultiBlock implements Entity
     }
 
     @Override
-    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+    public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
             net.minecraft.util.RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof BoardBlockEntity board) || !isComplete(level, state, pos)) return;
         boolean edited = !board.text.isBlank();

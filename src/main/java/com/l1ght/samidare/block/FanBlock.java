@@ -1,5 +1,7 @@
 package com.l1ght.samidare.block;
 
+import com.l1ght.samidare.block.FanBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,12 +83,12 @@ public class FanBlock extends UsableFurnitureBlock.Appliance implements EntityBl
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
             return side == Direction.DOWN ? aligned(state, neighbor) : super.updateShape(state, side, neighbor, level, pos, neighborPos);
         }
 
         @Override
-        protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
             // Refresh an existing unit when its block entity is loaded from an older world.
             BlockState updated = aligned(state, level.getBlockState(pos.below()));
             if (updated != state) level.setBlockAndUpdate(pos, updated);
@@ -99,6 +101,12 @@ public class FanBlock extends UsableFurnitureBlock.Appliance implements EntityBl
     }
 
     public static final class RotorEntity extends BlockEntity {
+        @Override
+        public AABB getRenderBoundingBox() {
+            return new AABB(this.getBlockPos())
+                    .move(0, FanBlock.Outdoor.verticalOffset(this.getBlockState()), 0);
+        }
+
         public RotorEntity(BlockPos pos, BlockState state) {
             super(SamidareContent.FAN_BE.get(), pos, state);
         }

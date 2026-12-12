@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT (code) / CC BY-NC-ND 4.0 (assets)"
+issueTrackerURL="https://github.com/Yagami-L1ghT/Samidare/issues"
+[[mods]]
+modId="samidare"
+version="0.1.5"
+displayName="五月雨"
+displayURL="https://github.com/Yagami-L1ghT/Samidare"
+logoFile="samidare-icon.png"
+authors="Yagami-L1ghT"
+description="Modern Japanese streets, home interiors and interactive city fixtures."
+[[dependencies.samidare]]
+modId="forge"
+mandatory=true
+versionRange="[47.1,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.samidare]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+# Integration
+[[dependencies.samidare]]
+modId="create"
+mandatory=false
+versionRange="[6.0.8,)"
+ordering="AFTER"
+side="BOTH"

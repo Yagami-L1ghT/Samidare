@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(value = AbstractContraptionEntity.class, remap = false)
 abstract class ContraptionSeatMixin {
-    @Redirect(method = "removePassenger", at = @At(value = "INVOKE",
+    @Redirect(method = {"removePassenger", "m_20351_"}, at = @At(value = "INVOKE",
             target = "Lcom/simibubi/create/content/contraptions/AbstractContraptionEntity;getPassengerPosition(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/world/phys/Vec3;"))
     private Vec3 samidare$leaveMovingCabSeat(AbstractContraptionEntity vehicle, Entity passenger, float partial) {
         if (!vehicle.level().isClientSide && vehicle instanceof CarriageContraptionEntity && passenger instanceof LivingEntity rider) {

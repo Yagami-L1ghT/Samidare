@@ -61,7 +61,7 @@ public class ShiftPanelBlock extends ConnectedPanelBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         int x = state.getValue(GuardrailBlock.NX), z = state.getValue(GuardrailBlock.NZ);
         BlockState out = super.rotate(state, rotation);
         return switch (rotation) {
@@ -73,7 +73,7 @@ public class ShiftPanelBlock extends ConnectedPanelBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return switch (mirror) {
             case LEFT_RIGHT -> out.setValue(GuardrailBlock.NZ, 2 - state.getValue(GuardrailBlock.NZ));

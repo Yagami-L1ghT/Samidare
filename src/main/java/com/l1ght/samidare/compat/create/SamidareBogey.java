@@ -44,16 +44,15 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.RegistryObject;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
 public final class SamidareBogey {
-    public static final Map<String, DeferredBlock<Low>> BLOCKS = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Low>> BLOCKS = new LinkedHashMap<>();
     public static final Map<String, BogeyStyle> STYLES = new LinkedHashMap<>();
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
     private static final float WHEEL_Y = .73f;
@@ -62,13 +61,13 @@ public final class SamidareBogey {
     }
 
     private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path);
+        return new ResourceLocation(Samidare.MOD_ID, path);
     }
 
     public static void init(IEventBus modBus) {
         for (String key : new String[]{"enoden", "n700s"}) {
             String bid = "bogey_" + key;
-            DeferredBlock<Low> block = SamidareContent.BLOCKS.register(bid, () -> new Low(BlockBehaviour.Properties.of()
+            RegistryObject<Low> block = SamidareContent.BLOCKS.register(bid, () -> new Low(BlockBehaviour.Properties.of()
                     .mapColor(net.minecraft.world.level.material.MapColor.METAL).strength(2f, 6f).sound(net.minecraft.world.level.block.SoundType.NETHERITE_BLOCK).noOcclusion(), key));
             BLOCKS.put(key, block);
             var item = SamidareContent.ITEMS.register(bid, () -> new BlockItem(block.get(), new Item.Properties()) {
@@ -88,9 +87,6 @@ public final class SamidareBogey {
                     .size(BogeySizes.SMALL, () -> block.get(), () -> () -> new BogeyStyle.SizeRenderer(new Renderer(key), new Visualizer(key)))
                     .build());
         }
-        modBus.addListener(BlockEntityTypeAddBlocksEvent.class, e -> e.modify(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE,
-                        ResourceLocation.fromNamespaceAndPath("create", "bogey")),
-                BLOCKS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)));
     }
 
     public static void applyStyle(Level level, BlockPos pos) {
@@ -144,12 +140,12 @@ public final class SamidareBogey {
         }
 
         @Override
-        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
             return SHAPE;
         }
 
         @Override
-        public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, net.minecraft.world.entity.player.Player player) {
+        public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, net.minecraft.world.entity.player.Player player) {
             return new ItemStack(this);
         }
     }
@@ -164,7 +160,7 @@ public final class SamidareBogey {
     }
 
     static {
-        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
             Models.of("enoden");
             Models.of("n700s");
         }

@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.BooleanOp;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 public class MultiBlock extends FacingBlock {
     public final int w, h;
@@ -45,15 +45,15 @@ public class MultiBlock extends FacingBlock {
 
     public static void allowPruning(PlayerInteractEvent.RightClickBlock event) {
         if (!event.getEntity().isShiftKeyDown() || !event.getItemStack().is(net.minecraft.world.item.Items.SHEARS)
-                || event.getUseBlock() != net.neoforged.neoforge.common.util.TriState.DEFAULT) return;
+                || event.getUseBlock() != net.minecraftforge.eventbus.api.Event.Result.DEFAULT) return;
         var state = event.getLevel().getBlockState(event.getPos());
         if (state.getBlock() instanceof MultiBlock assembly && assembly.canPrune(state)) {
-            event.setUseBlock(net.neoforged.neoforge.common.util.TriState.TRUE);
+            event.setUseBlock(net.minecraftforge.eventbus.api.Event.Result.ALLOW);
         }
     }
 
     @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state,
+    protected com.l1ght.samidare.block.FacingBlock.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state,
             Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
             net.minecraft.world.phys.BlockHitResult hit) {
         if (!player.isShiftKeyDown() || !stack.is(net.minecraft.world.item.Items.SHEARS) || !canPrune(state)) {
@@ -68,7 +68,7 @@ public class MultiBlock extends FacingBlock {
                     if (level.setBlock(pos, Blocks.AIR.defaultBlockState(), UPDATE_ALL | UPDATE_SUPPRESS_DROPS)) {
                         level.playSound(null, pos, net.minecraft.sounds.SoundEvents.SHEEP_SHEAR, net.minecraft.sounds.SoundSource.BLOCKS, .5f, 1.15f);
                         if (!player.isCreative() && player instanceof net.minecraft.server.level.ServerPlayer server) {
-                            stack.hurtAndBreak(1, server, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+                            stack.hurtAndBreak(1, server, owner -> owner.broadcastBreakEvent(hand));
                         }
                     }
                 } finally {
@@ -77,7 +77,7 @@ public class MultiBlock extends FacingBlock {
                 }
             }
         }
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return com.l1ght.samidare.block.FacingBlock.ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     // Block calls createBlockStateDefinition before the instance fields are assigned.
@@ -133,7 +133,7 @@ public class MultiBlock extends FacingBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (!reflected(state)) return super.getShape(state, level, pos, context);
         return reflectedShapes.computeIfAbsent(shapeKey(state),
                 s -> reflectShape(s, super.getShape(s.setValue(REFLECTED, false), level, pos, context)));
@@ -255,7 +255,7 @@ public class MultiBlock extends FacingBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         super.onRemove(state, level, pos, replacement, moved);
         if (level.isClientSide || replacement.is(this) || moved) return;
         BlockPos anchor = anchorPos(state, pos);
@@ -299,7 +299,7 @@ public class MultiBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
             net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (direction == Direction.DOWN && rowOf(state) == 0 && needsSupport(colOf(state))
                 && !neighbor.isFaceSturdy(level, neighborPos, Direction.UP, SupportType.CENTER)) {
@@ -319,7 +319,7 @@ public class MultiBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         if (mirror == net.minecraft.world.level.block.Mirror.NONE) return state;
         BlockState out = state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
         if (state.hasProperty(REFLECTED)) return out.cycle(REFLECTED);

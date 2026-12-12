@@ -1,5 +1,7 @@
 package com.l1ght.samidare.block;
 
+import com.l1ght.samidare.block.CrossingBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -42,19 +44,19 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
         super.onPlace(state, level, pos, oldState, moved);
         if (!level.isClientSide && !oldState.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos,
+    public void tick(BlockState state, ServerLevel level, BlockPos pos,
             net.minecraft.util.RandomSource random) {
         syncCycle(state, level, pos);
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
         if (!level.isClientSide) syncCycle(state, level, pos);
     }
 
@@ -96,6 +98,11 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
     }
 
     public static final class Entity extends BlockEntity {
+        @Override
+        public AABB getRenderBoundingBox() {
+            return new AABB(this.getBlockPos()).inflate(CrossingBlock.ARM_BLOCKS + 1);
+        }
+
         private float from;
         private long start;
         private boolean automatic = true;
@@ -106,7 +113,7 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
 
         public float armDown(long now, float tick) {
             float target = getBlockState().getValue(POWERED) ? 1 : 0;
-            float progress = Math.clamp((now - start + tick) / TRAVEL, 0, 1);
+            float progress = net.minecraft.util.Mth.clamp((now - start + tick) / TRAVEL, 0, 1);
             return from + (target - from) * progress * progress * (3 - 2 * progress);
         }
 
@@ -117,24 +124,24 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(CompoundTag tag) {
+            super.saveAdditional(tag);
             tag.putFloat("from", from);
             tag.putLong("start", start);
             tag.putBoolean("automatic", automatic);
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
+        public void load(CompoundTag tag) {
+            super.load(tag);
             from = tag.getFloat("from");
             start = tag.getLong("start");
             automatic = !tag.contains("automatic") || tag.getBoolean("automatic");
         }
 
         @Override
-        public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-            return saveWithoutMetadata(registries);
+        public CompoundTag getUpdateTag() {
+            return saveWithoutMetadata();
         }
 
         @Override

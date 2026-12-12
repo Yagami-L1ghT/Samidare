@@ -18,7 +18,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,13 +25,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
-import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
+import net.minecraftforge.client.ChunkRenderTypeSet;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
+import net.minecraftforge.client.model.geometry.IGeometryLoader;
+import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
+import net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.joml.Vector3f;
 
 final class CityFixtureModel implements BakedModel {
@@ -53,7 +52,7 @@ final class CityFixtureModel implements BakedModel {
             implements IUnbakedGeometry<Source> {
         @Override
         public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
-                Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
+                Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides, net.minecraft.resources.ResourceLocation modelLocation) {
             var atlases = new TextureAtlasSprite[layers.length];
             for (int i = 0; i < atlases.length; i++) atlases[i] = sprites.apply(context.getMaterial("atlas" + i));
             return new CityFixtureModel(this, atlases, sprites.apply(context.getMaterial("particle")),
@@ -100,8 +99,8 @@ final class CityFixtureModel implements BakedModel {
         held = render(source.item, Direction.NORTH, true);
     }
 
-    static ModelResourceLocation resource(String id) {
-        return ModelResourceLocation.standalone(CityFixtures.id("block/city_015/" + id));
+    static net.minecraft.resources.ResourceLocation resource(String id) {
+        return (CityFixtures.id("block/city_015/" + id));
     }
 
     @Override
@@ -222,7 +221,7 @@ final class CityFixtureModel implements BakedModel {
         var normal = new Vector3f(positions[1]).sub(positions[0]).cross(new Vector3f(positions[2]).sub(positions[0]));
         if (normal.lengthSquared() < 1e-12f) normal.set(0,1,0);
         else normal.normalize();
-        var baker = new QuadBakingVertexConsumer();
+        var baker = new QuadBakingVertexConsumer.Buffered();
         baker.setSprite(sprite);
         baker.setDirection(Direction.getNearest(normal.x,normal.y,normal.z));
         baker.setTintIndex(-1);
@@ -232,11 +231,11 @@ final class CityFixtureModel implements BakedModel {
         for (int i = 0; i < positions.length; i++) {
             var point = positions[i];
             int j = 6 + 5*i;
-            baker.addVertex(point.x,point.y,point.z).setColor(255,255,255,255)
-                    .setUv(sprite.getU(face[j]),sprite.getV(face[j+1]))
-                    .setUv2(light,0).setNormal(normal.x,normal.y,normal.z);
+            baker.vertex(point.x,point.y,point.z).color(255,255,255,255)
+                    .uv(sprite.getU(16f * face[j]),sprite.getV(16f * face[j+1]))
+                    .uv2(light,0).normal(normal.x,normal.y,normal.z).endVertex();
         }
-        return baker.bakeQuad();
+        return baker.getQuad();
     }
 
     private static float coordinate(float[] q, float[] from, int i, float progress) {

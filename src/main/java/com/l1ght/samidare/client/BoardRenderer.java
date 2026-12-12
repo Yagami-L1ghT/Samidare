@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.phys.AABB;
 
 public final class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
     private final Font font;
@@ -64,10 +63,10 @@ public final class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity
             var matrix = pose.last().pose();
             var vertices = buffers.getBuffer(RenderType.debugQuads());
             int color = 0xFF000000 | board.color;
-            vertices.addVertex(matrix, 0, 0, 0).setColor(color);
-            vertices.addVertex(matrix, 0, board.h, 0).setColor(color);
-            vertices.addVertex(matrix, board.w, board.h, 0).setColor(color);
-            vertices.addVertex(matrix, board.w, 0, 0).setColor(color);
+            vertices.vertex(matrix, 0, 0, 0).color(color).endVertex();
+            vertices.vertex(matrix, 0, board.h, 0).color(color).endVertex();
+            vertices.vertex(matrix, board.w, board.h, 0).color(color).endVertex();
+            vertices.vertex(matrix, board.w, 0, 0).color(color).endVertex();
         }
         int[] characters = board.text.codePoints().toArray();
         for (int index = 0; index < characters.length && index < board.w / board.h; index++) {
@@ -92,21 +91,5 @@ public final class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity
         }
     }
 
-    @Override
-    public AABB getRenderBoundingBox(BoardBlockEntity board) {
-        var pos = board.getBlockPos();
-        var state = board.getBlockState();
-        if (state.getBlock() instanceof StationSignBlock) {
-            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
-            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise()).above()));
-        }
-        if (state.getBlock() instanceof ClassroomBoardBlock) {
-            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
-            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise(), 2).above()));
-        }
-        boolean standing = state.getBlock() instanceof StandingBoardBlock;
-        var right = Board.right(state.getValue(HorizontalDirectionalBlock.FACING));
-        var last = pos.relative(right, Math.max(0, board.w - 1)).above(standing ? 2 : 0).below(standing ? 0 : Math.max(0, board.h - 1));
-        return new AABB(pos).minmax(new AABB(last));
-    }
+
 }

@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.l1ght.samidare.platform.Messages;
 
 public final class SignTextClient {
     public static void open(SignTextPackets.Open payload) {
@@ -44,7 +44,7 @@ public final class SignTextClient {
             int buttonWidth = panel / 8;
             for (int index = 0; index < Board.PALETTE.length; index++) {
                 int paint = Board.PALETTE[index];
-                addRenderableWidget(Button.builder(Component.literal(String.format("%06X", paint)).withColor(paint),
+                addRenderableWidget(Button.builder(Component.literal(String.format("%06X", paint)).withStyle(style -> style.withColor(paint)),
                         button -> color = paint).bounds(left + index % 8 * buttonWidth, top + 60 + index / 8 * 21, buttonWidth, 20).build());
             }
             addRenderableWidget(Button.builder(glowLabel(), button -> {
@@ -56,7 +56,7 @@ public final class SignTextClient {
                 @Override protected void applyValue() { size = .3f + .7f * (float) value; }
             });
             addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
-                PacketDistributor.sendToServer(new SignTextPackets.Edit(payload.pos(), text, color, glowing, size));
+                Messages.sendToServer(new SignTextPackets.Edit(payload.pos(), text, color, glowing, size));
                 onClose();
             }).bounds(left, top + 133, panel / 2 - 4, 20).build());
             addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())

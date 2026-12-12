@@ -1,5 +1,6 @@
 package com.l1ght.samidare.block;
 
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -48,7 +49,7 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
         if (!level.isClientSide && state.getValue(RoadSignalBlock.WIRED)) {
             setOpen(state, level, pos, level.hasNeighborSignal(pos));
         }
@@ -77,6 +78,11 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
     }
 
     public static final class Entity extends BlockEntity {
+        @Override
+        public AABB getRenderBoundingBox() {
+            return new AABB(this.getBlockPos()).inflate(4);
+        }
+
         public long changed;
 
         public Entity(BlockPos pos, BlockState state) {
@@ -84,19 +90,19 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(CompoundTag tag) {
+            super.saveAdditional(tag);
             tag.putLong("changed", changed);
         }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
+        public void load(CompoundTag tag) {
+            super.load(tag);
             changed = tag.getLong("changed");
         }
 
         @Override
-        public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        public CompoundTag getUpdateTag() {
             CompoundTag tag = new CompoundTag();
             tag.putLong("changed", changed);
             return tag;

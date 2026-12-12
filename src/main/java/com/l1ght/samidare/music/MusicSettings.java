@@ -1,23 +1,23 @@
 package com.l1ght.samidare.music;
 
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 public final class MusicSettings {
-    private static final ModConfigSpec SERVER;
-    private static final ModConfigSpec CLIENT;
-    private static final ModConfigSpec.BooleanValue NET_MUSIC;
-    private static final ModConfigSpec.BooleanValue EXTERNAL;
-    private static final ModConfigSpec.BooleanValue LISTEN;
+    private static final ForgeConfigSpec SERVER;
+    private static final ForgeConfigSpec CLIENT;
+    private static final ForgeConfigSpec.BooleanValue NET_MUSIC;
+    private static final ForgeConfigSpec.BooleanValue EXTERNAL;
+    private static final ForgeConfigSpec.BooleanValue LISTEN;
     static {
-        var world = new ModConfigSpec.Builder();
+        var world = new ForgeConfigSpec.Builder();
         NET_MUSIC = world.comment("Accept burned NetMusic discs when the optional mod is installed.").define("netMusic", true);
         EXTERNAL = world.comment("Allow public HTTP(S) audio links. Audio is fetched on the client, never the server.")
                 .define("externalUrls", true);
         SERVER = world.build();
-        var client = new ModConfigSpec.Builder();
+        var client = new ForgeConfigSpec.Builder();
         LISTEN = client.comment("Allow Samidare to fetch public HTTP(S) audio and artwork for songs you deliberately play.")
                 .define("externalUrls", true);
         CLIENT = client.build();
@@ -25,7 +25,7 @@ public final class MusicSettings {
 
     private MusicSettings() {}
 
-    public static void register(ModContainer container) {
+    public static void register(ModLoadingContext container) {
         container.registerConfig(ModConfig.Type.SERVER, SERVER, "samidare-music-server.toml");
         container.registerConfig(ModConfig.Type.CLIENT, CLIENT, "samidare-music-client.toml");
     }

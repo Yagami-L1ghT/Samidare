@@ -50,7 +50,7 @@ public class GuardrailBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         return d.getAxis().isHorizontal() ? connect(s, l, p) : s;
     }
 
@@ -90,7 +90,7 @@ public class GuardrailBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState s, Rotation r) {
+    public BlockState rotate(BlockState s, Rotation r) {
         int x = s.getValue(NX), z = s.getValue(NZ);
         BlockState out = rotateArms(super.rotate(s, r), ARMS, r);
         return switch (r) {
@@ -102,7 +102,7 @@ public class GuardrailBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState s, Mirror m) {
+    public BlockState mirror(BlockState s, Mirror m) {
         BlockState out = mirrorFacingArms(s, m);
         return switch (m) {
             case LEFT_RIGHT -> out.setValue(NZ, 2 - s.getValue(NZ));

@@ -30,10 +30,10 @@ import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.event.level.ChunkEvent;
+import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 
 @EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
@@ -84,7 +84,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         BlockState updated = super.updateShape(state, side, neighbor, level, pos, neighborPos);
         return updated.is(this) ? withPair(updated, level, pos) : updated;
@@ -130,8 +130,9 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     }
 
     @SubscribeEvent
-    public static void detectPlayers(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || !player.isAlive()
+    public static void detectPlayers(PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
+        if (!(event.player instanceof ServerPlayer player) || player.isSpectator() || !player.isAlive()
                 || (player.tickCount & 3) != 0) return;
         ServerLevel level = player.serverLevel();
         var doors = DOORS.get(level);
@@ -231,7 +232,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof AutoDoorBlockEntity door) || !isComplete(level, state, pos)) return;
         long now = level.getGameTime();
         if (state.getValue(MOVING)) {

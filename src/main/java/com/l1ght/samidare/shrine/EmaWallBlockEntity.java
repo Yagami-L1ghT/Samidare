@@ -1,5 +1,7 @@
 package com.l1ght.samidare.shrine;
 
+import com.l1ght.samidare.shrine.EmaWallBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.ShrineContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -14,6 +16,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class EmaWallBlockEntity extends BlockEntity {
+    @Override
+    public AABB getRenderBoundingBox() {
+        var pos = this.getBlockPos();
+        var facing = this.getBlockState().getValue(EmaWallBlock.FACING);
+        return new AABB(pos).minmax(new AABB(pos.relative(facing.getCounterClockWise(), 2).above(2)));
+    }
+
     private static final int VALID_SLOTS = (1 << EmaWallBlock.SLOTS) - 1;
     private final NonNullList<ItemStack> items = NonNullList.withSize(EmaWallBlock.SLOTS, ItemStack.EMPTY);
     private int occupied;
@@ -43,14 +52,14 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         items.clear();
-        ContainerHelper.loadAllItems(tag, items, registries);
+        ContainerHelper.loadAllItems(tag, items);
         occupied = 0;
         for (int slot = 0; slot < items.size(); slot++) {
             ItemStack item = items.get(slot);
-            if (!item.is(ShrineContent.EMA.get()) || item.get(ShrineContent.WISH.get()) == null) {
+            if (!item.is(ShrineContent.EMA.get()) || com.l1ght.samidare.shrine.ShrineItems.Wish.read(item) == null) {
                 items.set(slot, ItemStack.EMPTY);
                 continue;
             }
@@ -60,20 +69,20 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        ContainerHelper.saveAllItems(tag, items, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, items);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag() {
         var tag = new CompoundTag();
         tag.putInt("Occupied", occupied);
         return tag;
     }
 
     @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+    public void handleUpdateTag(CompoundTag tag) {
         occupied = tag.getInt("Occupied") & VALID_SLOTS;
     }
 
@@ -83,7 +92,7 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
-        handleUpdateTag(packet.getTag(), registries);
+    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
+        handleUpdateTag(packet.getTag());
     }
 }

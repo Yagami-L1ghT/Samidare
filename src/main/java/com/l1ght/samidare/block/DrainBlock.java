@@ -31,12 +31,12 @@ public abstract class DrainBlock extends Block implements SimpleWaterloggedBlock
     }
 
     @Override
-    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
         return GuardrailBlock.rotateArms(state, SIDES, rotation);
     }
 
     @Override
-    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         return GuardrailBlock.mirrorArms(state, SIDES, mirror);
     }
 
@@ -58,12 +58,12 @@ public abstract class DrainBlock extends Block implements SimpleWaterloggedBlock
     }
 
     @Override
-    protected FluidState getFluidState(BlockState s) {
+    public FluidState getFluidState(BlockState s) {
         return s.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         if (s.getValue(WATERLOGGED)) l.scheduleTick(p, Fluids.WATER, Fluids.WATER.getTickDelay(l));
         return connect(s, l, p);
     }
@@ -75,7 +75,7 @@ public abstract class DrainBlock extends Block implements SimpleWaterloggedBlock
     }
 
     @Override
-    protected float getShadeBrightness(BlockState s, BlockGetter l, BlockPos p) {
+    public float getShadeBrightness(BlockState s, BlockGetter l, BlockPos p) {
         return 1;
     }
 }

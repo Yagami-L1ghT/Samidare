@@ -10,11 +10,10 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.l1ght.samidare.platform.StreamCodec;
+import com.l1ght.samidare.platform.Message;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -23,34 +22,32 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import com.l1ght.samidare.platform.Messages;
 
 public final class TerminalNetwork {
     public enum Status { COMPLETE, UNAVAILABLE, DISABLED, FUNDS, SPACE, CLOSED }
     public enum GuideStatus { STARTED, STOPPED, BAD_ORIGIN, CLOSED }
 
     public record Open(Terminals.Device device, InteractionHand hand, BlockPos desk,
-                       Direction direction, String selected, long session, boolean copper, Guide guide) implements CustomPacketPayload {
+                       Direction direction, String selected, long session, boolean copper, Guide guide) implements Message {
         public static final Type<Open> TYPE = new Type<>(Terminals.id("terminal_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((out, data) -> {
                     out.writeEnum(data.device).writeEnum(data.hand);
                     out.writeNullable(data.desk, (buf, pos) -> buf.writeBlockPos(pos));
                     out.writeEnum(data.direction).writeUtf(data.selected, 96);
                     out.writeLong(data.session).writeBoolean(data.copper);
-                    out.writeNullable(data.guide, Guide.CODEC);
+                    out.writeNullable(data.guide, Guide.CODEC::encode);
                 },
                 in -> new Open(in.readEnum(Terminals.Device.class), in.readEnum(InteractionHand.class),
                         in.readNullable(buf -> buf.readBlockPos()),
-                        in.readEnum(Direction.class), in.readUtf(96), in.readLong(), in.readBoolean(), in.readNullable(Guide.CODEC)));
+                        in.readEnum(Direction.class), in.readUtf(96), in.readLong(), in.readBoolean(), in.readNullable(Guide.CODEC::decode)));
         @Override public Type<Open> type() { return TYPE; }
     }
 
     public record Order(long session, int sequence, String item, int count, boolean copper,
-                        Props.Goods goods) implements CustomPacketPayload {
+                        Props.Goods goods) implements Message {
         public static final Type<Order> TYPE = new Type<>(Terminals.id("terminal_order"));
         public static final StreamCodec<FriendlyByteBuf, Order> CODEC = StreamCodec.of((out, data) -> {
                     out.writeLong(data.session);
@@ -62,7 +59,7 @@ public final class TerminalNetwork {
         @Override public Type<Order> type() { return TYPE; }
     }
 
-    public record Receipt(long session, int sequence, Status status) implements CustomPacketPayload {
+    public record Receipt(long session, int sequence, Status status) implements Message {
         public static final Type<Receipt> TYPE = new Type<>(Terminals.id("terminal_receipt"));
         public static final StreamCodec<FriendlyByteBuf, Receipt> CODEC = StreamCodec.of((out, data) -> {
                     out.writeLong(data.session);
@@ -72,7 +69,7 @@ public final class TerminalNetwork {
         @Override public Type<Receipt> type() { return TYPE; }
     }
 
-    public record Follow(long session, String example, Direction direction, BlockPos support) implements CustomPacketPayload {
+    public record Follow(long session, String example, Direction direction, BlockPos support) implements Message {
         public static final Type<Follow> TYPE = new Type<>(Terminals.id("terminal_follow"));
         public static final StreamCodec<FriendlyByteBuf, Follow> CODEC = StreamCodec.of((out, data) -> {
                     out.writeLong(data.session);
@@ -87,16 +84,16 @@ public final class TerminalNetwork {
                 in -> new Guide(in.readUtf(96), in.readBlockPos(), in.readEnum(Direction.class)));
     }
 
-    public record GuideReply(long session, GuideStatus status, Guide guide) implements CustomPacketPayload {
+    public record GuideReply(long session, GuideStatus status, Guide guide) implements Message {
         public static final Type<GuideReply> TYPE = new Type<>(Terminals.id("terminal_guide"));
         public static final StreamCodec<FriendlyByteBuf, GuideReply> CODEC = StreamCodec.of((out, data) -> {
                     out.writeLong(data.session);
-                    out.writeEnum(data.status).writeNullable(data.guide, Guide.CODEC);
-                }, in -> new GuideReply(in.readLong(), in.readEnum(GuideStatus.class), in.readNullable(Guide.CODEC)));
+                    out.writeEnum(data.status).writeNullable(data.guide, Guide.CODEC::encode);
+                }, in -> new GuideReply(in.readLong(), in.readEnum(GuideStatus.class), in.readNullable(Guide.CODEC::decode)));
         @Override public Type<GuideReply> type() { return TYPE; }
     }
 
-    public record StopGuide(long session) implements CustomPacketPayload {
+    public record StopGuide(long session) implements Message {
         public static final Type<StopGuide> TYPE = new Type<>(Terminals.id("terminal_stop_guide"));
         public static final StreamCodec<FriendlyByteBuf, StopGuide> CODEC = StreamCodec.of(
                 (out, data) -> out.writeLong(data.session), in -> new StopGuide(in.readLong()));
@@ -122,24 +119,24 @@ public final class TerminalNetwork {
 
     private TerminalNetwork() {}
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("3");
-        registrar.playToClient(Open.TYPE, Open.CODEC, (data, context) -> {
+    public static void register(Messages event) {
+        var registrar = event;
+        registrar.playToClient(Open.TYPE, Open.class, Open.CODEC, (data, context) -> {
             if (FMLEnvironment.dist.isClient()) com.l1ght.samidare.client.terminal.TerminalClient.open(data);
         });
-        registrar.playToClient(Receipt.TYPE, Receipt.CODEC, (data, context) -> {
+        registrar.playToClient(Receipt.TYPE, Receipt.class, Receipt.CODEC, (data, context) -> {
             if (FMLEnvironment.dist.isClient()) com.l1ght.samidare.client.terminal.TerminalClient.receipt(data);
         });
-        registrar.playToServer(Order.TYPE, Order.CODEC, (data, context) -> {
+        registrar.playToServer(Order.TYPE, Order.class, Order.CODEC, (data, context) -> {
             if (context.player() instanceof ServerPlayer player) order(player, data);
         });
-        registrar.playToServer(Follow.TYPE, Follow.CODEC, (data, context) -> {
+        registrar.playToServer(Follow.TYPE, Follow.class, Follow.CODEC, (data, context) -> {
             if (context.player() instanceof ServerPlayer player) follow(player, data);
         });
-        registrar.playToServer(StopGuide.TYPE, StopGuide.CODEC, (data, context) -> {
+        registrar.playToServer(StopGuide.TYPE, StopGuide.class, StopGuide.CODEC, (data, context) -> {
             if (context.player() instanceof ServerPlayer player) stopGuide(player, data);
         });
-        registrar.playToClient(GuideReply.TYPE, GuideReply.CODEC, (data, context) -> {
+        registrar.playToClient(GuideReply.TYPE, GuideReply.class, GuideReply.CODEC, (data, context) -> {
             if (FMLEnvironment.dist.isClient()) com.l1ght.samidare.client.terminal.TerminalClient.guideReply(data);
         });
     }
@@ -150,7 +147,7 @@ public final class TerminalNetwork {
                 player.getRandom().nextLong(), TerminalSettings.copperEnabled(player.serverLevel().getServer()), loadGuide(player));
         if (!available(player, data)) return;
         SESSIONS.put(player, new Session(data, player.serverLevel()));
-        PacketDistributor.sendToPlayer(player, data);
+        Messages.sendToPlayer(player, data);
     }
 
     private static boolean available(ServerPlayer player, Open data) {
@@ -175,7 +172,7 @@ public final class TerminalNetwork {
                 if (result == Status.COMPLETE) player.inventoryMenu.broadcastChanges();
             }
         }
-        PacketDistributor.sendToPlayer(player, new Receipt(order.session, order.sequence, result));
+        Messages.sendToPlayer(player, new Receipt(order.session, order.sequence, result));
     }
 
     private static boolean active(ServerPlayer player, Session session, long token) {
@@ -204,7 +201,7 @@ public final class TerminalNetwork {
         }
         var example = BuildExamples.get(request.example);
         if (example == null || !request.direction.getAxis().isHorizontal()
-                || !player.canInteractWithBlock(request.support, 1)
+                || !player.canReach(request.support, 1)
                 || !example.validOrigin(session.world, request.support, request.direction)) {
             reply(player, request.session, GuideStatus.BAD_ORIGIN, null);
             return;
@@ -231,7 +228,7 @@ public final class TerminalNetwork {
     }
 
     private static void reply(ServerPlayer player, long session, GuideStatus status, Guide guide) {
-        PacketDistributor.sendToPlayer(player, new GuideReply(session, status, guide));
+        Messages.sendToPlayer(player, new GuideReply(session, status, guide));
     }
 
     private static Status exchange(Inventory inventory, Order order, boolean copperEnabled) {
@@ -248,7 +245,7 @@ public final class TerminalNetwork {
             if (!(product.getItem() instanceof BlockItem blockItem) || !(blockItem.getBlock() instanceof ShelfBlock)) {
                 return Status.UNAVAILABLE;
             }
-            product.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(Props.GOODS, order.goods));
+            com.l1ght.samidare.platform.ItemState.put(product, Props.GOODS, order.goods);
         }
         return swap(inventory, Terminals.coin.get(), price, product, order.count);
     }
@@ -278,7 +275,7 @@ public final class TerminalNetwork {
     private static int merge(List<ItemStack> draft, ItemStack product, int count, boolean empty) {
         for (int i = 0; i < draft.size() && count > 0; i++) {
             var stack = draft.get(i);
-            if (!(empty ? stack.isEmpty() : ItemStack.isSameItemSameComponents(stack, product))) continue;
+            if (!(empty ? stack.isEmpty() : ItemStack.isSameItemSameTags(stack, product))) continue;
             int take = Math.min(product.getMaxStackSize() - stack.getCount(), count);
             if (take <= 0) continue;
             draft.set(i, product.copyWithCount(stack.getCount() + take));

@@ -28,13 +28,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
-import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
+import net.minecraftforge.client.ChunkRenderTypeSet;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
+import net.minecraftforge.client.model.geometry.IGeometryLoader;
+import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
+import net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.joml.Vector3f;
 
 /** The connected parts share their authored UVs in world and item models. */
@@ -49,7 +49,7 @@ final class ParkEntranceModel implements BakedModel {
             implements IUnbakedGeometry<Source> {
         @Override
         public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
-                Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
+                Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides, net.minecraft.resources.ResourceLocation modelLocation) {
             var tiles = new TextureAtlasSprite[textureCount];
             for (int i = 0; i < tiles.length; i++) tiles[i] = sprites.apply(context.getMaterial("tile" + i));
             return new ParkEntranceModel(this, tiles, sprites.apply(context.getMaterial("particle")),
@@ -167,7 +167,7 @@ final class ParkEntranceModel implements BakedModel {
                 if (normal.lengthSquared() < 1e-12f) continue;
             }
             normal.normalize();
-            var baker = new QuadBakingVertexConsumer();
+            var baker = new QuadBakingVertexConsumer.Buffered();
             baker.setSprite(sprite);
             baker.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
             baker.setTintIndex(-1);
@@ -176,11 +176,11 @@ final class ParkEntranceModel implements BakedModel {
             for (int i = 0; i < points.length; i++) {
                 int index = 6 + (key.mirror() ? (4 - i) % 4 : i) * 5;
                 var point = points[i];
-                baker.addVertex(point.x, point.y, point.z).setColor(255,255,255,255)
-                        .setUv(sprite.getU(quad[index]), sprite.getV(quad[index + 1]))
-                        .setUv2(0,0).setNormal(normal.x, normal.y, normal.z);
+                baker.vertex(point.x, point.y, point.z).color(255,255,255,255)
+                        .uv(sprite.getU(16f * quad[index]), sprite.getV(16f * quad[index + 1]))
+                        .uv2(0,0).normal(normal.x, normal.y, normal.z).endVertex();
             }
-            out.add(baker.bakeQuad());
+            out.add(baker.getQuad());
         }
         return List.copyOf(out);
     }

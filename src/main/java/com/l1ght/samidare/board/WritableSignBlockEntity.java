@@ -1,5 +1,8 @@
 package com.l1ght.samidare.board;
 
+import com.l1ght.samidare.board.WritableSignBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -11,6 +14,20 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class WritableSignBlockEntity extends BlockEntity {
+    @Override
+    public AABB getRenderBoundingBox() {
+        var pos = this.getBlockPos();
+        var state = this.getBlockState();
+        if (!(state.getBlock() instanceof WritableSignBlock block) || this.getLevel() == null)
+            return new AABB(pos);
+        if (block.run == WritableSignBlock.Run.NONE) {
+            var front = state.getValue(HorizontalDirectionalBlock.FACING);
+            return block.mountInset(this.getLevel(), pos, state) == 0 ? new AABB(pos)
+                    : new AABB(pos).minmax(new AABB(pos.relative(front.getOpposite())));
+        }
+        return new AABB(pos).minmax(new AABB(pos.relative(block.forward(state), block.length(this.getLevel(), pos, state) - 1)));
+    }
+
     public String text = "";
     public int color = Board.PALETTE[10];
     public boolean glowing;
@@ -47,8 +64,8 @@ public class WritableSignBlockEntity extends BlockEntity {
         }
     }
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putString("text", text);
         tag.putInt("color", color);
         tag.putBoolean("glowing", glowing);
@@ -56,17 +73,17 @@ public class WritableSignBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         text = SignTextPackets.clip(tag.getString("text"));
         color = tag.contains("color") ? tag.getInt("color") : Board.PALETTE[10];
         glowing = tag.getBoolean("glowing");
-        size = tag.contains("size") ? Math.clamp(tag.getFloat("size"), .3f, 1f) : .8f;
+        size = tag.contains("size") ? net.minecraft.util.Mth.clamp(tag.getFloat("size"), .3f, 1f) : .8f;
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

@@ -33,12 +33,12 @@ public class KerbGutterBlock extends ConnBlock implements SimpleWaterloggedBlock
     }
 
     @Override
-    protected FluidState getFluidState(BlockState s) {
+    public FluidState getFluidState(BlockState s) {
         return s.getValue(BlockStateProperties.WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(s);
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         if (s.getValue(BlockStateProperties.WATERLOGGED)) l.scheduleTick(p, Fluids.WATER, Fluids.WATER.getTickDelay(l));
         return super.updateShape(s, d, n, l, p, np);
     }

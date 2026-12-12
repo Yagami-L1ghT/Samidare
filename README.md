@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Minecraft Java 1.21.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 21 &nbsp;·&nbsp; <code>samidare</code>
+  <strong>Minecraft Java 1.20.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
 </p>
 
 五月雨是一套以**现代日本街区**为主题的创造模式建筑模组。用清水混凝土、幕墙和屋瓦搭起沿街建筑，用盲道、路缘石和信号灯做路口，再给便利店和车站补上货架、自动门、贩卖机和站名牌。建筑材料、店铺内装与公共设施可以在同一张地图里组合。
@@ -91,9 +91,9 @@
 
 ### 在游戏中安装
 
-1. 创建 **Minecraft Java 1.21.1** 的 **NeoForge** 实例，使用 **Java 21**。
-2. 把五月雨 JAR 放入实例的 `mods/` 文件夹，启动后进入创造模式。
-3. 在模组列表确认 **五月雨**，再在创造物品栏中选择所需分类。Create 是车体联动的可选依赖。
+1. 创建 **Minecraft Java 1.20.1** 实例，使用 **Java 17** 和 **NeoForge 47.1.106**。
+2. 将 `samidare-0.1.5-neoforge-1.20.1.jar` 放入 `mods/`。联机时，客户端和服务端需安装同一版本。
+3. 进入创造模式，在「五月雨」分类下选择方块。 如需组装并驾驶列车，可选装 **Create 6.0.8**。
 
 ### 用机械动力运行列车
 
@@ -107,7 +107,7 @@
 
 ### 从 GitHub 源码构建
 
-安装 JDK 21，克隆仓库并在根目录运行。首次构建由 Gradle Wrapper 下载 Gradle 与编译依赖。
+安装 JDK 21 (Gradle) + JDK 17 (Minecraft)，切换到 `neoforge-1.20.1` 分支，在项目根目录运行：
 
 ```powershell
 .\gradlew.bat build
@@ -117,11 +117,11 @@
 ./gradlew build
 ```
 
-构建产物位于 `build/libs/`。开发时可运行 `runClient`，需要重新生成方块状态、译文等数据时可运行 `runData`。
+构建产物为 `build/libs/samidare-0.1.5-neoforge-1.20.1.jar`。开发客户端使用 `runClient`。
 
 | 路径 | 内容 |
 | --- | --- |
-| `src/main/java` | 方块行为、交互、渲染与数据生成代码 |
+| `src/main/java` | 方块行为、交互与渲染代码 |
 | `src/main/resources` | 游戏运行用的手工模型、贴图、结构和模组图标 |
 | `src/generated/resources` | 生成的方块状态、派生模型、物品模型、译文与战利品表 |
 | `gradle/wrapper` | 本项目固定版本的 Gradle Wrapper |

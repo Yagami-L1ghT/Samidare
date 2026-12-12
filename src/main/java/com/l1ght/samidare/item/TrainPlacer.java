@@ -32,7 +32,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 public final class TrainPlacer extends Item {
     private static final BlockPos PIVOT = new BlockPos(1, 0, 0);
@@ -56,7 +56,7 @@ public final class TrainPlacer extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
+    public void appendHoverText(ItemStack stack, Level context, List<Component> lines, TooltipFlag flags) {
         lines.add(Component.translatable(MESSAGE + "instructions"));
     }
 
@@ -99,7 +99,7 @@ public final class TrainPlacer extends Item {
             default -> Rotation.NONE;
         };
         String templateId = (createTrack ? "train_" : "static_train_") + key;
-        var template = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, templateId)).orElse(null);
+        var template = level.getStructureManager().get(new ResourceLocation(Samidare.MOD_ID, templateId)).orElse(null);
         if (template == null) return fail(context, "missing");
         var settings = new StructurePlaceSettings().setRotation(rotation).setRotationPivot(PIVOT).setIgnoreEntities(true)
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);

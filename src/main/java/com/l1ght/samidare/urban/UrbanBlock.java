@@ -3,7 +3,6 @@ package com.l1ght.samidare.urban;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -27,7 +26,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class UrbanBlock extends BaseEntityBlock {
-    public static final MapCodec<UrbanBlock> CODEC = simpleCodec(p -> new UrbanBlock(p, "urban_part_cell"));
     private final String family;
     private static final String RECIPE = "samidare_urban_recipe";
 
@@ -36,17 +34,16 @@ public final class UrbanBlock extends BaseEntityBlock {
         this.family = family;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new UrbanCell(pos, state); }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
         if (level.getBlockEntity(pos) instanceof UrbanCell cell) {
             var selected = cell.selected(target.getLocation());
             if (selected != null) return item(selected.recipe());
@@ -60,35 +57,34 @@ public final class UrbanBlock extends BaseEntityBlock {
         var nativeStates = UrbanParts.family(model.family()).nativeStates();
         String replacement = nativeStates == null ? StreetKit.replacement(model.family() + '/' + model.variant()) : model.family();
         if (replacement == null) return ItemStack.EMPTY;
-        var id = net.minecraft.resources.ResourceLocation.parse(replacement.contains(":") ? replacement : "samidare:" + replacement);
+        var id = new net.minecraft.resources.ResourceLocation(replacement.contains(":") ? replacement : "samidare:" + replacement);
         var stack = new ItemStack(BuiltInRegistries.ITEM.get(id));
         if (nativeStates != null && model.family().startsWith("kawara_")) {
             var variant = nativeStates.get(model.variant());
             if (variant != null && Boolean.FALSE.toString().equals(variant.properties().get("bare"))) {
-                stack.set(DataComponents.BLOCK_STATE, net.minecraft.world.item.component.BlockItemStateProperties.EMPTY
-                        .with(com.l1ght.samidare.block.Props.BARE, false));
+                com.l1ght.samidare.platform.ItemState.put(stack, com.l1ght.samidare.block.Props.BARE, false);
             }
         }
         return stack;
     }
 
     public static String recipeFrom(ItemStack stack) {
-        var data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? "" : data.copyTag().getString(RECIPE);
+        var data = stack.getTag();
+        return data == null ? "" : data.getString(RECIPE);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return level.getBlockEntity(pos) instanceof UrbanCell cell && !cell.outline().isEmpty() ? cell.outline() : Shapes.block();
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return level.getBlockEntity(pos) instanceof UrbanCell cell ? cell.collision() : Shapes.empty();
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         // The skylight heightmap probes with chunk-local X/Z. Block entities use world positions.
         if (level instanceof LevelChunk chunk) {
             var coordinates = chunk.getPos();
@@ -100,7 +96,7 @@ public final class UrbanBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState updated, boolean moved) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState updated, boolean moved) {
         var attached = !state.is(updated.getBlock()) && level instanceof ServerLevel && !UrbanPlacement.isWriting()
                 ? UrbanPlacement.parts(level, pos) : java.util.List.<UrbanParts.Placement>of();
         super.onRemove(state, level, pos, updated, moved);
@@ -112,7 +108,7 @@ public final class UrbanBlock extends BaseEntityBlock {
         if (!(level instanceof ServerLevel server) || !(server.getBlockEntity(pos) instanceof UrbanCell cell)) {
             return super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
         }
-        var hit = player.pick(player.blockInteractionRange(), 1.0f, false);
+        var hit = player.pick(player.getBlockReach(), 1.0f, false);
         var selected = cell.selected(hit.getLocation());
         if (selected == null) return super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
         UrbanPlacement.remove(server, selected, pos, !player.isCreative() && harvest);

@@ -12,12 +12,11 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.client.textures.FluidSpriteCache;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 
-final class BasinWaterRenderer implements IClientFluidTypeExtensions {
-    private static final ResourceLocation STILL = ResourceLocation.withDefaultNamespace("block/water_still");
-    private static final ResourceLocation FLOW = ResourceLocation.withDefaultNamespace("block/water_flow");
+public final class BasinWaterRenderer implements IClientFluidTypeExtensions {
+    private static final ResourceLocation STILL = new ResourceLocation("minecraft", "block/water_still");
+    private static final ResourceLocation FLOW = new ResourceLocation("minecraft", "block/water_flow");
 
     @Override
     public ResourceLocation getStillTexture() {
@@ -29,9 +28,8 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
         return FLOW;
     }
 
-    @Override
     public boolean renderFluid(FluidState fluid, BlockAndTintGetter level, BlockPos pos, VertexConsumer consumer, BlockState block) {
-        var sprite = FluidSpriteCache.getSprite(STILL);
+        var sprite = net.minecraft.client.Minecraft.getInstance().getTextureAtlas(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).apply(STILL);
         if (sprite == null) return true;
         var vanilla = Fluids.WATER.defaultFluidState();
         int tint = IClientFluidTypeExtensions.of(vanilla).getTintColor(vanilla, level, pos) | 0xFF000000;
@@ -47,7 +45,7 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
             vertex(consumer, sprite, pos, turn, surface, surface.x1(), surface.z0(), tint, light);
         }
         if (basin == BasinWater.Basin.CITY_FOUNTAIN || basin == BasinWater.Basin.CITY_LAB_SINK) {
-            var flow = FluidSpriteCache.getSprite(FLOW);
+            var flow = net.minecraft.client.Minecraft.getInstance().getTextureAtlas(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).apply(FLOW);
             if (flow != null) {
                 double[][] path = basin == BasinWater.Basin.CITY_FOUNTAIN ? new double[][]{
                     {6.38,15.09,11.36}, {6.86,15.61,10.52}, {7.36,15.48,9.47}, {7.74,14.76,8.70}, {8,11.45,8.28}
@@ -84,10 +82,10 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
             x = 16 - z;
             z = previous;
         }
-        out.addVertex(SectionPos.sectionRelative(pos.getX()) + (float)x/16,
+        out.vertex(SectionPos.sectionRelative(pos.getX()) + (float)x/16,
                         SectionPos.sectionRelative(pos.getY()) + (float)p[1]/16,
                         SectionPos.sectionRelative(pos.getZ()) + (float)z/16)
-                .setColor(tint).setUv(sprite.getU(u),sprite.getV(v)).setLight(light).setNormal(0,1,0);
+                .color(tint).uv(sprite.getU(16f * u),sprite.getV(16f * v)).uv2(light).normal(0,1,0).endVertex();
     }
 
     private static void vertex(VertexConsumer consumer, TextureAtlasSprite sprite, BlockPos pos, int turn,
@@ -108,11 +106,11 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
                 worldZ = 16-x;
             }
         }
-        float u = sprite.getU((float) (surface.xOffset()+x) / surface.totalWidth());
-        float v = sprite.getV((float) z / 16);
-        consumer.addVertex(SectionPos.sectionRelative(pos.getX()) + (float) worldX / 16,
+        float u = sprite.getU(16f * (float) (surface.xOffset()+x) / surface.totalWidth());
+        float v = sprite.getV(16f * (float) z / 16);
+        consumer.vertex(SectionPos.sectionRelative(pos.getX()) + (float) worldX / 16,
                         SectionPos.sectionRelative(pos.getY()) + (float) surface.y() / 16,
                         SectionPos.sectionRelative(pos.getZ()) + (float) worldZ / 16)
-                .setColor(tint).setUv(u, v).setLight(light).setNormal(0, 1, 0);
+                .color(tint).uv(u, v).uv2(light).normal(0, 1, 0).endVertex();
     }
 }

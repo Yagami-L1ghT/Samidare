@@ -1,8 +1,8 @@
 package com.l1ght.samidare.client;
 
-import static net.neoforged.neoforge.client.model.IQuadTransformer.POSITION;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.STRIDE;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.UV0;
+import static net.minecraftforge.client.model.IQuadTransformer.POSITION;
+import static net.minecraftforge.client.model.IQuadTransformer.STRIDE;
+import static net.minecraftforge.client.model.IQuadTransformer.UV0;
 
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.AuroraPaneBlock;
@@ -12,7 +12,6 @@ import java.util.List;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
@@ -22,15 +21,15 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.model.BakedModelWrapper;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 
 final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<GlassSurface> SURFACE = new ModelProperty<>();
-    private static final ModelResourceLocation JOINED_BRICK = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+    private static final net.minecraft.resources.ResourceLocation JOINED_BRICK = (
+            new ResourceLocation(Samidare.MOD_ID,
                     "block/heisei_futurism/cube/aero_jelly_glass_brick_joined"));
 
     private final BakedModel joinedBrick;
@@ -55,11 +54,11 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
         List<BakedQuad> north = joinedBrick == null ? List.of()
                 : joinedBrick.getQuads(null, Direction.NORTH, RandomSource.create(0), ModelData.EMPTY, null);
         event.getModels().replaceAll((id, model) -> {
-            if (!id.id().getNamespace().equals(Samidare.MOD_ID) || id.variant().equals("inventory")) return model;
-            String name = id.id().getPath();
+            if (!id.getNamespace().equals(Samidare.MOD_ID) || (id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory"))) return model;
+            String name = id.getPath();
             if (SamidareContent.AURORA_GLASS.contains(name)) return new AeroGlassModel(model, null, null);
             if (name.equals("aero_jelly_glass_brick") && north.size() == 1) {
-                return new AeroGlassModel(model, joinedBrick, north.getFirst());
+                return new AeroGlassModel(model, joinedBrick, north.get(0));
             }
             return model;
         });

@@ -17,8 +17,8 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 final class CabConsoleMovement extends ControlsMovementBehaviour {
     private static final class Angles {
@@ -99,7 +99,7 @@ final class CabConsoleMovement extends ControlsMovementBehaviour {
                 part("n700s", "brake"), new Pivot(17.85, 11.75, 9));
 
         private static PartialModel part(String series, String part) {
-            return PartialModel.of(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+            return PartialModel.of(new ResourceLocation(Samidare.MOD_ID,
                     "block/tram/shinkansen_" + series + "_cab_console_" + part));
         }
     }

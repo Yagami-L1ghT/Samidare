@@ -13,15 +13,13 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.RenderTypeHelper;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.model.data.ModelData;
 
 final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
-    private static final ModelResourceLocation[] PLAQUES = {
+    private static final net.minecraft.resources.ResourceLocation[] PLAQUES = {
             plaque("maple"), plaque("cedar"), plaque("seal")
     };
     private final BlockRenderDispatcher blocks;
@@ -30,8 +28,8 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
         blocks = context.getBlockRenderDispatcher();
     }
 
-    private static ModelResourceLocation plaque(String tone) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
+    private static net.minecraft.resources.ResourceLocation plaque(String tone) {
+        return (new ResourceLocation(
                 Samidare.MOD_ID, "block/shrine/ema_hanging_" + tone));
     }
 
@@ -73,10 +71,5 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
         pose.popPose();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(EmaWallBlockEntity wall) {
-        var pos = wall.getBlockPos();
-        var facing = wall.getBlockState().getValue(EmaWallBlock.FACING);
-        return new AABB(pos).minmax(new AABB(pos.relative(facing.getCounterClockWise(), 2).above(2)));
-    }
+
 }

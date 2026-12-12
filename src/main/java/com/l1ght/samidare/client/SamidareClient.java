@@ -11,42 +11,38 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
-@EventBusSubscriber(modid = Samidare.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Samidare.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class SamidareClient {
     @SubscribeEvent
     public static void itemProperties(FMLClientSetupEvent event) {
+        com.l1ght.samidare.client.terminal.TerminalClient.property(event);
         event.enqueueWork(() -> ItemProperties.register(SamidareContent.ITEMS_BY_ID.get("konbini_shelf").get(),
                 SamidareContent.SHELF_GOODS, (stack, level, entity, seed) -> {
-                    Props.Goods goods = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(Props.GOODS);
+                    Props.Goods goods = com.l1ght.samidare.platform.ItemState.get(stack, Props.GOODS);
                     return goods == null ? Props.Goods.DRINKS.ordinal() : goods.ordinal();
                 }));
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(BasinWater.WATER.get(), RenderType.translucent()));
         event.enqueueWork(com.l1ght.samidare.client.music.MusicClient::install);
     }
 
-    @SubscribeEvent
-    public static void clientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerFluidType(new BasinWaterRenderer(), BasinWater.TYPE.get());
-    }
+
 
     @SubscribeEvent
     public static void reload(RegisterClientReloadListenersEvent event) {
+        com.l1ght.samidare.client.terminal.TerminalClient.reload(event);
         event.registerReloadListener((ResourceManagerReloadListener) resources -> {
             SignGlyphs.reload(resources);
             StationSignTexture.reload(resources);
@@ -74,13 +70,19 @@ public final class SamidareClient {
 
     @SubscribeEvent
     public static void cityGeometry(ModelEvent.RegisterGeometryLoaders event) {
-        event.register(com.l1ght.samidare.city.CityFixtures.id("city_fixture"), CityFixtureModel.LOADER);
-        event.register(com.l1ght.samidare.city.CityFixtures.id("urban_part"), UrbanModel.LOADER);
-        event.register(com.l1ght.samidare.city.CityFixtures.id("park_entrance"), ParkEntranceModel.LOADER);
+        event.register("city_fixture", CityFixtureModel.LOADER);
+        event.register("urban_part", UrbanModel.LOADER);
+        event.register("park_entrance", ParkEntranceModel.LOADER);
+    }
+
+    @SubscribeEvent
+    public static void keys(net.minecraftforge.client.event.RegisterKeyMappingsEvent event) {
+        com.l1ght.samidare.client.terminal.TerminalClient.keyMappings(event);
     }
 
     @SubscribeEvent
     public static void additionalModels(ModelEvent.RegisterAdditional event) {
+        com.l1ght.samidare.client.terminal.TerminalClient.models(event);
         for (var spec : com.l1ght.samidare.city.CityFixtures.ALL) {
             if (spec.needsEntity()) event.register(CityFixtureModel.resource(spec.id()));
         }
@@ -115,27 +117,28 @@ public final class SamidareClient {
 
     @SubscribeEvent
     public static void floorModels(ModelEvent.ModifyBakingResult event) {
+        com.l1ght.samidare.client.terminal.TerminalClient.laptopModel(event);
         AeroGlassModel.wrap(event);
         GroundLitterModel.wrap(event);
         GardenPlantModel.wrap(event);
         NameplateMountModel.wrap(event);
         RoofWallModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
-        Map<String, TextureAtlasSprite[]> materials = new HashMap<>();
+        Map<String, ResourceLocation[]> materials = new HashMap<>();
         for (String[] material : FloorMaterials.ALL) {
-            TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];
+            ResourceLocation[] sprites = new ResourceLocation[3];
             for (int variant = 0; variant < sprites.length; variant++) {
-                var name = ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+                var name = new ResourceLocation(Samidare.MOD_ID,
                         "block/floor/" + FloorMaterials.texture(material[0]) + "_v" + variant);
-                sprites[variant] = event.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS, name));
+                sprites[variant] = name;
             }
             for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, sprites);
         }
         event.getModels().replaceAll((id, model) -> {
-            String path = id.id().getPath();
+            String path = id.getPath();
             if (path.startsWith("block/")) path = path.substring("block/".length());
-            var sprites = id.id().getNamespace().equals(Samidare.MOD_ID) ? materials.get(path) : null;
-            return sprites == null ? model : new FloorBakedModel(model, sprites, id.variant().equals("inventory"));
+            var sprites = id.getNamespace().equals(Samidare.MOD_ID) ? materials.get(path) : null;
+            return sprites == null ? model : new FloorBakedModel(model, sprites, (id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")));
         });
     }
 

@@ -55,7 +55,7 @@ public class DownpipeBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         if (part == Part.CORNER && mirror != Mirror.NONE) {
             return state.setValue(FACING, mirror.mirror(state.getValue(FACING).getClockWise()));
         }
@@ -225,7 +225,7 @@ public class DownpipeBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState mirror(BlockState state, Mirror mirror) {
+        public BlockState mirror(BlockState state, Mirror mirror) {
             BlockState result = super.mirror(state, mirror);
             if (mirror == Mirror.NONE) return result;
             return result.setValue(OUTLET, switch (state.getValue(OUTLET)) {

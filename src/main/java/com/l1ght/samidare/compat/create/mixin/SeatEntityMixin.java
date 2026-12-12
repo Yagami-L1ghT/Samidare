@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = SeatEntity.class, remap = false)
 abstract class SeatEntityMixin {
-    @Inject(method = "getDismountLocationForPassenger", at = @At("RETURN"), cancellable = true)
+    @Inject(method = {"getDismountLocationForPassenger", "m_7688_"}, at = @At("RETURN"), cancellable = true)
     private void samidare$leaveCabSeat(LivingEntity passenger, CallbackInfoReturnable<Vec3> result) {
         var seat = (SeatEntity) (Object) this;
         var pos = seat.blockPosition();

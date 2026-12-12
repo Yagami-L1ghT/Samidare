@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.AABB;
 
 public final class WritableSignRenderer implements BlockEntityRenderer<WritableSignBlockEntity> {
     private final Font font;
@@ -83,17 +82,5 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
         }
     }
 
-    @Override
-    public AABB getRenderBoundingBox(WritableSignBlockEntity sign) {
-        var pos = sign.getBlockPos();
-        var state = sign.getBlockState();
-        if (!(state.getBlock() instanceof WritableSignBlock block) || sign.getLevel() == null)
-            return new AABB(pos);
-        if (block.run == WritableSignBlock.Run.NONE) {
-            var front = state.getValue(HorizontalDirectionalBlock.FACING);
-            return block.mountInset(sign.getLevel(), pos, state) == 0 ? new AABB(pos)
-                    : new AABB(pos).minmax(new AABB(pos.relative(front.getOpposite())));
-        }
-        return new AABB(pos).minmax(new AABB(pos.relative(block.forward(state), block.length(sign.getLevel(), pos, state) - 1)));
-    }
+
 }
