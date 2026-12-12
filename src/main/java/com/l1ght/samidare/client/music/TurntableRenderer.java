@@ -29,10 +29,9 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
     private static final ModelResourceLocation DISC = model("record");
     private static final double ARM_X = 13.25 / 16, ARM_Y = 6.5 / 16, ARM_Z = 4.25 / 16;
     private static final double DISK_X = 6.5 / 16, DISK_Z = 8.5 / 16;
+    // Visual turn only: four seconds per revolution. Never change the audio clock.
+    private static final int TICKS_PER_TURN = 80;
     private static final float LABEL_RADIUS = 2.5f / 16;
-    private static final int LABEL_SEGMENTS = 32;
-    private static final java.util.function.BooleanSupplier SHADERS = shaderState();
-    private static final float[][] LABEL_EDGE = labelEdge();
     private static final ResourceLocation DEFAULT_LABEL = MusicPlayers.id("textures/item/music/record_label.png");
     private final BlockRenderDispatcher blocks;
     private final RandomSource random = RandomSource.create();
@@ -52,21 +51,6 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
 
     public static void clearLabels() { PACK_LABELS.clear(); }
 
-    // Optional Iris API: resolve once but respect shader toggles while playing.
-    private static java.util.function.BooleanSupplier shaderState() {
-        try {
-            var api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-            var instance = api.getMethod("getInstance").invoke(null);
-            var active = api.getMethod("isShaderPackInUse");
-            return () -> {
-                try { return Boolean.TRUE.equals(active.invoke(instance)); }
-                catch (ReflectiveOperationException ignored) { return false; }
-            };
-        } catch (ReflectiveOperationException | LinkageError ignored) {
-            return () -> false;
-        }
-    }
-
     @Override
     public void render(TurntableBlock.Deck deck, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (deck.getLevel() == null) return;
@@ -80,17 +64,15 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
         if (!deck.disc().isEmpty()) {
             pose.pushPose();
             pose.translate(DISK_X, 0, DISK_Z);
-            pose.mulPose(Axis.YP.rotationDegrees((deck.elapsed() + (deck.lowered() ? partial : 0)) * 9.9f % 360));
+            float phase = deck.elapsed() % TICKS_PER_TURN + (deck.lowered() ? partial : 0);
+            pose.mulPose(Axis.YP.rotationDegrees(-360f * phase / TICKS_PER_TURN));
             pose.translate(-DISK_X, 0, -DISK_Z);
             renderPart(state, DISC, pose, buffers, light, overlay);
             var art = MusicClient.cover(deck);
             if (art == null) art = packLabel(BuiltInRegistries.ITEM.getKey(deck.disc().getItem()));
-            // Temporal shader history cannot track the rotating surface. Keep the
-            // printed image readable in that pass without stopping the vinyl.
-            boolean stabilize = art != null && SHADERS.getAsBoolean();
-            if (stabilize) pose.popPose();
+            // The label is printed on the record. Use its exact pose even with shaders enabled.
             label(pose, buffers, art != null ? art : DEFAULT_LABEL, light, overlay);
-            if (!stabilize) pose.popPose();
+            pose.popPose();
         }
         // The vertical head pivots first; the stylus lowers only after it is over the lead-in groove.
         pose.translate(ARM_X, ARM_Y, ARM_Z);
@@ -123,25 +105,13 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
         var mesh = buffers.getBuffer(RenderType.entityCutout(texture));
         float x = (float) DISK_X, z = (float) DISK_Z, y = 5.005f / 16;
         var surface = pose.last();
-        // Two adjacent sectors make one non-degenerate quad. Keep UVs in
-        // the same planar coordinates for both triangles and shader tangents.
-        for (int i = 0; i < LABEL_SEGMENTS; i += 2) {
-            vertex(mesh, surface, x, y, z, .5f, .5f, light, overlay);
-            for (int j = 0; j < 3; ++j) {
-                var edge = LABEL_EDGE[(i + j) % LABEL_SEGMENTS];
-                vertex(mesh, surface, x + LABEL_RADIUS * edge[0], y, z + LABEL_RADIUS * edge[1],
-                        .5f + edge[0] * .5f, .5f + edge[1] * .5f, light, overlay);
-            }
-        }
-    }
-
-    private static float[][] labelEdge() {
-        var ring = new float[LABEL_SEGMENTS][2];
-        for (int i = 0; i < LABEL_SEGMENTS; ++i) {
-            double angle = -2 * Math.PI * i / LABEL_SEGMENTS;
-            ring[i] = new float[] {(float)Math.cos(angle), (float)Math.sin(angle)};
-        }
-        return ring;
+        // One planar UV rectangle, not a radial fan: shader packs can derive a
+        // consistent texture centre and tangent frame for the entire print.
+        float r = LABEL_RADIUS;
+        vertex(mesh, surface, x - r, y, z - r, 0, 0, light, overlay);
+        vertex(mesh, surface, x - r, y, z + r, 0, 1, light, overlay);
+        vertex(mesh, surface, x + r, y, z + r, 1, 1, light, overlay);
+        vertex(mesh, surface, x + r, y, z - r, 1, 0, light, overlay);
     }
 
     private static void vertex(VertexConsumer mesh, PoseStack.Pose pose, float x, float y, float z, float u, float v, int light, int overlay) {

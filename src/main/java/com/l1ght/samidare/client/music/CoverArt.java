@@ -22,7 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 
 final class CoverArt {
     private static final int CAPACITY = 16;
-    private static final int LABEL_PIXELS = 64;
+    private static final int LABEL_PIXELS = 256;
     private static final Map<String, ResourceLocation> READY = new LinkedHashMap<>(16, .75f, true);
     private static final java.util.Set<String> PENDING = new java.util.HashSet<>();
     private static final ThreadPoolExecutor WORKER = new ThreadPoolExecutor(1, 1, 20, TimeUnit.SECONDS, new ArrayBlockingQueue<>(6),
@@ -60,8 +60,7 @@ final class CoverArt {
                         var image = new NativeImage(LABEL_PIXELS, LABEL_PIXELS, false);
                         for (int y = 0; y < LABEL_PIXELS; y++) {
                             for (int x = 0; x < LABEL_PIXELS; x++) {
-                                int argb = result[y * LABEL_PIXELS + x];
-                                image.setPixelRGBA(x, y, 0xff000000 | (argb & 0xff00) | ((argb >>> 16) & 0xff) | ((argb & 0xff) << 16));
+                                image.setPixelRGBA(x, y, result[y * LABEL_PIXELS + x]);
                             }
                         }
                         mc.getTextureManager().register(location, new DynamicTexture(image));
@@ -111,11 +110,18 @@ final class CoverArt {
                 // Crop a centred square before sampling so rectangular artwork is not squeezed.
                 int size = Math.min(image.getWidth(), image.getHeight());
                 int left = (image.getWidth() - size) / 2, top = (image.getHeight() - size) / 2;
+                // Cut out the paper circle in texture space. This preserves the cover's
+                // Cartesian coordinates, including at the spindle and across the rim.
                 int[] pixels = new int[LABEL_PIXELS * LABEL_PIXELS];
                 for (int y = 0; y < LABEL_PIXELS; y++) {
                     for (int x = 0; x < LABEL_PIXELS; x++) {
-                        pixels[y * LABEL_PIXELS + x] = image.getRGB(left + (2 * x + 1) * size / (2 * LABEL_PIXELS),
+                        int dx = 2 * x + 1 - LABEL_PIXELS, dy = 2 * y + 1 - LABEL_PIXELS;
+                        if (dx * dx + dy * dy > LABEL_PIXELS * LABEL_PIXELS) continue;
+                        int rgb = image.getRGB(left + (2 * x + 1) * size / (2 * LABEL_PIXELS),
                                 top + (2 * y + 1) * size / (2 * LABEL_PIXELS));
+                        // NativeImage expects ABGR, not BufferedImage's ARGB.
+                        pixels[y * LABEL_PIXELS + x] = 0xff000000 | (rgb & 0xff00)
+                                | ((rgb >>> 16) & 0xff) | ((rgb & 0xff) << 16);
                     }
                 }
                 return pixels;
