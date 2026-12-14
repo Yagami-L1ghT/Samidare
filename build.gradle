@@ -33,7 +33,13 @@ dependencies {
 
 tasks.named('remapJar') { archiveClassifier = "fabric-${minecraft_version}" }
 processResources {
-    inputs.property 'resourceDialect', 'fabric-1.21.1-v2'
+    inputs.property 'resourceDialect', 'fabric-1.21.1-v3'
+    // Porting Lib can claim Forge keys before our Fabric baker sees the model, even
+    // for nested parts. Keep these keys private in the packaged Samidare models.
+    filteringCharset = 'UTF-8'
+    filesMatching('assets/samidare/models/**/*.json') {
+        filter { String line -> line.replaceAll(/"(loader|render_type|transform)"(?=\s*:)/, '"samidare:$1"') }
+    }
     rename 'terminal-sans-OFL.txt', 'terminal-sans-ofl.txt'
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }

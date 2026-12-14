@@ -46,6 +46,7 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
             ModelEvent.RegisterAdditional add = id -> context.addModels(id.id());
             additionalModels(add);
             TerminalClient.models(add);
+            MimicWallCompat.register(context);
         });
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
             @Override public ResourceLocation getFabricId() { return ResourceLocation.fromNamespaceAndPath("samidare", "client_textures"); }

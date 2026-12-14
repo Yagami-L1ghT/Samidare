@@ -29,12 +29,13 @@ public final class SceneModels {
         for (BlockModel it = model; it != null; it = ((ModelSource)it).samidare$parent()) {
             var json = ((ModelSource)it).samidare$json();
             if (json == null) continue;
-            if (layer == null && json.has("render_type")) layer = layer(json, null);
-            if (json.has("loader") || json.has("elements")) { source = json; break; }
+            if (layer == null) layer = layer(json, null);
+            if (ModelSource.loader(json) != null || json.has("elements")) { source = json; break; }
         }
         if (source == null && layer == null) return null;
         if (source == null) source = new JsonObject();
-        String loader = GsonHelper.getAsString(source, "loader", "");
+        JsonElement type = ModelSource.loader(source);
+        String loader = type == null ? "" : type.getAsString();
         var overrides = vanilla.getOverrides();
         switch (loader) {
             case "samidare:city_fixture": return JSON.fromJson(source, CityFixtureModel.Source.class).bake(model, baker, sprites, state, overrides);
@@ -64,7 +65,9 @@ public final class SceneModels {
     }
 
     private static RenderType layer(JsonObject part, RenderType fallback) {
-        return switch (GsonHelper.getAsString(part, "render_type", "")) {
+        JsonElement type = ModelSource.renderType(part);
+        if (type == null) return fallback;
+        return switch (type.getAsString()) {
             case "minecraft:translucent" -> RenderType.translucent();
             case "minecraft:cutout" -> RenderType.cutout();
             case "minecraft:cutout_mipped" -> RenderType.cutoutMipped();
@@ -84,7 +87,8 @@ public final class SceneModels {
     }
     private static void elements(SceneMesh mesh, BlockModel model, JsonObject json, ModelState state,
                                  Function<Material, TextureAtlasSprite> sprites, RenderType layer) {
-        var matrix = json.has("transform") ? transform(json.get("transform"), state) : null;
+        JsonElement localTransform = ModelSource.transform(json);
+        var matrix = localTransform == null ? null : transform(localTransform, state);
         var elements = json.getAsJsonArray("elements");
         int index = 0;
         for (var element : model.getElements()) {
