@@ -11,11 +11,18 @@
     "AssemblyStateNbtMixin",
     "BedRespawnMixin",
     "PlayerGuideMixin",
-    "ClimbableMixin"
+    "ClimbableMixin",
+    "SurfaceStorageMixin",
+    "SurfaceSyncMixin",
+    "DecorClearanceMixin",
+    "ExchangeAuthorityMixin"
   ],
   "client": [
     "NursingBedRendererMixin",
-    "RoofBackingRefreshMixin"
+    "RoofBackingRefreshMixin",
+    "TabletopPickMixin",
+    "MultipartRuleMixin",
+    "SurfaceModelReloadMixin"
   ],
   "injectors": {
     "defaultRequire": 1

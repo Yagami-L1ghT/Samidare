@@ -36,12 +36,20 @@ public interface LayeredModel extends BakedModel {
         }
     }
     @Override default void emitItemQuads(ItemStack stack, Supplier<RandomSource> random, RenderContext context) {
-        emitLayer(null, ModelData.EMPTY, null, random, context);
+        for (var pass : getRenderPasses(stack,false)) {
+            if (!(pass instanceof LayeredModel model)) continue;
+            var types = model.getRenderTypes(stack,false);
+            if (types.size()==1) model.emitLayer(null, ModelData.EMPTY, types.get(0),random,context);
+            else model.emitLayer(null,ModelData.EMPTY,null,random,context);
+        }
     }
     private void emitLayer(BlockState state, ModelData data, RenderType layer, Supplier<RandomSource> random, RenderContext context) {
         var renderer = RendererAccess.INSTANCE.getRenderer();
         var emitter = context.getEmitter();
-        var finder = renderer.materialFinder().blendMode(layer == null ? BlendMode.DEFAULT : BlendMode.fromRenderLayer(layer));
+        var finder = renderer.materialFinder().blendMode(layer == null ? BlendMode.DEFAULT :
+            layer==net.minecraft.client.renderer.Sheets.translucentItemSheet() ? BlendMode.TRANSLUCENT :
+            layer==net.minecraft.client.renderer.Sheets.cutoutBlockSheet() ? BlendMode.CUTOUT :
+            layer==net.minecraft.client.renderer.Sheets.solidBlockSheet() ? BlendMode.SOLID : BlendMode.fromRenderLayer(layer));
         var shaded = finder.ambientOcclusion(useAmbientOcclusion() ? TriState.DEFAULT : TriState.FALSE).find();
         var flat = finder.ambientOcclusion(TriState.FALSE).find();
         for (int face = 0; face <= 6; ++face) {

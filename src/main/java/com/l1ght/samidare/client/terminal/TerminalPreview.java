@@ -293,7 +293,8 @@ final class TerminalPreview {
         if (state.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL) return;
         var dispatcher = Minecraft.getInstance().getBlockRenderer();
         var model = dispatcher.getBlockModel(state);
-        var modelData = LayeredModel.data(model, scene, pos, state, ModelData.EMPTY);
+        var modelData = LayeredModel.data(model, scene, pos, state, state.getBlock() instanceof com.l1ght.samidare.urban.StreetBlock
+                            ? com.l1ght.samidare.client.sra.StreetDetail.PREVIEW : ModelData.EMPTY);
         pose.pushPose();
         pose.translate(pos.getX(), pos.getY(), pos.getZ());
         random.setSeed(state.getSeed(pos));

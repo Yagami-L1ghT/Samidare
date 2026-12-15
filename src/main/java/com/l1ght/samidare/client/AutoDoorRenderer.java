@@ -1,6 +1,8 @@
 package com.l1ght.samidare.client;
 
 import com.l1ght.samidare.client.model.*;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy.Part;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.block.konbini.AutoDoorBlock;
@@ -49,6 +51,8 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         var state = door.getBlockState();
         if (!state.getValue(AutoDoorBlock.MOVING)) return;
         var level = door.getLevel();
+        if (level == null) return;
+        int sharedLight = DynamicRenderPolicy.draw(door, Part.INDIVIDUAL_LIGHT) ? -1 : packedLight;
         float progress = door.progress(level.getGameTime(), partialTick);
         int angle = Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING));
 
@@ -61,19 +65,19 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
                 float distance = (panel == 0 ? ResidentialAutoDoorBlock.MAIN_TRAVEL
                         : ResidentialAutoDoorBlock.SECONDARY_TRAVEL) * progress / 16;
                 for (int col = 0; col < 2; col++) {
-                    drawRows(door, RESIDENTIAL[panel][col], pose, buffers, overlay,
+                    drawRows(door, RESIDENTIAL[panel][col], pose, buffers, overlay, sharedLight,
                             col + (col == 0 ? -distance : distance), col);
                 }
             }
         } else {
-            drawRows(door, LEAVES[state.getValue(AutoDoorBlock.PAIR).ordinal()], pose, buffers, overlay,
+            drawRows(door, LEAVES[state.getValue(AutoDoorBlock.PAIR).ordinal()], pose, buffers, overlay, sharedLight,
                     progress * AutoDoorBlock.slideDirection(state), 0);
         }
         pose.popPose();
     }
 
     private void drawRows(AutoDoorBlockEntity door, ModelResourceLocation[] leaves, PoseStack pose, MultiBufferSource buffers,
-            int overlay, float x, int column) {
+            int overlay, int sharedLight, float x, int column) {
         var models = Minecraft.getInstance().getModelManager();
         var state = door.getBlockState();
         var level = door.getLevel();
@@ -83,7 +87,7 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         for (int row = 0; row < 2; row++) {
             var model = models.getModel(leaves[row]);
             if (model == models.getMissingModel()) continue;
-            int light = LevelRenderer.getLightColor(level, cell.above(row));
+            int light = sharedLight != -1 ? sharedLight : LevelRenderer.getLightColor(level, cell.above(row));
             pose.pushPose();
             pose.translate(0, row, 0);
             random.setSeed(42);

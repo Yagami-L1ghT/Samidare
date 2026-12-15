@@ -35,7 +35,13 @@ public final class Samidare implements ModInitializer {
                     .merge(((com.l1ght.samidare.platform.PlayerGuide) from).samidare$guideData());
         });
         UseBlockCallback.EVENT.register(MultiBlock::sneakUse);
+        var last=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("samidare","tabletop");
+        UseBlockCallback.EVENT.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE,last);
+        UseBlockCallback.EVENT.register(last,com.l1ght.samidare.tabletop.SurfaceActions::place);
+        ServerTickEvents.END_SERVER_TICK.register(TerminalSettings::tick);
         ServerChunkEvents.CHUNK_LOAD.register(PanelChunkRefresh::load);
+        ServerChunkEvents.CHUNK_UNLOAD.register(PanelChunkRefresh::unload);
+        ServerTickEvents.END_WORLD_TICK.register(PanelChunkRefresh::flush);
         ServerChunkEvents.CHUNK_UNLOAD.register(AutoDoorBlock::unload);
         ServerTickEvents.END_WORLD_TICK.register(MultiBlockCleanup::retryLoadedChunks);
         ServerTickEvents.END_WORLD_TICK.register(ScreenBlock::processLayouts);
@@ -52,6 +58,9 @@ public final class Samidare implements ModInitializer {
         com.l1ght.samidare.city.CityFixturePackets.register(bus);
         com.l1ght.samidare.shrine.ShrinePackets.register(bus);
         com.l1ght.samidare.terminal.TerminalNetwork.register(bus);
+        com.l1ght.samidare.tabletop.SurfacePackets.register(bus);
+        com.l1ght.samidare.placement.PlacementTurn.register(bus);
+        com.l1ght.samidare.terminal.TerminalPolicy.register(bus);
         MusicSettings.register(bus);
         var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
         var registered = blocks.stream().filter(b -> MOD_ID.equals(blocks.getKey(b).getNamespace())).toList();
