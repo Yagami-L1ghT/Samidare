@@ -3,6 +3,8 @@ package com.l1ght.samidare.terminal;
 import com.l1ght.samidare.platform.Entries.Ref;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Shape;
+import com.l1ght.samidare.tabletop.Tabletop;
+import com.l1ght.samidare.tabletop.SurfaceDevices;
 import com.l1ght.samidare.registry.SamidareContent;
 import com.mojang.serialization.MapCodec;
 import java.util.function.BiConsumer;
@@ -121,7 +123,15 @@ public final class Terminals {
 
         private static double top(BlockGetter level, BlockPos pos, Direction facing) {
             var below = pos.below();
-            var boxes = level.getBlockState(below).getCollisionShape(level, below).toAabbs();
+            var base = level.getBlockState(below);
+            // A laptop cannot support another. Single-state views (e.g. Voxy opacity probes)
+            // return this same laptop at every depth, so querying its collision would recurse.
+            if (base.getBlock() instanceof Laptop) return 0;
+            if (Tabletop.isTable(base)) {
+                var laptop = SamidareContent.BLOCKS_BY_ID.get(LAPTOP_ID).get().defaultBlockState().setValue(FACING,facing);
+                return SurfaceDevices.height(laptop,base)/16;
+            }
+            var boxes = base.getCollisionShape(level, below).toAabbs();
             double first = -1;
             for (double x : FOOT_X) {
                 for (double z : FOOT_Z) {
@@ -155,7 +165,9 @@ public final class Terminals {
 
         @Override
         public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return super.getShape(state, level, pos, context).move(0, offset(state, level, pos), 0);
+            // FacingBlock already aligns tagged desktops. The older four-foot check is for other supports.
+            var shape = super.getShape(state, level, pos, context);
+            return Tabletop.isTable(level.getBlockState(pos.below())) ? shape : shape.move(0, offset(state, level, pos), 0);
         }
 
         @Override

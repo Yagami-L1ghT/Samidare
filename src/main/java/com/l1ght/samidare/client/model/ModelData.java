@@ -10,6 +10,7 @@ public final class ModelData {
     private ModelData(Map<ModelProperty<?>, Object> values) { this.values = values; }
     @SuppressWarnings("unchecked") public <T> T get(ModelProperty<T> key) { return (T) values.get(key); }
     public boolean has(ModelProperty<?> key) { return values.containsKey(key); }
+    public static Builder builder() { return EMPTY.derive(); }
     public Builder derive() { return new Builder(this); }
     public static final class Builder {
         private final HashMap<ModelProperty<?>, Object> values;

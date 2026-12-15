@@ -26,11 +26,16 @@ record StreetPlacement(BlockPos pos, BlockState state) {
         @Override
         public InteractionResult place(BlockPlaceContext context) {
             if (block.superseded()) return UrbanBlock.useReplacement(context, block.successorItem());
+            return super.place(context);
+        }
+
+        @Override
+        protected BlockPlaceContext prepare(BlockPlaceContext context) {
             var placement = UtilityStay.handles(block.id()) ? UtilityStay.snap(block, context)
                     : ExteriorAccess.snap(block, context);
-            if (placement == null) return super.place(context);
+            if (placement == null) return context;
             var snapped = new Context(context, placement);
-            return snapped.getClickedPos().equals(placement.pos()) ? super.place(snapped) : InteractionResult.FAIL;
+            return snapped.getClickedPos().equals(placement.pos()) ? snapped : null;
         }
     }
 

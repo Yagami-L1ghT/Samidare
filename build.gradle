@@ -51,7 +51,7 @@ processResources {
     eachFile { file ->
         if (file.path.startsWith('data/')) {
             file.path = file.path.replace('/loot_table/', '/loot_tables/').replace('/structure/', '/structures/')
-                .replace('/recipe/', '/recipes/').replace('/tags/block/', '/tags/blocks/')
+                .replace('/recipe/', '/recipes/').replace('/tags/block/', '/tags/blocks/').replace('/tags/item/', '/tags/items/')
         }
     }
     includeEmptyDirs = false
@@ -75,4 +75,11 @@ dependencies {
             f.name.startsWith('base-') || f.name.startsWith('entity-')
         }
     }))
+}
+
+
+processResources {
+    filesMatching('data/*/recipe/**/*.json') {
+        filter { String line -> line.replaceAll(/"id"(\s*):/, '"item"$1:') }
+    }
 }

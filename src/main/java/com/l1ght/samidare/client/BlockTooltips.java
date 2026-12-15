@@ -1,5 +1,7 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.tabletop.Tabletop;
+
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.*;
 import com.l1ght.samidare.block.konbini.CoolerBlock;
@@ -31,7 +33,7 @@ import net.minecraft.world.level.block.Block;
 public final class BlockTooltips {
     private static final Map<Item, List<Component>> CACHE = new IdentityHashMap<>();
 
-    public static void tooltip(net.minecraft.world.item.ItemStack stack, List<Component> tooltip) {
+    public static void tooltip(net.minecraft.world.item.ItemStack stack, List<Component> tooltip, boolean advanced) {
         Item item = stack.getItem();
         List<Component> lines = CACHE.computeIfAbsent(item, key -> {
             if (key instanceof BlockItem blockItem) return lines(blockItem.getBlock());
@@ -39,7 +41,37 @@ public final class BlockTooltips {
             if (key == com.l1ght.samidare.registry.ShrineContent.INCENSE.get()) return List.of(shrineTooltip("incense_item"));
             return List.of();
         });
-        tooltip.addAll(lines);
+        var out = tooltip;
+        out.addAll(lines);
+        // Role tags are server data. Do not retain them in the description cache across reloads.
+        if (!(item instanceof BlockItem bi)) return;
+        var state = bi.getBlock().defaultBlockState();
+        boolean support=state.is(Tabletop.SUPPORTS), prop=state.is(Tabletop.PLACEABLES);
+        if (!support && !prop) return;
+        if (support) out.add(Component.translatable("tooltip.samidare.tabletop.support").withStyle(ChatFormatting.AQUA));
+        if (prop) out.add(Component.translatable("tooltip.samidare.tabletop.prop").withStyle(ChatFormatting.GREEN));
+        if (com.l1ght.samidare.client.settings.ClientSettings.showHints()) appendTableHints(out, state, prop);
+        if (advanced) {
+            if (support) out.add(Component.literal("#"+Tabletop.SUPPORTS.location()).withStyle(ChatFormatting.DARK_GRAY));
+            if (prop) out.add(Component.literal("#"+Tabletop.PLACEABLES.location()).withStyle(ChatFormatting.DARK_GRAY));
+        }
+    }
+
+    private static void appendTableHints(List<Component> out, net.minecraft.world.level.block.state.BlockState state, boolean prop) {
+        var id=Tabletop.id(state);
+        if (prop && Tabletop.isSmall(id)) out.add(Component.translatable("tooltip.samidare.tabletop.take").withStyle(ChatFormatting.GRAY));
+        var family=Tabletop.FAMILIES.get(id);
+        if (family!=null) {
+            String hint=switch (family.kind()) {
+                case "fuzukue" -> "drawer";
+                case "lp" -> "shelf";
+                case "table_number" -> "number";
+                case "calendar", "textbook" -> "pages";
+                case "bunko" -> "book";
+                default -> !family.furniture() && family.views().size()>1 ? "toggle" : null;
+            };
+            if (hint!=null) out.add(Component.translatable("tooltip.samidare.tabletop."+hint).withStyle(ChatFormatting.GRAY));
+        }
     }
 
     private static Component shrineTooltip(String key) {

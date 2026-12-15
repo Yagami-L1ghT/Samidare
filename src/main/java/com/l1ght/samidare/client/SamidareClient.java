@@ -33,6 +33,18 @@ import net.minecraft.server.packs.PackType;
 public final class SamidareClient implements net.fabricmc.api.ClientModInitializer {
     @Override public void onInitializeClient() {
         registerRenderers();
+        com.l1ght.samidare.client.settings.SamidareConfigScreen.register();
+        PlacementPreview.keys();
+        ClientLifecycleEvents.CLIENT_STARTED.register(mc -> FixtureVisibility.install());
+        ClientChunkEvents.CHUNK_UNLOAD.register(com.l1ght.samidare.client.sra.SectionLod::drop);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            com.l1ght.samidare.client.sra.SectionLod.leave(); PlacementPreview.clear();
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            com.l1ght.samidare.client.sra.SectionLod.tick(); PlacementPreview.tick(); TabletopClient.release();
+        });
+        WorldRenderEvents.LAST.register(PlacementPreview::render);
+        WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register(TabletopClient::outline);
         itemProperties();
         MusicClient.install();
         TerminalClient.property();
@@ -59,7 +71,7 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         ClientTickEvents.END_CLIENT_TICK.register(mc -> { MusicClient.tick(); TerminalClient.tick(); });
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> TerminalClient.login());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { MusicClient.logout(); TerminalClient.logout(); });
-        ItemTooltipCallback.EVENT.register((stack, flags, lines) -> BlockTooltips.tooltip(stack, lines));
+        ItemTooltipCallback.EVENT.register((stack, flags, lines) -> BlockTooltips.tooltip(stack, lines,flags.isAdvanced()));
         WorldRenderEvents.LAST.register(TerminalClient::worldScreen);
         HudRenderCallback.EVENT.register((gui, time) -> TerminalClient.guideHint(gui));
         ClientPickBlockGatherCallback.EVENT.register((player, hit) -> {
@@ -99,9 +111,12 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
     }
 
     public static void additionalModels(ModelEvent.RegisterAdditional event) {
+        CityFixtureModel.beginReload();
+        UrbanModel.beginReload();
         for (var spec : com.l1ght.samidare.city.CityFixtures.ALL) {
             if (spec.needsEntity()) event.register(CityFixtureModel.resource(spec.id()));
         }
+        TabletopModel.register(event);
         AeroGlassModel.registerModels(event);
         GroundLitterModel.registerModels(event);
         FanRenderer.registerModels(event);
@@ -126,6 +141,11 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         }
     }
 
+    public static void movingModels(net.minecraft.client.resources.model.ModelManager manager) {
+        CityFixtureModel.completeReload(manager);
+        PlacementPreview.clear();
+    }
+
     public static void floorModels(ModelEvent.ModifyBakingResult event) {
         TerminalClient.laptopModel(event);
         AeroGlassModel.wrap(event);
@@ -134,7 +154,8 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         NameplateMountModel.wrap(event);
         RoofWallModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
-        Map<String, ResourceLocation[]> materials = new HashMap<>();
+        TabletopModel.wrap(event);
+        Map<String, FloorBakedModel.Tiles> materials = new HashMap<>();
         for (String[] material : FloorMaterials.ALL) {
             ResourceLocation[] sprites = new ResourceLocation[3];
             for (int variant = 0; variant < sprites.length; variant++) {
@@ -142,13 +163,14 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
                         "block/floor/" + FloorMaterials.texture(material[0]) + "_v" + variant);
                 sprites[variant] = name;
             }
-            for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, sprites);
+            var tiles = new FloorBakedModel.Tiles(sprites);
+            for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, tiles);
         }
         event.getModels().replaceAll((id, model) -> {
             String path = id.getPath();
             if (path.startsWith("block/")) path = path.substring("block/".length());
-            var sprites = id.getNamespace().equals(Samidare.MOD_ID) ? materials.get(path) : null;
-            return sprites == null ? model : new FloorBakedModel(model, sprites, (id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")));
+            var tiles = id.getNamespace().equals(Samidare.MOD_ID) ? materials.get(path) : null;
+            return tiles == null ? model : new FloorBakedModel(model, tiles, (id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")));
         });
     }
 

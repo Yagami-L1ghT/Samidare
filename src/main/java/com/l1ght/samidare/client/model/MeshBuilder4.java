@@ -37,6 +37,7 @@ public final class MeshBuilder4 implements IQuadTransformer {
     }
     public BakedQuad finish() {
         if (at != STRIDE * 3 || sprite == null || direction == null) throw new IllegalStateException("Incomplete mesh face");
-        return new MeshQuad(v, tint, direction, sprite, shade, ambient);
+        at=-STRIDE;
+        return new MeshQuad(v.clone(), tint, direction, sprite, shade, ambient);
     }
 }

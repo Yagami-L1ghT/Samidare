@@ -1,5 +1,10 @@
 package com.l1ght.samidare.city;
 
+import com.l1ght.samidare.tabletop.Tabletop;
+import com.l1ght.samidare.tabletop.SurfaceStore;
+import com.l1ght.samidare.tabletop.SurfaceDevices;
+import com.l1ght.samidare.tabletop.SurfaceActions;
+
 import com.l1ght.samidare.block.BasinWater;
 import com.l1ght.samidare.block.EdgeLineBlock;
 import com.l1ght.samidare.block.EdgePlacement;
@@ -292,11 +297,20 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     @Override
     public boolean hasSupport(Level level, BlockPos anchor, BlockState state) {
         var placement = footprint(state);
+        double top = -1;
         for (int index : placement.parts()) {
             Direction side = supportSide(state, index);
             if (side == null) continue;
             BlockPos support = anchor.offset(placement.offset(index, state.getValue(FACING))).relative(side);
-            if (!level.getBlockState(support).isFaceSturdy(level, support, side.getOpposite(), SupportType.CENTER)) return false;
+            if (!level.hasChunkAt(support)) return false;
+            BlockState base = level.getBlockState(support);
+            if (side == Direction.DOWN && Tabletop.isDevice(state)) {
+                double h = Tabletop.isTable(base) ? SurfaceDevices.height(state,base) : 16;
+                if (h < 0 || top >= 0 && top != h || !SurfaceActions.clearOfProps(level,support,withPart(state,index))) return false;
+                top = h;
+                if (Tabletop.isTable(base)) continue;
+            }
+            if (!base.isFaceSturdy(level, support, side.getOpposite(), SupportType.CENTER)) return false;
         }
         return true;
     }
@@ -305,6 +319,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     public BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (isVacantMember(state)) return state;
+        if (side == Direction.DOWN && SurfaceDevices.height(state,neighbor) > 0) return state;
         return side == supportSide(state, part(state)) &&
                 !neighbor.isFaceSturdy(level, neighborPos, side.getOpposite(), SupportType.CENTER)
                 ? Blocks.AIR.defaultBlockState() : state;
@@ -356,7 +371,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Visual model = appearance(level, pos, state);
         VoxelShape fixed = shape(part(state), model);
-        if (!spec.id().equals("clinic_privacy_curtain")) return fixed;
+        if (!spec.id().equals("clinic_privacy_curtain")) return SurfaceDevices.move(state,level,pos,fixed);
         String pose = model.pose();
         int y = layout(state).y(part(state));
         boolean gathered = pose.startsWith("open");
@@ -371,7 +386,8 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shape(part(state), appearance(level, pos, state));
+        var base = shape(part(state), appearance(level, pos, state));
+        return Tabletop.isTable(state) ? SurfaceStore.collision(state,level,pos,base) : SurfaceDevices.move(state,level,pos,base);
     }
 
     private VoxelShape shape(int part, Visual model) {

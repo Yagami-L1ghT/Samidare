@@ -59,5 +59,10 @@ public final class MusicSettings {
     }
     static boolean netMusic(Level level) { return (level.isClientSide ? client : server).netMusic; }
     public static boolean external(Level level) { return (level.isClientSide ? client : server).external; }
+    public static void setClientExternal(boolean enabled) { listen=enabled; }
+    public static void saveClient() {
+        try { com.l1ght.samidare.platform.LocalSettings.update(FabricLoader.getInstance().getConfigDir().resolve("samidare-music-client.toml"),java.util.Map.of("externalUrls",String.valueOf(listen))); }
+        catch (IOException error) { LogUtils.getLogger().warn("Could not save local playback setting",error); }
+    }
     public static boolean clientExternal() { return listen; }
 }

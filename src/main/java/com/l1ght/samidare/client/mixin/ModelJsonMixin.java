@@ -14,7 +14,7 @@ abstract class ModelJsonMixin {
     private void samidare$read(JsonElement element, Type type, JsonDeserializationContext context,
                                CallbackInfoReturnable<BlockModel> result) {
         var root = element.getAsJsonObject();
-        if (root.has("samidare:loader") || root.has("samidare:render_type") || hasFaceData(root)) {
+        if (ModelSource.loader(root) != null || ModelSource.renderType(root) != null || hasFaceData(root)) {
             ((ModelSource) result.getReturnValue()).samidare$setJson(root);
         }
     }

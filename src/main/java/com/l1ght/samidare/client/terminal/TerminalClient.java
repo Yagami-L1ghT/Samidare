@@ -65,6 +65,8 @@ public final class TerminalClient {
 
     private TerminalClient() {}
 
+    public static boolean choosingSite() { return site != null; }
+
     static int guideProgress() { return currentStep; }
 
     public static void open(TerminalNetwork.Open data) {
@@ -75,6 +77,10 @@ public final class TerminalClient {
         sendingOrigin = false;
         restoreGuide(mc.level, data.guide());
         mc.setScreen(new TerminalScreen(data));
+    }
+
+    public static void exchangeChanged(boolean enabled) {
+        if (Minecraft.getInstance().screen instanceof TerminalScreen terminal) terminal.exchangeChanged(enabled);
     }
 
     public static void receipt(TerminalNetwork.Receipt data) {
