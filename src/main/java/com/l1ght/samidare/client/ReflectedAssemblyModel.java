@@ -2,10 +2,9 @@ package com.l1ght.samidare.client;
 
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.MultiBlock;
-import java.util.Collections;
+import com.google.common.collect.MapMaker;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -37,8 +36,8 @@ final class ReflectedAssemblyModel extends BakedModelWrapper<BakedModel> {
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
         // Share across part states, and don't pin quads from dynamic models or old reloads.
-        Map<BakedQuad, BakedQuad> x = Collections.synchronizedMap(new WeakHashMap<>());
-        Map<BakedQuad, BakedQuad> z = Collections.synchronizedMap(new WeakHashMap<>());
+        Map<BakedQuad, BakedQuad> x = new MapMaker().weakKeys().makeMap();
+        Map<BakedQuad, BakedQuad> z = new MapMaker().weakKeys().makeMap();
         var models = event.getModels();
         BuiltInRegistries.BLOCK.entrySet().forEach(entry -> {
             if (!entry.getKey().location().getNamespace().equals(Samidare.MOD_ID)) return;
@@ -81,14 +80,22 @@ final class ReflectedAssemblyModel extends BakedModelWrapper<BakedModel> {
         });
     }
 
+    private List<BakedQuad> reflectAll(List<BakedQuad> faces) {
+        if (faces.isEmpty()) return List.of();
+        if (faces.size() == 1) return List.of(reflect(faces.get(0)));
+        var result = new BakedQuad[faces.size()];
+        for (int i = 0; i < result.length; i++) result[i] = reflect(faces.get(i));
+        return List.of(result);
+    }
+
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
-        return originalModel.getQuads(originalState, reflect(side), random).stream().map(this::reflect).toList();
+        return reflectAll(originalModel.getQuads(originalState, reflect(side), random));
     }
 
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
-        return originalModel.getQuads(originalState, reflect(side), random, data, type).stream().map(this::reflect).toList();
+        return reflectAll(originalModel.getQuads(originalState, reflect(side), random, data, type));
     }
 
     @Override

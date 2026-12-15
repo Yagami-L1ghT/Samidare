@@ -1,5 +1,11 @@
 package com.l1ght.samidare.block;
 
+import com.l1ght.samidare.tabletop.Tabletop;
+import com.l1ght.samidare.tabletop.SurfaceStore;
+import com.l1ght.samidare.tabletop.SurfaceDevices;
+import com.l1ght.samidare.tabletop.SurfaceGeometry;
+import com.l1ght.samidare.tabletop.SurfaceActions;
+
 import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -82,7 +88,30 @@ public class FacingBlock extends HorizontalDirectionalBlock {
 
     @Override
     public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
-        return cache.computeIfAbsent(shapeKey(s), this::computeShape);
+        VoxelShape shape = cache.computeIfAbsent(shapeKey(s), state -> {
+            var result = computeShape(state);
+            return hasDynamicShape() ? SurfaceGeometry.worktop(state, result) : result;
+        });
+        if (!hasDynamicShape()) return shape;
+        if (SurfaceStore.small(s)) {
+            var tray = SurfaceStore.read(l,p,s);
+            if (tray != null && !tray.geometry(s).parts().isEmpty()) return tray.geometry(s).parts().get(0).outline();
+        }
+        return SurfaceDevices.move(s,l,p,shape);
+    }
+
+    @Override
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape base = super.getCollisionShape(state,level,pos,context);
+        return hasDynamicShape() && (Tabletop.isTable(state) || SurfaceStore.small(state))
+                ? SurfaceStore.collision(state,level,pos,base) : base;
+    }
+
+    @Override
+    public BlockState playerWillDestroy(net.minecraft.world.level.Level level, BlockPos pos, BlockState state,
+                                         net.minecraft.world.entity.player.Player player) {
+        if (hasDynamicShape()) SurfaceActions.creativeBreak(player,pos,state);
+        return super.playerWillDestroy(level,pos,state,player);
     }
 
     @Override

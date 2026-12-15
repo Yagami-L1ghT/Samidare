@@ -116,7 +116,7 @@ public final class MusicClient {
         portable = play(MusicSound.forMp3(playing));
     }
 
-    /** An external URL provided by another player never connects merely because a chunk loaded. */
+    /** General links remain opt-in per disc. Only canonical NetEase IDs can join automatically. */
     @SubscribeEvent
     public static void authorizeDeck(PlayerInteractEvent.RightClickBlock event) {
         var player = Minecraft.getInstance().player;
@@ -125,22 +125,24 @@ public final class MusicClient {
         var pos = event.getPos();
         if (player.level().getBlockEntity(pos) instanceof TurntableBlock.Deck deck) {
             if (deck.disc().isEmpty()) {
-                // Inserting a linked disc permits its cover only, not playback.
-                MusicTrack.from(player.level(), player.getMainHandItem()).filter(MusicTrack::online).ifPresent(CoverArt::request);
+                MusicTrack.from(player.level(), player.getMainHandItem()).filter(MusicTrack::publicDeckSong).ifPresent(CoverArt::request);
                 return;
             }
             if (!player.getMainHandItem().isEmpty()) return;
             boolean needle = player.isSecondaryUseActive() || TurntableBlock.cueZone(deck.getBlockState().getValue(FacingBlock.FACING),
-                    event.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(pos)));
+                    event.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(pos))
+                            .subtract(0, com.l1ght.samidare.tabletop.SurfaceDevices.offset(deck.getBlockState(), player.level(), pos), 0));
             if (!needle && !deck.lowered()) return;
             MusicTrack.from(player.level(), deck.disc()).filter(MusicTrack::online).ifPresent(track -> {
                 var session = NEARBY.computeIfAbsent(deck, block -> new DeckSession());
-                if (!needle && (session.approvedTrack == null || session.ended)) {
+                if (!needle && !track.publicDeckSong() && (session.approvedTrack == null || session.ended)) {
                     player.displayClientMessage(Component.translatable("samidare.music.listen_link"), true);
                 }
                 session.approvedRevision = deck.discRevision();
                 session.approvedTrack = track;
                 session.ended = false;
+                session.retryAt = 0;
+                session.failures = 0;
                 session.showError = true;
             });
         }
@@ -169,8 +171,12 @@ public final class MusicClient {
             portable = null;
         }
         if (ticks % 5 != 0 || mc.isPaused()) return;
-        if (playing != null && (!player.isAlive() || !carriesPlayer(player)
-                || recordingList(player).stream().noneMatch(playing::sameRecording))) clearPortable();
+        if (playing != null && (!player.isAlive() || !carriesPlayer(player) || !carriesRecording(player, playing))) clearPortable();
+        // Keep one decoder available for the listener's MP3. A room full of decks must not
+        // create a queue of background network jobs or let a distant unit drown out a close one.
+        if (NEARBY.isEmpty()) return;
+        DeckSession first = null, second = null;
+        double nearest = Double.POSITIVE_INFINITY, next = Double.POSITIVE_INFINITY;
         var iterator = NEARBY.entrySet().iterator();
         while (iterator.hasNext()) {
             var entry = iterator.next();
@@ -181,8 +187,33 @@ public final class MusicClient {
                 iterator.remove();
                 continue;
             }
-            if (player.distanceToSqr(Vec3.atCenterOf(deck.getBlockPos())) > RANGE * RANGE) session.unhear();
-            else session.update(deck, mc, player);
+            double distance = deck.getBlockPos().distToCenterSqr(player.position());
+            if (distance > RANGE * RANGE) {
+                session.unhear();
+                continue;
+            }
+            if (!session.candidate(deck)) continue;
+            // Keep a playing deck through small distance ties. A deliberate local press takes
+            // priority, but even explicitly authorised URLs share the two-deck budget.
+            if (session.sound != null) distance *= .8;
+            if (session.approvedTrack != null) distance -= RANGE * RANGE + 1;
+            if (distance < nearest) {
+                second = first; next = nearest;
+                first = session; nearest = distance;
+            } else if (distance < next) {
+                second = session; next = distance;
+            }
+        }
+        // Release old workers before requesting the new pair. A pause releases a network slot;
+        // resuming joins the server clock rather than holding a decoder and a PCM queue forever.
+        for (var session : NEARBY.values()) {
+            if (session != first && session != second && session.sound != null && session.sound.online()) session.unhear();
+        }
+        for (var entry : NEARBY.entrySet()) {
+            var deck = entry.getKey();
+            if (deck.getBlockPos().distToCenterSqr(player.position()) > RANGE * RANGE) continue;
+            var session = entry.getValue();
+            session.update(deck, mc, player, session == first || session == second);
         }
     }
 
@@ -191,6 +222,7 @@ public final class MusicClient {
         clearPortable();
         NEARBY.values().forEach(DeckSession::clear);
         NEARBY.clear();
+        activeWorld = null;
         CoverArt.releaseAll();
     }
 
@@ -211,6 +243,16 @@ public final class MusicClient {
         return player.getOffhandItem().is(item) || player.getInventory().items.stream().anyMatch(stack -> stack.is(item));
     }
 
+    private static boolean carriesRecording(LocalPlayer player, MusicTrack track) {
+        if (track.online() && (!MusicSettings.clientExternal() || !track.available(player.level()))) return false;
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(track.disc());
+        for (var stack : player.getInventory().items) {
+            if (stack.is(item) && MusicTrack.from(player.level(), stack).filter(track::sameRecording).isPresent()) return true;
+        }
+        var offhand = player.getOffhandItem();
+        return offhand.is(item) && MusicTrack.from(player.level(), offhand).filter(track::sameRecording).isPresent();
+    }
+
     private static boolean timedOut(MusicSound sound, int requested) {
         return !sound.started() && ticks - requested >= TIMEOUT;
     }
@@ -226,13 +268,21 @@ public final class MusicClient {
 
     static net.minecraft.resources.ResourceLocation cover(TurntableBlock.Deck deck) {
         var session = NEARBY.get(deck);
-        return session == null || !MusicSettings.clientExternal() ? null : CoverArt.get(session.recording(deck));
+        if (session == null || !MusicSettings.clientExternal()) return null;
+        var track = session.recording(deck);
+        return track != null && track.available(deck.getLevel()) ? CoverArt.get(session.artworkId) : null;
     }
 
     private static final class DeckSession {
         int revision = Integer.MIN_VALUE;
         int approvedRevision = Integer.MIN_VALUE;
         int labelRevision = Integer.MIN_VALUE;
+        ItemStack labelDisc;
+        int lastLookup;
+        int nextCover;
+        int retryAt, failures;
+        boolean shared;
+        String artworkId;
         int requested;
         boolean ended;
         boolean wasLowered;
@@ -242,22 +292,59 @@ public final class MusicClient {
         MusicSound sound;
 
         MusicTrack recording(TurntableBlock.Deck deck) {
-            if (labelRevision != deck.discRevision()) {
+            if (labelRevision != deck.discRevision() || labelDisc != deck.disc()
+                    || recording == null && ticks - lastLookup >= 40) {
                 labelRevision = deck.discRevision();
-                recording = MusicTrack.from(deck.getLevel(), deck.disc()).orElse(null);
+                labelDisc = deck.disc();
+                lastLookup = ticks;
+                recording = MusicTrack.from(deck.getLevel(), labelDisc).orElse(null);
+                shared = recording != null && recording.publicDeckSong();
+                artworkId = shared ? recording.netEaseSongId() : null;
+                nextCover = ticks;
             }
             return recording;
         }
 
-        void update(TurntableBlock.Deck deck, Minecraft mc, LocalPlayer player) {
+        boolean candidate(TurntableBlock.Deck deck) {
             if (revision != deck.revision()) {
                 unhear();
                 ended = false;
+                failures = retryAt = 0;
                 revision = deck.revision();
             }
-            if (approvedRevision != deck.discRevision() || approvedTrack != null
-                    && (!MusicSettings.clientExternal() || !approvedTrack.available(mc.level))) approvedTrack = null;
-            if (sound != null && sound.online() && approvedTrack == null) unhear();
+            var track = recording(deck);
+            if (track == null || track.online() && (!MusicSettings.clientExternal() || !track.available(deck.getLevel()))) {
+                clear();
+                return false;
+            }
+            if (approvedRevision != deck.discRevision() || approvedTrack != null && !approvedTrack.sameRecording(track)) {
+                approvedTrack = null;
+                showError = false;
+            }
+            if (!deck.lowered()) {
+                wasLowered = false;
+                failures = retryAt = 0;
+                return false;
+            }
+            return track.online() && (shared || approvedTrack != null) && (!ended || !wasLowered)
+                    && ticks >= retryAt && deck.elapsed() < deck.duration();
+        }
+
+        void update(TurntableBlock.Deck deck, Minecraft mc, LocalPlayer player, boolean nearbySource) {
+            var track = recording;
+            if (track == null || track.online() && (!MusicSettings.clientExternal() || !track.available(mc.level))) return;
+            if (shared && ticks >= nextCover && (nearbySource || approvedTrack != null
+                    || deck.getBlockPos().distToCenterSqr(player.position()) <= 64)) {
+                // Joining an already populated chunk has no local insertion event. The label also
+                // remains visible when the needle is lifted. Never do I/O in the renderer.
+                nextCover = ticks + 100;
+                CoverArt.request(track);
+            }
+            if (track.online() && !nearbySource) {
+                unhear();
+                if (!deck.lowered()) wasLowered = false;
+                return;
+            }
             if (!deck.lowered()) {
                 wasLowered = false;
                 if (sound != null) {
@@ -270,9 +357,14 @@ public final class MusicClient {
             wasLowered = true;
             if (sound != null) {
                 if (sound.failed() || timedOut(sound, requested)) {
-                    if (showError) fail(player);
                     unhear();
-                    ended = true;
+                    // One delayed retry for a shared song, never replay a user-provided URL
+                    // automatically after an error. Other decks may take the slot in the meantime.
+                    if (shared && failures++ == 0) retryAt = ticks + 20 * 15;
+                    else {
+                        if (showError) fail(player);
+                        ended = true;
+                    }
                 } else if (sound.started() && !mc.getSoundManager().isActive(sound)) {
                     unhear();
                     ended = true;
@@ -280,16 +372,10 @@ public final class MusicClient {
                 return;
             }
             if (ended || deck.elapsed() >= deck.duration()) return;
-            MusicTrack.from(deck.getLevel(), deck.disc()).ifPresent(track -> {
-                if (track.online()) {
-                    if (!MusicSettings.clientExternal() || approvedTrack == null || !approvedTrack.sameRecording(track)) return;
-                    CoverArt.request(track);
-                }
-                requested = ticks;
-                // Starting at the cue point is exact for a new local press; a late listener joins at the current grooves.
-                int offset = deck.elapsed() < 8 ? 0 : deck.elapsed();
-                sound = play(MusicSound.forTurntable(track, deck.getBlockPos(), offset));
-            });
+            requested = ticks;
+            // Starting at the cue point is exact for a new local press; a late listener joins at the current grooves.
+            int offset = deck.elapsed() < 8 ? 0 : deck.elapsed();
+            sound = play(MusicSound.forTurntable(track, deck.getBlockPos(), offset));
         }
 
         void unhear() {
@@ -300,6 +386,9 @@ public final class MusicClient {
         void clear() {
             unhear();
             approvedTrack = null;
+            showError = false;
+            wasLowered = false;
+            failures = retryAt = 0;
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy.Part;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.shrine.EmaWallBlock;
@@ -51,6 +53,7 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(facing)));
         pose.translate(-2.5, 0, -.5);
+        boolean localLighting = level != null && DynamicRenderPolicy.draw(wall, Part.INDIVIDUAL_LIGHT);
         var front = wall.getBlockPos().relative(facing);
         int seed = wall.getBlockPos().hashCode();
         for (int slots = occupied; slots != 0; slots &= slots - 1) {
@@ -59,7 +62,7 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
             double y = EmaWallBlock.slotY(slot);
             int variant = Math.floorMod(seed + slot * 7 + slot / 6, PLAQUES.length);
             float roll = Math.floorMod(seed + slot * 11, 9) - 4;
-            int localLight = level == null ? light : LevelRenderer.getLightColor(level,
+            int localLight = !localLighting ? light : LevelRenderer.getLightColor(level,
                     front.relative(facing.getCounterClockWise(), 2 - (int) x / 16).above((int) y / 16));
             pose.pushPose();
             pose.translate(x / 16, (y + EmaWallBlock.CORD_Y) / 16, EmaWallBlock.PLAQUE_BACK / 16);

@@ -1,12 +1,18 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.sra.SectionLod;
+import com.l1ght.samidare.client.sra.RenderBudget;
+import com.l1ght.samidare.client.sra.StreetDetail;
+import com.l1ght.samidare.client.sra.StreetDetail.Tier;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.l1ght.samidare.urban.UrbanCell;
 import com.l1ght.samidare.urban.UrbanBlock;
 import com.l1ght.samidare.urban.UrbanParts;
 import com.l1ght.samidare.urban.StreetBlock;
+import com.l1ght.samidare.urban.StreetKit;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -32,6 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.IQuadTransformer;
 import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
 import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
@@ -42,15 +49,25 @@ import org.joml.Vector3f;
 final class UrbanModel implements BakedModel {
     static final IGeometryLoader<Source> LOADER = (json, context) -> new Source(json.get("family").getAsString());
     private static final List<RenderType> WORLD = List.of(RenderType.solid(), RenderType.cutout(), RenderType.translucent());
+    private static final List<RenderType> PAINT = List.of(RenderType.solid(), RenderType.cutoutMipped(), RenderType.translucent());
     private static final List<RenderType> ITEM = List.of(Sheets.solidBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
     private static final ModelProperty<Integer> MASONRY_PHASE = new ModelProperty<>();
     private static final ModelProperty<Integer> FASCIA_SEAMS = new ModelProperty<>();
+    private static final ModelProperty<Integer> GLASS_CAPS = new ModelProperty<>();
     private static final int MASONRY_PERIOD = 4;
 
     private record Atlas(String resource, int width, int height, int layer) {}
-    private record MeshKey(UrbanCell.Draw draw, int phase) {}
+    private record MeshKey(UrbanModel owner, UrbanCell.Draw draw, int phase) {}
+    // Single budget for all walls in this bake. A late worker only has the cache
+    // captured by its model; it cannot reinsert old sprites into the next bake.
+    private static volatile Cache<MeshKey, Mesh> walls = newWallCache();
+    private static Cache<MeshKey, Mesh> newWallCache() {
+        return CacheBuilder.newBuilder().maximumWeight(RenderBudget.MASONRY_FACES)
+                .weigher((MeshKey k, Mesh v) -> Math.max(1, v.all.size())).build();
+    }
+    static void beginReload() { walls = newWallCache(); }
     // Each polygon is [atlas index, points]. A point contains x, y, z, u, v in model units and texels.
-    private record Geometry(Atlas[] atlases, com.google.gson.JsonArray[] meshes) {}
+    private record Geometry(Atlas[] atlases, PackedPolygons[] meshes, Map<Integer, byte[]> detail) {}
     private static final class Assets {
         static final Geometry GEOMETRY = UrbanParts.read("geometry", Geometry.class);
         static final Geometry STREET = UrbanParts.read("street_geometry", Geometry.class);
@@ -60,9 +77,22 @@ final class UrbanModel implements BakedModel {
         @Override
         public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
                                ModelState state, ItemOverrides overrides, net.minecraft.resources.ResourceLocation modelLocation) {
-            var geometry = com.l1ght.samidare.urban.StreetKit.blocks().containsKey(family) ? Assets.STREET : Assets.GEOMETRY;
+            boolean street = StreetKit.blocks().containsKey(family);
+            var geometry = street ? Assets.STREET : Assets.GEOMETRY;
             var pages = new TextureAtlasSprite[geometry.atlases().length];
-            for (int i = 0; i < pages.length; i++) pages[i] = sprites.apply(context.getMaterial("page" + i));
+            var needed = new BitSet(pages.length);
+            if (street) {
+                StreetKit.forEachVisualMesh(family, mesh -> {
+                    var polygons = geometry.meshes[mesh];
+                    for (int i = 0; i < polygons.size(); i++) needed.set(polygons.page(i));
+                });
+            } else {
+                // Legacy assembly cells can combine components from several unrelated families.
+                needed.set(0, pages.length);
+            }
+            for (int i = needed.nextSetBit(0); i >= 0; i = needed.nextSetBit(i+1)) {
+                pages[i] = sprites.apply(context.getMaterial("page" + i));
+            }
             return new UrbanModel(family, pages, sprites.apply(context.getMaterial("particle")), context.getTransforms(), overrides);
         }
     }
@@ -83,9 +113,14 @@ final class UrbanModel implements BakedModel {
     private final ItemTransforms transforms;
     private final ItemOverrides overrides;
     private final Map<UrbanCell.Draw, Mesh> renders = new ConcurrentHashMap<>();
+    private record Variant(UrbanCell.Draw draw, int flags) {}
+    private final boolean glassCorner, graded;
+    private final Map<Variant, Mesh> variants;
     private final Cache<MeshKey, Mesh> masonryRenders;
-    private final List<RenderType> itemLayers;
-    private final Mesh item;
+    private record Inventory(Mesh mesh, List<RenderType> layers, List<BakedModel> passes) {}
+    private final int[][] itemCells;
+    private volatile Inventory inventory;
+    private final List<RenderType> worldLayers;
     private final boolean street;
     private final boolean masonry;
     private final ChunkRenderTypeSet streetLayers;
@@ -100,26 +135,31 @@ final class UrbanModel implements BakedModel {
         this.sprites = sprites;
         this.particle = particle;
         this.transforms = transforms;
-        var entry = com.l1ght.samidare.urban.StreetKit.blocks().get(family);
+        var entry = StreetKit.blocks().get(family);
         street = entry != null;
+        // Discrete high-frequency street paint benefits from mip filtering even with model LOD off.
+        worldLayers = switch (family) {
+            case "city_mark_diagonal", "city_mark_diagonal_cross", "city_mark_crosswalk_join" -> PAINT;
+            default -> WORLD;
+        };
         masonry = street && (family.startsWith("garden_wall_") || family.startsWith("yard_wall_gate_pier_"));
-        masonryRenders = masonry ? CacheBuilder.newBuilder().maximumSize(768).build() : null;
+        masonryRenders = masonry ? walls : null;
         geometry = street ? Assets.STREET : Assets.GEOMETRY;
+        glassCorner = family.equals("street_glass_corner");
+        graded = street && geometry.detail != null && entry.forms().stream().anyMatch(form ->
+                form.cells().stream().anyMatch(cell -> geometry.detail.containsKey(cell.mesh())));
+        variants = glassCorner || graded ? new ConcurrentHashMap<>() : null;
         if (street) {
             var used = new boolean[3];
-            for (var form : entry.forms()) for (var cell : form.cells()) {
-                for (var face : geometry.meshes()[cell.mesh()]) {
-                    used[geometry.atlases()[face.getAsJsonArray().get(0).getAsInt()].layer()] = true;
-                }
+            for (int page = 0; page < sprites.length; page++) {
+                if (sprites[page] != null) used[geometry.atlases[page].layer] = true;
             }
             var layers = new ArrayList<RenderType>(3);
-            for (int i = 0; i < used.length; i++) if (used[i]) layers.add(WORLD.get(i));
+            for (int i = 0; i < used.length; i++) if (used[i]) layers.add(worldLayers.get(i));
             streetLayers = ChunkRenderTypeSet.of(layers);
             overrides = ItemOverrides.EMPTY;
             var cells = entry.forms().stream().filter(form -> form.name().equals(entry.defaultForm())).findFirst().orElseThrow().cells();
-            int[][] itemCells = cells.stream().map(c -> new int[]{c.at()[0], c.at()[1], c.at()[2], c.mesh()}).toArray(int[][]::new);
-            item = item(itemCells);
-            itemLayers = itemLayers(item);
+            itemCells = cells.stream().map(c -> new int[]{c.at()[0], c.at()[1], c.at()[2], c.mesh()}).toArray(int[][]::new);
             return;
         }
         streetLayers = ChunkRenderTypeSet.none();
@@ -139,8 +179,25 @@ final class UrbanModel implements BakedModel {
                 return variants.computeIfAbsent(key, k -> new UrbanModel(family, sprites, particle, transforms, fallback, k));
             }
         } : ItemOverrides.EMPTY;
-        item = item(source.cells());
-        itemLayers = itemLayers(item);
+        itemCells = source.cells();
+    }
+
+    // World and inventory variants can bake separately. Only a request for the inventory
+    // representation needs the centred, scaled copy of the entire assembly.
+    private Inventory inventory() {
+        var result = inventory;
+        if (result != null) return result;
+        synchronized (this) {
+            if (inventory == null) {
+                var mesh = item(itemCells);
+                var layers = itemLayers(mesh);
+                List<BakedModel> passes = layers.size() > 1
+                        ? layers.stream().<BakedModel>map(layer -> new ItemLayer(this, layer, mesh.at(ITEM.indexOf(layer)))).toList()
+                        : List.of(this);
+                inventory = new Inventory(mesh, layers, passes);
+            }
+            return inventory;
+        }
     }
 
     private Mesh item(int[][] cells) {
@@ -165,6 +222,18 @@ final class UrbanModel implements BakedModel {
 
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData incoming) {
+        if (graded) {
+            if (incoming.has(StreetDetail.DETAIL)) return incoming;
+            return StreetDetail.with(incoming, SectionLod.tier(pos));
+        }
+        if (glassCorner) {
+            // Identical, including facing and reflection: only then do both corner posts coincide.
+            var actual = level.getBlockState(pos); // Reflection wrappers bake the unreflected base state.
+            if (actual.getBlock() != state.getBlock()) return incoming;
+            int caps = (level.getBlockState(pos.below()) == actual ? 1 : 0)
+                    | (level.getBlockState(pos.above()) == actual ? 2 : 0);
+            return caps == 0 ? incoming : incoming.derive().with(GLASS_CAPS, caps).build();
+        }
         if (state.getBlock() instanceof StreetBlock block && block.longFasciaCover()) {
             return incoming.derive().with(FASCIA_SEAMS, block.fasciaCoverSeams(level, pos, state)).build();
         }
@@ -180,18 +249,28 @@ final class UrbanModel implements BakedModel {
                     state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING),
                     state.getValue(StreetBlock.WALL_SOURCE), incoming);
         }
-        if (!(level.getBlockEntity(pos) instanceof UrbanCell cell)) return incoming;
+        if (street || !(level.getBlockEntity(pos) instanceof UrbanCell cell)) return incoming;
         ModelData data = cell.getModelData();
         return cell.hasRoofBacking() ? RoofWallModel.withSupport(level, pos, data) : data;
     }
 
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
-        if (state != null && state.getBlock() instanceof StreetBlock block) {
+        if (state == null) return side == null ? inventory().mesh.at(layer == null ? -1 : ITEM.indexOf(layer)) : List.of();
+        int index = layer == null ? -1 : worldLayers.indexOf(layer);
+        if (layer != null && index < 0) return List.of();
+        if (state.getBlock() instanceof StreetBlock block) {
             if (side != null) return List.of();
             Integer phase = masonry ? data.get(MASONRY_PHASE) : null;
-            var quads = bake(new UrbanCell.Draw(block.mesh(state), block.turns(state)), phase)
-                    .at(layer == null ? -1 : WORLD.indexOf(layer));
+            var draw = new UrbanCell.Draw(block.mesh(state), block.turns(state));
+            var mesh = bake(draw, phase);
+            if (graded && data.has(StreetDetail.DETAIL) && geometry.detail.containsKey(draw.mesh())) {
+                Tier tier = data.get(StreetDetail.DETAIL);
+                if (tier != Tier.FULL) mesh = variants.computeIfAbsent(new Variant(draw, tier.ordinal()), this::simplify);
+            } else if (glassCorner && data.has(GLASS_CAPS)) {
+                mesh = variants.computeIfAbsent(new Variant(draw, data.get(GLASS_CAPS)), this::joinGlass);
+            }
+            var quads = mesh.at(index);
             if (block.modularCanopy() || data.has(FASCIA_SEAMS)) {
                 int seams = data.has(FASCIA_SEAMS) ? data.get(FASCIA_SEAMS) : 0;
                 // Only cull exactly shared boundary faces; keep the top, soffit and actual end caps.
@@ -201,11 +280,9 @@ final class UrbanModel implements BakedModel {
             return marker != null && RoofWallModel.hasSupport(data) && layer != RenderType.translucent()
                     ? RoofWallModel.inheritWindowWall(quads, data, marker) : quads;
         }
-        if (state == null) return side == null ? item.at(layer == null ? -1 : ITEM.indexOf(layer)) : List.of();
         if (side != null && (!side.getAxis().isHorizontal() || !RoofWallModel.hasSupport(data))) return List.of();
         var pieces = data.get(UrbanCell.GEOMETRY);
         if (pieces == null || pieces.isEmpty()) return List.of();
-        int index = layer == null ? -1 : WORLD.indexOf(layer);
         if (pieces.size() == 1) return RoofWallModel.inheritGeneral(bake(pieces.get(0)).at(index), data, side);
         var quads = new ArrayList<BakedQuad>();
         for (var draw : pieces) quads.addAll(bake(draw).at(index));
@@ -250,7 +327,28 @@ final class UrbanModel implements BakedModel {
         return ChunkRenderTypeSet.of(layers);
     }
 
-    @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) { return itemLayers; }
+    // ItemRenderer asks each pass for quads with a null layer. Returning the full
+    // assembly for every type paints translucent and cutout faces as solid first.
+    private static final class ItemLayer extends BakedModelWrapper<UrbanModel> {
+        private final List<RenderType> type;
+        private final List<BakedQuad> faces;
+        ItemLayer(UrbanModel parent, RenderType type, List<BakedQuad> faces) {
+            super(parent);
+            this.type = List.of(type);
+            this.faces = faces;
+        }
+        @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) { return type; }
+        @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+            return side == null ? faces : List.of();
+        }
+        @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random,
+                                                  ModelData data, RenderType layer) {
+            return side == null && (layer == null || type.contains(layer)) ? faces : List.of();
+        }
+    }
+
+    @Override public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) { return inventory().passes; }
+    @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) { return inventory().layers; }
     @Override public boolean useAmbientOcclusion() { return street; }
     @Override public boolean isGui3d() { return true; }
     @Override public boolean usesBlockLight() { return true; }
@@ -259,6 +357,44 @@ final class UrbanModel implements BakedModel {
     @Override public ItemTransforms getTransforms() { return transforms; }
     @Override public ItemOverrides getOverrides() { return overrides; }
 
+    private Mesh joinGlass(Variant variant) {
+        var source = bake(variant.draw);
+        // This profile has six viewing quads and two end caps. A changed mesh must opt in again.
+        if (source.all.size() != 8 || source.transparent.size() != 8) return source;
+        var panes = source.transparent.stream().filter(q -> switch (q.getDirection()) {
+            case DOWN -> (variant.flags & 1) == 0;
+            case UP -> (variant.flags & 2) == 0;
+            default -> true;
+        }).toList();
+        return panes.size() == 8 - Integer.bitCount(variant.flags)
+                ? new Mesh(source.solid, source.cutout, panes, panes) : source;
+    }
+
+    // Share the original baked quads and their normals, UVs and sprite identities (including PBR).
+    // Source polygons may expand to multiple triangles. Fail back to full if the bake skipped any.
+    private Mesh simplify(Variant variant) {
+        var source = bake(variant.draw);
+        int idx = variant.draw.mesh();
+        var polygons = geometry.meshes[idx];
+        byte[] groups = geometry.detail.get(idx);
+        if (groups.length != polygons.size()) return source;
+        int[] offset = new int[3];
+        var result = new MeshBuilder();
+        for (int i = 0; i < groups.length; i++) {
+            int layer = geometry.atlases[polygons.page(i)].layer;
+            int n = polygons.vertices(i);
+            int end = offset[layer] + (n == 4 ? 1 : n - 2);
+            if (end > source.at(layer).size()) return source;
+            if (groups[i] == 0 || groups[i] > variant.flags || layer == 2) {
+                for (int j = offset[layer]; j < end; j++) result.layers.get(layer).add(source.at(layer).get(j));
+            }
+            offset[layer] = end;
+        }
+        for (int layer = 0; layer < 3; layer++) if (offset[layer] != source.at(layer).size()) return source;
+        var reduced = result.finish();
+        return reduced.all.isEmpty() || reduced.all.size() == source.all.size() ? source : reduced;
+    }
+
     private Mesh bake(UrbanCell.Draw draw) {
         return renders.computeIfAbsent(draw, key -> buildMesh(key, null));
     }
@@ -266,7 +402,7 @@ final class UrbanModel implements BakedModel {
     private Mesh bake(UrbanCell.Draw draw, Integer phase) {
         if (phase == null) return bake(draw);
         try {
-            return masonryRenders.get(new MeshKey(draw, phase), () -> buildMesh(draw, phase));
+            return masonryRenders.get(new MeshKey(this, draw, phase), () -> buildMesh(draw, phase));
         } catch (java.util.concurrent.ExecutionException failure) {
             throw new IllegalStateException("Could not bake masonry quads", failure);
         }
@@ -280,14 +416,15 @@ final class UrbanModel implements BakedModel {
 
     private void append(MeshBuilder out, int idx, int turns, float x, float y, float z, float size, boolean item,
                         Integer masonryPhase) {
-        for (var encoded : geometry.meshes()[idx]) {
-            var polygon = encoded.getAsJsonArray();
-            int atlas = polygon.get(0).getAsInt();
-            var coordinates = polygon.get(1).getAsJsonArray();
-            var vertices = new float[coordinates.size()][5];
-            for (int n = 0; n < vertices.length; n++) {
-                var source = coordinates.get(n).getAsJsonArray();
-                float px = source.get(0).getAsFloat() / 16, pz = source.get(2).getAsFloat() / 16;
+        var polygons = geometry.meshes()[idx];
+        for (int face = 0; face < polygons.size(); face++) {
+            int atlas = polygons.page(face), count = polygons.vertices(face);
+            // The builder is local to this bake, never shared between chunk workers.
+            if (count > out.scratch.length) out.scratch = new float[count][PackedPolygons.STRIDE];
+            var vertices = out.scratch;
+            int offset = polygons.start(face);
+            for (int n = 0; n < count; n++, offset += PackedPolygons.STRIDE) {
+                float px = polygons.get(offset) / 16, pz = polygons.get(offset + 2) / 16;
                 for (int t = 0; t < (turns & 3); t++) {
                     float old = px;
                     px = pz;
@@ -295,10 +432,10 @@ final class UrbanModel implements BakedModel {
                 }
                 float base = item ? .5f : 0;
                 vertices[n][0] = base + (px + x) / size;
-                vertices[n][1] = base + (source.get(1).getAsFloat() / 16 + y) / size;
+                vertices[n][1] = base + (polygons.get(offset + 1) / 16 + y) / size;
                 vertices[n][2] = base + (pz + z) / size;
-                vertices[n][3] = source.get(3).getAsFloat();
-                vertices[n][4] = source.get(4).getAsFloat();
+                vertices[n][3] = polygons.get(offset + 3);
+                vertices[n][4] = polygons.get(offset + 4);
             }
             if (masonryPhase != null && geometry.atlases()[atlas].resource().startsWith("block/street_kit/yard_masonry_")
                     && vertices[0][1] != vertices[2][1]) {
@@ -306,21 +443,22 @@ final class UrbanModel implements BakedModel {
                 int column = masonryPhase / (axis == 0 ? 1 : MASONRY_PERIOD) % MASONRY_PERIOD;
                 int row = masonryPhase / (MASONRY_PERIOD * MASONRY_PERIOD);
                 int texels = geometry.atlases()[atlas].width() / MASONRY_PERIOD;
-                for (var vertex : vertices) {
+                for (int i = 0; i < count; i++) {
+                    var vertex = vertices[i];
                     vertex[3] = (column + vertex[axis]) * texels;
                     vertex[4] += row * texels;
                 }
             }
-            if (vertices.length == 4) {
+            if (count == 4) {
                 addQuad(out, atlas, vertices[0], vertices[1], vertices[2], vertices[3]);
             } else {
-                for (int n = 1; n + 1 < vertices.length; n++) addQuad(out, atlas, vertices[0], vertices[n], vertices[n+1], vertices[n+1]);
+                for (int n = 1; n + 1 < count; n++) addQuad(out, atlas, vertices[0], vertices[n], vertices[n+1], vertices[n+1]);
             }
         }
     }
 
     private void addQuad(MeshBuilder out, int atlas, float[] a, float[] b, float[] c, float[] d) {
-        var normal = new Vector3f(b[0]-a[0], b[1]-a[1], b[2]-a[2]).cross(c[0]-a[0], c[1]-a[1], c[2]-a[2]);
+        var normal = out.normal.set(b[0]-a[0], b[1]-a[1], b[2]-a[2]).cross(c[0]-a[0], c[1]-a[1], c[2]-a[2]);
         if (normal.lengthSquared() < 1e-16f) {
             normal.set(c[0]-a[0], c[1]-a[1], c[2]-a[2]).cross(d[0]-a[0], d[1]-a[1], d[2]-a[2]);
             if (normal.lengthSquared() < 1e-16f) return;
@@ -328,13 +466,14 @@ final class UrbanModel implements BakedModel {
         normal.normalize();
         var page = geometry.atlases()[atlas];
         var sprite = sprites[atlas];
-        var builder = new QuadBakingVertexConsumer.Buffered();
+        var builder = out.consumer;
         builder.setSprite(sprite);
         builder.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
         builder.setTintIndex(-1);
         builder.setShade(true);
         builder.setHasAmbientOcclusion(street && page.layer() == 0);
-        for (var v : new float[][]{a,b,c,d}) {
+        for (int corner = 0; corner < 4; ++corner) {
+            var v = switch (corner) { case 0 -> a; case 1 -> b; case 2 -> c; default -> d; };
             builder.vertex(v[0],v[1],v[2]).color(255,255,255,255)
                     .uv(sprite.getU(v[3]/page.width()), sprite.getV(v[4]/page.height()))
                     .uv2(0,0).normal(normal.x, normal.y, normal.z).endVertex();
@@ -343,10 +482,18 @@ final class UrbanModel implements BakedModel {
     }
 
     private static final class MeshBuilder {
+        float[][] scratch = new float[4][PackedPolygons.STRIDE];
+        final Vector3f normal = new Vector3f();
+        // bakeQuad clones and clears this consumer's vertex buffer after each completed quad.
+        final QuadBakingVertexConsumer.Buffered consumer = new QuadBakingVertexConsumer.Buffered();
         final List<List<BakedQuad>> layers = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         Mesh finish() {
-            return new Mesh(List.copyOf(layers.get(0)), List.copyOf(layers.get(1)), List.copyOf(layers.get(2)),
-                    layers.stream().flatMap(List::stream).toList());
+            var solid = List.copyOf(layers.get(0));
+            var cutout = List.copyOf(layers.get(1));
+            var glass = List.copyOf(layers.get(2));
+            int size = solid.size() + cutout.size() + glass.size();
+            return new Mesh(solid, cutout, glass, size == solid.size() ? solid : size == cutout.size() ? cutout
+                    : size == glass.size() ? glass : layers.stream().flatMap(List::stream).toList());
         }
     }
 }

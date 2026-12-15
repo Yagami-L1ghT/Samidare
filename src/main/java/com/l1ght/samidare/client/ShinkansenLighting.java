@@ -11,7 +11,7 @@ final class ShinkansenLighting {
 
     static void register(RegisterColorHandlersEvent.Block event) {
         Block[] blocks = SamidareContent.BLOCKS_BY_ID.entrySet().stream()
-                .filter(entry -> usesCurvedFaces(entry.getKey()))
+                .filter(entry -> usesShellLighting(entry.getKey()))
                 .map(entry -> entry.getValue().get())
                 .toArray(Block[]::new);
 
@@ -32,8 +32,10 @@ final class ShinkansenLighting {
         }, blocks);
     }
 
-    private static boolean usesCurvedFaces(String id) {
+    // Formed shell and flat passenger panels share the same direction weights. In Create's
+    // VirtualRenderWorld getShade() is neutral; the moving train still gets its real lightmap.
+    private static boolean usesShellLighting(String id) {
         return id.startsWith("shinkansen_") && (id.contains("_nose_") || id.endsWith("_roof_side")
-                || id.endsWith("_roof_center") || id.endsWith("_end_z0_r3"));
+                || id.endsWith("_roof_center") || id.contains("_end_z0_r") || id.contains("_side_"));
     }
 }
