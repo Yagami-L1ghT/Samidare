@@ -1,5 +1,7 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy.Part;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.city.CityFixtureBlock;
 import com.l1ght.samidare.city.CityFixtureEntity;
@@ -9,7 +11,8 @@ import com.l1ght.samidare.city.CityFixtures;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.List;
-import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
 
 final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity> {
     private final Font font;
+    private final java.util.Map<BlockState,AABB> bounds = new java.util.concurrent.ConcurrentHashMap<>();
 
     CityFixtureRenderer(BlockEntityRendererProvider.Context context) {
         font = context.getFont();
@@ -37,13 +41,15 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
         String phase = block.modelPose(state);
         double riderTime = time - 1;
         pose.pushPose();
+        pose.translate(0,com.l1ght.samidare.tabletop.SurfaceDevices.offset(state,level,data.getBlockPos()),0);
         pose.translate(.5,0,.5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(CityFixtureBlock.FACING))));
         pose.translate(-.5,0,-.5);
         if (data.hasCustomText() && data.text().size() == CityFixturePackets.fields(spec.id()).size()) {
-            drawText(spec.id(), phase, data.text(), pose, buffers, light);
+            drawText(spec.id(), phase, data.text(), pose, buffers, light, data);
         }
-        if (Minecraft.getInstance().getModelManager().getModel(CityFixtureModel.resource(spec.id())) instanceof CityFixtureModel model) {
+        var model = CityFixtureModel.articulated(spec.id());
+        if (model != null) {
             switch (spec.id()) {
                 case "station_clock_double" -> {
                     double day = Math.floorMod(level.getDayTime(), 24000) + partialTick;
@@ -123,15 +129,16 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
 
     private static void moving(CityFixtureModel model, String from, String phase, String group, float alpha,
             PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        var parts = model.movingBetween(from,phase,group,alpha);
         for (int layer = 0; layer < CityFixtureModel.ENTITY_LAYERS.size(); layer++) {
-            var faces = model.movingBetween(from,phase,group,alpha,layer);
+            var faces = parts.layer(layer);
             if (faces.isEmpty()) continue;
             var out = buffers.getBuffer(CityFixtureModel.ENTITY_LAYERS.get(layer));
             for (var face : faces) out.putBulkData(pose.last(),face,1,1,1,1,light,overlay);
         }
     }
 
-    private void drawText(String fixture, String phase, List<String> fields, PoseStack pose, MultiBufferSource out, int light) {
+    private void drawText(String fixture, String phase, List<String> fields, PoseStack pose, MultiBufferSource out, int light, CityFixtureEntity data) {
         switch (fixture) {
             case "tram_arrival_display" -> text(fields.getFirst(),16,5.87,6.24,24,2.8,
                     switch (phase) { case "express" -> 0xffffcd75; case "delay" -> 0xffff8b6a; default -> 0xffa1eab6; },
@@ -142,6 +149,7 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
             }
             case "school_duty_roster" -> {
                 text(fields.getFirst(),8,12.27,14.68,10.8,1.87,0xfff2f1e0,pose,out,light);
+                if (!DynamicRenderPolicy.draw(data, Part.ROSTER_FINE_PRINT)) return;
                 for (int i = 0; i < 5; i++) {
                     text(fields.get(i+1),14.69-13.38*(.141+.176*i),7.75,14.68,1.87,1.05,0xff344f48,pose,out,light);
                 }
@@ -176,8 +184,13 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
     public AABB getRenderBoundingBox(CityFixtureEntity data) {
         var state = data.getBlockState();
         if (!(state.getBlock() instanceof CityFixtureBlock block)) return new AABB(data.getBlockPos());
-        AABB bounds = new AABB(data.getBlockPos());
-        for (var cell : block.cells(state, data.getBlockPos())) bounds = bounds.minmax(new AABB(cell));
-        return bounds.inflate(.25);
+        var local = bounds.computeIfAbsent(state, key -> {
+            AABB box = new AABB(BlockPos.ZERO);
+            for (var cell : block.cells(key, BlockPos.ZERO)) box = box.minmax(new AABB(cell));
+            return box.inflate(.25);
+        });
+        var pos = data.getBlockPos();
+        double dy = data.getLevel() == null ? 0 : com.l1ght.samidare.tabletop.SurfaceDevices.offset(state,data.getLevel(),pos);
+        return local.move(pos.getX(),pos.getY()+dy,pos.getZ());
     }
 }

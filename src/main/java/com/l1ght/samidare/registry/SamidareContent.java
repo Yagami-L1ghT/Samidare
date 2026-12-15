@@ -1,5 +1,7 @@
 package com.l1ght.samidare.registry;
 
+import com.l1ght.samidare.tabletop.Tabletop;
+
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.AeroAquariumBlock;
 import com.l1ght.samidare.block.AeroBarBlock;
@@ -193,11 +195,12 @@ public final class SamidareContent {
         registerPark();
         ParkEntrance.register();
         for (var spec : com.l1ght.samidare.city.CityFixtures.ALL) {
-            registerBlock(spec.id(), () -> new com.l1ght.samidare.city.CityFixtureBlock(decoration(), spec), spec.tab());
+            registerBlock(spec.id(), () -> new com.l1ght.samidare.city.CityFixtureBlock(Tabletop.managed(spec.id()) ? decoration().dynamicShape() : decoration(), spec), spec.tab());
         }
         ShrineContent.register(modBus);
         JoineryContent.register();
         registerHeiseiFuturism();
+        Tabletop.register();
         for (var plant : GardenPlants.ALL) {
             registerBlock(plant.id(), () -> plant.create(decoration()), "parks_sports");
         }
@@ -302,13 +305,13 @@ public final class SamidareContent {
         for (String id : AURORA_GLASS) {
             registerBlock(id, () -> new AuroraPaneBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
         }
-        registerBlock("aero_bar", () -> new AeroBarBlock.Straight(decoration()), tab);
-        registerBlock("aero_bar_corner", () -> new AeroBarBlock.Corner(decoration()), tab);
+        registerBlock("aero_bar", () -> new AeroBarBlock.Straight(decoration().dynamicShape()), tab);
+        registerBlock("aero_bar_corner", () -> new AeroBarBlock.Corner(decoration().dynamicShape()), tab);
         registerBlock("aero_jellyfish_lamp", () -> new PoweredDecorationBlock(
-                decoration().strength(.3f).sound(SoundType.GLASS)
+                decoration().dynamicShape().strength(.3f).sound(SoundType.GLASS)
                         .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 10 : 0),
                 Shape.b(2.5, 0, 2.5, 13.5, 2.22, 13.5), Shape.b(3, 2.22, 3.85, 13, 14.22, 12.15)), tab);
-        registerBlock("aero_aquarium", () -> new AeroAquariumBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
+        registerBlock("aero_aquarium", () -> new AeroAquariumBlock(decoration().dynamicShape().strength(.3f).sound(SoundType.GLASS)), tab);
         registerBlock("aero_soda_glass", () -> new FacingBlock(decoration().noCollission().strength(.1f).sound(SoundType.GLASS),
                 Shape.b(6.25, 0, 6.25, 9.75, 4.5, 9.75), Shape.b(7.5, 4.5, 7.3, 10.3, 5.8, 8.2)), tab);
         registerBlock("aero_jelly_glass_brick", () -> new TransparentBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
@@ -321,7 +324,7 @@ public final class SamidareContent {
     private static void registerStreetAndRetail() {
         registerBlock("konbini_shelf", () -> new ShelfBlock(wood().noOcclusion()), "commerce");
         registerBlock("konbini_cooler", () -> new CoolerBlock(decoration()), "commerce");
-        registerBlock("konbini_counter", () -> new CounterBlock(wood().noOcclusion()), "commerce");
+        registerBlock("konbini_counter", () -> new CounterBlock(wood().dynamicShape().noOcclusion()), "commerce");
         addItem("konbini_auto_door", AUTO_DOOR, "commerce");
         addItem("shibuya_screen", SHIBUYA_SCREEN, "signage");
         registerBlock("konbini_sliding_door", () -> new DoorBlock(decoration(), DoorBlock.Kind.SLIDING), "commerce");
@@ -329,9 +332,9 @@ public final class SamidareContent {
         registerBlock("konbini_window", () -> new WindowBlock(decoration()), "commerce");
         registerBlock("konbini_fascia", () -> new com.l1ght.samidare.block.konbini.FasciaBlock(decoration()), "commerce");
         registerBlock("konbini_fascia_logo", () -> new com.l1ght.samidare.block.konbini.FasciaBlock(decoration()), "commerce");
-        registerBlock("konbini_register", () -> new CountertopApplianceBlock(common(), CountertopApplianceBlock.Kind.REGISTER), "commerce");
-        registerBlock("konbini_hot_case", () -> new CountertopApplianceBlock(decoration(), CountertopApplianceBlock.Kind.HOT_CASE), "commerce");
-        registerBlock("konbini_oden", () -> new CountertopApplianceBlock(decoration(), CountertopApplianceBlock.Kind.ODEN), "commerce");
+        registerBlock("konbini_register", () -> new CountertopApplianceBlock(common().dynamicShape(), CountertopApplianceBlock.Kind.REGISTER), "commerce");
+        registerBlock("konbini_hot_case", () -> new CountertopApplianceBlock(decoration().dynamicShape(), CountertopApplianceBlock.Kind.HOT_CASE), "commerce");
+        registerBlock("konbini_oden", () -> new CountertopApplianceBlock(decoration().dynamicShape(), CountertopApplianceBlock.Kind.ODEN), "commerce");
         registerBlock("vending_drink_1x2", () -> vending(1), "municipal");
         registerBlock("vending_coffee_1x2", () -> vending(1), "municipal");
         registerBlock("vending_drink_2x2", () -> vending(2), "municipal");
@@ -464,6 +467,7 @@ public final class SamidareContent {
 
     private static Block exportedBlock(ExportedBlocks.Asset asset) {
         var properties = decoration();
+        if (Tabletop.managed(asset.id())) properties.dynamicShape();
         if (asset.id().equals("balcony_floor"))
             return new com.l1ght.samidare.block.BalconyDeckBlock(properties, asset.boxes());
         if (asset.id().equals("balcony_floor_drain"))
@@ -581,7 +585,7 @@ public final class SamidareContent {
                     : com.l1ght.samidare.block.RoofBlock.roof(asset.id())
                     ? new com.l1ght.samidare.block.RoofBlock.Line(properties, asset.id(), asset.boxes())
                     : asset.id().startsWith("shinkansen_") ? new ConnBlock.Fixed(properties,
-                            asset.id().endsWith("_ceiling_light"), asset.boxes())
+                            asset.id().endsWith("_ceiling_light"), ShinkansenNose.withSinglePanel(asset.id(), asset.boxes()))
                     : asset.family().startsWith("rail/") ? new com.l1ght.samidare.block.RailLineBlock(properties,
                             com.l1ght.samidare.block.RailLineBlock.hasSinglePost(asset.id())
                                     ? Shape.b(6.9, 0, 6.7, 9.1, asset.boxes()[0][4], 9.3) : null,
@@ -679,7 +683,9 @@ public final class SamidareContent {
             case MultiBlock multi -> new MultiBlockItem(multi);
             case GroundLitterBlock litter -> new GroundLitterBlock.LitterItem(litter);
             case com.l1ght.samidare.block.ParkAccessRailBlock rail -> new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);
-            default -> new BlockItem(block.get(), new Item.Properties());
+            case net.minecraft.world.level.block.DoorBlock door -> new com.l1ght.samidare.placement.BuildItem(door);
+            default -> com.l1ght.samidare.tabletop.Tabletop.PROPS.contains(id)
+                    ? new com.l1ght.samidare.placement.BuildItem(block.get()) : new BlockItem(block.get(), new Item.Properties());
         });
         ITEMS_BY_ID.put(id, item);
         if (tab != null) TAB_ITEMS.get(tab).add(item);

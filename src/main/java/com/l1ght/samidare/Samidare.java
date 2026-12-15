@@ -13,12 +13,20 @@ public final class Samidare {
 
     public Samidare(IEventBus modBus, ModContainer container) {
         SamidareContent.register(modBus);
+        com.l1ght.samidare.tabletop.SurfaceStore.register(modBus);
         com.l1ght.samidare.music.MusicSettings.register(container);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.block.MultiBlock::allowPruning);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::load);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::unload);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalPolicy::permissionChanged);
+        modBus.addListener(com.l1ght.samidare.terminal.TerminalPolicy::register);
         modBus.addListener(com.l1ght.samidare.terminal.TerminalNetwork::register);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            com.l1ght.samidare.client.settings.SamidareConfigScreen.register(container);
+        }
         com.l1ght.samidare.block.BasinWater.register(modBus);
+        modBus.addListener(com.l1ght.samidare.placement.PlacementTurn::register);
         modBus.addListener(BoardPackets::register);
         modBus.addListener(com.l1ght.samidare.board.SignTextPackets::register);
         modBus.addListener(com.l1ght.samidare.board.DirectionBoardPackets::register);

@@ -2,8 +2,11 @@ package com.l1ght.samidare.urban;
 
 import com.l1ght.samidare.block.BuildingDoorBlock;
 import com.l1ght.samidare.block.MultiBlock;
+import com.l1ght.samidare.block.PanelChunkRefresh;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -194,42 +197,64 @@ final class ExteriorAccess {
 
     static BlockState connect(StreetBlock block, BlockState state, BlockGetter level, BlockPos pos,
                               StreetKit.Connection rule) {
+        // Never resolve a live server neighbour from a generation worker. A skipped
+        // edge keeps its saved bit until both chunks have completed their load pass.
+        if (level instanceof WorldGenRegion || level instanceof ServerLevel server
+                && (!server.getServer().isSameThread() || PanelChunkRefresh.of(server).readyChunk(server, pos) == null)) return state;
         var facing = state.getValue(FACING);
         if (rule.type().equals("balcony")) {
             int y = levelHeight(block, state);
+            String prefix = block.id().endsWith("_grade") ? "" : deckPrefix(y);
             int mask = 0;
             Direction[] sides = {facing.getClockWise(), facing.getCounterClockWise(), facing};
             for (int bit = 0; bit < sides.length; bit++) {
-                if (joinsWalkway(level, pos.relative(sides[bit]), sides[bit].getOpposite(), y, false, false)) mask |= 1 << bit;
+                var at = pos.relative(sides[bit]);
+                var column = column(level, at);
+                if (column == null ? previousEdge(block, state, rule, prefix, bit)
+                        : joinsWalkway(column, at, sides[bit].getOpposite(), y, false, false)) mask |= 1 << bit;
             }
-            var name = rule.models().get(mask);
-            return block.state(block.id().endsWith("_grade") ? name : deckPrefix(y) + name, facing);
+            return block.state(prefix + rule.models().get(mask), facing);
         }
         if (rule.type().equals("exterior_landing")) {
             int mask = 0;
             int y = levelHeight(block, state);
+            String prefix = isLanding(block.id()) ? landingPrefix(block.id(), y) : "";
             for (int bit = 0; bit < EDGES.length; bit++) {
                 var side = UrbanParts.rotate(EDGES[bit], UrbanParts.turns(facing));
-                if (joinsWalkway(level, pos.relative(side), side.getOpposite(), y, true, bridgeAccess(block.id()))) mask |= 1 << bit;
+                var at = pos.relative(side);
+                var column = column(level, at);
+                if (column == null ? previousEdge(block, state, rule, prefix, bit)
+                        : joinsWalkway(column, at, side.getOpposite(), y, true, bridgeAccess(block.id()))) mask |= 1 << bit;
             }
-            String prefix = isLanding(block.id()) ? landingPrefix(block.id(), y) : "";
             return block.state(prefix + rule.models().get(mask), facing);
         }
         if (rule.type().equals("exterior_stair") || rule.type().equals("exterior_flight")) {
             int section = section(block, state);
+            String prefix = isStep(block.id()) && section == 1 ? "high_" : "";
             int mask = 0;
             for (int bit = 0; bit < 2; bit++) {
-                var side = bit == 0 ? facing.getClockWise() : facing.getCounterClockWise();
-                if (parallelRun(block.id(), level.getBlockState(pos.relative(side)), facing, section)) {
-                    mask |= 1 << bit;
-                }
+                var at = pos.relative(bit == 0 ? facing.getClockWise() : facing.getCounterClockWise());
+                var column = column(level, at);
+                if (column == null ? previousEdge(block, state, rule, prefix, bit)
+                        : parallelRun(block.id(), column.getBlockState(at), facing, section)) mask |= 1 << bit;
             }
-            String prefix = isStep(block.id()) && section == 1 ? "high_" : "";
             var joined = block.memberAt(block.state(prefix + rule.models().get(mask), facing), block.memberIndex(state));
             return state.hasProperty(MultiBlock.REFLECTED)
                     ? joined.setValue(MultiBlock.REFLECTED, MultiBlock.reflected(state)) : joined;
         }
         return state;
+    }
+
+    private static BlockGetter column(BlockGetter level, BlockPos at) {
+        if (level instanceof ServerLevel server) return PanelChunkRefresh.of(server).readyChunk(server, at);
+        return level instanceof LevelReader reader && !reader.hasChunkAt(at) ? null : level;
+    }
+
+    private static boolean previousEdge(StreetBlock block, BlockState state, StreetKit.Connection rule, String prefix, int bit) {
+        var form = block.form(state);
+        if (!form.startsWith(prefix)) return false;
+        int previous = rule.models().indexOf(form.substring(prefix.length()));
+        return previous >= 0 && (previous & (1 << bit)) != 0;
     }
 
     private static boolean parallelRun(String id, BlockState state, Direction facing, int section) {
@@ -279,7 +304,6 @@ final class ExteriorAccess {
                                         boolean allowFloor, boolean bridge) {
         for (int step = -1; step <= 1; step++) {
             var at = pos.above(step);
-            if (level instanceof LevelReader reader && !reader.hasChunkAt(at)) continue;
             var state = level.getBlockState(at);
             int top = -1;
             if (state.getBlock() instanceof StreetBlock street) {
@@ -321,13 +345,16 @@ final class ExteriorAccess {
                         && street.id().startsWith("apartment_") && street.id().endsWith("_entry");
     }
 
-    static void scheduleEdges(Level level, BlockPos pos) {
+    static void scheduleEdges(ServerLevel server, BlockPos pos) {
+        var panels = PanelChunkRefresh.of(server);
         for (var side : EDGES) {
+            var adjacent = pos.relative(side);
+            var chunk = panels.readyChunk(server, adjacent);
+            if (chunk == null) continue;
             for (int step = -1; step <= 1; step++) {
-                var at = pos.relative(side).above(step);
-                if (!level.hasChunkAt(at)) continue;
-                if (level.getBlockState(at).getBlock() instanceof StreetBlock street && handles(street.id())) {
-                    level.scheduleTick(at, street, 1);
+                var at = adjacent.above(step);
+                if (chunk.getBlockState(at).getBlock() instanceof StreetBlock street && handles(street.id())) {
+                    server.scheduleTick(at, street, 1);
                 }
             }
         }

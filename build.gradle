@@ -88,7 +88,7 @@ neoForge {
             // gameDirectory = project.file('run-data')
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources').absolutePath,
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file(findProperty('samidareDataOutput') ?: 'src/generated/resources').absolutePath,
                     '--existing', file('src/main/resources').absolutePath
             if (artResources.isDirectory()) programArguments.addAll '--existing', artResources.absolutePath
         }
@@ -179,6 +179,11 @@ dependencies {
         compileOnly('dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6') { transitive = false }
         compileOnly('net.createmod.ponder:ponder-neoforge:1.0.81+mc1.21.1') { transitive = false }
     }
+}
+
+// Normalize the font license path for case-sensitive resource lookup.
+tasks.named('processResources') {
+    rename 'terminal-sans-OFL.txt', 'terminal-sans-ofl.txt'
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

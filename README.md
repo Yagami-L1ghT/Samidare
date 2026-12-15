@@ -16,6 +16,12 @@
 
 **[下载五月雨](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[游戏内实拍](#游戏内实拍)** · **[方块与场景](#从一条街搭到整座街区)** · **[放置与交互](#放置与交互)** · **[安装与构建](#安装与构建)**
 
+## 0.1.6 · 台面与摆件
+
+把奶油苏打、布丁和「07」号桌牌摆在同一张桌上。对准空位右键放置，按 **V** 旋转预览。摆好后，左键单独取下，潜行时空手右键旋转。输入 `/samidareconfig` 可调整放置预览与远景细节。
+
+[查看更新日志](CHANGELOG.md) · [下载 0.1.6](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.6)。更新前请备份存档，保持原来的 Minecraft 版本和加载器，客户端与服务端同步替换旧版 JAR。
+
 ## 游戏内实拍
 
 <table>

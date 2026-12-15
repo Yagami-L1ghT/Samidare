@@ -18,7 +18,8 @@ public final class MusicSettings {
                 .define("externalUrls", true);
         SERVER = world.build();
         var client = new ModConfigSpec.Builder();
-        LISTEN = client.comment("Allow Samidare to fetch public HTTP(S) audio and artwork for songs you deliberately play.")
+        LISTEN = client.comment("Allow MP3 playback and nearby NetEase turntables (public song IDs and artwork).",
+                        "Other public audio URLs always require an explicit click on that record.")
                 .define("externalUrls", true);
         CLIENT = client.build();
     }
@@ -36,6 +37,14 @@ public final class MusicSettings {
 
     public static boolean external(Level level) {
         return SERVER.isLoaded() && EXTERNAL.get();
+    }
+
+    public static void setClientExternal(boolean enabled) {
+        LISTEN.set(enabled);
+    }
+
+    public static void saveClient() {
+        CLIENT.save();
     }
 
     public static boolean clientExternal() {

@@ -4,6 +4,7 @@ import com.l1ght.samidare.block.EdgePlacement;
 import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.block.MultiBlockItem;
 import com.l1ght.samidare.block.OrientedOutline;
+import com.l1ght.samidare.block.PanelChunkRefresh;
 import com.l1ght.samidare.block.RoadSignalBlock;
 import com.l1ght.samidare.block.Shape;
 import com.mojang.serialization.MapCodec;
@@ -49,16 +50,25 @@ public final class StreetBlock extends MultiBlock {
     public static boolean isAccessConnector(BlockState state) {
         return state.getBlock() instanceof StreetBlock street && ExteriorAccess.handles(street.id);
     }
+
+    public boolean isDoorLanding() {
+        return spec.connection() != null && spec.connection().type().equals("exterior_landing");
+    }
+
     public static void refreshAccessNear(ServerLevel level, BlockPos pos, BlockState before, BlockState after) {
-        if (before == after || before.getBlock() == after.getBlock() && before.getBlock() instanceof StreetBlock access
-                && ExteriorAccess.handles(access.id) && before.getValue(FACING) == after.getValue(FACING)
-                && ExteriorAccess.sameProfile(access, before, after)) return;
-        if (isAccessConnector(before) || isAccessConnector(after) || ExteriorAccess.isDoorway(before)
-                || ExteriorAccess.isDoorway(after)) {
-            ExteriorAccess.scheduleEdges(level, pos);
-        } else if (before.getBlock() != after.getBlock() && ExteriorAccess.isDoorway(level.getBlockState(pos.above()))) {
-            // An ordinary floor can alter a doorway's landing, but crops, lamps and
-            // unrelated world updates shouldn't fan out to every diagonal position.
+        if (before == after || !level.getServer().isSameThread()) return;
+        var panels = PanelChunkRefresh.of(level);
+        boolean connector = isAccessConnector(before) || isAccessConnector(after);
+        if (connector) {
+            if (before.getBlock() == after.getBlock() && before.getValue(FACING) == after.getValue(FACING)
+                    && ExteriorAccess.sameProfile((StreetBlock) before.getBlock(), before, after)) return;
+        } else if (!panels.nearLanding(pos)) return;
+
+        var chunk = panels.readyChunk(level, pos);
+        if (chunk == null) return;
+        // Only landings have a dependency on a non-Samidare door or the floor below it.
+        if (connector || ExteriorAccess.isDoorway(before) || ExteriorAccess.isDoorway(after)
+                || ExteriorAccess.isDoorway(chunk.getBlockState(pos.above()))) {
             ExteriorAccess.scheduleEdges(level, pos);
         }
     }
@@ -190,6 +200,10 @@ public final class StreetBlock extends MultiBlock {
     public BlockItem createItem() {
         return superseded() || ExteriorAccess.hasPlacementItem(id) || UtilityStay.handles(id)
                 ? new StreetPlacement.Item(this) : new MultiBlockItem(this);
+    }
+
+    public boolean hasStructure() {
+        return !superseded() && spec.forms().stream().anyMatch(form -> form.cells().size() > 1);
     }
 
     boolean superseded() { return spec.successor() != null; }
@@ -549,7 +563,7 @@ public final class StreetBlock extends MultiBlock {
             }
         }
         // Local north places the exposed half of this profile towards south-west.
-        float yaw = context.getPlayer() == null ? context.getHorizontalDirection().toYRot() : context.getPlayer().getYRot();
+        float yaw = context.getPlayer() == null ? context.getHorizontalDirection().toYRot() : context.getRotation();
         Direction front = Direction.fromYRot(yaw - 45);
         for (var facing : new Direction[]{front, front.getOpposite(), front.getClockWise(), front.getCounterClockWise()}) {
             var offset = UrbanParts.rotate(new BlockPos(1, 0, 1), UrbanParts.turns(facing));
@@ -768,7 +782,9 @@ public final class StreetBlock extends MultiBlock {
         super.onPlace(state, level, pos, previous, moving);
         if (!level.isClientSide && cyclesSignal() && !previous.is(this)) level.scheduleTick(pos, this, 1);
         if (!level.isClientSide && isFascia() && !previous.is(this)) scheduleFasciaNeighbors(level, pos, state);
-        if (!level.isClientSide && ExteriorAccess.handles(id) && !previous.is(this)) ExteriorAccess.scheduleEdges(level, pos);
+        if (!previous.is(this) && isDoorLanding() && level instanceof ServerLevel server && server.getServer().isSameThread()) {
+            PanelChunkRefresh.of(server).landing(pos, true);
+        }
         if (!level.isClientSide && !previous.is(this)) {
             UtilityStay.scheduleLower(level, pos, state);
             if (isUtilityPoleSection(state)) UtilityStay.scheduleAttachments(level, pos);
@@ -780,7 +796,9 @@ public final class StreetBlock extends MultiBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         super.onRemove(state, level, pos, replacement, moving);
         if (!level.isClientSide && isFascia() && !replacement.is(this)) scheduleFasciaNeighbors(level, pos, state);
-        if (!level.isClientSide && ExteriorAccess.handles(id) && !replacement.is(this)) ExteriorAccess.scheduleEdges(level, pos);
+        if (!replacement.is(this) && isDoorLanding() && level instanceof ServerLevel server && server.getServer().isSameThread()) {
+            PanelChunkRefresh.of(server).landing(pos, false);
+        }
         if (!level.isClientSide && !replacement.is(this)) {
             UtilityStay.scheduleLower(level, pos, state);
             if (isUtilityPoleSection(state)) UtilityStay.scheduleAttachments(level, pos);

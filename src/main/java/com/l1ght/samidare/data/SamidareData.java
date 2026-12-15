@@ -1,5 +1,7 @@
 package com.l1ght.samidare.data;
 
+import com.l1ght.samidare.tabletop.Tabletop;
+
 import com.l1ght.samidare.block.AeroAquariumBlock;
 import com.l1ght.samidare.block.AeroBarBlock;
 import com.l1ght.samidare.block.AeroChairBlock;
@@ -85,6 +87,16 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class SamidareData {
+    private static void settings(int language, java.util.function.BiConsumer<String, String> add) {
+        try (var reader = new java.io.InputStreamReader(java.util.Objects.requireNonNull(
+                SamidareData.class.getResourceAsStream("/assets/samidare/settings.json")), java.nio.charset.StandardCharsets.UTF_8)) {
+            var entries = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+            entries.entrySet().forEach(e -> add.accept("settings.samidare." + e.getKey(), e.getValue().getAsJsonArray().get(language).getAsString()));
+        } catch (java.io.IOException failure) {
+            throw new IllegalStateException("Cannot read Samidare settings translations", failure);
+        }
+    }
+
     private static final String MOD_DESCRIPTION = "fml.menu.mods.info.description." + Samidare.MOD_ID;
     private static final String TRADITIONAL_DESCRIPTION = "五月雨是為創造模式打造的日本現代建築模組。"
             + "使用道路、軌道與靜態列車、便利商店、住宅、家具及城市設施搭建街區，還可編輯站名牌、招牌與電子看板。";
@@ -314,6 +326,8 @@ public final class SamidareData {
                         com.l1ght.samidare.registry.ParkEntrance.translations(language, this::add);
                         com.l1ght.samidare.terminal.Terminals.translations(language, this::add);
                         com.l1ght.samidare.music.MusicPlayers.translations(language, this::add);
+                        Tabletop.translations(language, this::add);
+                        settings(language, this::add);
                         for (var fixture : ShrineContent.FIXTURES) {
                             add(block(fixture.id()), withBackingName(fixture.id(), fixture.name().localized(language), language));
                         }
@@ -339,6 +353,8 @@ public final class SamidareData {
                     protected void addTranslations() {
                         add(MOD_DESCRIPTION, TRADITIONAL_DESCRIPTION);
                         com.l1ght.samidare.music.MusicPlayers.translations(3, this::add);
+                        Tabletop.translations(3, this::add);
+                        settings(3, this::add);
                         JoineryContent.translations(3, this::add);
                         add("block.samidare.station_platform_wall", "半高月台固定柵");
                         add("tooltip.samidare.platform_wall_join", "可橫向連接同款牆段及半高月台門的外端。固定牆段不會開門。");
@@ -357,6 +373,8 @@ public final class SamidareData {
             @Override
             protected void addTags(net.minecraft.core.HolderLookup.Provider lookup) {
                 SamidareContent.BLOCKS_BY_ID.forEach((id, holder) -> {
+                    if (Tabletop.TABLES.contains(id)) tag(Tabletop.SUPPORTS).add(holder.getKey());
+                    if (Tabletop.PROPS.contains(id)) tag(Tabletop.PLACEABLES).add(holder.getKey());
                     var tool = mineTag(id);
                     if (tool != null) tag(tool).add(holder.getKey());
                     if (holder.get() instanceof WallBlock) tag(BlockTags.WALLS).add(holder.getKey());
@@ -384,6 +402,7 @@ public final class SamidareData {
                 if (fixture.id().equals(id)) return fixture.material().usesAxe() ? BlockTags.MINEABLE_WITH_AXE : BlockTags.MINEABLE_WITH_PICKAXE;
             }
         }
+        if (Tabletop.FAMILIES.containsKey(id)) return Tabletop.TABLES.contains(id) ? BlockTags.MINEABLE_WITH_AXE : null;
         if (id.startsWith("ground_litter_")) return null;
         if (id.startsWith("garden_tree_") && !id.equals("garden_tree_pit_open") || id.startsWith("garden_edging_sleeper_")
                 || id.startsWith("torii_") && !id.contains("_stone_")) return BlockTags.MINEABLE_WITH_AXE;
@@ -1439,7 +1458,8 @@ public final class SamidareData {
                 case LINE, CORNER, RUN_GATE -> {
                     boolean gate = asset.style() == ExportedBlocks.Style.RUN_GATE;
                     String base = gate ? "school_gate_leaf" : model;
-                    String single = id.equals("genkan_step") ? "straight" : "single";
+                    String single = id.equals("genkan_step") ? "straight"
+                            : com.l1ght.samidare.registry.ShinkansenNose.hollowCenter(id) ? "left" : "single";
                     getVariantBuilder(block(id)).forAllStates(state -> {
                         boolean corner = asset.style() == ExportedBlocks.Style.CORNER;
                         Props.Conn conn = state.getValue(corner ? Props.CONN6 : Props.CONN4);

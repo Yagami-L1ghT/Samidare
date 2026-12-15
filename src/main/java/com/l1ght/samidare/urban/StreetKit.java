@@ -32,6 +32,19 @@ public final class StreetKit {
 
     public static Map<String, Spec> blocks() { return CATALOG.blocks(); }
 
+    /** All forms a baked model can display, including the other lights on the same signal. */
+    public static void forEachVisualMesh(String id, java.util.function.IntConsumer visitor) {
+        var spec = blocks().get(id);
+        for (var form : spec.forms()) for (var cell : form.cells()) visitor.accept(cell.mesh());
+        var property = StreetSignal.property(id);
+        if (property == null) return;
+        for (var lamp : property.getPossibleValues()) {
+            for (int i = 0; i < spec.forms().getFirst().cells().size(); i++) {
+                visitor.accept(StreetSignal.mesh(property, lamp, i));
+            }
+        }
+    }
+
     public static boolean legacyItem(String id) {
         var spec = blocks().get(id);
         return spec != null && spec.successor() != null;
