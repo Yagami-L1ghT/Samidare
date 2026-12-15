@@ -77,15 +77,19 @@ public final class SamidareClient {
 
     @SubscribeEvent
     public static void keys(net.minecraftforge.client.event.RegisterKeyMappingsEvent event) {
+        PlacementPreview.keys(event);
         com.l1ght.samidare.client.terminal.TerminalClient.keyMappings(event);
     }
 
     @SubscribeEvent
     public static void additionalModels(ModelEvent.RegisterAdditional event) {
         com.l1ght.samidare.client.terminal.TerminalClient.models(event);
+        CityFixtureModel.beginReload();
+        UrbanModel.beginReload();
         for (var spec : com.l1ght.samidare.city.CityFixtures.ALL) {
             if (spec.needsEntity()) event.register(CityFixtureModel.resource(spec.id()));
         }
+        TabletopModel.register(event);
         AeroGlassModel.registerModels(event);
         GroundLitterModel.registerModels(event);
         FanRenderer.registerModels(event);
@@ -111,6 +115,18 @@ public final class SamidareClient {
     }
 
     @SubscribeEvent
+    public static void movingModels(ModelEvent.BakingCompleted event) {
+        PlacementPreview.reload(event);
+        CityFixtureModel.completeReload(event);
+    }
+
+    @SubscribeEvent
+    public static void cullingCompatibility(net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent event) {
+        event.enqueueWork(FixtureVisibility::install);
+
+    }
+
+    @SubscribeEvent
     public static void trainColors(RegisterColorHandlersEvent.Block event) {
         ShinkansenLighting.register(event);
     }
@@ -124,7 +140,8 @@ public final class SamidareClient {
         NameplateMountModel.wrap(event);
         RoofWallModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
-        Map<String, ResourceLocation[]> materials = new HashMap<>();
+        TabletopModel.wrap(event);
+        Map<String, FloorBakedModel.Tiles> materials = new HashMap<>();
         for (String[] material : FloorMaterials.ALL) {
             ResourceLocation[] sprites = new ResourceLocation[3];
             for (int variant = 0; variant < sprites.length; variant++) {
@@ -132,13 +149,14 @@ public final class SamidareClient {
                         "block/floor/" + FloorMaterials.texture(material[0]) + "_v" + variant);
                 sprites[variant] = name;
             }
-            for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, sprites);
+            var tiles = new FloorBakedModel.Tiles(sprites);
+            for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, tiles);
         }
         event.getModels().replaceAll((id, model) -> {
             String path = id.getPath();
             if (path.startsWith("block/")) path = path.substring("block/".length());
-            var sprites = id.getNamespace().equals(Samidare.MOD_ID) ? materials.get(path) : null;
-            return sprites == null ? model : new FloorBakedModel(model, sprites, (id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")));
+            var tiles = id.getNamespace().equals(Samidare.MOD_ID) ? materials.get(path) : null;
+            return tiles == null ? model : new FloorBakedModel(model, tiles, (id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")));
         });
     }
 

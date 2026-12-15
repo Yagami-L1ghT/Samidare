@@ -16,6 +16,12 @@
 
 **[下载五月雨](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[游戏内实拍](#游戏内实拍)** · **[方块与场景](#从一条街搭到整座街区)** · **[放置与交互](#放置与交互)** · **[安装与构建](#安装与构建)**
 
+## 0.1.6 · 台面与摆件
+
+把奶油苏打、布丁和「07」号桌牌摆在同一张桌上。对准空位右键放置，按 **V** 旋转预览。摆好后，左键单独取下，潜行时空手右键旋转。输入 `/samidareconfig` 可调整放置预览与远景细节。
+
+[查看更新日志](CHANGELOG.md) · [下载 0.1.6](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.6)。更新前请备份存档，保持原来的 Minecraft 版本和加载器，客户端与服务端同步替换旧版 JAR。
+
 ## 游戏内实拍
 
 <table>
@@ -92,7 +98,7 @@
 ### 在游戏中安装
 
 1. 创建 **Minecraft Java 1.20.1** 实例，使用 **Java 17** 和 **NeoForge 47.1.106**。
-2. 将 `samidare-0.1.5-neoforge-1.20.1.jar` 放入 `mods/`。联机时，客户端和服务端需安装同一版本。
+2. 将 `samidare-0.1.6-neoforge-1.20.1.jar` 放入 `mods/`。联机时，客户端和服务端需安装同一版本。
 3. 进入创造模式，在「五月雨」分类下选择方块。 如需组装并驾驶列车，可选装 **Create 6.0.8**。
 
 ### 用机械动力运行列车
@@ -117,7 +123,7 @@
 ./gradlew build
 ```
 
-构建产物为 `build/libs/samidare-0.1.5-neoforge-1.20.1.jar`。开发客户端使用 `runClient`。
+构建产物为 `build/libs/samidare-0.1.6-neoforge-1.20.1.jar`。开发客户端使用 `runClient`。
 
 | 路径 | 内容 |
 | --- | --- |

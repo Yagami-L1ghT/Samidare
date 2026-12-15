@@ -1,6 +1,5 @@
 package com.l1ght.samidare.block;
 
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -78,11 +77,6 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
     }
 
     public static final class Entity extends BlockEntity {
-        @Override
-        public AABB getRenderBoundingBox() {
-            return new AABB(this.getBlockPos()).inflate(4);
-        }
-
         public long changed;
 
         public Entity(BlockPos pos, BlockState state) {

@@ -12,7 +12,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Messages {
     public record Context(Player player) {}
-    private static final String VERSION = "015.1";
+    private static final String VERSION = "016.1";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation("samidare", "main"), () -> VERSION, VERSION::equals, VERSION::equals);
     private int index;

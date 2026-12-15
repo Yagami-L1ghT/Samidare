@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.client.RenderTypeHelper;
 import net.minecraftforge.client.model.data.ModelData;
 
@@ -70,5 +71,7 @@ final class CrossingRenderer implements BlockEntityRenderer<CrossingBlock.Entity
         }
     }
 
-
+    public AABB getRenderBoundingBox(CrossingBlock.Entity entity) {
+        return new AABB(entity.getBlockPos()).inflate(CrossingBlock.ARM_BLOCKS + 1);
+    }
 }

@@ -1,7 +1,5 @@
 package com.l1ght.samidare.city;
 
-import com.l1ght.samidare.city.CityFixtureBlock;
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,15 +16,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class CityFixtureEntity extends BlockEntity {
-    @Override
-    public AABB getRenderBoundingBox() {
-        var state = this.getBlockState();
-        if (!(state.getBlock() instanceof CityFixtureBlock block)) return new AABB(this.getBlockPos());
-        AABB bounds = new AABB(this.getBlockPos());
-        for (var cell : block.cells(state, this.getBlockPos())) bounds = bounds.minmax(new AABB(cell));
-        return bounds.inflate(.25);
-    }
-
     private List<String> text = List.of();
     private final UUID instance = UUID.randomUUID();
     private int revision;

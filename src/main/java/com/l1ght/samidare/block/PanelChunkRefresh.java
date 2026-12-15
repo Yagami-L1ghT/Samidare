@@ -10,10 +10,17 @@ import com.l1ght.samidare.shrine.ShrineRopeBlock;
 import com.l1ght.samidare.shrine.ShrineRitualBlock;
 import com.l1ght.samidare.urban.StreetBlock;
 import com.l1ght.samidare.urban.UrbanBlock;
+import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
+import it.unimi.dsi.fastutil.longs.LongSets;
+import java.lang.ref.WeakReference;
 import java.util.BitSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,19 +29,101 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.event.level.ChunkEvent;
+import net.minecraftforge.event.TickEvent.LevelTickEvent;
 
 @EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class PanelChunkRefresh {
+    public interface Owner { PanelChunkRefresh samidare$panels(); }
+
+    public static PanelChunkRefresh of(ServerLevel level) { return ((Owner) level).samidare$panels(); }
+
+    // Per dimension, server thread only. No strong chunk references or saved data. An
+    // empty set marks a published chunk without allocating a collection for it.
+    private final Long2ObjectLinkedOpenHashMap<WeakReference<LevelChunk>> pending = new Long2ObjectLinkedOpenHashMap<>();
+    private final Long2ObjectOpenHashMap<LongSet> ready = new Long2ObjectOpenHashMap<>();
+    private int landingCount;
+
     @SubscribeEvent
     public static void load(ChunkEvent.Load event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getChunk() instanceof LevelChunk chunk)) return;
-        var server = level.getServer();
-        server.tell(new net.minecraft.server.TickTask(server.getTickCount(), () -> refresh(level, chunk)));
+        // Even getChunkNow may expose NeoForge's currentlyLoading chunk inside Load.
+        // Publish only at the end of a level tick, after the callback has unwound.
+        var panels = of(level);
+        long key = chunk.getPos().toLong();
+        panels.forget(key);
+        panels.pending.put(key, new WeakReference<>(chunk));
     }
 
-    private static void refresh(ServerLevel level, LevelChunk chunk) {
+    @SubscribeEvent
+    public static void unload(ChunkEvent.Unload event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getChunk() instanceof LevelChunk chunk)) return;
+        of(level).forget(chunk.getPos().toLong());
+    }
+
+    private void forget(long key) {
+        pending.remove(key);
+        var removed = ready.remove(key);
+        if (removed != null) landingCount -= removed.size();
+    }
+
+    @SubscribeEvent
+    public static void flush(LevelTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
+        if (!(event.level instanceof ServerLevel level)) return;
+        var panels = of(level);
+        var queue = panels.pending;
+        int budget = Math.min(64, queue.size());
+        for (int i = 0; i < budget && !queue.isEmpty(); i++) {
+            long key = queue.firstLongKey();
+            var ref = queue.removeFirst();
+            var chunk = ref.get();
+            if (chunk == null) continue;
+            var published = level.getChunkSource().getChunkNow(chunk.getPos().x, chunk.getPos().z);
+            if (published == null) queue.put(key, ref);
+            else if (published == chunk) {
+                panels.ready.put(key, LongSets.EMPTY_SET);
+                panels.refresh(level, chunk);
+            }
+        }
+    }
+
+    public LevelChunk readyChunk(ServerLevel level, BlockPos pos) {
+        int x = pos.getX() >> 4, z = pos.getZ() >> 4;
+        return ready.containsKey(ChunkPos.asLong(x, z)) ? level.getChunkSource().getChunkNow(x, z) : null;
+    }
+
+    public void landing(BlockPos pos, boolean present) {
+        long key = ChunkPos.asLong(pos);
+        var set = ready.get(key);
+        if (set == null) return; // The load pass will see the final state.
+        if (present) {
+            if (set.isEmpty()) ready.put(key, set = new LongOpenHashSet());
+            if (set.add(pos.asLong())) landingCount++;
+        } else if (!set.isEmpty() && set.remove(pos.asLong())) {
+            landingCount--;
+            if (set.isEmpty()) ready.put(key, LongSets.EMPTY_SET);
+        }
+    }
+
+    // A doorway or its supporting floor can affect only an adjacent landing at
+    // most one block higher/lower. Reject unrelated edits without a world read.
+    public boolean nearLanding(BlockPos pos) {
+        if (landingCount == 0) return false;
+        int x = pos.getX(), y = pos.getY(), z = pos.getZ();
+        var local = ready.get(ChunkPos.asLong(pos));
+        if (local == null) return false;
+        if (local.isEmpty() && (x & 15) != 0 && (x & 15) != 15 && (z & 15) != 0 && (z & 15) != 15) return false;
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            int nx = x + side.getStepX(), nz = z + side.getStepZ();
+            var set = (x >> 4) == (nx >> 4) && (z >> 4) == (nz >> 4) ? local : ready.get(ChunkPos.asLong(nx >> 4, nz >> 4));
+            if (set == null || set.isEmpty()) continue;
+            for (int dy = -1; dy <= 1; dy++) if (set.contains(BlockPos.asLong(nx, y + dy, nz))) return true;
+        }
+        return false;
+    }
+
+    private void refresh(ServerLevel level, LevelChunk chunk) {
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
-        if (level.getChunkSource().getChunkNow(chunk.getPos().x, chunk.getPos().z) != chunk) return;
         MultiBlockCleanup.reconcile(level, chunk.getPos());
         refreshUrbanSkylight(level, chunk, x0, z0);
         if (ModList.get().isLoaded("create")) CreateCompat.refreshBogeyStyles(level, chunk);
@@ -56,7 +145,7 @@ public final class PanelChunkRefresh {
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos start = new BlockPos(x0 + (side == Direction.EAST ? 15 : 0), 0,
                     z0 + (side == Direction.SOUTH ? 15 : 0)).relative(side);
-            LevelChunk neighbor = level.getChunkSource().getChunkNow(start.getX() >> 4, start.getZ() >> 4);
+            LevelChunk neighbor = readyChunk(level, start);
             if (neighbor == null) continue;
             for (int index = 0; index < sections.length; index++) {
                 var section = neighbor.getSections()[index];
@@ -152,6 +241,7 @@ public final class PanelChunkRefresh {
         } else if (before.getBlock() instanceof StreetBlock wall && wall.connectsGardenWall()) {
             after = wall.connect(before, level, pos);
         } else if (StreetBlock.isAccessConnector(before) && before.getBlock() instanceof StreetBlock access) {
+            if (access.isDoorLanding()) of(level).landing(pos, true);
             after = access.connect(before, level, pos);
         } else if (before.getBlock() instanceof FasciaBlock fascia) {
             after = fascia.connect(before, level, pos);
@@ -170,5 +260,4 @@ public final class PanelChunkRefresh {
         if (after != before) level.setBlock(pos.immutable(), after, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
-    private PanelChunkRefresh() {}
 }

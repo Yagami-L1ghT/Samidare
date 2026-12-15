@@ -1,6 +1,5 @@
 package com.l1ght.samidare.block;
 
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -91,11 +90,6 @@ public final class RoadSignalBlock extends SignalMountBlock implements EntityBlo
     }
 
     public static final class Entity extends BlockEntity {
-        @Override
-        public AABB getRenderBoundingBox() {
-            return new AABB(this.getBlockPos());
-        }
-
         public Entity(BlockPos pos, BlockState state) {
             super(SamidareContent.ROAD_SIGNAL_BE.get(), pos, state);
         }

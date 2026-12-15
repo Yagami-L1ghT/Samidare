@@ -13,6 +13,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.client.RenderTypeHelper;
 import net.minecraftforge.client.model.data.ModelData;
 
@@ -66,5 +67,7 @@ final class RoadSignalRenderer implements BlockEntityRenderer<RoadSignalBlock.En
         }
     }
 
-
+    public AABB getRenderBoundingBox(RoadSignalBlock.Entity entity) {
+        return new AABB(entity.getBlockPos());
+    }
 }

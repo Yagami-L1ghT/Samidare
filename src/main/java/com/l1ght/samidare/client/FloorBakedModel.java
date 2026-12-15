@@ -2,7 +2,7 @@ package com.l1ght.samidare.client;
 
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -19,24 +19,35 @@ import net.minecraftforge.client.model.data.ModelProperty;
 
 final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<Integer> SAMPLE = new ModelProperty<>();
-    private final TextureAtlasSprite[] sprites;
-    private final net.minecraft.resources.ResourceLocation[] names;
-    private volatile boolean[] compatible;
-    private final boolean inventory;
-    private final Map<BakedQuad, BakedQuad[]> cache = new ConcurrentHashMap<>();
+    // All stairs, corners, slabs and their block states use the same three source images.
+    // Owned by this reload only. Don't pin transient quads supplied by other model wrappers.
+    static final class Tiles {
+        final TextureAtlasSprite[] sprites;
+        final net.minecraft.resources.ResourceLocation[] names;
+        volatile boolean[] compatible;
+        final Map<BakedQuad, AtomicReferenceArray<BakedQuad>> samples = new com.google.common.collect.MapMaker()
+                .weakKeys().makeMap();
 
-    FloorBakedModel(BakedModel original, net.minecraft.resources.ResourceLocation[] names, boolean inventory) {
-        super(original);
-        this.names = names;
+        Tiles(net.minecraft.resources.ResourceLocation[] names) {
+            this.names = names;
         this.sprites = new TextureAtlasSprite[names.length];
-        this.inventory = inventory;
-    }
+        }
 
     private synchronized void resolveSprites() {
         if (compatible != null) return;
         var atlas = net.minecraft.client.Minecraft.getInstance().getTextureAtlas(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS);
         for (int i = 0; i < names.length; ++i) sprites[i] = atlas.apply(names[i]);
         compatible = compatibleEdges(sprites);
+        }
+    }
+
+    private final Tiles tiles;
+    private final boolean inventory;
+
+    FloorBakedModel(BakedModel original, Tiles tiles, boolean inventory) {
+        super(original);
+        this.tiles = tiles;
+        this.inventory = inventory;
     }
 
     @Override
@@ -54,14 +65,31 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         Integer sample = data.get(SAMPLE);
         if (sample == null && state == null && !inventory) return super.getQuads(state, side, random, data, layer);
-        int index = sample == null ? 0 : sample;
+        int key = sample == null ? 0 : sample;
         var quads = super.getQuads(state, side, random, data, layer);
+        if (quads.isEmpty()) return quads;
+        int x = key & 3, y = (key >> 2) & 3, z = (key >> 4) & 3;
+        if (tiles.compatible==null) tiles.resolveSprites();
+        int variant = tiles.compatible[key >> 6] ? key >> 6 : 0;
         var out = new BakedQuad[quads.size()];
         for (int i = 0; i < out.length; i++) {
             BakedQuad quad = quads.get(i);
-            BakedQuad[] remapped = cache.computeIfAbsent(quad, ignored -> new BakedQuad[192]);
-            BakedQuad result = remapped[index];
-            if (result == null) remapped[index] = result = remap(quad, index);
+
+        if (!quad.getSprite().contents().name().equals(tiles.sprites[0].contents().name())) {
+                out[i] = quad;
+                continue;
+            }
+            // Only two coordinates affect a face. Keep the original 3D hash for variant selection.
+            Direction.Axis axis = quad.getDirection().getAxis();
+            int u = axis == Direction.Axis.X ? z : x;
+            int v = axis == Direction.Axis.Y ? z : y;
+            int index = (variant << 4) | (v << 2) | u;
+            var remapped = tiles.samples.computeIfAbsent(quad, ignored -> new AtomicReferenceArray<>(48));
+            BakedQuad result = remapped.get(index);
+            if (result == null) {
+                result = remap(quad, tiles.sprites[variant], u, v);
+                if (!remapped.compareAndSet(index, null, result)) result = remapped.get(index);
+            }
             out[i] = result;
         }
         return List.of(out);
@@ -83,16 +111,10 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
         return List.of(this);
     }
 
-    private BakedQuad remap(BakedQuad quad, int sample) {
-        if (compatible == null) resolveSprites();
-        if (!quad.getSprite().contents().name().equals(sprites[0].contents().name())) return quad;
-        int posX = sample & 3, posY = (sample >> 2) & 3, posZ = (sample >> 4) & 3;
-        int variant = sample >> 6;
-        TextureAtlasSprite sprite = sprites[compatible[variant] ? variant : 0];
+    private static BakedQuad remap(BakedQuad quad, TextureAtlasSprite sprite, int cell, int row) {
         int[] vertices = quad.getVertices().clone();
         Direction.Axis axis = quad.getDirection().getAxis();
         boolean flip = quad.getDirection() == Direction.NORTH || quad.getDirection() == Direction.EAST;
-        int cell = axis == Direction.Axis.X ? posZ : posX;
         float uMin = flip ? 3f - cell : cell;
         for (int index = 0; index < 4; index++) {
             int offset = index * IQuadTransformer.STRIDE;
@@ -101,9 +123,9 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
             float z = Float.intBitsToFloat(vertices[offset + IQuadTransformer.POSITION + 2]);
             float u = cell + (axis == Direction.Axis.X ? z : x);
             if (flip) u = 4f - u;
-            float v = axis == Direction.Axis.Y ? posZ + z : 4f - (posY + y);
+            float v = axis == Direction.Axis.Y ? row + z : 4f - (row + y);
             u = net.minecraft.util.Mth.clamp(u, uMin, uMin + 1f);
-            float vMin = axis == Direction.Axis.Y ? posZ : 3f - posY;
+            float vMin = axis == Direction.Axis.Y ? row : 3f - row;
             v = net.minecraft.util.Mth.clamp(v, vMin, vMin + 1f);
             vertices[offset + IQuadTransformer.UV0] = Float.floatToRawIntBits(sprite.getU(16f * u / 4f));
             vertices[offset + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(sprite.getV(16f * v / 4f));

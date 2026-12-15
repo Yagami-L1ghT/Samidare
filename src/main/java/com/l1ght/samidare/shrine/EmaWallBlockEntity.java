@@ -1,7 +1,5 @@
 package com.l1ght.samidare.shrine;
 
-import com.l1ght.samidare.shrine.EmaWallBlock;
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.ShrineContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -16,13 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class EmaWallBlockEntity extends BlockEntity {
-    @Override
-    public AABB getRenderBoundingBox() {
-        var pos = this.getBlockPos();
-        var facing = this.getBlockState().getValue(EmaWallBlock.FACING);
-        return new AABB(pos).minmax(new AABB(pos.relative(facing.getCounterClockWise(), 2).above(2)));
-    }
-
     private static final int VALID_SLOTS = (1 << EmaWallBlock.SLOTS) - 1;
     private final NonNullList<ItemStack> items = NonNullList.withSize(EmaWallBlock.SLOTS, ItemStack.EMPTY);
     private int occupied;

@@ -1,7 +1,5 @@
 package com.l1ght.samidare.block;
 
-import com.l1ght.samidare.block.CrossingBlock;
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -98,11 +96,6 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
     }
 
     public static final class Entity extends BlockEntity {
-        @Override
-        public AABB getRenderBoundingBox() {
-            return new AABB(this.getBlockPos()).inflate(CrossingBlock.ARM_BLOCKS + 1);
-        }
-
         private float from;
         private long start;
         private boolean automatic = true;

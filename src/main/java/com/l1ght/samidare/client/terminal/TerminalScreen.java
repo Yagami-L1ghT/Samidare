@@ -36,6 +36,7 @@ final class TerminalScreen extends Screen {
     private static final int ICON_PX = 48, ICON_COLS = 10;
     private static final int SCROLL_WIDTH = 10, MIN_THUMB = 24;
     private final TerminalNetwork.Open open;
+    private boolean exchangeEnabled;
     private final TerminalGraphics glass;
     private final TerminalPreview rendering = new TerminalPreview();
     private final long openedAt = System.nanoTime();
@@ -64,6 +65,7 @@ final class TerminalScreen extends Screen {
     TerminalScreen(TerminalNetwork.Open open) {
         super(t("title"));
         this.open = open;
+        exchangeEnabled = open.copper();
         this.glass = new TerminalGraphics(open.device());
         direction = open.direction();
     }
@@ -73,6 +75,16 @@ final class TerminalScreen extends Screen {
     BlockPos desk() { return open.desk(); }
     void drawDesk(Direction facing, float deskHeight, net.minecraftforge.client.event.RenderLevelStageEvent event) {
         glass.drawDesk(desk(), facing, deskHeight, event);
+    }
+
+    void exchangeChanged(boolean enabled) {
+        if (exchangeEnabled == enabled) return;
+        exchangeEnabled = enabled;
+        if (page == Page.WALLET && !pending) {
+            confirming = false;
+            message = null;
+        }
+        dirty = true;
     }
 
     void guideReply(TerminalNetwork.GuideStatus status) {
@@ -427,8 +439,8 @@ final class TerminalScreen extends Screen {
         gui.renderItem(new ItemStack(Items.COPPER_INGOT), 30, y + 33);
         text(gui, Component.literal("1   →   16"), 59, y + 30, 2.35f, VERMILION, 200);
         gui.renderItem(new ItemStack(Terminals.coin.get()), 180, y + 33);
-        text(gui, t(open.copper() ? "copper_on" : "copper_off"), 28, y + 85, 1.4f, FADED, w() - 56);
-        if (open.copper()) {
+        text(gui, t(exchangeEnabled ? "copper_on" : "copper_off"), 28, y + 85, 1.4f, FADED, w() - 56);
+        if (exchangeEnabled) {
             text(gui, t("quantity", qty()), 28, y + 133, 1.5f, INK, 110);
             text(gui, t(confirming ? "mint_confirm" : "mint", qty() * 16), 146, y + 133, 1.5f, VERMILION, w() - 166);
         }
@@ -591,7 +603,7 @@ final class TerminalScreen extends Screen {
             case EXAMPLE -> exampleControl(x, y);
             case WALLET -> {
                 if (phone()) return false;
-                if (y >= 244 && y < 279 && open.copper()) {
+                if (y >= 244 && y < 279 && exchangeEnabled) {
                     if (x < 136) amount(1);
                     else action(true);
                 }
@@ -733,7 +745,7 @@ final class TerminalScreen extends Screen {
     }
 
     private void action(boolean copper) {
-        if (pending || (copper ? !open.copper() : chosen == null || !TerminalPrices.sells(chosen.id()))) return;
+        if (pending || (copper ? !exchangeEnabled : chosen == null || !TerminalPrices.sells(chosen.id()))) return;
         if (!confirming) {
             confirming = true;
             message = t("verify");

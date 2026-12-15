@@ -16,6 +16,12 @@ Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. 
 
 **[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)**
 
+## 0.1.6 · Tables and decorations
+
+Set a cream soda, a pudding and a little `07` sign on one café table. Press **V** to rotate the preview and right-click to place a piece. Left-click to pick it up, or sneak and right-click with an empty hand to rotate it in place. Use `/samidareconfig` to adjust previews and distant detail.
+
+[Read the changelog](CHANGELOG.md) · [Download 0.1.6](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.6). Back up existing saves, keep the same Minecraft version and loader, and replace the old JAR on both client and server.
+
 ## In-game views
 
 <table>
@@ -92,7 +98,7 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 ### Install the mod
 
 1. Install **Minecraft Java 1.20.1**, **Java 17** and **NeoForge 47.1.106**.
-2. Put `samidare-0.1.5-neoforge-1.20.1.jar` in `mods/`. For multiplayer, install the same build on the server and all clients.
+2. Put `samidare-0.1.6-neoforge-1.20.1.jar` in `mods/`. For multiplayer, install the same build on the server and all clients.
 3. Enter Creative mode and open a Samidare tab in the inventory. Install **Create 6.0.8** only if you want to assemble and drive trains.
 
 ### Run trains with Create
@@ -117,7 +123,7 @@ Install JDK 21 (Gradle) + JDK 17 (Minecraft), check out `neoforge-1.20.1`, and r
 ./gradlew build
 ```
 
-The release file is `build/libs/samidare-0.1.5-neoforge-1.20.1.jar`. Use `runClient` for the development client.
+The release file is `build/libs/samidare-0.1.6-neoforge-1.20.1.jar`. Use `runClient` for the development client.
 
 | Path | Contents |
 | --- | --- |

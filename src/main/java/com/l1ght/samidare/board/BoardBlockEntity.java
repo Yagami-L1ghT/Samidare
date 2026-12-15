@@ -1,11 +1,5 @@
 package com.l1ght.samidare.board;
 
-import com.l1ght.samidare.board.Board;
-import com.l1ght.samidare.board.ClassroomBoardBlock;
-import com.l1ght.samidare.board.StandingBoardBlock;
-import com.l1ght.samidare.board.StationSignBlock;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -17,24 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BoardBlockEntity extends BlockEntity {
-    @Override
-    public AABB getRenderBoundingBox() {
-        var pos = this.getBlockPos();
-        var state = this.getBlockState();
-        if (state.getBlock() instanceof StationSignBlock) {
-            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
-            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise()).above()));
-        }
-        if (state.getBlock() instanceof ClassroomBoardBlock) {
-            var facing = state.getValue(HorizontalDirectionalBlock.FACING);
-            return new AABB(pos).minmax(new AABB(pos.relative(facing.getClockWise(), 2).above()));
-        }
-        boolean standing = state.getBlock() instanceof StandingBoardBlock;
-        var right = Board.right(state.getValue(HorizontalDirectionalBlock.FACING));
-        var last = pos.relative(right, Math.max(0, this.w - 1)).above(standing ? 2 : 0).below(standing ? 0 : Math.max(0, this.h - 1));
-        return new AABB(pos).minmax(new AABB(last));
-    }
-
     public String text = "";
     public int color = Board.PALETTE[0];
     public boolean bg = true;

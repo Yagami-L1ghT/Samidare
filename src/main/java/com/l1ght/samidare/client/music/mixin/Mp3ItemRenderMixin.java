@@ -27,8 +27,10 @@ abstract class Mp3ItemRenderMixin {
     @Unique private static final ResourceLocation SAMIDARE_BACKLIGHT = MusicPlayers.id("textures/music/mp3_backlight.png");
     @Unique private static final float SCREEN_Z = 10.31066017f / 16;
 
-    @Inject(method = "render", at = @At(value = "INVOKE", shift = At.Shift.BEFORE,
-            target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V"))
+    // FRAPI can submit the model and cancel vanilla at isCustomRenderer(), skipping popPose.
+    // The model-space transform is already complete immediately after the centering translation.
+    @Inject(method = "render", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V", ordinal = 0))
     private void samidare$drawLcd(ItemStack stack, ItemDisplayContext context, boolean left, PoseStack pose,
                                  MultiBufferSource buffers, int light, int overlay, BakedModel model, CallbackInfo ci) {
         if (!context.firstPerson() || !stack.is(MusicPlayers.mp3.get())) return;

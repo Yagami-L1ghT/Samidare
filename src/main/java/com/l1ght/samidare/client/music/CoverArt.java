@@ -2,6 +2,7 @@ package com.l1ght.samidare.client.music;
 
 import com.google.gson.JsonParser;
 import com.l1ght.samidare.music.MusicPlayers;
+import com.l1ght.samidare.music.MusicSettings;
 import com.l1ght.samidare.music.MusicTrack;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.awt.image.BufferedImage;
@@ -23,7 +24,11 @@ import net.minecraft.resources.ResourceLocation;
 final class CoverArt {
     private static final int CAPACITY = 16;
     private static final int LABEL_PIXELS = 256;
-    private static final Map<String, ResourceLocation> READY = new LinkedHashMap<>(16, .75f, true);
+    private record Label(ResourceLocation texture, long retryAfter) {}
+    private static final Map<String, Label> READY = new LinkedHashMap<>(16, .75f, true);
+    // Keep a tiny cooldown for evicted labels. More than 16 records in one room must not
+    // continuously re-download one another's artwork as the LRU rotates.
+    private static final Map<String, Long> RECENT = new LinkedHashMap<>();
     private static final java.util.Set<String> PENDING = new java.util.HashSet<>();
     private static final ThreadPoolExecutor WORKER = new ThreadPoolExecutor(1, 1, 20, TimeUnit.SECONDS, new ArrayBlockingQueue<>(6),
             task -> { var worker = new Thread(task, "Samidare artwork"); worker.setDaemon(true); return worker; });
@@ -31,28 +36,37 @@ final class CoverArt {
 
     private CoverArt() {}
 
-    static ResourceLocation get(MusicTrack track) {
-        var id = track == null ? null : track.netEaseSongId();
-        return id == null ? null : READY.get(id);
+    static ResourceLocation get(String id) {
+        var label = id == null ? null : READY.get(id);
+        return label == null ? null : label.texture;
     }
 
     static void request(MusicTrack track) {
+        if (!track.publicDeckSong() || !MusicSettings.clientExternal()) return;
         String id = track.netEaseSongId();
-        if (id == null || READY.containsKey(id) || !PENDING.add(id)) return;
+        var label = READY.get(id);
+        long now = net.minecraft.Util.getMillis();
+        if (label != null && (label.texture != null || now < label.retryAfter)) return;
+        if (now < RECENT.getOrDefault(id, 0L)) return;
+        if (!PENDING.add(id)) return;
         var mc = Minecraft.getInstance();
         int epoch = world;
         try {
             WORKER.execute(() -> {
                 int[] pixels = null;
-                try { pixels = fetch(id); }
+                try { if (MusicSettings.clientExternal()) pixels = fetch(id); }
                 catch (Exception ignored) { /* Unavailable cover: the disc still has its own center label. */ }
                 int[] result = pixels;
                 mc.execute(() -> {
                     if (world != epoch) return;
                     PENDING.remove(id);
-                    if (READY.size() >= CAPACITY) {
+                    if (!MusicSettings.clientExternal()) return;
+                    if (!READY.containsKey(id) && READY.size() >= CAPACITY) {
                         var first = READY.keySet().iterator().next();
-                        var texture = READY.remove(first);
+                        var texture = READY.remove(first).texture;
+                        RECENT.remove(first);
+                        RECENT.put(first, net.minecraft.Util.getMillis() + 60_000);
+                        if (RECENT.size() > 128) RECENT.remove(RECENT.keySet().iterator().next());
                         if (texture != null) mc.getTextureManager().release(texture);
                     }
                     var location = result == null ? null : MusicPlayers.id("remote_art/netease_" + id);
@@ -65,7 +79,8 @@ final class CoverArt {
                         }
                         mc.getTextureManager().register(location, new DynamicTexture(image));
                     }
-                    READY.put(id, location);
+                    // A transient timeout must not leave a blank label until the next login.
+                    READY.put(id, new Label(location, net.minecraft.Util.getMillis() + 60_000));
                 });
             });
         } catch (RejectedExecutionException saturated) {
@@ -76,8 +91,9 @@ final class CoverArt {
     static void releaseAll() {
         ++world;
         var textures = Minecraft.getInstance().getTextureManager();
-        READY.values().forEach(value -> { if (value != null) textures.release(value); });
+        READY.values().forEach(value -> { if (value.texture != null) textures.release(value.texture); });
         READY.clear();
+        RECENT.clear();
         PENDING.clear();
         WORKER.getQueue().clear();
     }

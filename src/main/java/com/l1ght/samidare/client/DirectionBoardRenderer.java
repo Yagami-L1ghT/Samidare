@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.AABB;
 
 final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoardBlock.Entity> {
     private static final RenderType ARROWS = RenderType.entityCutout(
@@ -100,5 +101,11 @@ final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoard
                 .overlayCoords(overlay).uv2(light).normal(pose.normal(), 0, 0, -1).endVertex();
     }
 
-
+    public AABB getRenderBoundingBox(DirectionBoardBlock.Entity sign) {
+        var pos = sign.getBlockPos();
+        var state = sign.getBlockState();
+        if (!(state.getBlock() instanceof DirectionBoardBlock block)) return new AABB(pos);
+        var right = state.getValue(DirectionBoardBlock.FACING).getCounterClockWise();
+        return new AABB(pos).minmax(new AABB(pos.relative(right, block.w - 1).above(block.h - 1)));
+    }
 }

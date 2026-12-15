@@ -1,7 +1,5 @@
 package com.l1ght.samidare.screen;
 
-import com.l1ght.samidare.screen.BillboardBlock;
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -13,12 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ScreenBlockEntity extends BlockEntity {
-    @Override
-    public AABB getRenderBoundingBox() {
-        var box = new AABB(this.getBlockPos());
-        return this.getBlockState().getBlock() instanceof BillboardBlock ? box.inflate(4) : box;
-    }
-
     public static final int[] PRECISIONS = {8, 16, 32, 64};
     public String image = "";
     public int precision = 32, fit, u, v, w, h;

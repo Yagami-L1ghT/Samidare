@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.phys.AABB;
 
 public final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
     public ScreenRenderer(BlockEntityRendererProvider.Context context) {}
@@ -59,5 +60,8 @@ public final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEnti
                 .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(pose.normal(), 0, 0, -1).endVertex();
     }
 
-
+    public AABB getRenderBoundingBox(ScreenBlockEntity screen) {
+        var box = new AABB(screen.getBlockPos());
+        return screen.getBlockState().getBlock() instanceof BillboardBlock ? box.inflate(4) : box;
+    }
 }

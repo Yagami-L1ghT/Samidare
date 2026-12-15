@@ -1,6 +1,5 @@
 package com.l1ght.samidare.block.konbini;
 
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -11,12 +10,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public final class AutoDoorBlockEntity extends BlockEntity {
-    @Override
-    public AABB getRenderBoundingBox() {
-        var pos = this.getBlockPos();
-        return new AABB(pos).inflate(1, 0, 1).expandTowards(0, 1, 0);
-    }
-
     static final int TRAVEL_TICKS = 8;
     private static final int HOLD_TICKS = 18;
 

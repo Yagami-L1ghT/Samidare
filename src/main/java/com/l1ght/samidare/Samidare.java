@@ -21,11 +21,20 @@ public final class Samidare {
         com.l1ght.samidare.city.CityFixturePackets.register(bus);
         com.l1ght.samidare.shrine.ShrinePackets.register(bus);
         com.l1ght.samidare.terminal.TerminalNetwork.register(bus);
+        com.l1ght.samidare.tabletop.SurfacePackets.register(bus);
+        com.l1ght.samidare.placement.PlacementTurn.register(bus);
+        com.l1ght.samidare.terminal.TerminalPolicy.register(bus);
         SamidareContent.register(modBus);
+
         com.l1ght.samidare.music.MusicSettings.register(container);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.l1ght.samidare.block.MultiBlock::allowPruning);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::load);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::unload);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::tick);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalPolicy::permissionChanged);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+            com.l1ght.samidare.client.settings.SamidareConfigScreen.register(container);
+        }
         com.l1ght.samidare.block.BasinWater.register(modBus);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) ->
                 com.l1ght.samidare.screen.ScreenPackets.forget(event.getEntity().getUUID()));

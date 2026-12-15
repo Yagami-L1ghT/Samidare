@@ -1,7 +1,5 @@
 package com.l1ght.samidare.board;
 
-import com.l1ght.samidare.board.DirectionBoardBlock;
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.registry.SamidareContent;
@@ -140,15 +138,6 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
     }
 
     public static final class Entity extends BlockEntity {
-        @Override
-        public AABB getRenderBoundingBox() {
-            var pos = this.getBlockPos();
-            var state = this.getBlockState();
-            if (!(state.getBlock() instanceof DirectionBoardBlock block)) return new AABB(pos);
-            var right = state.getValue(DirectionBoardBlock.FACING).getCounterClockWise();
-            return new AABB(pos).minmax(new AABB(pos.relative(right, block.w - 1).above(block.h - 1)));
-        }
-
         private Text text = Text.EMPTY;
         private UUID revision = UUID.randomUUID();
 

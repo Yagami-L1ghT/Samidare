@@ -1,7 +1,5 @@
 package com.l1ght.samidare.block;
 
-import com.l1ght.samidare.block.FanBlock;
-import net.minecraft.world.phys.AABB;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -101,12 +99,6 @@ public class FanBlock extends UsableFurnitureBlock.Appliance implements EntityBl
     }
 
     public static final class RotorEntity extends BlockEntity {
-        @Override
-        public AABB getRenderBoundingBox() {
-            return new AABB(this.getBlockPos())
-                    .move(0, FanBlock.Outdoor.verticalOffset(this.getBlockState()), 0);
-        }
-
         public RotorEntity(BlockPos pos, BlockState state) {
             super(SamidareContent.FAN_BE.get(), pos, state);
         }
