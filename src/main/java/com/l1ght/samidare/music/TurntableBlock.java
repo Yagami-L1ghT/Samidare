@@ -1,5 +1,8 @@
 package com.l1ght.samidare.music;
 
+import com.l1ght.samidare.tabletop.Tabletop;
+import com.l1ght.samidare.tabletop.SurfaceDevices;
+
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Shape;
 import com.mojang.serialization.MapCodec;
@@ -68,7 +71,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
     public static void observeClient(Consumer<Deck> callback) { observe = callback; }
 
     public TurntableBlock(Properties props) {
-        super(props, Shape.b(.5, .5, .5, 15.5, 3.5, 15.5), Shape.b(1.5, 0, 1.5, 14.5, .5, 14.5),
+        super(props.dynamicShape(), Shape.b(.5, .5, .5, 15.5, 3.5, 15.5), Shape.b(1.5, 0, 1.5, 14.5, .5, 14.5),
                 Shape.b(1.7, 3.5, 3.75, 11.3, 5.485, 13.25), Shape.b(12.5, 3.5, 2, 14.75, 7, 10.75));
     }
 
@@ -89,6 +92,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         var below = pos.below();
+        if (Tabletop.isTable(level.getBlockState(below))) return SurfaceDevices.height(state,level.getBlockState(below)) > 0;
         var surface = level.getBlockState(below).getCollisionShape(level, below);
         for (double x : new double[] {.15625, .84375}) {
             for (double z : new double[] {.15625, .84375}) {
@@ -141,7 +145,7 @@ public final class TurntableBlock extends FacingBlock implements EntityBlock {
         if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof Deck deck) || deck.disc.isEmpty()) {
             return InteractionResult.PASS;
         }
-        boolean cue = player.isSecondaryUseActive() || cueZone(state.getValue(FACING), hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)));
+        boolean cue = player.isSecondaryUseActive() || cueZone(state.getValue(FACING), hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)).subtract(0,SurfaceDevices.offset(state,level,pos),0));
         if (!level.isClientSide) {
             if (cue) {
                 if (!deck.cue()) player.displayClientMessage(Component.translatable("samidare.music.unavailable"), true);

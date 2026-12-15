@@ -117,6 +117,13 @@ public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation
         return sourceKind == MusicSources.Kind.NETEASE ? netEaseSongId(remote) : null;
     }
 
+    /** Only the fixed, anonymous song endpoint generated from a numeric ID is a shared source.
+     * An arbitrary URL, even one with a similar host or an extra query, still requires a click. */
+    public boolean publicDeckSong() {
+        String id = netEaseSongId();
+        return id != null && remote.toASCIIString().equals("https://" + NETEASE_HOST + NETEASE_AUDIO + "?id=" + id + ".mp3");
+    }
+
     private static String netEaseSongId(URI uri) {
         return uri != null && "https".equalsIgnoreCase(uri.getScheme()) && NETEASE_HOST.equalsIgnoreCase(uri.getHost())
                 && uri.getRawUserInfo() == null && uri.getRawFragment() == null && (uri.getPort() == -1 || uri.getPort() == 443)

@@ -40,6 +40,6 @@ public final class CountertopApplianceBlock extends FacingBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shapes[state.getValue(FACING).get2DDataValue()];
+        return com.l1ght.samidare.tabletop.SurfaceDevices.move(state,level,pos,shapes[state.getValue(FACING).get2DDataValue()]);
     }
 }

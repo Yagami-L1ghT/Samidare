@@ -1,6 +1,8 @@
 package com.l1ght.samidare.client;
 
 import com.l1ght.samidare.client.model.*;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy.Part;
 import com.l1ght.samidare.block.FanBlock;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.block.Shape;
@@ -19,8 +21,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 
 final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
-    private record Rotor(net.minecraft.resources.ResourceLocation model, double x, double y, int degreesPerTick) {}
-    private static final Map<String, Rotor> ROTORS = Map.of(
+    record Rotor(net.minecraft.resources.ResourceLocation model, net.minecraft.resources.ResourceLocation compact, double x, double y, int degreesPerTick) {}
+    static final Map<String, Rotor> ROTORS = Map.of(
             "fan_desk", rotor("fan_desk", 8, 10.4, 24),
             "fan_floor", rotor("fan_floor", 8, 11.13, 24),
             "fan_wall", rotor("fan_wall", 8, 9.55, 24),
@@ -36,11 +38,16 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
 
     private static Rotor rotor(String id, double x, double y, int speed) {
         var location = (new ResourceLocation("samidare", "block/appliance/" + id + "_rotor"));
-        return new Rotor(location, x / 16, y / 16, speed);
+        var compact = id.equals("washing_machine") ? null : (
+                new ResourceLocation("samidare", "block/appliance/" + id + "_rotor_far"));
+        return new Rotor(location, compact, x / 16, y / 16, speed);
     }
 
     static void registerModels(ModelEvent.RegisterAdditional event) {
-        ROTORS.values().forEach(rotor -> event.register(rotor.model()));
+        for (var rotor : ROTORS.values()) {
+            event.register(rotor.model());
+            if (rotor.compact() != null) event.register(rotor.compact());
+        }
     }
 
     @Override
@@ -51,11 +58,17 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
         if (id.equals("washing_machine") && state.getValue(BlockStateProperties.OPEN)) return;
         var entry = ROTORS.get(id);
         if (entry == null) return;
+
         var models = Minecraft.getInstance().getModelManager();
         var rotor = net.fabricmc.fabric.api.client.model.BakedModelManagerHelper.getModel(models, entry.model());
         if (rotor == models.getMissingModel()) return;
+        if (entry.compact() != null && !DynamicRenderPolicy.draw(entity, Part.BLADE_TIPS)) {
+            var compact = net.fabricmc.fabric.api.client.model.BakedModelManagerHelper.getModel(models, entry.compact());
+            if (compact != models.getMissingModel()) rotor = compact;
+        }
         float angle = ((entity.getLevel().getGameTime() % 360 + tick) * entry.degreesPerTick()) % 360;
         pose.pushPose();
+        pose.translate(0,com.l1ght.samidare.tabletop.SurfaceDevices.offset(state,entity.getLevel(),entity.getBlockPos()),0);
         pose.translate(.5, FanBlock.Outdoor.verticalOffset(state), .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(FacingBlock.FACING))));
         pose.translate(entry.x() - .5, entry.y(), -.5);

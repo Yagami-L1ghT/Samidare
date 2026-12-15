@@ -1,6 +1,8 @@
 package com.l1ght.samidare.client.music;
 
 import com.l1ght.samidare.client.model.*;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy;
+import com.l1ght.samidare.client.sra.DynamicRenderPolicy.Part;
 import com.l1ght.samidare.block.FacingBlock;
 import com.l1ght.samidare.music.MusicPlayers;
 import com.l1ght.samidare.music.TurntableBlock;
@@ -46,7 +48,10 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
         event.register(DISC);
     }
 
-    public static void clearLabels() { PACK_LABELS.clear(); }
+    public static void clearLabels() {
+        PACK_LABELS.clear();
+        CoverArt.releaseAll();
+    }
 
     @Override
     public void render(TurntableBlock.Deck deck, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
@@ -55,6 +60,7 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
         var transform = cues.computeIfAbsent(deck, key -> new CueAnimation(deck.lowered()));
         float cue = transform.value(deck.lowered(), deck.getLevel().getGameTime() + partial);
         pose.pushPose();
+        pose.translate(0,com.l1ght.samidare.tabletop.SurfaceDevices.offset(state,deck.getLevel(),deck.getBlockPos()),0);
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-TurntableBlock.modelRotation(state.getValue(FacingBlock.FACING))));
         pose.translate(-.5, 0, -.5);
@@ -65,8 +71,11 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
             pose.mulPose(Axis.YP.rotationDegrees(-360f * phase / TICKS_PER_TURN));
             pose.translate(-DISK_X, 0, -DISK_Z);
             renderPart(state, DISC, pose, buffers, light, overlay);
-            var art = MusicClient.cover(deck);
-            if (art == null) art = packLabel(BuiltInRegistries.ITEM.getKey(deck.disc().getItem()));
+            ResourceLocation art = null;
+            if (DynamicRenderPolicy.draw(deck, Part.COVER_ART)) {
+                art = MusicClient.cover(deck);
+                if (art == null) art = packLabel(BuiltInRegistries.ITEM.getKey(deck.disc().getItem()));
+            }
             // The label is printed on the record. Use its exact pose even with shaders enabled.
             label(pose, buffers, art != null ? art : DEFAULT_LABEL, light, overlay);
             pose.popPose();

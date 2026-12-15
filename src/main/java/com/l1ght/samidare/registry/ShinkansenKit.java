@@ -45,9 +45,9 @@ public final class ShinkansenKit {
             a("shinkansen_s0_nose_z4_r1", "新干线0系车头 5-2", "新幹線0系先頭 5-2", "Shinkansen Series 0 Nose 5-2", 0, cabBulkhead(false)),
             a("shinkansen_s0_nose_z4_r2", "新干线0系车头 5-3", "新幹線0系先頭 5-3", "Shinkansen Series 0 Nose 5-3", 0, cabBulkhead(true)),
             a("shinkansen_s0_nose_z4_r3", "新干线0系车头 5-4", "新幹線0系先頭 5-4", "Shinkansen Series 0 Nose 5-4", 0, Shape.b(0, 0, 0, 4, 4, 12, 3), Shape.b(0, 0, 12, 16, 4, 16, 3), Shape.b(0, 4, 0, 8, 8, 8, 3), Shape.b(0, 4, 8, 4, 8, 12, 3), Shape.b(0, 4, 12, 16, 8, 16, 3), Shape.b(0, 8, 0, 16, 12, 16, 3), Shape.b(8, 12, 8, 16, 16, 12, 3), Shape.b(4, 12, 12, 16, 16, 16, 3), Shape.b(12, 0, 0, 16, 4, 12, 1), Shape.b(0, 0, 12, 16, 4, 16, 1), Shape.b(8, 4, 0, 16, 8, 8, 1), Shape.b(12, 4, 8, 16, 8, 12, 1), Shape.b(0, 4, 12, 16, 8, 16, 1), Shape.b(0, 8, 0, 16, 12, 16, 1), Shape.b(0, 12, 8, 8, 16, 12, 1), Shape.b(0, 12, 12, 12, 16, 16, 1), Shape.b(0, 0, 12, 16, 4, 16, 2), Shape.b(0, 4, 12, 16, 8, 16, 2), Shape.b(0, 8, 0, 16, 12, 8, 2), Shape.b(0, 8, 8, 4, 12, 12, 2), Shape.b(12, 8, 8, 16, 12, 12, 2), Shape.b(0, 8, 12, 16, 12, 16, 2), Shape.b(0, 12, 0, 16, 16, 16, 2), Shape.b(0, 0, 12, 16, 4, 16, 0), Shape.b(0, 4, 12, 16, 8, 16, 0), Shape.b(0, 8, 0, 16, 12, 8, 0), Shape.b(0, 8, 8, 4, 12, 12, 0), Shape.b(12, 8, 8, 16, 12, 12, 0), Shape.b(0, 8, 12, 16, 12, 16, 0), Shape.b(0, 12, 0, 16, 16, 16, 0)),
-            a("shinkansen_s0_end_z0_r0", "新干线0系车端 1", "新幹線0系車端 1", "Shinkansen Series 0 Car End 1", 0, Shape.b(0, 3, 0, 16, 16, 16)),
-            a("shinkansen_s0_end_z0_r1", "新干线0系车端 2", "新幹線0系車端 2", "Shinkansen Series 0 Car End 2", 0, Shape.b(0, 0, 0, 16, 16, 16)),
-            a("shinkansen_s0_end_z0_r2", "新干线0系车端 3", "新幹線0系車端 3", "Shinkansen Series 0 Car End 3", 0, Shape.b(0, 0, 0, 16, 16, 16)),
+            a("shinkansen_s0_end_z0_r0", "新干线0系车端 1", "新幹線0系車端 1", "Shinkansen Series 0 Car End 1", 0, ShinkansenEnd.row(0)),
+            a("shinkansen_s0_end_z0_r1", "新干线0系车端 2", "新幹線0系車端 2", "Shinkansen Series 0 Car End 2", 0, ShinkansenEnd.row(1)),
+            a("shinkansen_s0_end_z0_r2", "新干线0系车端 3", "新幹線0系車端 3", "Shinkansen Series 0 Car End 3", 0, ShinkansenEnd.row(2)),
             a("shinkansen_s0_end_z0_r3", "新干线0系车端 4", "新幹線0系車端 4", "Shinkansen Series 0 Car End 4", 0, Shape.b(0, 0, 2, 16, 12, 16)),
             a("shinkansen_n700s_side_skirt", "新干线N700S车身裙板", "新幹線N700S車体裾", "Shinkansen N700S Side Skirt", 0, Shape.b(0, 3, 0, 16, 16, 16)),
             a("shinkansen_n700s_side_lower", "新干线N700S车身腰板", "新幹線N700S車体腰板", "Shinkansen N700S Side Waist Panel", 0, Shape.b(0, 0, 0, 16, 16, 1.2)),
@@ -88,9 +88,9 @@ public final class ShinkansenKit {
             a("shinkansen_n700s_nose_z7_r1", "新干线N700S车头 8-2", "新幹線N700S先頭 8-2", "Shinkansen N700S Nose 8-2", 0, cabBulkhead(false)),
             a("shinkansen_n700s_nose_z7_r2", "新干线N700S车头 8-3", "新幹線N700S先頭 8-3", "Shinkansen N700S Nose 8-3", 0, cabBulkhead(true)),
             a("shinkansen_n700s_nose_z7_r3", "新干线N700S车头 8-4", "新幹線N700S先頭 8-4", "Shinkansen N700S Nose 8-4", 0, Shape.b(0, 0, 0, 4, 4, 12, 3), Shape.b(0, 0, 12, 16, 4, 16, 3), Shape.b(0, 4, 0, 16, 8, 4, 3), Shape.b(0, 4, 4, 8, 8, 8, 3), Shape.b(0, 4, 8, 4, 8, 12, 3), Shape.b(0, 4, 12, 16, 8, 16, 3), Shape.b(0, 8, 0, 16, 12, 16, 3), Shape.b(4, 12, 12, 16, 16, 16, 3), Shape.b(12, 0, 0, 16, 4, 12, 1), Shape.b(0, 0, 12, 16, 4, 16, 1), Shape.b(0, 4, 0, 16, 8, 4, 1), Shape.b(8, 4, 4, 16, 8, 8, 1), Shape.b(12, 4, 8, 16, 8, 12, 1), Shape.b(0, 4, 12, 16, 8, 16, 1), Shape.b(0, 8, 0, 16, 12, 16, 1), Shape.b(0, 12, 12, 12, 16, 16, 1), Shape.b(0, 0, 12, 16, 4, 16, 2), Shape.b(0, 4, 12, 16, 8, 16, 2), Shape.b(0, 8, 0, 16, 12, 16, 2), Shape.b(0, 12, 12, 16, 16, 16, 2), Shape.b(0, 0, 12, 16, 4, 16, 0), Shape.b(0, 4, 12, 16, 8, 16, 0), Shape.b(0, 8, 0, 16, 12, 16, 0), Shape.b(0, 12, 12, 16, 16, 16, 0)),
-            a("shinkansen_n700s_end_z0_r0", "新干线N700S车端 1", "新幹線N700S車端 1", "Shinkansen N700S Car End 1", 0, Shape.b(0, 3, 0, 16, 16, 16)),
-            a("shinkansen_n700s_end_z0_r1", "新干线N700S车端 2", "新幹線N700S車端 2", "Shinkansen N700S Car End 2", 0, Shape.b(0, 0, 0, 16, 16, 16)),
-            a("shinkansen_n700s_end_z0_r2", "新干线N700S车端 3", "新幹線N700S車端 3", "Shinkansen N700S Car End 3", 0, Shape.b(0, 0, 0, 16, 16, 16)),
+            a("shinkansen_n700s_end_z0_r0", "新干线N700S车端 1", "新幹線N700S車端 1", "Shinkansen N700S Car End 1", 0, ShinkansenEnd.row(0)),
+            a("shinkansen_n700s_end_z0_r1", "新干线N700S车端 2", "新幹線N700S車端 2", "Shinkansen N700S Car End 2", 0, ShinkansenEnd.row(1)),
+            a("shinkansen_n700s_end_z0_r2", "新干线N700S车端 3", "新幹線N700S車端 3", "Shinkansen N700S Car End 3", 0, ShinkansenEnd.row(2)),
             a("shinkansen_n700s_end_z0_r3", "新干线N700S车端 4", "新幹線N700S車端 4", "Shinkansen N700S Car End 4", 0, Shape.b(0, 0, 2, 16, 12, 16)));
 
     private static ExportedBlocks.Asset a(String id, String zh, String ja, String en, int light, double[]... boxes) {
