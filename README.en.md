@@ -14,7 +14,7 @@
 
 Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. Build a row of shops from concrete, curtain walls, and roof tiles. Lay out an intersection with tactile paving, curbs, and traffic lights. Outfit the shops and tram stops with their own fixtures, signs, and interiors.
 
-**[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)**
+**[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)** · **[Performance](#sra)**
 
 ## 0.1.6 · Tables and decorations
 
@@ -92,6 +92,19 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 | **Trains and level crossings** | Pick a train placer from the Samidare Trams tab. Face along the train's length and right-click open ground or straight, level track. Crossing lights and barriers run in a synchronized cycle by default. Sneak and right-click with an empty hand to switch to redstone control. Right-click ticket gates with an empty hand to open or close them. |
 | **Shop and household fixtures** | Convenience-store automatic doors open as you approach. Sneak and right-click with an empty hand to change a vending machine’s color or switch an outdoor AC fan. Other appliances have controls suited to their fixtures. |
 | **Furniture and street fixtures** | Sit on supported seats. Openable trash cans have closed, open-empty, and open-filled appearances. |
+
+<a name="sra"></a>
+
+## Development / Technical Notes
+
+**Samidare Rendering Architecture (SRA) · 0.1.6**
+
+- **No setup needed.** Samidare now builds inventory models on demand, loads less redundant street model data and skips more hidden faces on asphalt, glass and street trees.
+- **Memory.** In an empty world on NeoForge 1.21.1 (3 GiB heap limit, no shaders or Create), client Java heap use after garbage collection fell from 3,047 MiB in 0.1.5 to 1,704 MiB in the 0.1.6 release candidate. That saved **1.31 GiB (44%)** in this test. Results will vary by modpack.
+- **Compatibility.** Fixed black-and-purple doors, ATMs, arcade cabinets and kitchen furniture in affected Fabric 1.21.1 packs. No separate patch is needed. Improved EntityCulling compatibility for moving parts such as swing seats and claw machine claws.
+- **What’s next?** `/samidareconfig` has separate options for distant trees and bridges (LOD) and distant device details. Both default to off. We haven’t measured a consistent frame rate gain with shaders and LabPBR in the city from our trailer. Next we want to test tiled roofs, platform warning strips and sports netting.
+
+[Full technical notes: Same city, different rendering →](docs/technical-notes/sra-0.1.6/README.en.md)
 
 ## Install and build
 
