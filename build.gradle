@@ -186,6 +186,8 @@ tasks.named('processResources') {
     rename 'terminal-sans-OFL.txt', 'terminal-sans-ofl.txt'
 }
 
+apply from: 'gradle/sra-textures.gradle'
+
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -212,6 +214,7 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 tasks.named("jar") {
+    exclude '.cache/**'
     archiveClassifier = "neoforge-${minecraft_version}"
     from("LICENSE") {
         into "META-INF"

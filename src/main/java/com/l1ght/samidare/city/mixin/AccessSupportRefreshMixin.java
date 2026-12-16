@@ -24,6 +24,7 @@ abstract class AccessSupportRefreshMixin implements PanelChunkRefresh.Owner {
         var level = (ServerLevel) (Object) this;
         if (oldState == newState || !level.getServer().isSameThread()) return;
         SurfaceActions.changed(level, pos, oldState, newState);
+        com.l1ght.samidare.court.CourtStore.changed(level, pos, oldState, newState);
         StreetBlock.refreshAccessNear(level, pos, oldState, newState);
     }
 }

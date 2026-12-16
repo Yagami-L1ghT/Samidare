@@ -14,6 +14,7 @@ public final class Samidare {
     public Samidare(IEventBus modBus, ModContainer container) {
         SamidareContent.register(modBus);
         com.l1ght.samidare.tabletop.SurfaceStore.register(modBus);
+        com.l1ght.samidare.court.CourtStore.register(modBus);
         com.l1ght.samidare.music.MusicSettings.register(container);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.block.MultiBlock::allowPruning);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::load);

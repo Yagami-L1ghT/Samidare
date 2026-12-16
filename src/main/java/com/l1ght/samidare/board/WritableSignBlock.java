@@ -54,6 +54,9 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     public WritableSignBlock plane(String id) {
         nameplate = id.startsWith("nameplate_");
         plane = switch (id) {
+            // The end caps are wider and deeper than the actual insert. Keep even aligned italics inside it.
+            case "shop_sign_horizontal" -> new double[]{1.6, 2.6, 13.3, 14.4, 13.4, 16};
+            case "shop_sign_vertical" -> new double[]{2.6, 1.6, 13.3, 13.4, 14.4, 16};
             case "menu_board" -> new double[]{2, 2, 14.9, 14, 14, 16};
             case "building_number" -> new double[]{5.4, 4.6, 14.9, 10.6, 11.4, 16};
             case "floor_sign" -> new double[]{4.4, 5.6, 14.9, 11.6, 10.4, 16};

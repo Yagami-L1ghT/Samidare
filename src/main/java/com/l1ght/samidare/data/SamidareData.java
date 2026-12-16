@@ -87,6 +87,90 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class SamidareData {
+    private static void courtLabels(int language, java.util.function.BiConsumer<String, String> add) {
+        String[][] labels = {
+                {"line", "直线", "直線", "Line", "直線"},
+                {"arc", "三点弧", "三点円弧", "3-point arc", "三點弧"},
+                {"circle", "中圈", "円", "Circle", "中圈"},
+                {"parallel", "平行复制", "平行複製", "Parallel", "平行複製"},
+                {"erase", "擦除一笔", "一本消す", "Erase stroke", "擦除一筆"},
+                {"preset", "逐格铺设", "ブロック配置", "Tile by tile", "逐格鋪設"},
+                {"help.line", "右键点起点和终点。可斜着画，也可以走到远处再点下一处。", "右クリックで始点と終点を指定。斜めも可能です。", "Right-click the start and end. Walk between points for longer lines.", "右鍵點起點和終點。可斜著畫，也可以走到遠處再點下一處。"},
+                {"help.arc", "依次点起点、弧线经过的位置和终点。三点共线时画成直线。", "始点、通過点、終点の順に指定。一直線に並ぶと直線になります。", "Pick start, a point on the arc, then end. Collinear points draw a line.", "依次點起點、弧線經過的位置和終點。三點共線時畫成直線。"},
+                {"help.circle", "先点圆心，走到圆边再点一次。线宽不改变半径。", "中心を指定し、円周をもう一度クリック。", "Pick the centre, then a point on the rim to set the radius.", "先點圓心，走到圓邊再點一次。線寬不改變半徑。"},
+                {"help.parallel", "右键原线，按原线宽度等距复制。圆弧和中圈半径随间距改变。", "元の線を右クリック。線幅を保ち等間隔に複製します。", "Right-click a stroke to offset it. Copies preserve its width and can be erased individually.", "右鍵原線，按原線寬度等距複製。圓弧和中圈半徑隨間距改變。"},
+                {"help.erase", "瞄准橙色高亮的一笔，右键擦除。交叉处可以从旁边选线。", "オレンジ色の線を右クリックで消去。交点を避けて選択してください。", "Right-click the highlighted stroke. Aim away from intersections to select one line.", "瞄準橙色亮起的一筆，右鍵擦除。交叉處可以從旁邊選線。"},
+                {"help.preset", "使用原来的白线方块。放下后空手右键切换直线和十字。", "従来の白線ブロック。設置後、素手で右クリックして直線と十字を切り替えます。", "Place the original tile. Right-click it with an empty hand to swap straight and cross.", "使用原來的白線方塊。放下後空手右鍵切換直線和十字。"},
+                {"width", "线宽 %s/32", "線幅 %s/32", "Width %s/32", "線寬 %s/32"},
+                {"tiles", "%s 格", "%s マス", "%s blocks", "%s 格"},
+                {"snap", "吸附 %s 格", "スナップ %s", "Grid %s", "吸附 %s 格"},
+                {"gap", "间距 %s 格", "間隔 %s", "Gap %s", "間距 %s 格"},
+                {"copies", "复制 %s 条", "%s 本", "Copies %s", "複製 %s 條"},
+                {"out", "方向  ＋  右侧 / 外圈", "方向 ＋ 右 / 外側", "Direction  +  Right / Outward", "方向  ＋  右側 / 外圈"},
+                {"in", "方向  −  左侧 / 内圈", "方向 − 左 / 内側", "Direction  −  Left / Inward", "方向  −  左側 / 內圈"},
+                {"undo", "撤回  Ctrl+Z", "元に戻す  Ctrl+Z", "Undo  Ctrl+Z", "復原  Ctrl+Z"},
+                {"controls", "左键退回上一个点。Ctrl+Z 撤回。生存模式每笔消耗一份白线。", "左クリックで一点戻る。Ctrl+Z で取り消し。サバイバルでは一本につき白線を一つ消費。", "Left-click to go back a point. Ctrl+Z to undo. Survival uses one item per stroke.", "左鍵退回上一個點。Ctrl+Z 復原。生存模式每筆消耗一份白線。"},
+                {"hint", "%s 划线手册   Shift+滚轮 换模式   Ctrl+Z 撤回", "%s 白線手帳   Shift+ホイール 切替   Ctrl+Z 戻す", "%s Field book   Shift+wheel Mode   Ctrl+Z Undo", "%s 劃線手冊   Shift+滾輪 換模式   Ctrl+Z 復原"},
+                {"floors", "适用枫木运动地板、弹性地板、跑道与缓冲地垫", "体育館の床、陸上トラック、ゴムマットに対応", "For sports floors, running tracks and rubber mats", "適用楓木運動地板、彈性地板、跑道與緩衝地墊"},
+                {"old", "放下后空手右键切换直线或十字", "設置後、素手で直線と十字を切替", "Empty hand to switch straight / cross", "放下後空手右鍵切換直線或十字"},
+                {"repeat", "复制 %s 条  ·  间距 %s 格", "%s 本複製  ·  間隔 %s", "%s copies  ·  Offset %s", "複製 %s 條  ·  間距 %s 格"},
+                {"point", "右键定点  %s / %s   吸附 %s 格", "右クリック %s / %s   スナップ %s", "Right-click %s / %s   Grid %s", "右鍵定點  %s / %s   吸附 %s 格"},
+                {"floor", "请对准连续、等高的运动地面", "同じ高さの運動用床を指定してください", "Use a continuous, level sports surface", "請對準連續、等高的運動地面"},
+                {"select", "瞄准已有的自由场线", "描いた線を選択してください", "Aim at an existing drawn stroke", "瞄準已有的自由場線"},
+                {"size", "请调整点位、跨度或半径", "位置、長さ、半径を調整してください", "Adjust the points, span or radius", "請調整點位、跨度或半徑"},
+                {"unloaded", "有区块尚未加载，整笔保留原状", "未読込のチャンクがあります。変更なし", "A chunk is not loaded. No changes made.", "有區塊尚未載入，整筆保留原狀"},
+                {"denied", "当前无法在这里划线或擦除", "ここでは編集できません", "Cannot edit this area", "目前無法在這裡劃線或擦除"},
+                {"limit", "这里的线条太密了", "この場所の線が多すぎます", "Too many markings in this area", "這裡的線條太密了"},
+                {"expired", "请重新选择起点", "始点を選び直してください", "Pick the starting point again", "請重新選擇起點"},
+                {"empty", "没有可撤回的笔画", "戻せる線がありません", "No strokes to undo", "沒有可復原的筆畫"},
+                {"gone", "这条线已经移除了", "この線は既に消えています", "Stroke already removed", "這條線已經移除了"},
+                {"cost", "白线不足，每笔消耗一份", "白線が足りません。一本につき一つ必要です", "One item required per stroke", "白線不足，每筆消耗一份"},
+                {"duplicate", "这里已经有同一条线了", "同じ線があります", "This stroke already exists", "這裡已經有同一條線了"},
+                {"painted", "已划线", "白線を引きました", "Stroke added", "已劃線"},
+                {"erased", "已擦除一笔", "一本消しました", "Stroke erased", "已擦除一筆"},
+                {"undone", "已撤回一笔", "一本戻しました", "Stroke undone", "已復原一筆"}
+        };
+        for (var row : labels) add.accept("court.samidare." + row[0], row[language + 1]);
+    }
+
+    private static void boardLabels(int language, java.util.function.BiConsumer<String, String> add) {
+        String[][] labels = {
+                {"draw", "画画", "手描き", "Draw", "畫畫"},
+                {"write", "写字", "文字入力", "Write", "寫字"},
+                {"undo", "撤回", "元に戻す", "Undo", "復原"},
+                {"redo", "重做", "やり直す", "Redo", "重做"},
+                {"clear", "清空画迹", "絵を消す", "Clear ink", "清空畫跡"},
+                {"brush", "笔粗 %s", "太さ %s", "Brush %s", "筆粗 %s"},
+                {"changed", "板面已改变，请重新打开后再编辑。", "板面が変更されました。開き直してください。", "Board changed. Reopen it to edit.", "板面已改變，請重新開啟後再編輯。"},
+                {"menu", "菜单暖帘", "お品書きのれん", "Menu noren", "菜單暖簾"},
+                {"nameL", "左幅 · 菜名或店招", "左・品名や屋号", "Left · Dish or sign", "左幅 · 菜名或店招"},
+                {"nameR", "右幅 · 菜名或店招", "右・品名や屋号", "Right · Dish or sign", "右幅 · 菜名或店招"},
+                {"priceL", "左幅 · 价格（可空）", "左・価格（任意）", "Left · Price (optional)", "左幅 · 價格（可空）"},
+                {"priceR", "右幅 · 价格（可空）", "右・価格（任意）", "Right · Price (optional)", "右幅 · 價格（可空）"},
+                {"left", "靠左", "左揃え", "Left", "靠左"},
+                {"center", "居中", "中央", "Center", "置中"},
+                {"right", "靠右", "右揃え", "Right", "靠右"},
+                {"size", "字号 %s%%", "文字 %s%%", "Size %s%%", "字級 %s%%"},
+                {"tracking", "字间距 %s", "字間 %s", "Tracking %s", "字距 %s"},
+                {"leading", "行间距 %s", "行間 %s", "Leading %s", "行距 %s"},
+                {"bold", "粗体", "太字", "Bold", "粗體"},
+                {"italic", "斜体", "斜体", "Italic", "斜體"},
+                {"underline", "下划线", "下線", "Underline", "底線"},
+                {"font.game", "字体 · 跟随游戏", "書体・ゲーム標準", "Font · Game", "字體 · 跟隨遊戲"},
+                {"font.sans", "字体 · 现代黑体", "書体・ゴシック", "Font · Gothic", "字體 · 現代黑體"},
+                {"font.mincho", "字体 · 日式明朝", "書体・明朝", "Font · Mincho", "字體 · 日式明朝"},
+                {"font.hand", "字体 · 手写", "書体・手書き", "Font · Handwritten", "字體 · 手寫"},
+                {"font.dot", "字体 · 日式点阵", "書体・ドット", "Font · JPN Pixel", "字體 · 日式點陣"},
+                {"font.tip", "点击切换展示字体，按住 Shift 反向切换。输入框始终跟随游戏。", "クリックで表示書体を変更。Shift＋クリックで逆順。入力欄は常にゲーム標準です。", "Click to change the display font. Shift-click goes back. The input field always uses your game font.", "點擊切換展示字體，按住 Shift 反向切換。輸入框始終跟隨遊戲。"},
+                {"reset", "重置排版", "書式リセット", "Reset", "重設排版"},
+                {"preview", "版面预览", "プレビュー", "Preview", "版面預覽"},
+                {"rows", "%s 行", "%s 行", "Rows: %s", "%s 行"},
+                {"vertical", "竖排 · %s 字高", "縦書き · %s 文字", "Vertical: %s", "直排 · %s 字高"},
+                {"fit", "已缩放适配", "自動縮小", "Fitted", "已縮放適配"}
+        };
+        for (var row : labels) add.accept("screen.samidare.layout." + row[0], row[language + 1]);
+    }
+
     private static void settings(int language, java.util.function.BiConsumer<String, String> add) {
         try (var reader = new java.io.InputStreamReader(java.util.Objects.requireNonNull(
                 SamidareData.class.getResourceAsStream("/assets/samidare/settings.json")), java.nio.charset.StandardCharsets.UTF_8)) {
@@ -327,7 +411,10 @@ public final class SamidareData {
                         com.l1ght.samidare.terminal.Terminals.translations(language, this::add);
                         com.l1ght.samidare.music.MusicPlayers.translations(language, this::add);
                         Tabletop.translations(language, this::add);
+                        com.l1ght.samidare.school.SchoolCatalog.translations(language, this::add);
                         settings(language, this::add);
+                        boardLabels(language, this::add);
+                        courtLabels(language, this::add);
                         for (var fixture : ShrineContent.FIXTURES) {
                             add(block(fixture.id()), withBackingName(fixture.id(), fixture.name().localized(language), language));
                         }
@@ -354,7 +441,12 @@ public final class SamidareData {
                         add(MOD_DESCRIPTION, TRADITIONAL_DESCRIPTION);
                         com.l1ght.samidare.music.MusicPlayers.translations(3, this::add);
                         Tabletop.translations(3, this::add);
+                        com.l1ght.samidare.school.SchoolCatalog.translations(3, this::add);
                         settings(3, this::add);
+                        boardLabels(3, this::add);
+                        courtLabels(3, this::add);
+                        add("block.samidare.restaurant_noren_menu_indigo", "靛藍菜單暖簾");
+                        add("block.samidare.restaurant_noren_menu_white", "米白菜單暖簾");
                         JoineryContent.translations(3, this::add);
                         add("block.samidare.station_platform_wall", "半高月台固定柵");
                         add("tooltip.samidare.platform_wall_join", "可橫向連接同款牆段及半高月台門的外端。固定牆段不會開門。");
@@ -395,6 +487,12 @@ public final class SamidareData {
             "school_student_desk_storage_stack", "school_student_chair_stack", "koban_reception_counter", "koban_notice_board");
 
     private static net.minecraft.tags.TagKey<Block> mineTag(String id) {
+        var school = com.l1ght.samidare.school.SchoolCatalog.ALL.get(id);
+        if (school != null) return switch (school.material()) {
+            case WOOD -> BlockTags.MINEABLE_WITH_AXE;
+            case CLOTH, GLASS -> null;
+            default -> BlockTags.MINEABLE_WITH_PICKAXE;
+        };
         if (JoineryContent.ALL.stream().anyMatch(spec -> spec.id().equals(id))) return BlockTags.MINEABLE_WITH_AXE;
         String base = id.replaceFirst("_(slab|stairs|wall|plate|column|coping|skirting|end)$", "");
         if (id.startsWith("shrine_")) {

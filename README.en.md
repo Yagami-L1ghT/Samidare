@@ -16,11 +16,13 @@ Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. 
 
 **[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)** · **[Performance](#sra)**
 
-## 0.1.6 · Tables and decorations
+## 0.1.7 · After School
 
-Set a cream soda, a pudding and a little `07` sign on one café table. Press **V** to rotate the preview and right-click to place a piece. Left-click to pick it up, or sneak and right-click with an empty hand to rotate it in place. Use `/samidareconfig` to adjust previews and distant detail.
+Hang a satchel from a desk and sketch a seating plan beside the duty roster on the blackboard. In the gym, hold **Court Line** and press **V** to draw a three-point arc, then copy it into parallel running lanes.
 
-[Read the changelog](CHANGELOG.md) · [Download 0.1.6](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.6). Back up existing saves, keep the same Minecraft version and loader, and replace the old JAR on both client and server.
+This release adds **82 blocks**, including classroom and gym fixtures, modular curtains and writable menu noren. [Read the changelog](CHANGELOG.md) · [Download 0.1.7](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.7)
+
+Back up existing worlds and update the server and clients together. If you use LabPBR, replace the old ZIP with the matching 0.1.7 pack.
 
 ## In-game views
 

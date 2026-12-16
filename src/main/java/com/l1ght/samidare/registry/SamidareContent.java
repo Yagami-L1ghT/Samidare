@@ -234,6 +234,7 @@ public final class SamidareContent {
         com.l1ght.samidare.item.TrainPlacer.register();
         com.l1ght.samidare.terminal.Terminals.register();
         com.l1ght.samidare.music.MusicPlayers.register();
+        com.l1ght.samidare.school.SchoolCatalog.register();
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
@@ -541,6 +542,8 @@ public final class SamidareContent {
         if (asset.id().startsWith("green_mesh_") && asset.id().endsWith("_post")) {
             return new MeshPostBlock(properties, asset.id(), asset.boxes());
         }
+        if (asset.id().startsWith("restaurant_noren_menu_"))
+            return new com.l1ght.samidare.board.MenuNorenBlock(properties, asset.boxes()[0], asset.id().endsWith("_indigo"));
         if (com.l1ght.samidare.board.WritableSignBlock.writable(asset.id())) {
             boolean powered = asset.style() == ExportedBlocks.Style.POWERED;
             if (powered) properties.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? asset.light() : 0);

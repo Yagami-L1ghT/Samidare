@@ -39,14 +39,14 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
     static void register(ModelEvent.RegisterAdditional event) {
         event.register(model(SODA));
         for (var f:Tabletop.FAMILIES.values()) if (!f.furniture())
-            for (var view:f.views()) event.register(model("tabletop/"+view.model()));
+            for (var view:f.views()) event.register(model(view.modelPath()));
     }
     static void wrap(ModelEvent.ModifyBakingResult event) {
         var atlas=event.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS,Tabletop.key("block/tabletop/number_faces")));
         var models=new HashMap<String,BakedModel>();
         models.put(SODA,event.getModels().get(model(SODA)));
         for (var f:Tabletop.FAMILIES.values()) if (!f.furniture()) for (var view:f.views()) {
-            models.put(view.model(),Objects.requireNonNull(event.getModels().get(model("tabletop/"+view.model())),view.model()));
+            models.put(view.model(),Objects.requireNonNull(event.getModels().get(model(view.modelPath())),view.model()));
         }
         var library=new Library(Map.copyOf(models),atlas);
         event.getModels().replaceAll((key,baked)->{

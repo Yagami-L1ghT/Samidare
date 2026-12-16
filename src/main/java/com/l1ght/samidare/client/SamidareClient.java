@@ -48,6 +48,9 @@ public final class SamidareClient {
     @SubscribeEvent
     public static void reload(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) resources -> {
+            BoardLayout.clear();
+            DrawingAtlas.clear();
+            BoardFonts.reload(resources);
             SignGlyphs.reload(resources);
             StationSignTexture.reload(resources);
             com.l1ght.samidare.client.music.TurntableRenderer.clearLabels();
@@ -133,9 +136,12 @@ public final class SamidareClient {
         GroundLitterModel.wrap(event);
         GardenPlantModel.wrap(event);
         NameplateMountModel.wrap(event);
+        com.l1ght.samidare.client.sra.StructuralDetail.wrap(event);
         RoofWallModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
         TabletopModel.wrap(event);
+        CourtSurfaceModel.wrap(event);
+        var samples = new FloorBakedModel.Samples();
         Map<String, FloorBakedModel.Tiles> materials = new HashMap<>();
         for (String[] material : FloorMaterials.ALL) {
             TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];
@@ -144,7 +150,7 @@ public final class SamidareClient {
                         "block/floor/" + FloorMaterials.texture(material[0]) + "_v" + variant);
                 sprites[variant] = event.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS, name));
             }
-            var tiles = new FloorBakedModel.Tiles(sprites);
+            var tiles = new FloorBakedModel.Tiles(sprites, samples);
             for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, tiles);
         }
         event.getModels().replaceAll((id, model) -> {

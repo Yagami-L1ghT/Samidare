@@ -1,8 +1,8 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.client.sra.RenderBudget;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import java.util.stream.IntStream;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -19,15 +19,25 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<Integer> SAMPLE = new ModelProperty<>();
+    private static final ModelData[] POSITIONS = IntStream.range(0, 192)
+            .mapToObj(i -> ModelData.builder().with(SAMPLE, i).build()).toArray(ModelData[]::new);
+
+    // Sparse: allocate only sampled pairs, not 48 slots on every new face. Each of the
+    // 3 variants × 4 × 4 cells has an independent identity-keyed, reload-local budget.
+    static final class Samples {
+        private final QuadCopies[] cells = IntStream.range(0, 48)
+                .mapToObj(i -> new QuadCopies(RenderBudget.FLOOR_FACES / 48)).toArray(QuadCopies[]::new);
+    }
+
     // All stairs, corners, slabs and their block states use the same three source images.
     // Owned by this reload only. Don't pin transient quads supplied by other model wrappers.
     static final class Tiles {
         final TextureAtlasSprite[] sprites;
         final boolean[] compatible;
-        final Map<BakedQuad, AtomicReferenceArray<BakedQuad>> samples = new com.google.common.collect.MapMaker()
-                .weakKeys().makeMap();
+        final Samples samples;
 
-        Tiles(TextureAtlasSprite[] sprites) {
+        Tiles(TextureAtlasSprite[] sprites, Samples samples) {
+            this.samples = samples;
             this.sprites = sprites;
             compatible = compatibleEdges(sprites);
         }
@@ -49,8 +59,9 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
         hash ^= hash >>> 17;
         hash *= 0x9E3779B97F4A7C15L;
         int variant = (int) Math.floorMod(hash ^ (hash >>> 32), 3);
-        return super.getModelData(level, pos, state, data).derive()
-                .with(SAMPLE, (x & 3) | (y & 3) << 2 | (z & 3) << 4 | variant << 6).build();
+        int key = (x & 3) | (y & 3) << 2 | (z & 3) << 4 | variant << 6;
+        var parent = super.getModelData(level, pos, state, data);
+        return parent == ModelData.EMPTY ? POSITIONS[key] : parent.derive().with(SAMPLE, key).build();
     }
 
     @Override
@@ -62,10 +73,11 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
         if (quads.isEmpty()) return quads;
         int x = key & 3, y = (key >> 2) & 3, z = (key >> 4) & 3;
         int variant = tiles.compatible[key >> 6] ? key >> 6 : 0;
-        var out = new BakedQuad[quads.size()];
-        for (int i = 0; i < out.length; i++) {
+        var out = quads.size() == 1 ? null : new BakedQuad[quads.size()];
+        for (int i = 0; i < quads.size(); i++) {
             BakedQuad quad = quads.get(i);
             if (!quad.getSprite().contents().name().equals(tiles.sprites[0].contents().name())) {
+                if (out == null) return quads;
                 out[i] = quad;
                 continue;
             }
@@ -74,12 +86,14 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
             int u = axis == Direction.Axis.X ? z : x;
             int v = axis == Direction.Axis.Y ? z : y;
             int index = (variant << 4) | (v << 2) | u;
-            var remapped = tiles.samples.computeIfAbsent(quad, ignored -> new AtomicReferenceArray<>(48));
-            BakedQuad result = remapped.get(index);
-            if (result == null) {
-                result = remap(quad, tiles.sprites[variant], u, v);
-                if (!remapped.compareAndSet(index, null, result)) result = remapped.get(index);
+            var cache = tiles.samples.cells[index];
+            BakedQuad result = cache.get(quad);
+            var sprite = tiles.sprites[variant];
+            if (result == null || result.getSprite() != sprite) {
+                result = remap(quad, sprite, u, v);
+                cache.put(quad, result);
             }
+            if (out == null) return List.of(result);
             out[i] = result;
         }
         return List.of(out);

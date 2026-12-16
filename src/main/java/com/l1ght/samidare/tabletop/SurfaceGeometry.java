@@ -50,6 +50,13 @@ public final class SurfaceGeometry {
         String id=Tabletop.id(s);
         var f=Tabletop.FAMILIES.get(id);
         var dir=front(s);
+        if (s.getBlock() instanceof com.l1ght.samidare.school.SchoolBlock school) {
+            // School meshes face +Z, unlike the original worktops. Clip the playing area
+            // per cell; the two strips alongside the centre net never become one plane.
+            var areas = java.util.Arrays.stream(school.surfaces(s))
+                    .map(a -> area(a[0],a[1],a[2],a[3],a[4])).toList();
+            return new Profile(dir.getOpposite(),areas,List.of(),false);
+        }
         if (f!=null) {
             var b=f.view(0).bounds();
             return new Profile(dir,List.of(area(b[0][0],b[0][2],b[1][0],b[1][2],f.top())),List.of(),false);

@@ -38,7 +38,7 @@ import org.lwjgl.glfw.GLFW;
 @EventBusSubscriber(modid = Samidare.MOD_ID, value = Dist.CLIENT)
 public final class PlacementPreview {
     private static final KeyMapping ROTATE = new KeyMapping("settings.samidare.rotate", new IKeyConflictContext() {
-        @Override public boolean isActive() { return plan != null && held(Minecraft.getInstance()) != null; }
+        @Override public boolean isActive() { return CourtClient.holding() || plan != null && held(Minecraft.getInstance()) != null; }
         @Override public boolean conflicts(IKeyConflictContext other) { return this == other; }
     }, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.samidare");
     private static ClientLevel world;
@@ -89,6 +89,7 @@ public final class PlacementPreview {
         var mc = Minecraft.getInstance();
         var item = select(mc);
         while (ROTATE.consumeClick()) {
+            if (mc.screen == null && CourtClient.holding()) { CourtClient.open(); continue; }
             if (item == null || plan == null || !(mc.hitResult instanceof BlockHitResult hit)
                     || hit.getType() != HitResult.Type.BLOCK) continue;
             locked = (locked == null ? mc.player.getDirection() : locked).getClockWise();

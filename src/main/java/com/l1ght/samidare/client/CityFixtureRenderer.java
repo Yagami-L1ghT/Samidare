@@ -36,7 +36,9 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
         var state = data.getBlockState();
         if (level == null || !(state.getBlock() instanceof CityFixtureBlock block)) return;
         var spec = block.spec();
-        double time = level.getGameTime() + partialTick;
+        // long + float rounds the whole world clock to a float before assignment. On old
+        // worlds even successive ticks can then have exactly the same animation time.
+        double time = (double) level.getGameTime() + partialTick;
         int seats = data.seats();
         String phase = block.modelPose(state);
         double riderTime = time - 1;
