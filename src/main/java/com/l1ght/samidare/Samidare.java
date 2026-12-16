@@ -14,7 +14,7 @@ public final class Samidare {
         var modBus = net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
         var container = net.neoforged.fml.ModLoadingContext.get();
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlerEvent event) -> {
-            var bus = new com.l1ght.samidare.platform.Messages(event.registrar(MOD_ID).versioned("016.1"));
+            var bus = new com.l1ght.samidare.platform.Messages(event.registrar(MOD_ID).versioned("017.1"));
             com.l1ght.samidare.board.BoardPackets.register(bus);
             com.l1ght.samidare.board.SignTextPackets.register(bus);
             com.l1ght.samidare.board.DirectionBoardPackets.register(bus);
@@ -23,11 +23,13 @@ public final class Samidare {
             com.l1ght.samidare.shrine.ShrinePackets.register(bus);
             com.l1ght.samidare.terminal.TerminalNetwork.register(bus);
         com.l1ght.samidare.tabletop.SurfacePackets.register(bus);
+        com.l1ght.samidare.court.CourtPackets.register(bus);
         com.l1ght.samidare.placement.PlacementTurn.register(bus);
         com.l1ght.samidare.terminal.TerminalPolicy.register(bus);
         });
         SamidareContent.register(modBus);
         com.l1ght.samidare.tabletop.SurfaceStore.register(modBus);
+        com.l1ght.samidare.court.CourtStore.register(modBus);
         com.l1ght.samidare.music.MusicSettings.register(container);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.block.MultiBlock::allowPruning);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.l1ght.samidare.terminal.TerminalSettings::load);

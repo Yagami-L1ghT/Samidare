@@ -128,13 +128,13 @@ public final class PanelChunkRefresh {
         var sections = chunk.getSections();
         for (int index = 0; index < sections.length; index++) {
             var section = sections[index];
-            if (!section.maybeHas(PanelChunkRefresh::needsRefresh)) continue;
+            if (section.hasOnlyAir() || !section.maybeHas(PanelChunkRefresh::needsRefresh)) continue;
             int y0 = level.getSectionYFromSectionIndex(index) * 16;
             for (int y = 0; y < 16; y++) {
                 for (int z = 0; z < 16; z++) {
                     for (int x = 0; x < 16; x++) {
-                        if (!needsRefresh(section.getBlockState(x, y, z))) continue;
-                        refreshAt(level, pos.set(x0 + x, y0 + y, z0 + z));
+                        var state = section.getBlockState(x, y, z);
+                        if (needsRefresh(state)) refreshAt(level, pos.set(x0 + x, y0 + y, z0 + z), state);
                     }
                 }
             }
@@ -144,14 +144,18 @@ public final class PanelChunkRefresh {
                     z0 + (side == Direction.SOUTH ? 15 : 0)).relative(side);
             LevelChunk neighbor = readyChunk(level, start);
             if (neighbor == null) continue;
+            boolean alongX = side.getAxis() == Direction.Axis.Z;
             for (int index = 0; index < sections.length; index++) {
                 var section = neighbor.getSections()[index];
-                if (!section.maybeHas(PanelChunkRefresh::needsNeighborRefresh)) continue;
+                if (section.hasOnlyAir() || !section.maybeHas(PanelChunkRefresh::needsNeighborRefresh)) continue;
                 int y0 = level.getSectionYFromSectionIndex(index) * 16;
                 for (int y = 0; y < 16; y++) {
                     for (int i = 0; i < 16; i++) {
-                        refreshAt(level, pos.set(start.getX() + (side.getAxis() == Direction.Axis.Z ? i : 0),
-                                y0 + y, start.getZ() + (side.getAxis() == Direction.Axis.X ? i : 0)));
+                        int x = start.getX() + (alongX ? i : 0), z = start.getZ() + (alongX ? 0 : i);
+                        var state = section.getBlockState(x & 15, y, z & 15);
+                        // A palette hit anywhere in this section is not a reason to run
+                        // unrelated fixtures, timers or cleanup on the entire border.
+                        if (needsNeighborRefresh(state)) refreshAt(level, pos.set(x, y0 + y, z), state);
                     }
                 }
             }
@@ -214,7 +218,11 @@ public final class PanelChunkRefresh {
     }
 
     private static void refreshAt(ServerLevel level, BlockPos pos) {
-        BlockState before = level.getBlockState(pos), after = before;
+        refreshAt(level, pos, level.getBlockState(pos));
+    }
+
+    private static void refreshAt(ServerLevel level, BlockPos pos, BlockState before) {
+        BlockState after = before;
         if (before.getBlock() instanceof StreetBlock signal && signal.cyclesSignal()) {
             signal.refreshSignal(level, pos, before);
         } else if (before.getBlock() instanceof CityFixtureBlock fixture && fixture.isVacantMember(before)) {

@@ -14,21 +14,21 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import com.l1ght.samidare.platform.Messages;
 
 public final class SignTextPackets {
-    public static final int LIMIT = 128;
+    public static final int LIMIT = BoardStyle.PRINT_LIMIT;
 
-    public record Edit(BlockPos pos, String text, int color, boolean glowing, float size) implements Message {
+    public record Edit(BlockPos pos, String text, int color, boolean glowing, float size, BoardStyle style) implements Message {
         public static final Type<Edit> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "sign_text_edit"));
         public static final StreamCodec<FriendlyByteBuf, Edit> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
-                .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size),
-                buf -> new Edit(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat()));
+                .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()),
+                buf -> new Edit(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat(), new BoardStyle(buf.readInt())));
         @Override public Type<Edit> type() { return TYPE; }
     }
 
-    public record Open(BlockPos pos, String text, int color, boolean glowing, float size) implements Message {
+    public record Open(BlockPos pos, String text, int color, boolean glowing, float size, BoardStyle style) implements Message {
         public static final Type<Open> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "sign_text_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
-                .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size),
-                buf -> new Open(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat()));
+                .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()),
+                buf -> new Open(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat(), new BoardStyle(buf.readInt())));
         @Override public Type<Open> type() { return TYPE; }
     }
 
@@ -44,12 +44,11 @@ public final class SignTextPackets {
 
     public static void open(ServerPlayer player, BlockPos pos) {
         WritableSignBlockEntity sign = target(player, pos);
-        if (sign != null) Messages.sendToPlayer(player, new Open(sign.getBlockPos(), sign.text, sign.color, sign.glowing, sign.size));
+        if (sign != null) Messages.sendToPlayer(player, new Open(pos, sign.text, sign.color, sign.glowing, sign.size, sign.style));
     }
 
     static String clip(String text) {
-        if (text.length() <= LIMIT) return text;
-        return text.substring(0, Character.isHighSurrogate(text.charAt(LIMIT - 1)) ? LIMIT - 1 : LIMIT);
+        return BoardStyle.clean(text, LIMIT, true);
     }
 
     private static final java.util.Map<java.util.UUID, Long> LAST_EDIT = new java.util.concurrent.ConcurrentHashMap<>();
@@ -61,9 +60,10 @@ public final class SignTextPackets {
         WritableSignBlockEntity sign = target(player, payload.pos);
         if (sign == null) return;
         String text = payload.text;
-        if (text.codePoints().anyMatch(code -> code == '§' || Character.getType(code) == Character.FORMAT
-                || Character.isISOControl(code) && code != '\n') || text.chars().filter(c -> c == '\n').count() > 7
-                || !Float.isFinite(payload.size) || payload.size < .3f || payload.size > 1f
+        if (!BoardStyle.validText(text, LIMIT) || !BoardStyle.validSize(payload.size) || !payload.style.valid()
+                || sign.getBlockState().getBlock() instanceof MenuNorenBlock curtain
+                && (!MenuNorenBlock.valid(text) || payload.color != curtain.ink || payload.glowing
+                || payload.size != 1 || !payload.style.equals(BoardStyle.DEFAULT.typeface(payload.style.typeface())))
                 || Arrays.stream(Board.PALETTE).noneMatch(color -> color == payload.color)) {
             player.displayClientMessage(Component.translatable("samidare.board.invalid"), true);
             return;
@@ -81,6 +81,7 @@ public final class SignTextPackets {
         sign.color = payload.color;
         sign.glowing = payload.glowing;
         sign.size = payload.size;
+        sign.style = payload.style;
         sign.update();
         if (block.run != WritableSignBlock.Run.NONE) block.applyContent(level, root, state, length, sign);
     }

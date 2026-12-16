@@ -1,6 +1,7 @@
 package com.l1ght.samidare.city.mixin;
 
 import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.client.sra.MultipartRule;
 import java.util.Map;
 import java.util.function.Predicate;
 import net.minecraft.client.renderer.block.model.multipart.Selector;
@@ -28,13 +29,15 @@ abstract class MultipartRuleMixin {
         if (entry != null && entry.getKey() == definition) result.setReturnValue(entry.getValue());
     }
 
-    @Inject(method = "getPredicate", at = @At("RETURN"), require = 0)
+    @Inject(method = "getPredicate", at = @At("RETURN"), cancellable = true, require = 0)
     private void samidare$rememberRule(StateDefinition<Block, BlockState> definition,
                                         CallbackInfoReturnable<Predicate<BlockState>> result) {
         if (samidare$compiledRule != null || result.getReturnValue() == null) return;
         var id = BuiltInRegistries.BLOCK.getKey(definition.getOwner());
         if (id != null && Samidare.MOD_ID.equals(id.getNamespace())) {
-            samidare$compiledRule = Map.entry(definition, result.getReturnValue());
+            var rule = new MultipartRule(result.getReturnValue());
+            samidare$compiledRule = Map.entry(definition, rule);
+            result.setReturnValue(rule);
         }
     }
 }
