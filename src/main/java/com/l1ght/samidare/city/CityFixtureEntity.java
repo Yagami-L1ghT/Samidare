@@ -1,5 +1,6 @@
 package com.l1ght.samidare.city;
 
+import com.l1ght.samidare.block.FurnitureSeat;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,8 @@ public final class CityFixtureEntity extends BlockEntity {
     private final UUID instance = UUID.randomUUID();
     private int revision;
     private int seats;
+    // Client only. Keep IDs, not entity references, and allocate only for occupied rides.
+    private int[] trackedMounts;
     private long leftHit;
     private long rightHit;
     private long transitionStart;
@@ -53,7 +56,31 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     public int seats() {
-        return seats;
+        int mask = seats;
+        if (trackedMounts == null || level == null) return mask;
+        // Passengers and the fixture arrive independently. A tracked rider is positive
+        // evidence even if the anchor still reports an empty seat. Beyond entity tracking
+        // range the server's block-entity mask remains the only source of occupancy.
+        for (int slot = 0; slot < trackedMounts.length; slot++) {
+            int id = trackedMounts[slot];
+            if (id != 0 && (mask & (1 << slot)) == 0 && level.getEntity(id) instanceof FurnitureSeat mount
+                    && !mount.isRemoved() && mount.isVehicle()) mask |= 1 << slot;
+        }
+        return mask;
+    }
+
+    public void trackClientMount(int slot, FurnitureSeat mount) {
+        if (slot < 0 || slot > 1 || level == null || !level.isClientSide) return;
+        if (mount.isVehicle()) {
+            if (trackedMounts == null) trackedMounts = new int[2];
+            trackedMounts[slot] = mount.getId();
+        } else if (trackedMounts != null && trackedMounts[slot] == mount.getId()) {
+            // A late dismount from the previous occupant must not clear a replacement.
+            trackedMounts[slot] = 0;
+            // Untracking the mount is not evidence that a distant rider got off.
+            if (!mount.isRemoved()) seats &= ~(1 << slot);
+            if (trackedMounts[0] == 0 && trackedMounts[1] == 0) trackedMounts = null;
+        }
     }
 
     public String previousPose() {

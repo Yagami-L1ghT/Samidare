@@ -10,6 +10,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.renderer.LightTexture;
@@ -24,7 +25,9 @@ final class SignGlyphs {
     private static final RenderType SURFACE = RenderType.entityCutout(new ResourceLocation("minecraft", "textures/misc/white.png"));
     private static final float DEPTH = 1.15f / 16;
     private static Map<Integer, Mask> masks = Map.of();
-    private static final Map<Integer, Mesh> MESHES = new HashMap<>();
+    private static final Map<Integer, Mesh> MESHES = new LinkedHashMap<>(128, .75f, true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<Integer, Mesh> entry) { return size() > 1024; }
+    };
 
     static void reload(ResourceManager resources) {
         var result = new HashMap<Integer, Mask>();
@@ -95,18 +98,30 @@ final class SignGlyphs {
         }
     }
 
-    static void draw(int codepoint, float x, float size, float slot, boolean glow, int light,
+    enum Finish { PAINT, GLOW, PROOF }
+
+    static void draw(int codepoint, float x, float size, float slot, Finish finish, int light,
             PoseStack.Pose pose, MultiBufferSource buffers) {
         Mesh mesh = MESHES.computeIfAbsent(codepoint, SignGlyphs::mesh);
         if (mesh.faces.isEmpty()) return;
         float scale = Math.min(slot * size / mesh.width, slot * size / mesh.height);
         float left = x + (slot - mesh.width * scale) / 2;
         float top = (slot - mesh.height * scale) / 2;
-        var out = buffers.getBuffer(SURFACE);
+        // A straight-on paper proof needs only the front strips: no side/back geometry or GUI item lighting.
+        boolean proof = finish == Finish.PROOF;
+        var out = buffers.getBuffer(proof ? RenderType.gui() : SURFACE);
         for (Face face : mesh.faces) {
+            if (proof) {
+                if (face.nz == -1) {
+                    for (int i = 0; i < face.points.length; i += 3) {
+                        out.vertex(pose.pose(), left + face.points[i] * scale, top + face.points[i+1] * scale, 0).color(0xFFFFFDF5).endVertex();
+                    }
+                }
+                continue;
+            }
             float tone = face.nz == -1 ? 1 : face.ny == -1 ? .81f : face.ny == 1 ? .52f : .66f;
             int rgb = (int) (tone * 255);
-            int packed = glow && face.nz == -1 ? LightTexture.FULL_BRIGHT : light;
+            int packed = finish == Finish.GLOW && face.nz == -1 ? LightTexture.FULL_BRIGHT : light;
             for (int i = 0; i < face.points.length; i += 3) {
                 out.vertex(pose.pose(), left + face.points[i] * scale, top + face.points[i+1] * scale, -.002f - face.points[i+2] * DEPTH)
                         .color(rgb, rgb, rgb, 255).uv(.5f, .5f).overlayCoords(OverlayTexture.NO_OVERLAY)

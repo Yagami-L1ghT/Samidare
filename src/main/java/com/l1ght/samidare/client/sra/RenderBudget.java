@@ -7,6 +7,10 @@ public final class RenderBudget {
     private static final long HEAP = Runtime.getRuntime().maxMemory();
     public static final int MASONRY_FACES = faceLimit(HEAP);
     public static final int TABLETOP_FACES = MASONRY_FACES * 2;
+    // Bound retained generated faces, not visible detail. A miss rebakes the original geometry.
+    public static final int URBAN_FACES = MASONRY_FACES * 6;
+    public static final int REFLECTED_FACES_PER_AXIS = MASONRY_FACES;
+    public static final int FLOOR_FACES = MASONRY_FACES * 4;
 
     static int faceLimit(long bytes) {
         return bytes <= 3584 * MIB ? 18_000 : bytes <= 6144 * MIB ? 36_000 : 60_000;

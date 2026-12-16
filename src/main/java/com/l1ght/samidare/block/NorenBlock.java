@@ -46,7 +46,11 @@ public class NorenBlock extends FacingBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!player.isShiftKeyDown() || !player.mayBuild()) return InteractionResult.PASS;
+        return cycle(s, level, pos, player);
+    }
+
+    public static InteractionResult cycle(BlockState s, Level level, BlockPos pos, Player player) {
+        if (!player.isShiftKeyDown() || !player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.PASS;
         if (!level.isClientSide) {
             level.setBlock(pos, s.setValue(Props.HANG, s.getValue(Props.HANG).next()), UPDATE_ALL);
             level.playSound(null, pos, s.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);

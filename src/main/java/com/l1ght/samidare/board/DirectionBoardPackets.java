@@ -63,14 +63,15 @@ public final class DirectionBoardPackets {
         }
         if (!(sign.getBlockState().getBlock() instanceof DirectionBoardBlock board)) return;
         var text = edit.text;
-        if (!text.primary().equals(clean(text.primary(), Text.PRIMARY_LIMIT))
+        if (!text.style().valid() || !BoardStyle.validSize(text.size())
+                || !text.primary().equals(clean(text.primary(), Text.PRIMARY_LIMIT))
                 || !text.secondary().equals(clean(text.secondary(), Text.PRIMARY_LIMIT))
                 || (!board.supportsSecondLine() && !text.secondary().isEmpty())
                 || !text.english().equals(clean(text.english(), Text.ENGLISH_LIMIT))) {
             player.displayClientMessage(Component.translatable("samidare.board.invalid"), true);
             return;
         }
-        var changed = new Text(text.primary().strip(), text.secondary().strip(), text.english().strip(), text.arrow());
+        var changed = new Text(text.primary().strip(), text.secondary().strip(), text.english().strip(), text.arrow(), text.size(), text.style());
         if (!changed.equals(sign.text())) sign.setText(changed);
     }
 
@@ -87,25 +88,17 @@ public final class DirectionBoardPackets {
     }
 
     static String clean(String text, int limit) {
-        int end = Math.min(text.length(), limit);
-        if (end > 0 && Character.isHighSurrogate(text.charAt(end - 1))) end--;
-        StringBuilder result = new StringBuilder(end);
-        text.substring(0, end).codePoints().forEach(code -> {
-            if (code != '§' && !Character.isISOControl(code)
-                    && Character.getType(code) != Character.FORMAT && Character.getType(code) != Character.SURROGATE
-                    && code != 0x2028 && code != 0x2029) result.appendCodePoint(code);
-        });
-        return result.toString();
+        return BoardStyle.clean(text, limit, false);
     }
 
     private static Text readText(FriendlyByteBuf buf) {
         return new Text(buf.readUtf(Text.PRIMARY_LIMIT), buf.readUtf(Text.PRIMARY_LIMIT),
-                buf.readUtf(Text.ENGLISH_LIMIT), buf.readEnum(Arrow.class));
+                buf.readUtf(Text.ENGLISH_LIMIT), buf.readEnum(Arrow.class), buf.readFloat(), new BoardStyle(buf.readInt()));
     }
 
     private static void writeText(FriendlyByteBuf buf, Text text) {
         buf.writeUtf(text.primary(), Text.PRIMARY_LIMIT).writeUtf(text.secondary(), Text.PRIMARY_LIMIT)
-                .writeUtf(text.english(), Text.ENGLISH_LIMIT).writeEnum(text.arrow());
+                .writeUtf(text.english(), Text.ENGLISH_LIMIT).writeEnum(text.arrow()).writeFloat(text.size()).writeInt(text.style().bits());
     }
 
     private static ResourceLocation id(String path) {
