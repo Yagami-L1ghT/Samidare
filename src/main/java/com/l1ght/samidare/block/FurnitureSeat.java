@@ -1,6 +1,7 @@
 package com.l1ght.samidare.block;
 
 import com.l1ght.samidare.city.CityFixtureBlock;
+import com.l1ght.samidare.city.CityFixtureEntity;
 import com.l1ght.samidare.city.CityFixtureSeats;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.Optional;
@@ -109,7 +110,15 @@ public final class FurnitureSeat extends Entity {
     @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
-        if (!isVehicle()) setOccupied(false);
+        if (isVehicle()) return;
+        if (!level().isClientSide) {
+            setOccupied(false);
+        } else {
+            var anchor = entityData.get(CITY_SUPPORT).orElse(null);
+            if (anchor != null && level().hasChunkAt(anchor) && level().getBlockEntity(anchor) instanceof CityFixtureEntity data) {
+                data.trackClientMount(entityData.get(CITY_SLOT), this);
+            }
+        }
     }
 
     @Override
@@ -126,7 +135,14 @@ public final class FurnitureSeat extends Entity {
             discard();
             return;
         }
-        setPos(CityFixtureSeats.position(block, level(), anchor, state, entityData.get(CITY_SLOT)));
+        int index = entityData.get(CITY_SLOT);
+        if (index < 0) return;
+        var data = block.data(level(), anchor, state);
+        if (level().isClientSide && isVehicle() && data != null) data.trackClientMount(index, this);
+        int mask = data == null ? 0 : data.seats();
+        // The mount knows its own rider even while the anchor is being reconstructed.
+        if (isVehicle()) mask |= 1 << index;
+        setPos(CityFixtureSeats.position(block, anchor, state, index, mask, level().getGameTime()));
     }
 
     @Override

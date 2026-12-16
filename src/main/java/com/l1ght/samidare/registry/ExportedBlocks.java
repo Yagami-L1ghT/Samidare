@@ -83,6 +83,8 @@ public final class ExportedBlocks {
             single("restaurant_menu_board", "墙挂菜单牌", "壁掛けメニュー板", "Wall Menu Board", "commerce", "restaurant", "restaurant_menu_board", Shape.b(0, .8, 13.2, 16, 15.8, 16)),
             single("restaurant_menu_board_stand", "立式菜单牌", "立て看板メニュー", "Standing Menu Board", "commerce", "restaurant", "restaurant_menu_board_stand", Shape.b(1, 0, .6, 15, 16, 14.7)),
             thin("restaurant_noren", "餐馆暖帘", "飲食店のれん", "Restaurant Noren", "commerce", "restaurant", "restaurant_noren", Shape.b(0, .6, 6.9, 16, 16, 9.3)),
+            thin("restaurant_noren_menu_white", "米白菜单暖帘", "お品書きのれん（生成り）", "Ivory Menu Noren", "commerce", "restaurant", "restaurant_noren_menu_white", Shape.b(0, .75, 7, 16, 16, 9)),
+            thin("restaurant_noren_menu_indigo", "靛蓝菜单暖帘", "お品書きのれん（藍）", "Indigo Menu Noren", "commerce", "restaurant", "restaurant_noren_menu_indigo", Shape.b(0, .75, 7, 16, 16, 9)),
             thin("restaurant_noren_backlit", "背光暖帘", "照明付きのれん", "Backlit Noren", "commerce", "restaurant", "restaurant_noren_backlit", Shape.b(0, .6, 5.9, 16, 16, 10.2)),
             single("restaurant_exhaust_duct_vertical", "竖向排烟管", "縦排気ダクト", "Vertical Exhaust Duct", "commerce", "restaurant", "restaurant_exhaust_duct_vertical", Shape.b(2.55, 0, 2.55, 13.45, 16, 13.45)),
             single("restaurant_exhaust_duct_elbow", "排烟弯管", "排気エルボ", "Exhaust Duct Elbow", "commerce", "restaurant", "restaurant_exhaust_duct_elbow", Shape.b(2.55, 0, 2.55, 13.45, 16, 13.45), Shape.b(2.55, 2.55, 0, 13.45, 13.45, 2.55)),

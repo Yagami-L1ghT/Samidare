@@ -72,6 +72,7 @@ public final class PlacementPreview {
         var mc = Minecraft.getInstance();
         var item = select(mc);
         while (ROTATE.consumeClick()) {
+            if (mc.screen == null && CourtClient.holding()) { CourtClient.open(); continue; }
             if (item == null || plan == null || !(mc.hitResult instanceof BlockHitResult hit)
                     || hit.getType() != HitResult.Type.BLOCK) continue;
             locked = (locked == null ? mc.player.getDirection() : locked).getClockWise();

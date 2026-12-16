@@ -39,6 +39,7 @@ public final class Samidare implements ModInitializer {
         UseBlockCallback.EVENT.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE,last);
         UseBlockCallback.EVENT.register(last,com.l1ght.samidare.tabletop.SurfaceActions::place);
         ServerTickEvents.END_SERVER_TICK.register(TerminalSettings::tick);
+        ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(com.l1ght.samidare.school.SchoolActions::motion));
         ServerChunkEvents.CHUNK_LOAD.register(PanelChunkRefresh::load);
         ServerChunkEvents.CHUNK_UNLOAD.register(PanelChunkRefresh::unload);
         ServerTickEvents.END_WORLD_TICK.register(PanelChunkRefresh::flush);
@@ -59,6 +60,7 @@ public final class Samidare implements ModInitializer {
         com.l1ght.samidare.shrine.ShrinePackets.register(bus);
         com.l1ght.samidare.terminal.TerminalNetwork.register(bus);
         com.l1ght.samidare.tabletop.SurfacePackets.register(bus);
+        com.l1ght.samidare.court.CourtPackets.register(bus);
         com.l1ght.samidare.placement.PlacementTurn.register(bus);
         com.l1ght.samidare.terminal.TerminalPolicy.register(bus);
         MusicSettings.register(bus);

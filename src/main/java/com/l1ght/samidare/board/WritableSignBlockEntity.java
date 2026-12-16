@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class WritableSignBlockEntity extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     public String text = "";
+    public BoardStyle style = BoardStyle.DEFAULT;
     public int color = Board.PALETTE[10];
     public boolean glowing;
     public float size = .8f;
@@ -26,7 +27,7 @@ public class WritableSignBlockEntity extends BlockEntity implements com.l1ght.sa
     }
 
     boolean sameContent(WritableSignBlockEntity other) {
-        return text.equals(other.text) && color == other.color && glowing == other.glowing && size == other.size;
+        return text.equals(other.text) && color == other.color && glowing == other.glowing && size == other.size && style.equals(other.style);
     }
 
     void copyContent(WritableSignBlockEntity other) {
@@ -35,6 +36,7 @@ public class WritableSignBlockEntity extends BlockEntity implements com.l1ght.sa
         color = other.color;
         glowing = other.glowing;
         size = other.size;
+        style = other.style;
         update();
     }
 
@@ -52,6 +54,7 @@ public class WritableSignBlockEntity extends BlockEntity implements com.l1ght.sa
         tag.putInt("color", color);
         tag.putBoolean("glowing", glowing);
         tag.putFloat("size", size);
+        style.save(tag);
     }
 
     @Override
@@ -60,7 +63,15 @@ public class WritableSignBlockEntity extends BlockEntity implements com.l1ght.sa
         text = SignTextPackets.clip(tag.getString("text"));
         color = tag.contains("color") ? tag.getInt("color") : Board.PALETTE[10];
         glowing = tag.getBoolean("glowing");
-        size = tag.contains("size") ? Math.clamp(tag.getFloat("size"), .3f, 1f) : .8f;
+        size = BoardStyle.size(tag, .8f);
+        style = BoardStyle.load(tag);
+        if (getBlockState().getBlock() instanceof MenuNorenBlock curtain) {
+            if (!MenuNorenBlock.valid(text)) text = "";
+            color = curtain.ink;
+            glowing = false;
+            size = 1;
+            style = BoardStyle.DEFAULT.typeface(style.typeface());
+        }
     }
 
     @Override

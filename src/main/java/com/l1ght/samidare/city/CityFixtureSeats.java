@@ -106,10 +106,12 @@ public final class CityFixtureSeats {
     }
 
     public static Vec3 position(CityFixtureBlock block, Level level, BlockPos anchor, BlockState state, int slot) {
-        var spec = block.spec();
         var data = block.data(level, anchor, state);
-        int seats = data == null ? 0 : data.seats();
-        double time = level.getGameTime();
+        return position(block, anchor, state, slot, data == null ? 0 : data.seats(), level.getGameTime());
+    }
+
+    public static Vec3 position(CityFixtureBlock block, BlockPos anchor, BlockState state, int slot, int seats, double time) {
+        var spec = block.spec();
         String pose = block.modelPose(state);
         Vec3 local = switch (spec.id()) {
             case "station_waiting_seat" -> spec.pivot("single", "seat");

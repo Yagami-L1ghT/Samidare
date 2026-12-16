@@ -40,12 +40,14 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> FixtureVisibility.install());
         ClientChunkEvents.CHUNK_UNLOAD.register(com.l1ght.samidare.client.sra.SectionLod::drop);
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            com.l1ght.samidare.client.sra.SectionLod.leave(); PlacementPreview.clear();
+            com.l1ght.samidare.client.sra.SectionLod.leave(); PlacementPreview.clear(); CourtClient.leave(); DrawingAtlas.leave();
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-            com.l1ght.samidare.client.sra.SectionLod.tick(); PlacementPreview.tick(); TabletopClient.release();
+            com.l1ght.samidare.client.sra.SectionLod.tick(); PlacementPreview.tick(); TabletopClient.release(); CourtClient.tick();
         });
         WorldRenderEvents.LAST.register(PlacementPreview::render);
+        WorldRenderEvents.LAST.register(CourtClient::render);
+        HudRenderCallback.EVENT.register((gui, time) -> CourtClient.hud(gui));
         WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register(TabletopClient::outline);
         itemProperties();
         MusicClient.install();
@@ -64,6 +66,7 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
             @Override public ResourceLocation getFabricId() { return ResourceLocation.fromNamespaceAndPath("samidare", "client_textures"); }
             @Override public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager resources) {
+                BoardLayout.clear(); DrawingAtlas.clear(); BoardFonts.reload(resources);
                 SignGlyphs.reload(resources);
                 StationSignTexture.reload(resources);
                 com.l1ght.samidare.client.music.TurntableRenderer.clearLabels();
@@ -156,9 +159,12 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         GroundLitterModel.wrap(event);
         GardenPlantModel.wrap(event);
         NameplateMountModel.wrap(event);
+        com.l1ght.samidare.client.sra.StructuralDetail.wrap(event);
         RoofWallModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
         TabletopModel.wrap(event);
+        CourtSurfaceModel.wrap(event);
+        var samples = new FloorBakedModel.Samples();
         Map<String, FloorBakedModel.Tiles> materials = new HashMap<>();
         for (String[] material : FloorMaterials.ALL) {
             TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];
@@ -167,7 +173,7 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
                         "block/floor/" + FloorMaterials.texture(material[0]) + "_v" + variant);
                 sprites[variant] = event.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS, name));
             }
-            var tiles = new FloorBakedModel.Tiles(sprites);
+            var tiles = new FloorBakedModel.Tiles(sprites, samples);
             for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, tiles);
         }
         event.getModels().replaceAll((id, model) -> {

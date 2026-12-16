@@ -30,14 +30,8 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
         if (!block.anchor(sign.getLevel(), pos, state).equals(pos)) return;
         int length = block.length(sign.getLevel(), pos, state);
         double[] b = block.plane != null ? block.plane : block.face;
-        boolean vertical = block.run == WritableSignBlock.Run.VERTICAL
-                || block.run == WritableSignBlock.Run.NONE && b[4] - b[1] > 1.5 * (b[3] - b[0]);
-        float x0 = (float) (16 - b[3]) / 16, x1 = (float) (16 - b[0]) / 16;
-        float y0 = (float) (16 - b[4]) / 16, y1 = (float) (16 - b[1]) / 16;
-        if (block.run == WritableSignBlock.Run.HORIZONTAL) x1 += length - 1;
-        if (block.run == WritableSignBlock.Run.VERTICAL) y1 += length - 1;
-        float margin = Math.min(x1 - x0, y1 - y0) * .08f;
-        x0 += margin; x1 -= margin; y0 += margin; y1 -= margin;
+        var face = BoardLayout.Face.sign(block, length);
+        float x0 = (float) (16 - b[3]) / 16, y0 = (float) (16 - b[4]) / 16;
         int color = 0xFF000000 | sign.color;
         int lit = sign.glowing || block.powered && state.getValue(BlockStateProperties.LIT) ? LightTexture.FULL_BRIGHT : light;
         pose.pushPose();
@@ -45,42 +39,11 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
         pose.translate(.5, 1, (b[2] - .05) / 16 - .5 + block.mountInset(sign.getLevel(), pos, state));
         pose.mulPose(Axis.ZP.rotationDegrees(180));
-        if (vertical) drawColumn(sign, pose, buffers, x0, x1, y0, y1, color, lit);
-        else drawLines(sign, pose, buffers, x0, x1, y0, y1, color, lit);
+        pose.translate(x0, y0, 0);
+        if (block instanceof com.l1ght.samidare.board.MenuNorenBlock) {
+            MenuNorenEditor.draw(font, sign.text, sign.style, pose, buffers, color, lit);
+        } else BoardLayout.get(font, face, sign.text, sign.size, sign.style).draw(pose, buffers, color, lit, false);
         pose.popPose();
-    }
-
-    private void drawLines(WritableSignBlockEntity sign, PoseStack pose, MultiBufferSource buffers,
-            float x0, float x1, float y0, float y1, int color, int light) {
-        String[] lines = sign.text.split("\n");
-        int widest = 1;
-        for (String line : lines) widest = Math.max(widest, font.width(line));
-        float scale = Math.min((y1 - y0) * sign.size / (lines.length * 10f), (x1 - x0) / widest);
-        float top = (y0 + y1) / 2 - lines.length * 10 * scale / 2;
-        for (int index = 0; index < lines.length; index++) {
-            pose.pushPose();
-            pose.translate((x0 + x1) / 2 - font.width(lines[index]) * scale / 2, top + index * 10 * scale + scale, 0);
-            pose.scale(scale, scale, scale);
-            font.drawInBatch(lines[index], 0, 0, color, false, pose.last().pose(), buffers, Font.DisplayMode.POLYGON_OFFSET, 0, light);
-            pose.popPose();
-        }
-    }
-
-    private void drawColumn(WritableSignBlockEntity sign, PoseStack pose, MultiBufferSource buffers,
-            float x0, float x1, float y0, float y1, int color, int light) {
-        int[] characters = sign.text.replace("\n", "").codePoints().toArray();
-        if (characters.length == 0) return;
-        float cell = (y1 - y0) / characters.length;
-        float scale = Math.min(cell * sign.size / 10f, (x1 - x0) * sign.size / 9f);
-        float top = (y0 + y1) / 2 - characters.length * cell / 2;
-        for (int index = 0; index < characters.length; index++) {
-            String glyph = Character.toString(characters[index]);
-            pose.pushPose();
-            pose.translate((x0 + x1) / 2 - font.width(glyph) * scale / 2, top + index * cell + (cell - 8 * scale) / 2, 0);
-            pose.scale(scale, scale, scale);
-            font.drawInBatch(glyph, 0, 0, color, false, pose.last().pose(), buffers, Font.DisplayMode.POLYGON_OFFSET, 0, light);
-            pose.popPose();
-        }
     }
 
     @Override
