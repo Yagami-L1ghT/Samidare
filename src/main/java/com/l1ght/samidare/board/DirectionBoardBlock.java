@@ -129,11 +129,14 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
         }
     }
 
-    public boolean supportsSecondLine() { return w == 3 && h == 3; }
+    public boolean supportsSecondLine() { return h >= 2; }
 
-    public record Text(String primary, String secondary, String english, Arrow arrow) {
-        public static final int PRIMARY_LIMIT = 48;
-        public static final int ENGLISH_LIMIT = 64;
+    public record Text(String primary, String secondary, String english, Arrow arrow, float size, BoardStyle style) {
+        public Text(String primary, String secondary, String english, Arrow arrow) {
+            this(primary, secondary, english, arrow, 1f, BoardStyle.DEFAULT);
+        }
+        public static final int PRIMARY_LIMIT = 96;
+        public static final int ENGLISH_LIMIT = 128;
         static final Text EMPTY = new Text("", "", "", Arrow.NONE);
     }
 
@@ -162,6 +165,8 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
             if (!text.secondary().isEmpty()) tag.putString("secondary", text.secondary());
             tag.putString("english", text.english());
             tag.putString("arrow", text.arrow().id);
+            if (text.size() != 1f) tag.putFloat("size", text.size());
+            text.style().save(tag);
         }
 
         @Override
@@ -178,7 +183,8 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
             String secondary = getBlockState().getBlock() instanceof DirectionBoardBlock board && board.supportsSecondLine()
                     ? DirectionBoardPackets.clean(tag.getString("secondary"), Text.PRIMARY_LIMIT) : "";
             text = new Text(DirectionBoardPackets.clean(tag.getString("primary"), Text.PRIMARY_LIMIT), secondary,
-                    DirectionBoardPackets.clean(tag.getString("english"), Text.ENGLISH_LIMIT), arrow);
+                    DirectionBoardPackets.clean(tag.getString("english"), Text.ENGLISH_LIMIT), arrow,
+                    BoardStyle.size(tag, 1f), BoardStyle.load(tag));
         }
 
         @Override

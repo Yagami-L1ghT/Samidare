@@ -1,18 +1,17 @@
 package com.l1ght.samidare.client;
 
+import com.l1ght.samidare.board.BoardStyle;
 import com.l1ght.samidare.board.DirectionBoardBlock.Arrow;
 import com.l1ght.samidare.board.DirectionBoardBlock.Text;
 import com.l1ght.samidare.board.DirectionBoardPackets;
+import com.l1ght.samidare.client.BoardPaper.Key;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import com.l1ght.samidare.platform.Messages;
 
-public final class DirectionBoardEditor extends Screen {
+public final class DirectionBoardEditor extends BoardFormattingScreen {
     private static final String KEY = "screen.samidare.direction_board";
     private static final Arrow[] PAD = {
             Arrow.FORWARD_LEFT, Arrow.FORWARD, Arrow.FORWARD_RIGHT,
@@ -20,96 +19,65 @@ public final class DirectionBoardEditor extends Screen {
             Arrow.BACK_LEFT, Arrow.BACK, Arrow.BACK_RIGHT
     };
     private final DirectionBoardPackets.Open payload;
-    private final Button[] directions = new Button[PAD.length];
-    private String primary;
-    private String secondary;
-    private String english;
+    private final Key[] directions = new Key[PAD.length];
+    private final String[] fields;
     private final boolean large;
     private Arrow arrow;
-    private int left;
-    private int top;
-    private int pad;
+    private int pad, previewX, fieldHeight;
 
     private DirectionBoardEditor(DirectionBoardPackets.Open payload) {
-        super(Component.translatable(KEY, payload.width(), payload.height()));
+        super(Component.translatable(KEY, payload.width(), payload.height()), payload.text().style(), payload.text().size(), 1f);
         this.payload = payload;
-        large = payload.width() == 3 && payload.height() == 3;
-        primary = payload.text().primary();
-        secondary = payload.text().secondary();
-        english = payload.text().english();
+        large = payload.height() >= 2;
+        fields = new String[]{payload.text().primary(), payload.text().secondary(), payload.text().english()};
         arrow = payload.text().arrow();
     }
-
-    public static void open(DirectionBoardPackets.Open payload) {
-        Minecraft.getInstance().setScreen(new DirectionBoardEditor(payload));
-    }
-
-    @Override
-    protected void init() {
-        int panelWidth = Math.min(316, width - 24);
-        left = (width - panelWidth) / 2;
-        int extra = large ? 37 : 0;
-        top = Math.max(20, (height - 114 - extra) / 2);
-        pad = left + panelWidth - 63;
-        int textWidth = pad - left - 12;
-
-        EditBox first = new EditBox(font, left, top + 13, textWidth, 20, Component.translatable(KEY + ".primary"));
-        first.setMaxLength(Text.PRIMARY_LIMIT);
-        first.setValue(primary);
-        first.setResponder(value -> primary = value);
-        addRenderableWidget(first);
-        setInitialFocus(first);
-
-        if (large) {
-            EditBox second = new EditBox(font, left, top + 50, textWidth, 20, Component.translatable(KEY + ".secondary"));
-            second.setMaxLength(Text.PRIMARY_LIMIT);
-            second.setValue(secondary);
-            second.setResponder(value -> secondary = value);
-            addRenderableWidget(second);
+    public static void open(DirectionBoardPackets.Open payload) { Minecraft.getInstance().setScreen(new DirectionBoardEditor(payload)); }
+    private Text text() { return new Text(fields[0].strip(), fields[1].strip(), fields[2].strip(), arrow, size, style); }
+    @Override protected void init() {
+        panel(large ? 192 : 167);
+        int controlsY = bottom - 65;
+        fieldHeight = controlsY - top - 8;
+        int textWidth = (panel - 81) / 2;
+        pad = left + textWidth + 7;
+        previewX = pad + 70;
+        for (int i = 0; i < 3; i++) {
+            if (i == 1 && !large) continue;
+            int index = i;
+            int y = top + (i == 0 ? 0 : i == 1 ? 31 : large ? 62 : 35);
+            var input = paper.line(font, left, y + 11, textWidth, fieldName(i));
+            input.setMaxLength(i < 2 ? Text.PRIMARY_LIMIT : Text.ENGLISH_LIMIT);
+            input.setValue(fields[i]);
+            input.setResponder(value -> fields[index] = value);
+            addRenderableWidget(input);
+            if (i == 0) setInitialFocus(input);
         }
-        EditBox roman = new EditBox(font, left, top + 54 + extra, textWidth, 20, Component.translatable(KEY + ".english"));
-        roman.setMaxLength(Text.ENGLISH_LIMIT);
-        roman.setValue(english);
-        roman.setResponder(value -> english = value);
-        addRenderableWidget(roman);
-
         for (int index = 0; index < PAD.length; index++) {
             Arrow choice = PAD[index];
-            Button button = Button.builder(arrowLabel(choice), clicked -> select(choice))
-                    .bounds(pad + index % 3 * 21, top + 13 + index / 3 * 21, 20, 20)
-                    .tooltip(Tooltip.create(Component.translatable(KEY + "." + choice.id)))
-                    .build();
+            var button = new Key(pad + index % 3 * 21, top + 12 + index / 3 * 21, 20, 20,
+                    Component.literal(choice == Arrow.NONE ? "–" : choice.symbol), clicked -> select(choice)).selected(choice == arrow);
+            button.setTooltip(Tooltip.create(Component.translatable(KEY + "." + choice.id)));
             directions[index] = addRenderableWidget(button);
         }
-        int half = (panelWidth - 6) / 2;
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
-            Messages.sendToServer(new DirectionBoardPackets.Edit(
-                    payload.clicked(), payload.revision(), new Text(primary, secondary, english, arrow)));
+        controls(controlsY, BoardStyle.LEFT, true, () -> {
+            Messages.sendToServer(new DirectionBoardPackets.Edit(payload.clicked(), payload.revision(), text()));
             onClose();
-        }).bounds(left, top + 91 + extra, half, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())
-                .bounds(left + half + 6, top + 91 + extra, half, 20).build());
+        });
     }
-
+    private Component fieldName(int i) { return Component.translatable(KEY + (i == 0 ? ".primary" : i == 1 ? ".secondary" : ".english")); }
     private void select(Arrow choice) {
         arrow = choice;
-        for (int i = 0; i < PAD.length; i++) directions[i].setMessage(arrowLabel(PAD[i]));
+        for (int i = 0; i < PAD.length; i++) directions[i].selected(PAD[i] == arrow);
     }
-
-    private Component arrowLabel(Arrow choice) {
-        String symbol = choice == Arrow.NONE ? "–" : choice.symbol;
-        return Component.literal(symbol).withStyle(style -> style.withColor(choice == arrow ? 0xFFDA72 : 0xFFFFFF));
+    @Override public void render(GuiGraphics g, int mouseX, int mouseY, float tick) {
+        super.render(g, mouseX, mouseY, tick);
+        g.drawString(font, fieldName(0), left, top, BoardPaper.INK, false);
+        if (large) g.drawString(font, fieldName(1), left, top + 31, BoardPaper.INK, false);
+        g.drawString(font, fieldName(2), left, top + (large ? 62 : 35), BoardPaper.INK, false);
+        var arrows = Component.translatable(KEY + ".arrow");
+        g.drawString(font, arrows, pad + 31 - font.width(arrows) / 2, top, BoardPaper.INK, false);
+        BoardPaper.heading(g, font, label("preview"), previewX, top, true);
+        preview(g, previewX, top + 11, left + panel - previewX, fieldHeight - 11, payload.width(), payload.height(), 0xFF214D86,
+                () -> DirectionBoardRenderer.drawPreview(font, text(), payload.width(), payload.height(), g));
     }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float tick) {
-        super.render(graphics, mouseX, mouseY, tick);
-        graphics.drawCenteredString(font, title, width / 2, top - 19, 0xFFFFFF);
-        graphics.drawString(font, Component.translatable(KEY + ".primary"), left, top, 0xDDDDDD);
-        if (large) graphics.drawString(font, Component.translatable(KEY + ".secondary"), left, top + 37, 0xDDDDDD);
-        graphics.drawString(font, Component.translatable(KEY + ".english"), left, top + (large ? 78 : 41), 0xDDDDDD);
-        graphics.drawCenteredString(font, Component.translatable(KEY + ".arrow"), pad + 31, top, 0xDDDDDD);
-    }
-
-    @Override public boolean isPauseScreen() { return false; }
 }

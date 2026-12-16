@@ -15,22 +15,40 @@ import com.l1ght.samidare.platform.Messages;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 
 public final class BoardPackets {
-    public record Edit(BlockPos pos, String text, int color, boolean bg, boolean glowing, float size) implements Message {
+    public record Edit(BlockPos pos, String text, int color, boolean bg, boolean glowing, float size, BoardStyle style,
+                       long revision, boolean replaceInk, byte[] ink) implements Message {
+        private static final byte[] NONE = new byte[0];
+        public Edit(BlockPos pos, String text, int color, boolean bg, boolean glowing, float size, BoardStyle style) {
+            this(pos, text, color, bg, glowing, size, style, 0, false, NONE);
+        }
         public static final Type<Edit> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "board_edit"));
         public static final StreamCodec<FriendlyByteBuf, Edit> CODEC = StreamCodec.of((buf, value) -> {
-            buf.writeBlockPos(value.pos).writeUtf(value.text, 512).writeInt(value.color).writeBoolean(value.bg)
-                    .writeBoolean(value.glowing).writeFloat(value.size);
-        }, buf -> new Edit(buf.readBlockPos(), buf.readUtf(512), buf.readInt(), buf.readBoolean(), buf.readBoolean(), buf.readFloat()));
+            buf.writeBlockPos(value.pos).writeUtf(value.text, BoardStyle.BOARD_LIMIT).writeInt(value.color).writeBoolean(value.bg)
+                    .writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()).writeLong(value.revision).writeBoolean(value.replaceInk);
+            if (value.replaceInk) buf.writeByteArray(value.ink);
+        }, buf -> readEdit(buf));
+        private static Edit readEdit(FriendlyByteBuf buf) {
+            var pos = buf.readBlockPos();
+            String text = buf.readUtf(BoardStyle.BOARD_LIMIT);
+            int color = buf.readInt();
+            boolean bg = buf.readBoolean(), glowing = buf.readBoolean();
+            float size = buf.readFloat();
+            var style = new BoardStyle(buf.readInt());
+            long stamp = buf.readLong();
+            boolean replace = buf.readBoolean();
+            return new Edit(pos, text, color, bg, glowing, size, style, stamp, replace, replace ? buf.readByteArray(BoardDrawing.MAX_BYTES) : NONE);
+        }
         @Override public Type<Edit> type() { return TYPE; }
     }
 
-    public record Open(BlockPos pos, Board.Kind kind, int w, int h, String text, int color, boolean bg, boolean glowing, float size) implements Message {
+    public record Open(BlockPos pos, Board.Kind kind, int w, int h, String text, int color, boolean bg, boolean glowing, float size, BoardStyle style,
+                       long revision, byte[] ink) implements Message {
         public static final Type<Open> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "board_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> {
             buf.writeBlockPos(value.pos).writeEnum(value.kind).writeVarInt(value.w).writeVarInt(value.h)
-                    .writeUtf(value.text, 512).writeInt(value.color).writeBoolean(value.bg).writeBoolean(value.glowing).writeFloat(value.size);
+                    .writeUtf(value.text, BoardStyle.BOARD_LIMIT).writeInt(value.color).writeBoolean(value.bg).writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()).writeLong(value.revision);buf.writeByteArray(value.ink);
         }, buf -> new Open(buf.readBlockPos(), buf.readEnum(Board.Kind.class), buf.readVarInt(), buf.readVarInt(),
-                buf.readUtf(512), buf.readInt(), buf.readBoolean(), buf.readBoolean(), buf.readFloat()));
+                buf.readUtf(BoardStyle.BOARD_LIMIT), buf.readInt(), buf.readBoolean(), buf.readBoolean(), buf.readFloat(), new BoardStyle(buf.readInt()), buf.readLong(), buf.readByteArray(BoardDrawing.MAX_BYTES)));
         @Override public Type<Open> type() { return TYPE; }
     }
 
@@ -59,14 +77,15 @@ public final class BoardPackets {
         if (target.kind == Board.Kind.STATION) {
             text = String.join("\n", StationNames.fields(text, entity.getBlockState().getValue(ClassroomBoardBlock.EDITED)));
         }
+        var surface = BoardDrawing.surface(entity, target.rect);
+        if (surface != null && surface.revision == 0) return;
         Messages.sendToPlayer(player, new Open(pos, target.kind, target.rect.w(), target.rect.h(),
-                clip(text), entity.color, entity.bg, entity.glowing, entity.size));
+                clip(text), entity.color, entity.bg, entity.glowing, entity.size, entity.style,
+                surface == null ? 0 : surface.revision, surface == null ? new byte[0] : surface.read().bytes()));
     }
 
     static String clip(String text) {
-        if (text.length() <= 512) return text;
-        int end = Character.isHighSurrogate(text.charAt(511)) ? 511 : 512;
-        return text.substring(0, end);
+        return BoardStyle.clean(text, BoardStyle.BOARD_LIMIT, true);
     }
 
     private static final java.util.Map<java.util.UUID, Long> LAST_EDIT = new java.util.concurrent.ConcurrentHashMap<>();
@@ -78,9 +97,9 @@ public final class BoardPackets {
         Target target = target(player, payload.pos);
         if (target == null) return;
         String text = payload.text;
-        if (text.codePoints().anyMatch(code -> code == '\u00a7' || Character.getType(code) == Character.FORMAT
-                || Character.isISOControl(code) && (code != '\n' || target.kind == Board.Kind.SIGN))
-                || !Float.isFinite(payload.size) || payload.size < .3f || payload.size > 1f
+        if (!BoardStyle.validText(text, BoardStyle.BOARD_LIMIT) || !BoardStyle.validSize(payload.size)
+                || !payload.style.valid() || target.kind == Board.Kind.SIGN && payload.style.flatOnly()
+                || target.kind == Board.Kind.STATION && (payload.size < .3f || !payload.style.equals(BoardStyle.DEFAULT))
                 || target.kind == Board.Kind.SIGN && Arrays.stream(Board.PALETTE).noneMatch(color -> color == payload.color)) {
             tell(player, "samidare.board.invalid");
             return;
@@ -91,11 +110,26 @@ public final class BoardPackets {
             return;
         }
         BoardBlockEntity entity = target.entity;
+        var surface = BoardDrawing.surface(entity, target.rect);
+        if (surface == null ? payload.replaceInk || payload.revision != 0
+                : surface.revision == 0 || surface.revision != payload.revision) {
+            tell(player, "screen.samidare.layout.changed");
+            return;
+        }
+        if (payload.replaceInk) {
+            var image = BoardDrawing.decode(payload.ink, surface.grid.width(), surface.grid.height());
+            if (image == null) {
+                tell(player, "samidare.board.invalid");
+                return;
+            }
+            surface.write(image);
+        }
         entity.text = text;
         entity.color = target.kind == Board.Kind.SIGN ? payload.color : target.kind.ink;
         entity.bg = target.kind == Board.Kind.SIGN && payload.bg;
         entity.glowing = target.kind == Board.Kind.SIGN && payload.glowing;
         entity.size = payload.size;
+        entity.style = payload.style;
         entity.w = target.rect.w();
         entity.h = target.rect.h();
         if (entity.getBlockState().getBlock() instanceof BoardBlock) {

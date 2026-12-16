@@ -15,7 +15,7 @@ public final class ClientSettings {
     static {
         var b = new ForgeConfigSpec.Builder();
         b.push("sra");
-        LOD = b.comment("Simplify distant street tree shoots and bridge hardware. Never changes collision or saved blocks.")
+        LOD = b.comment("Simplify distant street trees, bridge hardware, shrine tiles, platform studs and net fittings. Never changes collision or saved blocks.")
                 .define("enableLod", false);
         DISTANCE = b.comment("Full detail radius in blocks. An extra 8-block margin prevents oscillation.")
                 .defineInRange("fullDetailDistance", 64, 32, 128);
@@ -24,7 +24,7 @@ public final class ClientSettings {
         b.pop();
         HINTS = b.comment("Show tabletop interaction instructions in tooltips. Role labels stay visible.")
                 .define("tabletopHints", true);
-        PREVIEW = b.comment("Show a placement ghost for Samidare tabletop items and multi-block structures only.")
+        PREVIEW = b.comment("Show previews for Samidare tabletop items, multi-block structures and painted court lines.")
                 .define("placementPreview", true);
         SPEC = b.build();
     }

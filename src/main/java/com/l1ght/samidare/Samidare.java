@@ -22,6 +22,7 @@ public final class Samidare {
         com.l1ght.samidare.shrine.ShrinePackets.register(bus);
         com.l1ght.samidare.terminal.TerminalNetwork.register(bus);
         com.l1ght.samidare.tabletop.SurfacePackets.register(bus);
+        com.l1ght.samidare.court.CourtPackets.register(bus);
         com.l1ght.samidare.placement.PlacementTurn.register(bus);
         com.l1ght.samidare.terminal.TerminalPolicy.register(bus);
         SamidareContent.register(modBus);
