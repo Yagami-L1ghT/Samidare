@@ -29,7 +29,10 @@ public final class Board {
             0xC8102E, 0xE8541E, 0xF2B705, 0x2E8B57, 0x00796B, 0x1565C0, 0x0D2C6C, 0x6A1B9A,
             0xD81B60, 0x5D4037, 0x212121, 0x616161, 0xBDBDBD, 0xF5F5F0, 0xF3E5C0, 0x00A3E0};
 
-    public record Rect(BlockPos topLeft, int w, int h, boolean full, Set<BlockPos> cells) {
+    public record Rect(BlockPos topLeft, int w, int h, boolean full, Set<BlockPos> cells, boolean loaded) {
+        public Rect(BlockPos topLeft, int w, int h, boolean full, Set<BlockPos> cells) {
+            this(topLeft, w, h, full, cells, true);
+        }
     }
 
     public static Direction right(Direction facing) {
@@ -77,11 +80,14 @@ public final class Board {
         }
         int w = maxU - minU + 1, h = maxV - minV + 1;
         boolean full = allLoaded && q.isEmpty() && seen.size() == w * h && w <= kind.maxW && h <= kind.maxH;
-        return new Rect(start.relative(r, minU).above(maxV), w, h, full, seen);
+        return new Rect(start.relative(r, minU).above(maxV), w, h, full, seen, allLoaded);
     }
 
     public static Rect refresh(Level l, BlockPos pos, Kind kind) {
         Rect rect = find(l, pos, kind);
+        // At a chunk boundary a partial scan is not evidence of a broken board. Keep its saved
+        // dimensions, text and glow intact until the complete board can actually be inspected.
+        if (!rect.loaded()) return rect;
         if (!rect.full()) {
             for (BlockPos c : rect.cells()) {
                 if (l.getBlockEntity(c) instanceof BoardBlockEntity be && (be.w != 0 || be.h != 0)) {
@@ -105,7 +111,7 @@ public final class Board {
 
     private static boolean sameArtwork(BoardBlockEntity a, BoardBlockEntity b) {
         return a.text.equals(b.text) && a.color == b.color && a.bg == b.bg
-                && a.glowing == b.glowing && a.size == b.size;
+                && a.glowing == b.glowing && a.size == b.size && a.style.equals(b.style);
     }
 
     private static void copyArtwork(BoardBlockEntity from, BoardBlockEntity to, int width, int height) {
@@ -115,6 +121,7 @@ public final class Board {
         to.bg = from.bg;
         to.glowing = from.glowing;
         to.size = from.size;
+        to.style = from.style;
         to.w = width;
         to.h = height;
         to.update();
@@ -146,9 +153,8 @@ public final class Board {
     public static String validate(Kind kind, Rect rect, String text) {
         if (!rect.full()) return "samidare.board.not_rect";
         if (kind == Kind.STATION) return StationNames.valid(text) ? null : "samidare.board.too_long";
-        if (kind != Kind.SIGN) return text.length() > 512 ? "samidare.board.too_long" : null;
-        if (rect.h() == 2 && rect.w() % 2 != 0) return "samidare.board.even";
-        return text.codePointCount(0, text.length()) > rect.w() / rect.h() ? "samidare.board.too_long" : null;
+        int limit = kind == Kind.SIGN ? BoardStyle.LETTER_LIMIT : BoardStyle.BOARD_LIMIT;
+        return text.length() > limit ? "samidare.board.too_long" : null;
     }
 
     public static void syncSign(Level level, Rect rect, BoardBlockEntity board) {

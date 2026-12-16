@@ -46,6 +46,10 @@ public final class BlockTooltips {
         // Role tags are server data. Do not retain them in the description cache across reloads.
         if (!(item instanceof BlockItem bi)) return;
         var state = bi.getBlock().defaultBlockState();
+        if (com.l1ght.samidare.court.CourtTool.held(stack)) {
+            out.add(CourtClient.text("hint", PlacementPreview.keyName()).withStyle(ChatFormatting.AQUA));
+            out.add(CourtClient.text("floors").withStyle(ChatFormatting.GRAY));
+        }
         boolean support=state.is(Tabletop.SUPPORTS), prop=state.is(Tabletop.PLACEABLES);
         if (!support && !prop) return;
         if (support) out.add(Component.translatable("tooltip.samidare.tabletop.support").withStyle(ChatFormatting.AQUA));
@@ -182,6 +186,7 @@ public final class BlockTooltips {
         if (block instanceof WindowBlock || block instanceof DiningTableBlock || block instanceof ConcreteJoinBlock) return List.of("connect_corner");
         if (block instanceof ConnBlock) return List.of("connect");
         if (block instanceof NoticeBoardBlock) return List.of("notice");
+        if (block instanceof com.l1ght.samidare.board.MenuNorenBlock) return List.of("edit", "noren");
         if (block instanceof NorenBlock) return List.of("noren");
         if (block instanceof PoweredDecorationBlock || block instanceof LargeTelevisionBlock) return List.of("power");
         if (block instanceof FanBlock fan) return List.of(fan.outdoor ? "fan_shift" : "power");

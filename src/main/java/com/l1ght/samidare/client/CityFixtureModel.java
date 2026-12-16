@@ -78,8 +78,15 @@ final class CityFixtureModel implements LayeredModel {
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var atlases = new TextureAtlasSprite[layers.length];
             for (int i = 0; i < atlases.length; i++) atlases[i] = sprites.apply(context.getMaterial("atlas" + i));
+            // Single-cell packed school parts use the same blockstate Y rotation as elements.
+            // The original fixture and tabletop renderers already supply their own orientation.
+            Direction turn = Direction.NORTH;
+            if (singleCell && id != null && id.startsWith("school/")) {
+                var axis = state.getRotation().getMatrix().transformDirection(new Vector3f(0, 0, -1));
+                turn = Direction.getNearest(axis.x, axis.y, axis.z);
+            }
             var model = new CityFixtureModel(this, atlases, sprites.apply(context.getMaterial("particle")),
-                    context.getTransforms(), overrides);
+                    context.getTransforms(), overrides, turn);
             if (!singleCell && ARTICULATED.contains(id)) pending.put(id, model);
             return model;
         }
@@ -111,6 +118,7 @@ final class CityFixtureModel implements LayeredModel {
 
     private final Source source;
     private final ItemFrame frame;
+    private final Direction bakedTurn;
     private final TextureAtlasSprite[] atlases;
     private final TextureAtlasSprite particle;
     private final ItemTransforms transforms;
@@ -123,7 +131,8 @@ final class CityFixtureModel implements LayeredModel {
     private final Map<MovingKey,Rendered> moving = new ConcurrentHashMap<>();
 
     private CityFixtureModel(Source source, TextureAtlasSprite[] atlases, TextureAtlasSprite particle,
-            ItemTransforms transforms, ItemOverrides overrides) {
+            ItemTransforms transforms, ItemOverrides overrides, Direction bakedTurn) {
+        this.bakedTurn = bakedTurn;
         this.source = source;
         this.frame = ItemFrame.from(source);
         this.atlases = atlases;
@@ -145,7 +154,7 @@ final class CityFixtureModel implements LayeredModel {
         var result = inventory;
         if (result != null) return result;
         synchronized (this) {
-            if (inventory == null) inventory = render(source.item, Direction.NORTH, true);
+            if (inventory == null) inventory = render(source.item, bakedTurn, true);
             return inventory;
         }
     }

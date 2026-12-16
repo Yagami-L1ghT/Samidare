@@ -11,5 +11,6 @@ abstract class SurfaceSyncMixin {
     @Inject(method="playerLoadedChunk",at=@At("RETURN"))
     private void samidare$sync(net.minecraft.server.level.ServerPlayer player, org.apache.commons.lang3.mutable.MutableObject<?> packet, LevelChunk chunk, CallbackInfo ci) {
         com.l1ght.samidare.tabletop.SurfacePackets.snapshot(player,chunk);
+        com.l1ght.samidare.court.CourtPackets.snapshot(player,chunk);
     }
 }

@@ -18,10 +18,13 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class Tabletop {
     public static final TagKey<Block> SUPPORTS = TagKey.create(Registries.BLOCK, key("surface_supports"));
     public static final TagKey<Block> PLACEABLES = TagKey.create(Registries.BLOCK, key("surface_placeables"));
-    public record View(String model, double[][] bounds) {}
+    public record View(String model, double[][] bounds) {
+        public String modelPath() { return model.contains("/") ? model : "tabletop/"+model; }
+    }
     public record Family(String id, String kind, String[] names, double top, List<View> views) {
         public boolean furniture() { return top > 0; }
         public boolean sign() { return kind.equals("table_number"); }
+        private boolean school() { return view(0).model().startsWith("school/"); }
         public View view(int index) { return views.get(index); }
     }
     public static final Map<String, Family> FAMILIES;
@@ -40,14 +43,18 @@ public final class Tabletop {
         var props = new LinkedHashSet<>(new TreeSet<>(DEVICES));
         props.add(SODA);
         var families = new LinkedHashMap<String,Family>();
-        try (var input = Objects.requireNonNull(Tabletop.class.getResourceAsStream("/assets/samidare/tabletop.json"));
-             var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
-            for (Family family : new Gson().fromJson(reader, Family[].class)) {
-                if (family.names.length != 4 || family.views.isEmpty() || families.put(family.id, family) != null)
-                    throw new IllegalStateException("Bad tabletop family: " + family.id);
-                (family.furniture() ? tables : props).add(family.id);
-            }
-        } catch (java.io.IOException ex) { throw new java.io.UncheckedIOException(ex); }
+        tables.addAll(com.l1ght.samidare.school.SchoolCatalog.SURFACES);
+        var gson = new Gson();
+        for (String file : List.of("tabletop", "school_props")) {
+            try (var input = Objects.requireNonNull(Tabletop.class.getResourceAsStream("/assets/samidare/"+file+".json"));
+                 var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
+                for (Family family : gson.fromJson(reader, Family[].class)) {
+                    if (family.names.length != 4 || family.views.isEmpty() || families.put(family.id, family) != null)
+                        throw new IllegalStateException("Bad tabletop family: " + family.id);
+                    (family.furniture() ? tables : props).add(family.id);
+                }
+            } catch (java.io.IOException ex) { throw new java.io.UncheckedIOException(ex); }
+        }
         FAMILIES = Collections.unmodifiableMap(families);
         TABLES = Collections.unmodifiableSet(tables);
         PROPS = Collections.unmodifiableSet(props);
@@ -63,8 +70,13 @@ public final class Tabletop {
     public static boolean managed(String id) { return TABLES.contains(id) || PROPS.contains(id); }
     public static void register() {
         for (var family : FAMILIES.values()) {
-            SamidareContent.registerBlock(family.id, () -> TableFurniture.make(family), "furniture");
+            if (!family.school())
+                SamidareContent.registerBlock(family.id, () -> TableFurniture.make(family), "furniture");
         }
+    }
+    public static void registerSchoolProps() {
+        for (var family : FAMILIES.values()) if (family.school())
+            SamidareContent.registerBlock(family.id, () -> TableFurniture.make(family), "schools");
     }
     public static void translations(int lang, BiConsumer<String,String> add) {
         for (var family : FAMILIES.values()) add.accept("block.samidare."+family.id, family.names[lang]);
