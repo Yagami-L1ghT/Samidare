@@ -2,7 +2,6 @@ package com.l1ght.samidare.client;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
@@ -44,7 +43,7 @@ final class BoardTextRun {
             int code = codes[n];
             if (Character.isSpaceChar(code)) continue;
             int index = face.index(code);
-            BakedGlyph glyph = index < 0 ? null : face.glyph(index);
+            BoardFonts.SheetGlyph glyph = index < 0 ? null : face.glyph(index);
             if (glyph == null) {
                 // Never duplicate a pending built-in glyph in the game's font cache.
                 if (index >= 0 && face.loading(index)) continue;
@@ -54,14 +53,14 @@ final class BoardTextRun {
                         matrix, buffers, Font.DisplayMode.POLYGON_OFFSET, 0, light);
                 continue;
             }
-            if (out == null) out = buffers.getBuffer(glyph.renderType(Font.DisplayMode.POLYGON_OFFSET));
+            if (out == null) out = buffers.getBuffer(glyph.types().select(Font.DisplayMode.POLYGON_OFFSET));
             glyph.render(ink.isItalic(), pen[n], 0, matrix, out, r, g, b, 1, light);
             if (ink.isBold()) glyph.render(ink.isItalic(), pen[n] + .5f, 0, matrix, out, r, g, b, 1, light);
         }
-        BakedGlyph rule = BoardFonts.rule();
+        BoardFonts.SheetGlyph rule = BoardFonts.rule();
         if (underline && width > 0 && rule != null) {
-            if (out == null) out = buffers.getBuffer(rule.renderType(Font.DisplayMode.POLYGON_OFFSET));
-            rule.renderEffect(new BakedGlyph.Effect(0, 9.4f, width, 8.9f, .01f, r, g, b, 1), matrix, out, light);
+            if (out == null) out = buffers.getBuffer(rule.types().select(Font.DisplayMode.POLYGON_OFFSET));
+            rule.rect(matrix, out, 0, width, 8.9f, 9.4f, 0, 0, .01f, r, g, b, 1, light);
         }
     }
 }

@@ -51,12 +51,12 @@ public class ManholeBlock extends DrainBlock {
     }
 
     @Override
-    public boolean canPlaceLiquid(Player pl, BlockGetter l, BlockPos p, BlockState s, Fluid f) {
+    public boolean canPlaceLiquid(net.minecraft.world.entity.LivingEntity pl, BlockGetter l, BlockPos p, BlockState s, Fluid f) {
         return (s.getValue(OPEN) || !s.getValue(TOP)) && super.canPlaceLiquid(pl, l, p, s, f);
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack pickupBlock(Player player, net.minecraft.world.level.LevelAccessor level,
+    public net.minecraft.world.item.ItemStack pickupBlock(net.minecraft.world.entity.LivingEntity player, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockState state) {
         return state.getValue(TOP) && !state.getValue(OPEN) ? net.minecraft.world.item.ItemStack.EMPTY
                 : super.pickupBlock(player, level, pos, state);
@@ -65,14 +65,14 @@ public class ManholeBlock extends DrainBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
         if (!s.getValue(TOP)) return InteractionResult.PASS;
-        if (!l.isClientSide) {
+        if (!l.isClientSide()) {
             boolean open = !s.getValue(OPEN);
             if (!open && !l.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(p),
                     e -> !e.isSpectator()).isEmpty()) return InteractionResult.FAIL;
             l.setBlock(p, s.setValue(OPEN, open), 3);
             l.playSound(null, p, open ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1, 0.7f);
         }
-        return InteractionResult.sidedSuccess(l.isClientSide);
+        return (l.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override

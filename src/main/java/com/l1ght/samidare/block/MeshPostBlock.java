@@ -43,7 +43,7 @@ public final class MeshPostBlock extends FacingBlock {
     @Override
     protected void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState previous, boolean moving) {
         super.onPlace(state, level, pos, previous, moving);
-        if (!level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
+        if (!level.isClientSide() && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
@@ -88,8 +88,9 @@ public final class MeshPostBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         return side.getAxis().isHorizontal() ? connect(state, side, neighbor) : state;
     }
 

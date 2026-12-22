@@ -48,6 +48,6 @@ public final class ClassroomBoardBlock extends ExportedMultiBlock implements Ent
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer serverPlayer) BoardPackets.open(serverPlayer, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 }

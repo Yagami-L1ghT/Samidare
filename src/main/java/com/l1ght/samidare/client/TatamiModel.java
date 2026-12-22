@@ -2,43 +2,43 @@ package com.l1ght.samidare.client;
 
 import com.l1ght.samidare.Samidare;
 import java.util.List;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.SceneModel;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 
 /** A bordered mat spans two cells. An unmatched end keeps its complete binding. */
-final class TatamiModel extends BakedModelWrapper<BakedModel> {
+final class TatamiModel extends SceneDecorator<SceneModel> {
     private static final ModelProperty<Integer> HALF = new ModelProperty<>();
     private static final Direction[] PARTNER = {Direction.EAST, Direction.WEST, Direction.NORTH, Direction.SOUTH};
-    private final BakedModel[] halves;
+    private final SceneModel[] halves;
 
-    private TatamiModel(BakedModel original, BakedModel[] halves) {
+    private TatamiModel(SceneModel original, SceneModel[] halves) {
         super(original);
         this.halves = halves;
     }
 
-    private static ModelResourceLocation half(Direction openEdge) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+    private static ModelIdentifier half(Direction openEdge) {
+        return ModelIdentifier.standalone(Identifier.fromNamespaceAndPath(Samidare.MOD_ID,
                 "block/home/tatami_join_" + openEdge.getName()));
     }
 
-    static void register(ModelEvent.RegisterAdditional event) {
+    static void register(com.l1ght.samidare.client.model.SceneBake261.Register event) {
         for (Direction d : PARTNER) event.register(half(d));
     }
 
-    static void wrap(ModelEvent.ModifyBakingResult event) {
-        BakedModel[] halves = new BakedModel[4];
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
+        SceneModel[] halves = new SceneModel[4];
         for (int i = 0; i < 4; ++i) {
             halves[i] = event.getModels().get(half(PARTNER[i]));
             if (halves[i] == null) return;

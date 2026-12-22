@@ -55,8 +55,8 @@ final class HomeActions {
     }
 
     static void blocked(ServerPlayer player) {
-        player.displayClientMessage(
-                Component.translatable("tooltip.samidare.tabletop.blocked"), true);
+        player.sendOverlayMessage(
+                Component.translatable("tooltip.samidare.tabletop.blocked"));
     }
 
     private static int mask(String k, String a, String b) {
@@ -472,8 +472,8 @@ final class HomeActions {
     private static boolean confirmRespawn(
             ServerPlayer user, ServerLevel l, BlockPos head, BlockState root) {
         var previous = FOLDS.remove(user);
-        if (!head.equals(user.getRespawnPosition())
-                || !l.dimension().equals(user.getRespawnDimension())) return true;
+        if (user.getRespawnConfig() == null || !head.equals(user.getRespawnConfig().respawnData().pos())
+                || !l.dimension().equals(user.getRespawnConfig().respawnData().dimension())) return true;
         if (previous != null
                 && previous.expires >= l.getGameTime()
                 && previous.head.equals(head)
@@ -482,7 +482,7 @@ final class HomeActions {
         FOLDS.put(
                 user,
                 new FoldRequest(l.dimension(), head.immutable(), root, l.getGameTime() + 100));
-        user.displayClientMessage(Component.translatable("home.samidare.confirm_fold"), true);
+        user.sendOverlayMessage(Component.translatable("home.samidare.confirm_fold"));
         return false;
     }
 
@@ -491,7 +491,7 @@ final class HomeActions {
         var f = s.getValue(FACING);
         var head = p.above(b.cell(s)[1]);
         if (l.getBlockState(head).getValue(OCCUPIED)) {
-            user.displayClientMessage(Component.translatable("block.minecraft.bed.occupied"), true);
+            user.sendOverlayMessage(Component.translatable("block.minecraft.bed.occupied"));
             return;
         }
         if (b.id.equals("folding_futon") && (fold || b.key(s).endsWith("folded"))) {
@@ -519,12 +519,12 @@ final class HomeActions {
                     Block.UPDATE_ALL)) l.setBlockAndUpdate(p, b.memberAt(s, 0));
             return;
         }
-        if (!BedBlock.canSetSpawn(l)) return;
+        if (!l.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.BED_RULE, head).canSetSpawn(l)) return;
         user.startSleepInBed(head)
                 .ifLeft(
                         problem -> {
-                            if (problem.getMessage() != null)
-                                user.displayClientMessage(problem.getMessage(), true);
+                            if (problem.message() != null)
+                                user.sendOverlayMessage(problem.message());
                         });
     }
 

@@ -117,15 +117,16 @@ public final class ParkAssemblyBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         if (spec.grounded() && side == Direction.DOWN && part(state).y() == 0 && !support(level, neighborPos)) {
             return Blocks.AIR.defaultBlockState();
         }
         return state;
     }
 
-    private static boolean support(LevelAccessor level, BlockPos pos) {
+    private static boolean support(net.minecraft.world.level.LevelReader level, BlockPos pos) {
         return level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP, SupportType.CENTER);
     }
 
@@ -211,10 +212,10 @@ public final class ParkAssemblyBlock extends MultiBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (second == null || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide && !switchBeam(state, level, pos, player, hit.getDirection())) {
-            player.displayClientMessage(Component.translatable("samidare.park.no_room"), true);
+        if (!level.isClientSide() && !switchBeam(state, level, pos, player, hit.getDirection())) {
+            player.sendOverlayMessage(Component.translatable("samidare.park.no_room"));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private boolean switchBeam(BlockState state, Level level, BlockPos pos, Player player, Direction side) {

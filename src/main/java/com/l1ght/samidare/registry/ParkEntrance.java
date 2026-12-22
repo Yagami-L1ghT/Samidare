@@ -56,7 +56,7 @@ public final class ParkEntrance {
     }
 
     private static BlockBehaviour.Properties properties() {
-        return BlockBehaviour.Properties.of().noOcclusion().isViewBlocking((state, level, pos) -> false)
+        return com.l1ght.samidare.port.RegistryKeys.block().noOcclusion().isViewBlocking((state, level, pos) -> false)
                 .strength(1.5f, 6).mapColor(MapColor.STONE).sound(SoundType.STONE);
     }
 

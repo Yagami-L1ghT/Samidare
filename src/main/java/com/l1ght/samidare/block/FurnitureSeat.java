@@ -24,6 +24,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class FurnitureSeat extends Entity {
+    @Override public boolean hurtServer(net.minecraft.server.level.ServerLevel server, net.minecraft.world.damagesource.DamageSource damage, float amount) {
+        if (!isInvulnerableToBase(damage)) markHurt();
+        return false;
+    }
+
     private static final EntityDataAccessor<Optional<BlockPos>> CITY_SUPPORT =
             SynchedEntityData.defineId(FurnitureSeat.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     private static final EntityDataAccessor<Integer> CITY_SLOT =
@@ -63,7 +68,7 @@ public final class FurnitureSeat extends Entity {
             }
             if (!mount(server, pos, player, facing, location, support, -1)) return InteractionResult.FAIL;
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     public static InteractionResult sitAt(Level level, BlockPos support, Player player, Direction facing, int slot, Vec3 location) {
@@ -79,7 +84,7 @@ public final class FurnitureSeat extends Entity {
             Block block = level.getBlockState(support).getBlock();
             if (!mount(server, support, player, facing, location, block, slot)) return InteractionResult.FAIL;
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private static boolean mount(ServerLevel level, BlockPos pos, Player player, Direction facing, Vec3 location, Block support, int slot) {
@@ -93,7 +98,7 @@ public final class FurnitureSeat extends Entity {
         }
         seat.setPos(location);
         seat.setYRot(facing.toYRot());
-        if (!level.addFreshEntity(seat) || !player.startRiding(seat, true)) {
+        if (!level.addFreshEntity(seat) || !player.startRiding(seat, true, false)) {
             seat.discard();
             return false;
         }
@@ -102,7 +107,7 @@ public final class FurnitureSeat extends Entity {
     }
 
     private void setOccupied(boolean occupied) {
-        if (slot < 0 || level().isClientSide || support == null || !(furniture instanceof CityFixtureBlock block)) return;
+        if (slot < 0 || level().isClientSide() || support == null || !(furniture instanceof CityFixtureBlock block)) return;
         var state = level().getBlockState(support);
         var data = state.is(block) ? block.data(level(), support, state) : null;
         if (data != null) data.seat(slot, occupied);
@@ -112,7 +117,7 @@ public final class FurnitureSeat extends Entity {
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         if (isVehicle()) return;
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             setOccupied(false);
         } else {
             var anchor = entityData.get(CITY_SUPPORT).orElse(null);
@@ -125,34 +130,36 @@ public final class FurnitureSeat extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide && (getPassengers().isEmpty() || support == null || !level().getBlockState(support).is(furniture))) {
+        if (level().isClientSide()) interpolation.interpolate();
+        if (!level().isClientSide() && (getPassengers().isEmpty() || support == null || !level().getBlockState(support).is(furniture))) {
             discard();
             return;
         }
         var anchor = entityData.get(CITY_SUPPORT).orElse(null);
         var state = anchor == null ? null : level().getBlockState(anchor);
         if (state == null || !(state.getBlock() instanceof CityFixtureBlock block)) return;
-        if (!level().isClientSide && !block.isComplete(level(), state, anchor)) {
+        if (!level().isClientSide() && !block.isComplete(level(), state, anchor)) {
             discard();
             return;
         }
         int index = entityData.get(CITY_SLOT);
         if (index < 0) return;
         var data = block.data(level(), anchor, state);
-        if (level().isClientSide && isVehicle() && data != null) data.trackClientMount(index, this);
+        if (level().isClientSide() && isVehicle() && data != null) data.trackClientMount(index, this);
         int mask = data == null ? 0 : data.seats();
         // The mount knows its own rider even while the anchor is being reconstructed.
         if (isVehicle()) mask |= 1 << index;
         setPos(CityFixtureSeats.position(block, anchor, state, index, mask, level().getGameTime()));
     }
 
-    @Override
-    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
-        // Both sides sample the same fixture motion. Ignore stale position updates for loaded city seats.
-        var anchor = entityData.get(CITY_SUPPORT).orElse(null);
-        if (anchor != null && level().getBlockState(anchor).getBlock() instanceof CityFixtureBlock) return;
-        super.lerpTo(x, y, z, yaw, pitch, steps);
-    }
+    private final net.minecraft.world.entity.InterpolationHandler interpolation = new net.minecraft.world.entity.InterpolationHandler(this, 1) {
+        @Override public void interpolateTo(Vec3 destination, float yaw, float pitch) {
+            var anchor = entityData.get(CITY_SUPPORT).orElse(null);
+            if (anchor != null && level().getBlockState(anchor).getBlock() instanceof CityFixtureBlock) return;
+            super.interpolateTo(destination, yaw, pitch);
+        }
+    };
+    @Override public net.minecraft.world.entity.InterpolationHandler getInterpolation() { return interpolation; }
 
     @Override
     protected void positionRider(Entity passenger, MoveFunction callback) {
@@ -218,8 +225,8 @@ public final class FurnitureSeat extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {}
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput storage261) {}
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {}
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput storage261) {}
 }

@@ -2,7 +2,7 @@ package com.l1ght.samidare.client;
 
 import java.lang.ref.WeakReference;
 import java.util.concurrent.atomic.AtomicReferenceArray;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 
 /** Bounded two-way identity cache for one pure face transform in one resource bake.
  * Terrain workers only publish complete copies. A collision or race can evict a

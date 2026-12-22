@@ -1,57 +1,57 @@
 package com.l1ght.samidare.client;
 
-import static net.neoforged.neoforge.client.model.IQuadTransformer.POSITION;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.STRIDE;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.UV0;
+import static com.l1ght.samidare.client.model.Quad261.POSITION;
+import static com.l1ght.samidare.client.model.Quad261.STRIDE;
+import static com.l1ght.samidare.client.model.Quad261.UV0;
 
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.AuroraPaneBlock;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.SceneModel;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 
-final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
+final class AeroGlassModel extends SceneDecorator<SceneModel> {
     private static final ModelProperty<GlassSurface> SURFACE = new ModelProperty<>();
-    private static final ModelResourceLocation JOINED_BRICK = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+    private static final ModelIdentifier JOINED_BRICK = ModelIdentifier.standalone(
+            Identifier.fromNamespaceAndPath(Samidare.MOD_ID,
                     "block/heisei_futurism/cube/aero_jelly_glass_brick_joined"));
 
-    private final BakedModel joinedBrick;
+    private final SceneModel joinedBrick;
     private final float brickUpperV;
     private final float brickLowerV;
 
     private record GlassSurface(float[] gradient, BlockState above, BlockState below) {}
 
-    private AeroGlassModel(BakedModel original, BakedModel joinedBrick, BakedQuad sample) {
+    private AeroGlassModel(SceneModel original, SceneModel joinedBrick, BakedQuad sample) {
         super(original);
         this.joinedBrick = joinedBrick;
-        brickUpperV = sample == null ? 0 : uvBound(sample.getVertices(), true);
-        brickLowerV = sample == null ? 0 : uvBound(sample.getVertices(), false);
+        brickUpperV = sample == null ? 0 : uvBound(com.l1ght.samidare.client.model.Quad261.unpack(sample), true);
+        brickLowerV = sample == null ? 0 : uvBound(com.l1ght.samidare.client.model.Quad261.unpack(sample), false);
     }
 
-    static void registerModels(ModelEvent.RegisterAdditional event) {
+    static void registerModels(com.l1ght.samidare.client.model.SceneBake261.Register event) {
         event.register(JOINED_BRICK);
     }
 
-    static void wrap(ModelEvent.ModifyBakingResult event) {
-        BakedModel joinedBrick = event.getModels().get(JOINED_BRICK);
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
+        SceneModel joinedBrick = event.getModels().get(JOINED_BRICK);
         List<BakedQuad> north = joinedBrick == null ? List.of()
                 : joinedBrick.getQuads(null, Direction.NORTH, RandomSource.create(0), ModelData.EMPTY, null);
         event.getModels().replaceAll((id, model) -> {
@@ -139,7 +139,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
         GlassSurface surface = data.get(SURFACE);
         if (surface == null) return super.getQuads(state, side, random, data, type);
-        BakedModel model = joinedBrick == null ? originalModel : joinedBrick;
+        SceneModel model = joinedBrick == null ? originalModel : joinedBrick;
         List<BakedQuad> quads = model.getQuads(state, side, random, data, type);
         if (quads.isEmpty()) return quads;
         BlockState stacked = side == Direction.UP ? surface.above() : side == Direction.DOWN ? surface.below() : null;
@@ -154,7 +154,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
 
     private static boolean coversCap(BakedQuad quad, BlockState neighbor) {
         float x = 0, z = 0;
-        int[] vertices = quad.getVertices();
+        int[] vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
         for (int i = 0; i < vertices.length; i += STRIDE) {
             x += Float.intBitsToFloat(vertices[i + POSITION]);
             z += Float.intBitsToFloat(vertices[i + POSITION + 2]);
@@ -181,11 +181,11 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
     }
 
     private BakedQuad withGradient(BakedQuad quad, float[] gradient) {
-        int[] vertices = quad.getVertices().clone();
+        int[] vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
         float faceTop = uvBound(vertices, true), faceBottom = uvBound(vertices, false);
         float upper = joinedBrick == null ? faceTop : brickUpperV;
         float lower = joinedBrick == null ? faceBottom : brickLowerV;
-        boolean cap = quad.getDirection().getAxis().isVertical();
+        boolean cap = quad.direction().getAxis().isVertical();
         for (int i = 0; i < vertices.length; i += STRIDE) {
             float x = Float.intBitsToFloat(vertices[i + POSITION]);
             int y = Float.intBitsToFloat(vertices[i + POSITION + 1]) > .5f ? 1 : 0;
@@ -206,7 +206,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
             float v = Mth.lerp(color, upper, lower);
             vertices[i + UV0 + 1] = Float.floatToRawIntBits(v);
         }
-        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(),
-                quad.isShade(), quad.hasAmbientOcclusion());
+        return com.l1ght.samidare.client.model.Quad261.bake(quad, vertices, quad.materialInfo().tintIndex(), quad.direction(), quad.materialInfo().sprite(),
+                quad.materialInfo().shade(), quad.materialInfo().ambientOcclusion());
     }
 }

@@ -26,13 +26,21 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class UrbanBlock extends BaseEntityBlock {
+public final class UrbanBlock extends BaseEntityBlock implements com.l1ght.samidare.port.Removal {
     public static final MapCodec<UrbanBlock> CODEC = simpleCodec(p -> new UrbanBlock(p, "urban_part_cell"));
+    // The 26.1 skylight predicate is state-only. Mirror the cell's actual solid-volume test on the state.
+    static final net.minecraft.world.level.block.state.properties.BooleanProperty BLOCKS_SKY =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("blocks_sky");
+    @Override protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(BLOCKS_SKY);
+    }
     private final String family;
     private static final String RECIPE = "samidare_urban_recipe";
 
     public UrbanBlock(Properties properties, String family) {
         super(properties.noOcclusion().dynamicShape());
+        registerDefaultState(defaultBlockState().setValue(BLOCKS_SKY, false));
         this.family = family;
     }
 
@@ -46,12 +54,12 @@ public final class UrbanBlock extends BaseEntityBlock {
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new UrbanCell(pos, state); }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         if (level.getBlockEntity(pos) instanceof UrbanCell cell) {
-            var selected = cell.selected(target.getLocation());
+            var selected = cell.selected(player.pick(player.blockInteractionRange(), 1f, false).getLocation());
             if (selected != null) return item(selected.recipe());
         }
-        return super.getCloneItemStack(state, target, level, pos, player);
+        return super.getCloneItemStack(level, pos, state, includeData, player);
     }
 
     static ItemStack item(String recipe) {
@@ -60,8 +68,8 @@ public final class UrbanBlock extends BaseEntityBlock {
         var nativeStates = UrbanParts.family(model.family()).nativeStates();
         String replacement = nativeStates == null ? StreetKit.replacement(model.family() + '/' + model.variant()) : model.family();
         if (replacement == null) return ItemStack.EMPTY;
-        var id = net.minecraft.resources.ResourceLocation.parse(replacement.contains(":") ? replacement : "samidare:" + replacement);
-        var stack = new ItemStack(BuiltInRegistries.ITEM.get(id));
+        var id = net.minecraft.resources.Identifier.parse(replacement.contains(":") ? replacement : "samidare:" + replacement);
+        var stack = new ItemStack(BuiltInRegistries.ITEM.getValue(id));
         if (nativeStates != null && model.family().startsWith("kawara_")) {
             var variant = nativeStates.get(model.variant());
             if (variant != null && Boolean.FALSE.toString().equals(variant.properties().get("bare"))) {
@@ -74,7 +82,7 @@ public final class UrbanBlock extends BaseEntityBlock {
 
     public static String recipeFrom(ItemStack stack) {
         var data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null ? "" : data.copyTag().getString(RECIPE);
+        return data == null ? "" : data.copyTag().getStringOr(RECIPE, "");
     }
 
     @Override
@@ -88,39 +96,31 @@ public final class UrbanBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
-        // The skylight heightmap probes with chunk-local X/Z. Block entities use world positions.
-        if (level instanceof LevelChunk chunk) {
-            var coordinates = chunk.getPos();
-            pos = new BlockPos(coordinates.getMinBlockX() + (pos.getX() & 15), pos.getY(),
-                    coordinates.getMinBlockZ() + (pos.getZ() & 15));
-        }
-        // Defer blocking light until there's geometry. The selection fallback is a full cube.
-        return !(level.getBlockEntity(pos) instanceof UrbanCell cell) || !cell.blocksSky();
+    protected boolean propagatesSkylightDown(BlockState state) {
+        return !state.getValue(BLOCKS_SKY);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState updated, boolean moved) {
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState updated, boolean moved) {
         var attached = !state.is(updated.getBlock()) && level instanceof ServerLevel && !UrbanPlacement.isWriting()
                 ? UrbanPlacement.parts(level, pos) : java.util.List.<UrbanParts.Placement>of();
-        super.onRemove(state, level, pos, updated, moved);
         if (!attached.isEmpty() && level instanceof ServerLevel server) UrbanPlacement.clearRemovedCell(server, pos, attached);
     }
 
     @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean harvest, FluidState fluid) {
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.item.ItemStack tool261, boolean harvest, FluidState fluid) {
         if (!(level instanceof ServerLevel server) || !(server.getBlockEntity(pos) instanceof UrbanCell cell)) {
-            return super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
+            return super.onDestroyedByPlayer(state, level, pos, player, tool261, harvest, fluid);
         }
         var hit = player.pick(player.blockInteractionRange(), 1.0f, false);
         var selected = cell.selected(hit.getLocation());
-        if (selected == null) return super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
+        if (selected == null) return super.onDestroyedByPlayer(state, level, pos, player, tool261, harvest, fluid);
         UrbanPlacement.remove(server, selected, pos, !player.isCreative() && harvest);
         return server.getBlockState(pos).isAir();
     }
 
     public static final class ModuleItem extends BlockItem {
-        public ModuleItem(UrbanBlock block) { super(block, new Item.Properties()); }
+        public ModuleItem(UrbanBlock block) { super(block, com.l1ght.samidare.port.RegistryKeys.item()); }
 
         private ItemStack replacement(ItemStack stack) {
             String id = ((UrbanBlock) getBlock()).family;

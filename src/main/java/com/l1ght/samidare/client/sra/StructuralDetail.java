@@ -8,27 +8,27 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.MultiPartBakedModel;
-import net.minecraft.client.resources.model.SimpleBakedModel;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel;
+import net.minecraft.client.renderer.block.dispatch.SingleVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.neoforged.neoforge.model.data.ModelProperty;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import com.l1ght.samidare.client.model.Quad261;
+import net.neoforged.neoforge.model.data.ModelData;
 
 /** Reviewed repeated details only. Wrap inside the wall-material projection so its neighbours,
  * directional culling and inherited UVs remain live. No secondary model bake or vertex buffers. */
-public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
+public final class StructuralDetail extends SceneDecorator<SceneModel> {
     private enum Family { ROOF, PLATFORM, NET }
     private final Family family;
     private volatile Levels levels;
@@ -37,13 +37,13 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
     private final java.util.concurrent.atomic.AtomicReferenceArray<List<BakedQuad>> connected;
     private record Levels(BlockState state, List<BakedQuad> medium, List<BakedQuad> distant) {}
 
-    private StructuralDetail(BakedModel original, Family family) {
+    private StructuralDetail(SceneModel original, Family family) {
         super(original);
         this.family = family;
         connected = family == Family.PLATFORM ? new java.util.concurrent.atomic.AtomicReferenceArray<>(9) : null;
     }
 
-    public static void wrap(ModelEvent.ModifyBakingResult event) {
+    public static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
         var allowed = new HashMap<String, Boolean>();
         event.getModels().replaceAll((id, model) -> {
             if (!id.id().getNamespace().equals(Samidare.MOD_ID) || id.variant().equals("inventory")) return model;
@@ -55,7 +55,7 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
                 case "ball_net" -> Family.NET;
                 default -> null;
             };
-            if (family == null || model.getClass() != (family == Family.NET ? MultiPartBakedModel.class : SimpleBakedModel.class))
+            if (family == null || !(model instanceof com.l1ght.samidare.client.model.Vanilla261 vanilla) || !(family == Family.NET ? vanilla.model() instanceof MultiPartModel : vanilla.model() instanceof SingleVariant))
                 return model;
             return allowed.computeIfAbsent(path, key -> authored(key, family)) ? new StructuralDetail(model, family) : model;
         });
@@ -73,7 +73,7 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
 
     // External geometry overrides take precedence. A texture-only pack (including LabPBR) is fine.
     private static boolean single(String path) {
-        var location = ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path + ".json");
+        var location = Identifier.fromNamespaceAndPath(Samidare.MOD_ID, path + ".json");
         return Minecraft.getInstance().getResourceManager().getResourceStack(location).size() == 1;
     }
 
@@ -101,7 +101,7 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
         var joins = connected == null ? null : data.get(JOINS);
         boolean full = tier == null || tier == Tier.FULL;
         if ((full && joins == null) || side != null || state == null ||
-                layer != (family == Family.NET ? RenderType.cutout() : RenderType.solid())) {
+                layer != (family == Family.NET ? net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock() : net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())) {
             return super.getQuads(state, side, random, data, layer);
         }
         int slot = joins == null ? -1 : (full ? 0 : tier.ordinal()) * 3 + joins - 1;
@@ -139,12 +139,12 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
     }
 
     private static boolean atEnd(BakedQuad quad, Direction side) {
-        if (quad.getDirection() != side) return false;
+        if (quad.direction() != side) return false;
         int axis = side.getAxis() == Direction.Axis.X ? 0 : 2;
         float plane = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;
-        var vertices = quad.getVertices();
+        var vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
         for (int i = 0; i < 4; ++i) {
-            float pos = Float.intBitsToFloat(vertices[IQuadTransformer.POSITION + axis + IQuadTransformer.STRIDE * i]);
+            float pos = Float.intBitsToFloat(vertices[Quad261.POSITION + axis + Quad261.STRIDE * i]);
             if (Math.abs(pos - plane) > 0.00001f) return false;
         }
         return true;
@@ -154,9 +154,9 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
         var medium = new ArrayList<BakedQuad>(all.size());
         var distant = new ArrayList<BakedQuad>(all.size());
         for (var quad : all) {
-            var sprite = quad.getSprite().contents().name();
+            var sprite = quad.materialInfo().sprite().contents().name();
             if (!sprite.getNamespace().equals(Samidare.MOD_ID)) return null;
-            var vertices = quad.getVertices();
+            var vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
             int a = length(vertices, 1), b = length(vertices, 3);
             int key = (Math.min(a,b) << 16) | Math.max(a,b);
             int removal = switch (family) {
@@ -194,8 +194,8 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
     private static int length(int[] vertices, int corner) {
         double lengthSq = 0;
         for (int axis = 0; axis < 3; ++axis) {
-            int i = IQuadTransformer.POSITION + axis;
-            double delta = Float.intBitsToFloat(vertices[i + IQuadTransformer.STRIDE * corner]) - Float.intBitsToFloat(vertices[i]);
+            int i = Quad261.POSITION + axis;
+            double delta = Float.intBitsToFloat(vertices[i + Quad261.STRIDE * corner]) - Float.intBitsToFloat(vertices[i]);
             lengthSq += delta * delta;
         }
         return (int)Math.round(Math.sqrt(lengthSq) * 16_000);

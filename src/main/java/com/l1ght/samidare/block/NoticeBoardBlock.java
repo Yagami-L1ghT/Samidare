@@ -28,7 +28,7 @@ public final class NoticeBoardBlock extends FacingBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.mayBuild()) return InteractionResult.PASS;
-        if (!level.isClientSide) level.setBlock(pos, state.cycle(CONTENT), UPDATE_CLIENTS);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (!level.isClientSide()) level.setBlock(pos, state.cycle(CONTENT), UPDATE_CLIENTS);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 }

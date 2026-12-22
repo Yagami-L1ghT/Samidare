@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class SeawallFenceBlock extends OffsetRailBlock {
+public final class SeawallFenceBlock extends OffsetRailBlock implements com.l1ght.samidare.port.Removal {
     public enum Form implements Props.Named {
         SINGLE, END_E, END_W, STRAIGHT, SLOPE_E, SLOPE_W, CORNER_EN, CORNER_ES, CORNER_WN, CORNER_WS;
 
@@ -102,11 +102,12 @@ public final class SeawallFenceBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         if (side == Direction.UP) return state;
         BlockState next = layout(state, level, pos);
-        if (next.getValue(FORM).slope() != state.getValue(FORM).slope()) refresh(level, pos);
+        if (next.getValue(FORM).slope() != state.getValue(FORM).slope()) refresh(level, pos, ticks);
         return next;
     }
 
@@ -119,13 +120,12 @@ public final class SeawallFenceBlock extends OffsetRailBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
         super.onPlace(state, level, pos, old, moved);
-        if (!level.isClientSide && !old.is(this)) refresh(level, pos);
+        if (!level.isClientSide() && !old.is(this)) refresh(level, pos);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
-        super.onRemove(state, level, pos, next, moved);
-        if (!level.isClientSide && !next.is(this)) refresh(level, pos);
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+        if (!level.isClientSide() && !next.is(this)) refresh(level, pos);
     }
 
     @Override
@@ -134,10 +134,11 @@ public final class SeawallFenceBlock extends OffsetRailBlock {
         if (next != state) level.setBlock(pos, next, UPDATE_ALL);
     }
 
-    private void refresh(LevelAccessor level, BlockPos pos) {
+    private void refresh(LevelAccessor level, BlockPos pos) { refresh(level, pos, level); }
+    private void refresh(net.minecraft.world.level.LevelReader level, BlockPos pos, net.minecraft.world.level.ScheduledTickAccess ticks) {
         for (Direction side : Direction.Plane.HORIZONTAL) {
             for (BlockPos target : new BlockPos[]{pos.relative(side).above(), pos.relative(side).below()}) {
-                if (level.getBlockState(target).is(this)) level.scheduleTick(target, this, 1);
+                if (level.getBlockState(target).is(this)) ticks.scheduleTick(target, this, 1);
             }
         }
     }

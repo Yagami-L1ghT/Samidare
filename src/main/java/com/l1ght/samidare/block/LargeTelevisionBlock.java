@@ -70,11 +70,12 @@ public final class LargeTelevisionBlock extends ExportedMultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         if (wallMounted && neighborPos.equals(mount(state, pos)) && level.hasChunkAt(neighborPos)
                 && !canSurvive(state, level, pos)) return Blocks.AIR.defaultBlockState();
-        return super.updateShape(state, side, neighbor, level, pos, neighborPos);
+        return super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
     }
 
     @Override
@@ -85,12 +86,12 @@ public final class LargeTelevisionBlock extends ExportedMultiBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             boolean lit = !state.getValue(BlockStateProperties.LIT);
             setAll(level, state, pos, part -> part.setValue(BlockStateProperties.LIT, lit));
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, .35f, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private static double[][] outlines(int index, boolean wallMounted) {

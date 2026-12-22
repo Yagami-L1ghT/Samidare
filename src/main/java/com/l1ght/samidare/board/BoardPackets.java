@@ -8,7 +8,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -22,7 +22,7 @@ public final class BoardPackets {
         public Edit(BlockPos pos, String text, int color, boolean bg, boolean glowing, float size, BoardStyle style) {
             this(pos, text, color, bg, glowing, size, style, 0, false, NONE);
         }
-        public static final Type<Edit> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "board_edit"));
+        public static final Type<Edit> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "board_edit"));
         public static final StreamCodec<FriendlyByteBuf, Edit> CODEC = StreamCodec.of((buf, value) -> {
             buf.writeBlockPos(value.pos).writeUtf(value.text, BoardStyle.BOARD_LIMIT).writeInt(value.color).writeBoolean(value.bg)
                     .writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()).writeLong(value.revision).writeBoolean(value.replaceInk);
@@ -44,7 +44,7 @@ public final class BoardPackets {
 
     public record Open(BlockPos pos, Board.Kind kind, int w, int h, String text, int color, boolean bg, boolean glowing, float size, BoardStyle style,
                        long revision, byte[] ink) implements CustomPacketPayload {
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "board_open"));
+        public static final Type<Open> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "board_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> {
             buf.writeBlockPos(value.pos).writeEnum(value.kind).writeVarInt(value.w).writeVarInt(value.h)
                     .writeUtf(value.text, BoardStyle.BOARD_LIMIT).writeInt(value.color).writeBoolean(value.bg).writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()).writeLong(value.revision).writeByteArray(value.ink);
@@ -61,7 +61,7 @@ public final class BoardPackets {
             if (context.player() instanceof ServerPlayer player) apply(player, payload);
         });
         registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> {
-            if (FMLEnvironment.dist.isClient()) BoardClient.open(payload);
+            if (FMLEnvironment.getDist().isClient()) BoardClient.open(payload);
         });
     }
 
@@ -92,7 +92,7 @@ public final class BoardPackets {
     private static final java.util.Map<java.util.UUID, Long> LAST_EDIT = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static void apply(ServerPlayer player, Edit payload) {
-        long now = player.serverLevel().getGameTime();
+        long now = player.level().getGameTime();
         Long last = LAST_EDIT.put(player.getUUID(), now);
         if (last != null && now - last >= 0 && now - last < 10) return;
         Target target = target(player, payload.pos);
@@ -134,22 +134,22 @@ public final class BoardPackets {
         entity.w = target.rect.w();
         entity.h = target.rect.h();
         if (entity.getBlockState().getBlock() instanceof BoardBlock) {
-            Board.syncArtwork(player.serverLevel(), target.rect, entity);
+            Board.syncArtwork(player.level(), target.rect, entity);
         }
-        if (target.kind == Board.Kind.SIGN) Board.syncSign(player.serverLevel(), target.rect, entity);
+        if (target.kind == Board.Kind.SIGN) Board.syncSign(player.level(), target.rect, entity);
         if (entity.getBlockState().getBlock() instanceof ClassroomBoardBlock classroom) {
-            classroom.setAll(player.serverLevel(), entity.getBlockState(), entity.getBlockPos(),
+            classroom.setAll(player.level(), entity.getBlockState(), entity.getBlockPos(),
                     member -> member.setValue(ClassroomBoardBlock.EDITED, true));
         }
         if (entity.getBlockState().getBlock() instanceof StationSignBlock station) {
-            station.setAll(player.serverLevel(), entity.getBlockState(), entity.getBlockPos(),
+            station.setAll(player.level(), entity.getBlockState(), entity.getBlockPos(),
                     member -> member.setValue(ClassroomBoardBlock.EDITED, !text.isBlank()));
         }
         entity.update();
     }
 
     private static Target target(ServerPlayer player, BlockPos pos) {
-        var level = player.serverLevel();
+        var level = player.level();
         if (!player.mayBuild() || player.isSpectator() || !level.hasChunkAt(pos) || !level.mayInteract(player, pos)
                 || player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) > 64) return null;
         var state = level.getBlockState(pos);
@@ -192,7 +192,7 @@ public final class BoardPackets {
     }
 
     private static void tell(ServerPlayer player, String key) {
-        player.displayClientMessage(Component.translatable(key), true);
+        player.sendOverlayMessage(Component.translatable(key));
     }
 
     private BoardPackets() {}

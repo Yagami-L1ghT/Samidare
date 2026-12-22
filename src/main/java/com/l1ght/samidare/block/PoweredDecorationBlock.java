@@ -51,11 +51,12 @@ public final class PoweredDecorationBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         return wallMounted && side == state.getValue(FACING).getOpposite() && level.hasChunkAt(neighborPos)
                 && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, side, neighbor, level, pos, neighborPos);
+                : super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
     }
 
     @Override
@@ -66,11 +67,11 @@ public final class PoweredDecorationBlock extends FacingBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlock(pos, state.cycle(BlockStateProperties.LIT), UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, .35f, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
 }

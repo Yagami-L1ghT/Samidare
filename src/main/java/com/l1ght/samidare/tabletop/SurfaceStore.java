@@ -20,12 +20,12 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /** One optional attachment per occupied chunk. No table ticker, block entity or hidden carrier. */
-public final class SurfaceStore implements INBTSerializable<CompoundTag> {
+public final class SurfaceStore implements ValueIOSerializable {
     private static final DeferredRegister<AttachmentType<?>> TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Samidare.MOD_ID);
     private static final Supplier<AttachmentType<SurfaceStore>> DATA = TYPES.register("tabletop", () -> AttachmentType.serializable(SurfaceStore::new).build());
     private final Map<Long, Tray> records = new ConcurrentHashMap<>();
@@ -87,12 +87,12 @@ public final class SurfaceStore implements INBTSerializable<CompoundTag> {
             var list=new ListTag(); pieces.forEach(p -> list.add(p.save())); t.put("items",list); return t;
         }
         static Tray load(CompoundTag t) {
-            var list=t.getList("items", Tag.TAG_COMPOUND);
-            boolean unsupported=t.getInt("format")!=1 || list.size()>LIMIT;
+            var list=t.getListOrEmpty("items");
+            boolean unsupported=t.getIntOr("format", 0)!=1 || list.size()>LIMIT;
             var pieces=new ArrayList<SurfacePiece>();
-            if (!unsupported) for (int i=0;i<list.size();i++) pieces.add(SurfacePiece.load(list.getCompound(i)));
+            if (!unsupported) for (int i=0;i<list.size();i++) pieces.add(SurfacePiece.load(list.getCompoundOrEmpty(i)));
             unsupported |= pieces.stream().anyMatch(piece -> !piece.known());
-            return new Tray(t.getString("owner"),t.getLong("rev"),pieces,unsupported?t.copy():null);
+            return new Tray(t.getStringOr("owner", ""),t.getLongOr("rev", 0L),pieces,unsupported?t.copy():null);
         }
     }
     public static Tray standalone(BlockState s) {
@@ -133,21 +133,25 @@ public final class SurfaceStore implements INBTSerializable<CompoundTag> {
         if (c==null || raw(level,pos)!=expected || items.size()>LIMIT) return false;
         // Independent unpredictable revisions also invalidate delayed actions after removal/replacement.
         var next=items.isEmpty()?null:new Tray(owner,ThreadLocalRandom.current().nextLong(1,Long.MAX_VALUE),items,null);
-        put(c,pos,next); c.setUnsaved(true);
+        put(c,pos,next); c.markUnsaved();
         SurfacePackets.changed(level,pos,next);
         return true;
     }
-    @Override public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+    @Override public void serialize(net.minecraft.world.level.storage.ValueOutput output) {
+        output.store(asTag());
+    }
+    private CompoundTag asTag() {
         var tag=new CompoundTag(); var rows=new ListTag();
         records.forEach((pos,tray)->{ var row=tray.save(); row.putLong("pos",pos); rows.add(row); });
         tag.put("tables",rows); return tag;
     }
-    @Override public void deserializeNBT(HolderLookup.Provider provider,CompoundTag tag) {
-        records.clear(); var rows=tag.getList("tables", Tag.TAG_COMPOUND);
+    @Override public void deserialize(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag tag = input.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+        records.clear(); var rows=tag.getListOrEmpty("tables");
         for(int i=0;i<rows.size();i++) {
-            var row=rows.getCompound(i); var tray=Tray.load(row);
-            records.put(row.getLong("pos"),tray);
-            if (!tray.editable()) com.mojang.logging.LogUtils.getLogger().warn("Keeping unknown tabletop data at {}: {}",BlockPos.of(row.getLong("pos")),tray.owner);
+            var row=rows.getCompoundOrEmpty(i); var tray=Tray.load(row);
+            records.put(row.getLongOr("pos", 0L),tray);
+            if (!tray.editable()) com.mojang.logging.LogUtils.getLogger().warn("Keeping unknown tabletop data at {}: {}",BlockPos.of(row.getLongOr("pos", 0L)),tray.owner);
         }
     }
     void each(java.util.function.BiConsumer<BlockPos,Tray> action) { records.forEach((k,v)->action.accept(BlockPos.of(k),v)); }

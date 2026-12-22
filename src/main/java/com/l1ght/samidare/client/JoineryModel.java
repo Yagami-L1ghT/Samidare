@@ -7,24 +7,24 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.*;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import com.l1ght.samidare.client.model.SceneLayers;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.*;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import net.neoforged.neoforge.model.data.*;
 import static com.l1ght.samidare.home.Joinery.*;
 import static com.l1ght.samidare.home.LinePorts.*;
 import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.*;
+import static com.l1ght.samidare.client.model.Quad261.*;
 
 /** Terrain-only joinery. Once per mesh, never per frame. Masks are not registered block states. */
-final class JoineryModel extends BakedModelWrapper<BakedModel> {
+final class JoineryModel extends SceneDecorator<SceneModel> {
     private static final Set<String> OLD = Set.of("pendant_lamp_bar","retaining_wall_stone","konbini_freezer");
     private static final ModelProperty<Layout> JOINTS = new ModelProperty<>();
     private static final List<String> PARTS = parts();
@@ -34,10 +34,10 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
             return source.lines().filter(s->!s.isBlank()).toList();
         } catch(IOException e) { throw new UncheckedIOException(e); }
     }
-    static void register(ModelEvent.RegisterAdditional event) {
+    static void register(com.l1ght.samidare.client.model.SceneBake261.Register event) {
         for(String name:PARTS)event.register(TabletopModel.model("joints/"+name));
     }
-    static void wrap(ModelEvent.ModifyBakingResult event) {
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
         var library = new Library();
         for(String name:PARTS) {
             var model=event.getModels().get(TabletopModel.model("joints/"+name));
@@ -65,7 +65,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
     }
     private final Library library;
     private final String name;
-    private JoineryModel(BakedModel base,Library parts,String id){super(base);library=parts;name=id;}
+    private JoineryModel(SceneModel base,Library parts,String id){super(base);library=parts;name=id;}
     @Override public ModelData getModelData(BlockAndTintGetter world,BlockPos pos,BlockState s,ModelData incoming) {
         var data=super.getModelData(world,pos,s,incoming);
         if(!s.hasProperty(FACING))return data;
@@ -98,9 +98,9 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
         var b=edges&&(mask&RIGHT)!=0 ? world.getBlockState(pos.relative(f.getCounterClockWise())):null;
         return data.derive().with(JOINTS,new Layout(mask,a,b)).build();
     }
-    @Override public ChunkRenderTypeSet getRenderTypes(BlockState s,RandomSource random,ModelData data) {
+    @Override public SceneLayers getRenderTypes(BlockState s,RandomSource random,ModelData data) {
         var nativeTypes=super.getRenderTypes(s,random,data);
-        return data.has(JOINTS)&&!nativeTypes.contains(RenderType.solid()) ? ChunkRenderTypeSet.union(nativeTypes,ChunkRenderTypeSet.of(RenderType.solid())):nativeTypes;
+        return data.has(JOINTS)&&!nativeTypes.contains(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock()) ? SceneLayers.union(nativeTypes,SceneLayers.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())):nativeTypes;
     }
     @Override public List<BakedQuad> getQuads(BlockState s,Direction side,RandomSource random,ModelData data,RenderType type) {
         Layout layout=data.get(JOINTS);
@@ -117,7 +117,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
     private record End(BlockState state,Direction normal) {}
     private record Bounds(float x,float y,float z,float X,float Y,float Z) {
         static Bounds of(BakedQuad q,int turns){
-            int[] v=q.getVertices();float x=99,y=99,z=99,X=-99,Y=-99,Z=-99;
+            int[] v=com.l1ght.samidare.client.model.Quad261.unpack(q);float x=99,y=99,z=99,X=-99,Y=-99,Z=-99;
             for(int i=0;i<4;i++) {
                 int j=i*STRIDE+POSITION;
                 float a=Float.intBitsToFloat(v[j])*16,b=Float.intBitsToFloat(v[j+1])*16,c=Float.intBitsToFloat(v[j+2])*16;
@@ -134,12 +134,12 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
     private boolean covered(BlockState neighbour,Direction d,Bounds bounds,int turns,boolean left) {
         if(neighbour==null || !bounds.edge(left))return false;
         var caps=library.ends.computeIfAbsent(new End(neighbour,d),k->{
-            var model=net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getBlockModel(neighbour);
+            var model=com.l1ght.samidare.client.model.SceneBake261.block(neighbour);
             var random=RandomSource.create(0);
             var list=new ArrayList<Bounds>();
-            if(!model.getRenderTypes(neighbour,random,ModelData.EMPTY).contains(RenderType.solid()))return list;
-            for(int i=0;i<2;i++) for(var q:model.getQuads(neighbour,i==0?d:null,random,ModelData.EMPTY,RenderType.solid())) {
-                if(q.getDirection()!=d)continue;
+            if(!model.getRenderTypes(neighbour,random,ModelData.EMPTY).contains(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock()))return list;
+            for(int i=0;i<2;i++) for(var q:model.getQuads(neighbour,i==0?d:null,random,ModelData.EMPTY,net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())) {
+                if(q.direction()!=d)continue;
                 Bounds other=Bounds.of(q,turns);
                 if(!other.edge(!left))continue;
                 // Compare the neighbour's *assembled* end. A cap from the solo model
@@ -184,7 +184,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
         if(!replace) for(var q:base) {
             Bounds box=Bounds.of(q,turns);
             if (name.equals(Escalator.RUN) && (m&SPECIAL)!=0) {
-                var sprite = q.getSprite().contents().name().getPath();
+                var sprite = q.materialInfo().sprite().contents().name().getPath();
                 // The cheek of a stationary tread and the skirt can share exactly the
                 // same plane. Test material as well as position so we keep the skirt.
                 if (sprite.equals("block/district/tread_pair") || sprite.equals("block/district/flint")
@@ -193,7 +193,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
             if(remove(name,box,m,cell))continue;
             if (counter && box.y==2 && box.Y==14 && box.z==1 && box.Z==13
                     && ((trimL!=null && box.edge(true)) || (trimR!=null && box.edge(false)))) continue;
-            if((key.type==null || key.type==RenderType.solid()) && (
+            if((key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock()) && (
                     covered(key.layout.left,f.getCounterClockWise(),box,turns,true)
                     || covered(key.layout.right,f.getClockWise(),box,turns,false)))continue;
             result.add(q);
@@ -201,17 +201,17 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
         if(key.side!=null)return List.copyOf(result);
         if(name.equals("district_landing") || name.equals("district_mall_escalator")) {
             if (name.equals(Escalator.RUN) && (m&SPECIAL)!=0) {
-                if (key.type==null || key.type==RenderType.solid())
+                if (key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())
                     result.addAll(library.tile(cell[0]==0?"pan_l":"pan_r",turns));
                 if ((m&DOWN)==0) return List.copyOf(result);
             }
             String prefix=name.equals("district_mall_escalator")?"run_":(m&UP)!=0?"landing_high_":"landing_low_";
             String socket=prefix+(cell[0]==0?"l":"r");
-            if(key.type==null || key.type==RenderType.solid())result.addAll(library.tile(socket,turns));
-            if(key.type==null || key.type==RenderType.translucent())result.addAll(library.tile(socket+"_glass",turns));
+            if(key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())result.addAll(library.tile(socket,turns));
+            if(key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock())result.addAll(library.tile(socket+"_glass",turns));
             return List.copyOf(result);
         }
-        if(key.type!=null && key.type!=RenderType.solid())return List.copyOf(result);
+        if(key.type!=null && key.type!=net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())return List.copyOf(result);
         var parts=new Parts(result,turns);
         switch(name) {
             case "district_mullion" -> parts.pair("transom",m);

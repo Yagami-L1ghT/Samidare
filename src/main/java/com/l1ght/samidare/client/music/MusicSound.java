@@ -55,8 +55,8 @@ public final class MusicSound extends AbstractSoundInstance {
 
     @Override public WeighedSoundEvents resolve(SoundManager manager) {
         if (track.online()) {
-            var event = new WeighedSoundEvents(location, null);
-            sound = new Sound(location, ConstantFloat.of(1f), ConstantFloat.of(1f), 1, Sound.Type.FILE, true, false, 20);
+            var event = new WeighedSoundEvents(identifier, null);
+            sound = new Sound(identifier, ConstantFloat.of(1f), ConstantFloat.of(1f), 1, Sound.Type.FILE, true, false, 20);
             event.addSound(sound);
             return event;
         }
@@ -89,7 +89,7 @@ public final class MusicSound extends AbstractSoundInstance {
                         close(decoded);
                         throw new java.util.concurrent.CompletionException(error);
                     }
-                }, net.minecraft.Util.backgroundExecutor());
+                }, net.minecraft.util.Util.backgroundExecutor());
             }
         }
         return result.whenComplete((source, error) -> {

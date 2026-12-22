@@ -55,7 +55,7 @@ public final class SchoolCatalog {
         }
         boolean table() { return surfaces.length > 0; }
         Block make() {
-            var p = BlockBehaviour.Properties.of().strength(material == Material.CLOTH ? .4f : 1.5f, 4).sound(material.sound);
+            var p = com.l1ght.samidare.port.RegistryKeys.block().strength(material == Material.CLOTH ? .4f : 1.5f, 4).sound(material.sound);
             if (mount == Mount.SOLID) return new Block(p);
             if (action != Action.TILE || !id.equals("gym_stage")) p.noOcclusion().isViewBlocking((s,l,q) -> false);
             if (table() || id.equals("school_wall_hook")) p.dynamicShape();

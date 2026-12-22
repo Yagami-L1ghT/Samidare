@@ -53,10 +53,10 @@ final class CityFixtureUses {
             if (seat >= 0) return CityFixtureSeats.sit(block, state, level, root, player, seat);
             if (!id.equals("hospital_nursing_bed")) return InteractionResult.PASS;
         }
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer server) || !player.mayBuild() || !level.mayInteract(player, root)
                 || !block.isComplete(level, state, root)) return InteractionResult.FAIL;
-        ServerLevel world = server.serverLevel();
+        ServerLevel world = server.level();
         if (alternate && block.spec().editable()) {
             CityFixturePackets.open(server, root);
             return InteractionResult.CONSUME;

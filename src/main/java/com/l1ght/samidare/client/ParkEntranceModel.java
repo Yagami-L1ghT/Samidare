@@ -11,44 +11,41 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.ItemOverrides;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelState;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
+import com.l1ght.samidare.client.model.SceneLayers;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.joml.Vector3f;
 
 /** The connected parts share their authored UVs in world and item models. */
-final class ParkEntranceModel implements BakedModel {
+final class ParkEntranceModel implements SceneModel {
     private static final Gson JSON = new Gson();
-    static final IGeometryLoader<Source> LOADER = (json, deserializer) -> JSON.fromJson(json, Source.class);
+    static final net.neoforged.neoforge.client.model.UnbakedModelLoader<com.l1ght.samidare.client.model.SceneSource> LOADER = com.l1ght.samidare.client.model.SceneSource.loader((json, deserializer) -> JSON.fromJson(json, Source.class));
     private static final ModelProperty<List<BakedQuad>> GEOMETRY = new ModelProperty<>();
     private static final String[] SIDES = {"north", "east", "south", "west"};
     private static final String[] CORNERS = {"ne", "se", "sw", "nw"};
 
     record Source(String kind, int textureCount, Map<String,float[][]> parts, int[] leaves, int[] inner)
-            implements IUnbakedGeometry<Source> {
+            implements com.l1ght.samidare.client.model.SceneSource.Factory {
         @Override
-        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
+        public SceneModel bake(com.l1ght.samidare.client.model.SceneSource.Context context, ModelBaker baker,
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var tiles = new TextureAtlasSprite[textureCount];
             for (int i = 0; i < tiles.length; i++) tiles[i] = sprites.apply(context.getMaterial("tile" + i));
@@ -168,11 +165,11 @@ final class ParkEntranceModel implements BakedModel {
             }
             normal.normalize();
             var baker = new QuadBakingVertexConsumer();
-            baker.setSprite(sprite);
-            baker.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
+            com.l1ght.samidare.client.model.Mesh261.material(baker, sprite, cutout ? 1 : 0);
+            baker.setDirection(Direction.getApproximateNearest(normal.x, normal.y, normal.z));
             baker.setTintIndex(-1);
             baker.setShade(true);
-            baker.setHasAmbientOcclusion(key.name().equals("body"));
+            baker.setAmbientOcclusion(key.name().equals("body"));
             for (int i = 0; i < points.length; i++) {
                 int index = 6 + (key.mirror() ? (4 - i) % 4 : i) * 5;
                 var point = points[i];
@@ -200,11 +197,11 @@ final class ParkEntranceModel implements BakedModel {
         return getQuads(state, side, random, ModelData.EMPTY, null);
     }
 
-    @Override public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
-        return ChunkRenderTypeSet.of(cutout ? RenderType.cutout() : RenderType.solid());
+    @Override public SceneLayers getRenderTypes(BlockState state, RandomSource random, ModelData data) {
+        return SceneLayers.of(cutout ? net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock() : net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock());
     }
     @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) {
-        return List.of(cutout ? Sheets.cutoutBlockSheet() : Sheets.solidBlockSheet());
+        return List.of(cutout ? Sheets.cutoutBlockSheet() : net.minecraft.client.renderer.rendertype.RenderTypes.entitySolid(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS));
     }
     @Override public boolean useAmbientOcclusion() { return true; }
     @Override public boolean isGui3d() { return true; }

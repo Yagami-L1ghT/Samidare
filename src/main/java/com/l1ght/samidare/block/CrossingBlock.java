@@ -44,7 +44,7 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
         super.onPlace(state, level, pos, oldState, moved);
-        if (!level.isClientSide && !oldState.is(this)) level.scheduleTick(pos, this, 1);
+        if (!level.isClientSide() && !oldState.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
@@ -54,21 +54,21 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
-        if (!level.isClientSide) syncCycle(state, level, pos);
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean moved) {
+        if (!level.isClientSide()) syncCycle(state, level, pos);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown() || !player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.PASS;
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof Entity crossing) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Entity crossing) {
             crossing.automatic = !crossing.automatic;
             crossing.setChanged();
             syncCycle(state, level, pos);
-            player.displayClientMessage(Component.translatable("message.samidare.crossing."
-                    + (crossing.automatic ? "automatic" : "redstone")), true);
+            player.sendOverlayMessage(Component.translatable("message.samidare.crossing."
+                    + (crossing.automatic ? "automatic" : "redstone")));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private void syncCycle(BlockState state, Level level, BlockPos pos) {
@@ -113,23 +113,26 @@ public final class CrossingBlock extends FacingBlock implements EntityBlock {
         @Override
         public void onLoad() {
             super.onLoad();
-            if (level != null && !level.isClientSide) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+            if (level != null && !level.isClientSide()) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        CompoundTag tag = new CompoundTag();
             tag.putFloat("from", from);
             tag.putLong("start", start);
             tag.putBoolean("automatic", automatic);
-        }
+        storage261.store(tag);
+    }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
-            from = tag.getFloat("from");
-            start = tag.getLong("start");
-            automatic = !tag.contains("automatic") || tag.getBoolean("automatic");
+        protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        CompoundTag tag = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+            from = tag.getFloatOr("from", 0f);
+            start = tag.getLongOr("start", 0L);
+            automatic = !tag.contains("automatic") || tag.getBooleanOr("automatic", false);
         }
 
         @Override

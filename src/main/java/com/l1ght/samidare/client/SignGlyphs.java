@@ -13,16 +13,16 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import java.util.zip.ZipInputStream;
 
 final class SignGlyphs {
-    private static final RenderType SURFACE = RenderType.entityCutout(ResourceLocation.withDefaultNamespace("textures/misc/white.png"));
+    private static final RenderType SURFACE = net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(Identifier.withDefaultNamespace("textures/misc/white.png"));
     private static final float DEPTH = 1.15f / 16;
     private static Map<Integer, Mask> masks = Map.of();
     private static final Map<Integer, Mesh> MESHES = new LinkedHashMap<>(128, .75f, true) {
@@ -43,7 +43,7 @@ final class SignGlyphs {
     }
 
     private static void readHex(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
-        var resource = resources.getResource(ResourceLocation.withDefaultNamespace("font/unifont.zip"));
+        var resource = resources.getResource(Identifier.withDefaultNamespace("font/unifont.zip"));
         if (resource.isEmpty()) return;
         try (var zip = new ZipInputStream(resource.get().open())) {
             for (var entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
@@ -66,12 +66,12 @@ final class SignGlyphs {
     }
 
     private static void readBitmap(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
-        var config = ResourceLocation.withDefaultNamespace("font/include/default.json");
+        var config = Identifier.withDefaultNamespace("font/include/default.json");
         try (var reader = resources.openAsReader(config)) {
             for (var entry : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("providers")) {
                 var provider = entry.getAsJsonObject();
                 if (!provider.get("type").getAsString().equals("bitmap")) continue;
-                var id = ResourceLocation.parse(provider.get("file").getAsString()).withPrefix("textures/");
+                var id = Identifier.parse(provider.get("file").getAsString()).withPrefix("textures/");
                 var chars = provider.getAsJsonArray("chars");
                 if (chars.isEmpty()) continue;
                 try (var stream = resources.open(id); var image = NativeImage.read(stream)) {
@@ -86,7 +86,7 @@ final class SignGlyphs {
                             int[] rows = new int[height];
                             for (int y = 0; y < height; y++) {
                                 for (int x = 0; x < width; x++) {
-                                    if ((image.getPixelRGBA(col * width + x, row * height + y) >>> 24) >= 128)
+                                    if ((image.getPixel(col * width + x, row * height + y) >>> 24) >= 128)
                                         rows[y] |= 1 << (width - 1 - x);
                                 }
                             }
@@ -109,7 +109,7 @@ final class SignGlyphs {
         float top = (slot - mesh.height * scale) / 2;
         // A straight-on paper proof needs only the front strips: no side/back geometry or GUI item lighting.
         boolean proof = finish == Finish.PROOF;
-        var out = buffers.getBuffer(proof ? RenderType.gui() : SURFACE);
+        var out = buffers.getBuffer(proof ? net.minecraft.client.renderer.rendertype.RenderTypes.debugQuads() : SURFACE);
         for (Face face : mesh.faces) {
             if (proof) {
                 if (face.nz == -1) {
@@ -121,7 +121,7 @@ final class SignGlyphs {
             }
             float tone = face.nz == -1 ? 1 : face.ny == -1 ? .81f : face.ny == 1 ? .52f : .66f;
             int rgb = (int) (tone * 255);
-            int packed = finish == Finish.GLOW && face.nz == -1 ? LightTexture.FULL_BRIGHT : light;
+            int packed = finish == Finish.GLOW && face.nz == -1 ? LightCoordsUtil.FULL_BRIGHT : light;
             for (int i = 0; i < face.points.length; i += 3) {
                 out.addVertex(pose, left + face.points[i] * scale, top + face.points[i+1] * scale, -.002f - face.points[i+2] * DEPTH)
                         .setColor(rgb, rgb, rgb, 255).setUv(.5f, .5f).setOverlay(OverlayTexture.NO_OVERLAY)

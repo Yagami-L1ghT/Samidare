@@ -16,29 +16,28 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelData;
 
 /** Only the moving plate, travelling disc, handwritten labels and paired screen are dynamic. */
-final class HomeRenderer implements BlockEntityRenderer<HomeMemory> {
-    private static final ModelResourceLocation DISC =
-            ModelResourceLocation.standalone(Tabletop.key("block/homecoming/robot_vacuum__robot"));
-    private static final ModelResourceLocation PLATE =
-            ModelResourceLocation.standalone(Tabletop.key("block/homecoming/assembled/carousel"));
-    private static final RenderType CHANNEL =
-            RenderType.entityCutoutNoCull(Tabletop.key("textures/gui/home_channel.png"));
+final class HomeRenderer implements com.l1ght.samidare.client.Renderer261<HomeMemory> {
+    private static final ModelIdentifier DISC =
+            ModelIdentifier.standalone(Tabletop.key("block/homecoming/robot_vacuum__robot"));
+    private static final ModelIdentifier PLATE =
+            ModelIdentifier.standalone(Tabletop.key("block/homecoming/assembled/carousel"));
+    private static final net.minecraft.client.renderer.rendertype.RenderType CHANNEL =
+            net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(Tabletop.key("textures/gui/home_channel.png"));
     private final RandomSource random = RandomSource.create(42);
 
     HomeRenderer(BlockEntityRendererProvider.Context context) {}
 
-    static void models(ModelEvent.RegisterAdditional event) {
+    static void models(com.l1ght.samidare.client.model.SceneBake261.Register event) {
         event.register(DISC);
         event.register(PLATE);
     }
@@ -55,7 +54,7 @@ final class HomeRenderer implements BlockEntityRenderer<HomeMemory> {
                     b.key(s).endsWith("running")
                             && DynamicRenderPolicy.draw(m, DynamicRenderPolicy.Part.HOME_DETAIL);
             case "robot_vacuum" ->
-                    b.mode(s) == 1 && BlockEntityRenderer.super.shouldRender(m, camera);
+                    b.mode(s) == 1 && Renderer261.super.shouldRender(m, camera);
             case "water_heater" ->
                     m.target != null
                             && HomePower.active(s)
@@ -63,7 +62,7 @@ final class HomeRenderer implements BlockEntityRenderer<HomeMemory> {
             case "game_console" ->
                     m.target != null
                             && HomePower.active(s)
-                            && BlockEntityRenderer.super.shouldRender(m, camera);
+                            && Renderer261.super.shouldRender(m, camera);
             default -> false;
         };
     }
@@ -154,20 +153,18 @@ final class HomeRenderer implements BlockEntityRenderer<HomeMemory> {
     }
 
     private void model(
-            ModelResourceLocation id,
+            ModelIdentifier id,
             BlockState s,
             PoseStack pose,
             MultiBufferSource buffers,
             int light,
             int overlay) {
         var mc = Minecraft.getInstance();
-        var model = mc.getModelManager().getModel(id);
+        var model = com.l1ght.samidare.client.model.SceneBake261.get(id);
         random.setSeed(42);
         for (var layer : model.getRenderTypes(s, random, ModelData.EMPTY)) {
-            var out = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            mc.getBlockRenderer()
-                    .getModelRenderer()
-                    .renderModel(
+            var out = buffers.getBuffer(com.l1ght.samidare.client.model.Mesh261.entity(layer, false));
+            com.l1ght.samidare.client.model.Mesh261.render(
                             pose.last(),
                             out,
                             s,
@@ -197,8 +194,8 @@ final class HomeRenderer implements BlockEntityRenderer<HomeMemory> {
         boolean old = tub.getBlock() instanceof com.l1ght.samidare.block.BathtubBlock;
         if (!old && !Tabletop.id(tub).equals("unit_bath") || HomeLinks.filled(tub)) return;
         var sprite =
-                net.neoforged.neoforge.client.textures.FluidSpriteCache.getSprite(
-                        net.minecraft.resources.ResourceLocation.withDefaultNamespace(
+                net.minecraft.client.Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(
+                        net.minecraft.resources.Identifier.withDefaultNamespace(
                                 "block/water_still"));
         if (sprite == null) return;
         float progress = Math.clamp(1 - (m.stamp - l.getGameTime() - partial) / 80f, 0, 1);
@@ -216,10 +213,10 @@ final class HomeRenderer implements BlockEntityRenderer<HomeMemory> {
         pose.translate(-.5, 0, -.5);
         var out =
                 buffers.getBuffer(
-                        RenderType.entityTranslucent(
+                        net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(
                                 net.minecraft.client.renderer.texture.TextureAtlas
                                         .LOCATION_BLOCKS));
-        int light = LevelRenderer.getLightColor(l, pos);
+        int light = LevelRenderer.getLightCoords(l, pos);
         var mat = pose.last();
         surface(out, mat, x0, z0, sprite.getU0(), sprite.getV0(), light);
         surface(out, mat, x0, z1, sprite.getU0(), sprite.getV1(), light);
@@ -268,7 +265,7 @@ final class HomeRenderer implements BlockEntityRenderer<HomeMemory> {
                 .setColor(-1)
                 .setUv(u, v)
                 .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT)
+                .setLight(net.minecraft.util.LightCoordsUtil.FULL_BRIGHT)
                 .setNormal(p, 0, 0, -1);
     }
 }

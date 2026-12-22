@@ -24,8 +24,8 @@ final class MovingCells {
     }
     boolean isEmpty() { return sections.isEmpty(); }
     void drop(ClientLevel level, ChunkPos chunk) {
-        for (int y=level.getMinSection(); y<level.getMaxSection(); ++y)
-            sections.remove(SectionPos.asLong(chunk.x,y,chunk.z));
+        for (int y=level.getMinSectionY(); y<level.getMaxSectionY() + 1; ++y)
+            sections.remove(SectionPos.asLong(chunk.x(),y,chunk.z()));
     }
     record Candidate(BlockPos pos, double distance) {}
     Iterable<Candidate> nearest(Vec3 eye, int range, int budget) {

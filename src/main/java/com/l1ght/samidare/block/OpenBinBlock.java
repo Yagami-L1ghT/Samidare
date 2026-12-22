@@ -46,11 +46,11 @@ public class OpenBinBlock extends MultiBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             boolean filled = !state.getValue(FILLED);
             setAll(level, state, pos, member -> member.setValue(FILLED, filled));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private static final class StationCabinet extends OpenBinBlock {

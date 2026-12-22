@@ -7,36 +7,38 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.client.textures.FluidSpriteCache;
+import net.minecraft.client.renderer.block.FluidRenderer;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.BiomeColors;
+import net.neoforged.neoforge.client.fluid.CustomFluidRenderer;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
 
-final class BasinWaterRenderer implements IClientFluidTypeExtensions {
-    private static final ResourceLocation STILL = ResourceLocation.withDefaultNamespace("block/water_still");
-    private static final ResourceLocation FLOW = ResourceLocation.withDefaultNamespace("block/water_flow");
-
-    @Override
-    public ResourceLocation getStillTexture() {
-        return STILL;
+final class BasinWaterRenderer implements CustomFluidRenderer, FluidTintSource {
+    private static final Identifier STILL = Identifier.withDefaultNamespace("block/water_still");
+    private static final Identifier FLOW = Identifier.withDefaultNamespace("block/water_flow");
+    static FluidModel.Unbaked model() {
+        var water = new BasinWaterRenderer();
+        return new FluidModel.Unbaked(new Material(STILL,true), new Material(FLOW,true),
+            new Material(Identifier.withDefaultNamespace("block/water_overlay"),true), water, water);
     }
-
-    @Override
-    public ResourceLocation getFlowingTexture() {
-        return FLOW;
+    @Override public int color(FluidState fluid) { return 0xff3f76e4; }
+    @Override public int colorInWorld(FluidState fluid, BlockState block, BlockAndTintGetter level, BlockPos pos) {
+        return BiomeColors.getAverageWaterColor(level,pos) | 0xff000000;
     }
-
-    @Override
-    public boolean renderFluid(FluidState fluid, BlockAndTintGetter level, BlockPos pos, VertexConsumer consumer, BlockState block) {
-        var sprite = FluidSpriteCache.getSprite(STILL);
-        if (sprite == null) return true;
-        var vanilla = Fluids.WATER.defaultFluidState();
-        int tint = IClientFluidTypeExtensions.of(vanilla).getTintColor(vanilla, level, pos) | 0xFF000000;
-        int here = LevelRenderer.getLightColor(level, pos);
-        int above = LevelRenderer.getLightColor(level, pos.above());
+    @Override public boolean renderFluid(FluidRenderer renderer, FluidState fluid, BlockAndTintGetter level,
+            BlockPos pos, FluidRenderer.Output output, BlockState block) {
+        var consumer = output.getBuilder(ChunkSectionLayer.TRANSLUCENT);
+        var sprite = net.minecraft.client.Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(STILL);
+        int tint = colorInWorld(fluid,block,level,pos);
+        int here = LevelRenderer.getLightCoords(level, pos);
+        int above = LevelRenderer.getLightCoords(level, pos.above());
         int light = Math.max(here & 0xFF, above & 0xFF) | Math.max(here >>> 16, above >>> 16) << 16;
         int turn = Shape.rotY(BasinWater.facing(fluid)) / 90;
         var basin = BasinWater.basin(fluid);
@@ -47,7 +49,7 @@ final class BasinWaterRenderer implements IClientFluidTypeExtensions {
             vertex(consumer, sprite, pos, turn, surface, surface.x1(), surface.z0(), tint, light);
         }
         if (basin == BasinWater.Basin.CITY_FOUNTAIN || basin == BasinWater.Basin.CITY_LAB_SINK) {
-            var flow = FluidSpriteCache.getSprite(FLOW);
+            var flow = net.minecraft.client.Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(FLOW);
             if (flow != null) {
                 double[][] path = basin == BasinWater.Basin.CITY_FOUNTAIN ? new double[][]{
                     {6.38,15.09,11.36}, {6.86,15.61,10.52}, {7.36,15.48,9.47}, {7.74,14.76,8.70}, {8,11.45,8.28}

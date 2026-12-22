@@ -11,17 +11,17 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
 
-public final class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity> {
+public final class BoardRenderer implements com.l1ght.samidare.client.Renderer261<BoardBlockEntity> {
     private final Font font;
 
     public BoardRenderer(BlockEntityRendererProvider.Context context) {
-        font = context.getFont();
+        font = context.font();
     }
 
     @Override
@@ -72,7 +72,7 @@ public final class BoardRenderer implements BlockEntityRenderer<BoardBlockEntity
 
     private static void drawBackground(BoardBlockEntity board, PoseStack pose, MultiBufferSource buffers) {
         var matrix = pose.last().pose();
-        var vertices = buffers.getBuffer(RenderType.debugQuads());
+        var vertices = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.debugQuads());
         int color = 0xFF000000 | board.color;
         vertices.addVertex(matrix, 0, 0, 0).setColor(color);
         vertices.addVertex(matrix, 0, board.h, 0).setColor(color);

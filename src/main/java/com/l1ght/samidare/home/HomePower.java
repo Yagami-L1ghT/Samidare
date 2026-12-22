@@ -73,7 +73,7 @@ public final class HomePower {
         if (input(b.id) && (!tracksSignal(b.id) || l.hasNeighborSignal(p))) l.scheduleTick(p, b, 1);
     }
 
-    static void neighbor(HomeBlock b, BlockState s, ServerLevel l, BlockPos p, BlockPos from) {
+    static void neighbor(HomeBlock b, BlockState s, ServerLevel l, BlockPos p) {
         if (!input(b.id)) return;
         if (b.id.equals("footlight")) {
             boolean on = l.hasNeighborSignal(p);
@@ -131,7 +131,7 @@ public final class HomePower {
                 mem.target == null
                         ? 0
                         : 1
-                                + Direction.getNearest(
+                                + Direction.getApproximateNearest(
                                                 mem.target.getX() - p.getX(),
                                                 mem.target.getY() - p.getY(),
                                                 mem.target.getZ() - p.getZ())
@@ -176,7 +176,7 @@ public final class HomePower {
         boolean on = l.hasNeighborSignal(p);
         int m = b.mode(s);
         if (b.id.equals("footlight")) {
-            if (on != s.getValue(BlockStateProperties.POWERED)) neighbor(b, s, l, p, p);
+            if (on != s.getValue(BlockStateProperties.POWERED)) neighbor(b, s, l, p);
             else if (!on && m % 2 == 0) l.setBlockAndUpdate(p, b.with(s, m + 1));
             return;
         }
@@ -203,7 +203,7 @@ public final class HomePower {
         if (chunk.getBlockTicks() instanceof net.minecraft.world.ticks.LevelChunkTicks<Block> queue
                 && queue.hasScheduledTick(p, block)) {
             queue.removeIf(t -> t.type() == block && t.pos().equals(p));
-            chunk.setUnsaved(true);
+            chunk.markUnsaved();
         }
         if (delay > 0) l.scheduleTick(p, block, delay);
     }

@@ -44,8 +44,8 @@ public class CoolerBlock extends MultiBlock {
             BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
         if (cabinet) return net.minecraft.world.InteractionResult.PASS;
         var open = net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN;
-        if (!level.isClientSide) setAll(level, state, pos, member -> member.setValue(open, !state.getValue(open)));
-        return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
+        if (!level.isClientSide()) setAll(level, state, pos, member -> member.setValue(open, !state.getValue(open)));
+        return (level.isClientSide() ? net.minecraft.world.InteractionResult.SUCCESS : net.minecraft.world.InteractionResult.CONSUME);
     }
 
     private BlockState connect(BlockState s, BlockGetter l, BlockPos p) {
@@ -69,8 +69,10 @@ public class CoolerBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
-        BlockState r = super.updateShape(s, d, n, l, p, np);
+    protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos p, net.minecraft.core.Direction d,
+            BlockPos np, BlockState n, net.minecraft.util.RandomSource random) {
+        BlockState r = super.updateShape(s, l, ticks, p, d, np, n, random);
         return r.is(this) && d.getAxis().isHorizontal() ? connect(r, l, p) : r;
     }
 }

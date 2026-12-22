@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/siding_fish_scale_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/siding_fish_scale_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/siding_fish_scale_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

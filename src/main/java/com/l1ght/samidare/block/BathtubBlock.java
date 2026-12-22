@@ -54,12 +54,12 @@ public final class BathtubBlock extends PlanarMultiBlock implements BasinWater.F
         BlockPos anchor = anchorPos(state, pos);
         if (!isComplete(level, state, anchor)) return InteractionResult.FAIL;
         if (player.isShiftKeyDown()) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 boolean fill = !level.getBlockState(anchor).getValue(FILLED);
                 setAll(level, state, pos, part -> part.setValue(FILLED, fill));
                 level.playSound(null, pos, fill ? SoundEvents.BUCKET_EMPTY : SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, .5f, 1);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
         return FurnitureSeat.sit(level, anchor, player, state.getValue(FACING).getClockWise(), .21, .5);
     }

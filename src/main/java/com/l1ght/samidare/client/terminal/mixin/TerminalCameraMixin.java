@@ -17,8 +17,8 @@ abstract class TerminalCameraMixin {
     @Shadow protected abstract void setPosition(Vec3 position);
     @Shadow protected abstract void setRotation(float yaw, float pitch);
 
-    @Inject(method = "setup", at = @At("TAIL"))
-    private void samidare$focusLaptop(BlockGetter level, Entity entity, boolean detached, boolean mirrored, float tick, CallbackInfo ci) {
+    @Inject(method = "alignWithEntity", at = @At("RETURN"))
+    private void samidare$focusLaptop(float tick, CallbackInfo ci) {
         var view = TerminalClient.laptopView();
         if (view == null) return;
         var look = view.look().subtract(view.eye());

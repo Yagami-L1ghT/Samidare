@@ -10,7 +10,8 @@ import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent;
 public final class CityFixtureEvents {
     @SubscribeEvent
     public static void restDuringDay(CanContinueSleepingEvent event) {
-        if (event.getProblem() != Player.BedSleepingProblem.NOT_POSSIBLE_NOW) return;
+        if (event.getProblem() == null || !event.getProblem().equals(
+                net.minecraft.world.attribute.BedRule.CAN_SLEEP_WHEN_DARK.asProblem())) return;
         var entity = event.getEntity();
         entity.getSleepingPos().ifPresent(pos -> {
             var block = entity.level().getBlockState(pos).getBlock();

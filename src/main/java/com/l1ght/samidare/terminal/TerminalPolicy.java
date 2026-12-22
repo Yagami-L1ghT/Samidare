@@ -34,7 +34,7 @@ public final class TerminalPolicy {
     public static void register(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1");
         r.playToClient(State.TYPE, State.CODEC, (state, ctx) -> {
-            if (FMLEnvironment.dist.isClient()) com.l1ght.samidare.client.settings.SamidareConfigScreen.receive(state);
+            if (FMLEnvironment.getDist().isClient()) com.l1ght.samidare.client.settings.SamidareConfigScreen.receive(state);
         });
         r.playToServer(Request.TYPE, Request.CODEC, (request, ctx) -> {
             if (!(ctx.player() instanceof ServerPlayer player)) return;
@@ -42,7 +42,7 @@ public final class TerminalPolicy {
                 send(player, false);
                 return;
             }
-            var server = player.serverLevel().getServer();
+            var server = player.level().getServer();
             long before = TerminalSettings.revision(server);
             var result = TerminalSettings.change(player, request.expectedRevision, request.enabled);
             if (result == TerminalSettings.Result.OK && before != TerminalSettings.revision(server)) broadcast(server);
@@ -53,8 +53,8 @@ public final class TerminalPolicy {
     public static void permissionChanged(PermissionsChangedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         // The event fires before PlayerList changes, and another listener may cancel it.
-        var server = player.serverLevel().getServer();
-        server.tell(new TickTask(server.getTickCount(), () -> {
+        var server = player.level().getServer();
+        server.schedule(new TickTask(server.getTickCount(), () -> {
             if (server.getPlayerList().getPlayer(player.getUUID()) == player) send(player, false);
         }));
     }
@@ -64,7 +64,7 @@ public final class TerminalPolicy {
     }
 
     private static void send(ServerPlayer player, boolean failed) {
-        var server = player.serverLevel().getServer();
+        var server = player.level().getServer();
         PacketDistributor.sendToPlayer(player, new State(TerminalSettings.revision(server), TerminalSettings.copperEnabled(server),
                 TerminalSettings.canManage(player), failed));
     }

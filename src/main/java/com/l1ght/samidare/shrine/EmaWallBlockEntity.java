@@ -43,10 +43,9 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        items.clear();
-        ContainerHelper.loadAllItems(tag, items, registries);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        ContainerHelper.loadAllItems(storage261, items);
         occupied = 0;
         for (int slot = 0; slot < items.size(); slot++) {
             ItemStack item = items.get(slot);
@@ -60,9 +59,9 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        ContainerHelper.saveAllItems(tag, items, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        ContainerHelper.saveAllItems(storage261, items);
     }
 
     @Override
@@ -73,8 +72,8 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        occupied = tag.getInt("Occupied") & VALID_SLOTS;
+    public void handleUpdateTag(net.minecraft.world.level.storage.ValueInput tag) {
+        occupied = tag.getIntOr("Occupied", 0) & VALID_SLOTS;
     }
 
     @Override
@@ -83,7 +82,7 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
-        handleUpdateTag(packet.getTag(), registries);
+    public void onDataPacket(Connection connection, net.minecraft.world.level.storage.ValueInput input) {
+        handleUpdateTag(input);
     }
 }

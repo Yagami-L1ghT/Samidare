@@ -3,21 +3,21 @@ package com.l1ght.samidare.client;
 import com.l1ght.samidare.client.sra.RenderBudget;
 import java.util.List;
 import java.util.stream.IntStream;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import com.l1ght.samidare.client.model.Quad261;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 
-final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
+final class FloorBakedModel extends SceneDecorator<SceneModel> {
     private static final ModelProperty<Integer> SAMPLE = new ModelProperty<>();
     private static final ModelData[] POSITIONS = IntStream.range(0, 192)
             .mapToObj(i -> ModelData.builder().with(SAMPLE, i).build()).toArray(ModelData[]::new);
@@ -46,7 +46,7 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     private final Tiles tiles;
     private final boolean inventory;
 
-    FloorBakedModel(BakedModel original, Tiles tiles, boolean inventory) {
+    FloorBakedModel(SceneModel original, Tiles tiles, boolean inventory) {
         super(original);
         this.tiles = tiles;
         this.inventory = inventory;
@@ -76,20 +76,20 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
         var out = quads.size() == 1 ? null : new BakedQuad[quads.size()];
         for (int i = 0; i < quads.size(); i++) {
             BakedQuad quad = quads.get(i);
-            if (!quad.getSprite().contents().name().equals(tiles.sprites[0].contents().name())) {
+            if (!quad.materialInfo().sprite().contents().name().equals(tiles.sprites[0].contents().name())) {
                 if (out == null) return quads;
                 out[i] = quad;
                 continue;
             }
             // Only two coordinates affect a face. Keep the original 3D hash for variant selection.
-            Direction.Axis axis = quad.getDirection().getAxis();
+            Direction.Axis axis = quad.direction().getAxis();
             int u = axis == Direction.Axis.X ? z : x;
             int v = axis == Direction.Axis.Y ? z : y;
             int index = (variant << 4) | (v << 2) | u;
             var cache = tiles.samples.cells[index];
             BakedQuad result = cache.get(quad);
             var sprite = tiles.sprites[variant];
-            if (result == null || result.getSprite() != sprite) {
+            if (result == null || result.materialInfo().sprite() != sprite) {
                 result = remap(quad, sprite, u, v);
                 cache.put(quad, result);
             }
@@ -105,34 +105,34 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public BakedModel applyTransform(net.minecraft.world.item.ItemDisplayContext context, com.mojang.blaze3d.vertex.PoseStack pose, boolean leftHand) {
+    public SceneModel applyTransform(net.minecraft.world.item.ItemDisplayContext context, com.mojang.blaze3d.vertex.PoseStack pose, boolean leftHand) {
         super.applyTransform(context, pose, leftHand);
         return this;
     }
 
     @Override
-    public List<BakedModel> getRenderPasses(net.minecraft.world.item.ItemStack stack, boolean fabulous) {
+    public List<SceneModel> getRenderPasses(net.minecraft.world.item.ItemStack stack, boolean fabulous) {
         return List.of(this);
     }
 
     private static BakedQuad remap(BakedQuad quad, TextureAtlasSprite sprite, int cell, int row) {
-        int[] vertices = quad.getVertices().clone();
-        Direction.Axis axis = quad.getDirection().getAxis();
-        boolean flip = quad.getDirection() == Direction.NORTH || quad.getDirection() == Direction.EAST;
+        int[] vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
+        Direction.Axis axis = quad.direction().getAxis();
+        boolean flip = quad.direction() == Direction.NORTH || quad.direction() == Direction.EAST;
         // Unlike a full cube the sill has a 45-degree face. Use its true run,
         // independent of which cardinal direction wins the normal tie after yaw.
-        int p = IQuadTransformer.POSITION;
-        int d = p + 2 * IQuadTransformer.STRIDE;
+        int p = Quad261.POSITION;
+        int d = p + 2 * Quad261.STRIDE;
         float rise = Math.abs(Float.intBitsToFloat(vertices[d + 1]) - Float.intBitsToFloat(vertices[p + 1]));
         float dx = Math.abs(Float.intBitsToFloat(vertices[d]) - Float.intBitsToFloat(vertices[p]));
         float dz = Math.abs(Float.intBitsToFloat(vertices[d + 2]) - Float.intBitsToFloat(vertices[p + 2]));
         boolean bevel = Math.abs(rise - .25f) < 1e-5f && Math.abs(Math.min(dx, dz) - rise) < 1e-5f
                 && Math.abs(Math.max(dx, dz) - 1f) < 1e-5f;
         for (int index = 0; index < 4; index++) {
-            int offset = index * IQuadTransformer.STRIDE;
-            float x = Float.intBitsToFloat(vertices[offset + IQuadTransformer.POSITION]);
-            float y = Float.intBitsToFloat(vertices[offset + IQuadTransformer.POSITION + 1]);
-            float z = Float.intBitsToFloat(vertices[offset + IQuadTransformer.POSITION + 2]);
+            int offset = index * Quad261.STRIDE;
+            float x = Float.intBitsToFloat(vertices[offset + Quad261.POSITION]);
+            float y = Float.intBitsToFloat(vertices[offset + Quad261.POSITION + 1]);
+            float z = Float.intBitsToFloat(vertices[offset + Quad261.POSITION + 2]);
             float u = cell + (axis == Direction.Axis.X ? z : x);
             if (flip) u = 4f - u;
             float v = axis == Direction.Axis.Y ? row + z : 4f - (row + y);
@@ -150,10 +150,10 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
                 u = fold(u, uMin);
                 v = fold(v, vMin);
             }
-            vertices[offset + IQuadTransformer.UV0] = Float.floatToRawIntBits(sprite.getU(u / 4f));
-            vertices[offset + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(sprite.getV(v / 4f));
+            vertices[offset + Quad261.UV0] = Float.floatToRawIntBits(sprite.getU(u / 4f));
+            vertices[offset + Quad261.UV0 + 1] = Float.floatToRawIntBits(sprite.getV(v / 4f));
         }
-        return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), sprite, quad.isShade(), quad.hasAmbientOcclusion());
+        return com.l1ght.samidare.client.model.Quad261.bake(quad, vertices, quad.materialInfo().tintIndex(), quad.direction(), sprite, quad.materialInfo().shade(), quad.materialInfo().ambientOcclusion());
     }
 
     private static float fold(float value, float start) {
@@ -175,7 +175,7 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
                 for (int y = 0; y < height; y++) {
                     if (x % tileWidth >= 2 && x % tileWidth < tileWidth - 2
                             && y % tileHeight >= 2 && y % tileHeight < tileHeight - 2) continue;
-                    if (base.getPixelRGBA(x, y) != alternate.getPixelRGBA(x, y)) {
+                    if (base.getPixel(x, y) != alternate.getPixel(x, y)) {
                         match[variant] = false;
                         break;
                     }

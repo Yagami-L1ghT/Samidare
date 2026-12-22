@@ -84,13 +84,14 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
-        BlockState updated = super.updateShape(state, side, neighbor, level, pos, neighborPos);
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
+        BlockState updated = super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
         return updated.is(this) ? withPair(updated, level, pos) : updated;
     }
 
-    private BlockState withPair(BlockState state, LevelAccessor level, BlockPos pos) {
+    private BlockState withPair(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
         Direction positive = facing.getClockWise();
         BlockPos anchor = anchorPos(state, pos);
@@ -107,7 +108,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
         return state.setValue(PAIR, pair);
     }
 
-    private boolean completeFacing(LevelAccessor level, BlockPos pos, Direction facing) {
+    private boolean completeFacing(net.minecraft.world.level.LevelReader level, BlockPos pos, Direction facing) {
         if (!level.hasChunkAt(pos)) return false;
         BlockState lower = level.getBlockState(pos);
         return lower.is(this) && anchor(lower) && lower.getValue(FACING) == facing
@@ -133,7 +134,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     public static void detectPlayers(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || !player.isAlive()
                 || (player.tickCount & 3) != 0) return;
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         var doors = DOORS.get(level);
         if (doors == null || doors.isEmpty()) return;
         BlockPos feet = player.blockPosition();
@@ -141,7 +142,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
         Set<BlockPos> opened = null;
         for (int x = (feet.getX() - 3) >> 4; x <= (feet.getX() + 3) >> 4; x++) {
             for (int z = (feet.getZ() - 3) >> 4; z <= (feet.getZ() + 3) >> 4; z++) {
-                var chunk = doors.get(ChunkPos.asLong(x, z));
+                var chunk = doors.get(ChunkPos.pack(x, z));
                 if (chunk == null || level.getChunkSource().getChunkNow(x, z) == null) continue;
                 for (var pos : chunk) {
                     if (Math.abs(pos.getX() - feet.getX()) > 3 || Math.abs(pos.getZ() - feet.getZ()) > 3
@@ -166,14 +167,14 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     }
 
     static void register(ServerLevel level, BlockPos pos) {
-        DOORS.computeIfAbsent(level, n -> new HashMap<>()).computeIfAbsent(new ChunkPos(pos).toLong(), n -> new HashSet<>())
+        DOORS.computeIfAbsent(level, n -> new HashMap<>()).computeIfAbsent(ChunkPos.containing(pos).pack(), n -> new HashSet<>())
                 .add(pos.immutable());
     }
 
     static void unregister(ServerLevel level, BlockPos pos) {
         var columns = DOORS.get(level);
         if (columns == null) return;
-        long key = new ChunkPos(pos).toLong();
+        long key = ChunkPos.containing(pos).pack();
         var doors = columns.get(key);
         if (doors != null && doors.remove(pos) && doors.isEmpty()) columns.remove(key);
     }
@@ -182,7 +183,7 @@ public final class AutoDoorBlock extends DoorBlock implements EntityBlock {
     public static void unload(ChunkEvent.Unload event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         var cols = DOORS.get(level);
-        if (cols != null) cols.remove(event.getChunk().getPos().toLong());
+        if (cols != null) cols.remove(event.getChunk().getPos().pack());
     }
 
     private BlockPos activate(ServerLevel level, BlockPos pos, BlockState state) {

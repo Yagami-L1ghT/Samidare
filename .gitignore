@@ -1,28 +1,10 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
-
-# idea
-out
-*.ipr
-*.iws
+.gradle/
+build/
+run/
+.idea/
 *.iml
-.idea
-
-# gradle
-build
-.gradle
-src/generated/resources/.cache/
-
-# other
-eclipse
-run
-runs
-run-data
-
-repo
-.mdk_stage/
+*.log
+deps/
+logs/
+evidence/
+__pycache__/

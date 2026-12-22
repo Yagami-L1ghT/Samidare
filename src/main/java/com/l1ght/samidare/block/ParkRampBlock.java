@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A one-cell segment of the 1:3 park ramp, with independently mounted handrails. */
-public final class ParkRampBlock extends FacingBlock {
+public final class ParkRampBlock extends FacingBlock implements com.l1ght.samidare.port.Removal {
     public static final BooleanProperty LEFT_RAIL = BooleanProperty.create("left_rail");
     public static final BooleanProperty RIGHT_RAIL = BooleanProperty.create("right_rail");
     private static final double LOWER_GRIP = 9.7;
@@ -127,11 +127,11 @@ public final class ParkRampBlock extends FacingBlock {
         }
         BooleanProperty side = railSide(state, pos, hit.getLocation());
         if (!state.getValue(side)) return InteractionResult.PASS;
-        if (!level.isClientSide && level.setBlock(pos, state.setValue(side, false), UPDATE_ALL)) {
+        if (!level.isClientSide() && level.setBlock(pos, state.setValue(side, false), UPDATE_ALL)) {
             if (!player.isCreative()) popResource(level, pos, new ItemStack(ParkEntrance.HANDRAIL.get()));
             ParkAccessRailBlock.refresh(level, pos);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override
@@ -141,8 +141,7 @@ public final class ParkRampBlock extends FacingBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        super.onRemove(state, level, pos, replacement, moving);
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!replacement.is(this)) ParkAccessRailBlock.refresh(level, pos);
     }
 }

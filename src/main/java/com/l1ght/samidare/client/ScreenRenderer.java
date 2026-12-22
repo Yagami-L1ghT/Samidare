@@ -8,16 +8,16 @@ import com.l1ght.samidare.screen.ScreenClient;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
 
-public final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
+public final class ScreenRenderer implements com.l1ght.samidare.client.Renderer261<ScreenBlockEntity> {
     public ScreenRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
@@ -38,7 +38,7 @@ public final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEnti
         }
         var texture = ScreenClient.texture(key);
         if (texture == null) return;
-        int lit = state.hasProperty(ScreenBlock.LIT) && state.getValue(ScreenBlock.LIT) ? LightTexture.FULL_BRIGHT : light;
+        int lit = state.hasProperty(ScreenBlock.LIT) && state.getValue(ScreenBlock.LIT) ? LightCoordsUtil.FULL_BRIGHT : light;
         float u0 = board != null ? 0 : (float) screen.u / screen.w, u1 = board != null ? 1 : (float) (screen.u + 1) / screen.w;
         float v0 = board != null ? 0 : (float) screen.v / screen.h, v1 = board != null ? 1 : (float) (screen.v + 1) / screen.h;
         pose.pushPose();
@@ -46,7 +46,7 @@ public final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEnti
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
         pose.translate(.5, 1, (z - .05) / 16 - .5);
         pose.mulPose(Axis.ZP.rotationDegrees(180));
-        var out = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
+        var out = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(texture));
         var last = pose.last();
         vertex(out, last, x0, y0, u0, v0, lit);
         vertex(out, last, x0, y1, u0, v1, lit);

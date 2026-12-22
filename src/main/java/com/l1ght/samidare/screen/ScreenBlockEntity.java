@@ -58,23 +58,26 @@ public class ScreenBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        CompoundTag tag = new CompoundTag();
         tag.putString("image", image);
         tag.putInt("precision", precision);
         tag.putInt("fit", fit);
         tag.putIntArray("cell", new int[]{u, v, w, h});
+        storage261.store(tag);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        String id = tag.getString("image");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        CompoundTag tag = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+        String id = tag.getStringOr("image", "");
         image = validImage(id) ? id : "";
-        int value = tag.getInt("precision");
+        int value = tag.getIntOr("precision", 0);
         precision = validPrecision(value) ? value : 32;
-        fit = Math.clamp(tag.getInt("fit"), 0, 2);
-        int[] cell = tag.getIntArray("cell");
+        fit = Math.clamp(tag.getIntOr("fit", 0), 0, 2);
+        int[] cell = tag.getIntArray("cell").orElseGet(() -> new int[0]);
         boolean ok = cell.length == 4 && cell[2] > 0 && cell[3] > 0
                 && (long) cell[2] * cell[3] <= ScreenBlock.MAX_CELLS
                 && cell[0] >= 0 && cell[1] >= 0 && cell[0] < cell[2] && cell[1] < cell[3];

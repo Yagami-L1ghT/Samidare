@@ -4,13 +4,13 @@ import com.l1ght.samidare.board.BoardDrawing;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** A draft belongs to one editing session. One snapshot per gesture, never one per mouse event. */
 final class BoardSketch implements AutoCloseable {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("samidare", "drawing/proof");
+    private static final Identifier ID = Identifier.fromNamespaceAndPath("samidare", "drawing/proof");
     private static final int LIMIT = 32;
     static final int[] DIAMETERS = {1, 3, 5, 9, 15};
     private final BoardDrawing.Grid grid;
@@ -96,28 +96,28 @@ final class BoardSketch implements AutoCloseable {
         }
     }
     float diameter(float displayWidth) { return DIAMETERS[tip] * displayWidth / grid.width(); }
-    void preview(GuiGraphics g, float width, float height) {
+    void preview(GuiGraphicsExtractor g, float width, float height) {
         int w = grid.width(), h = grid.height();
         if (texture == null) {
             if (blank) return;
-            texture = new DynamicTexture(w, h, false);
+            texture = new DynamicTexture("samidare:BoardSketch", w, h, false);
             Minecraft.getInstance().getTextureManager().register(ID, texture);
             redraw();
         }
         if (right > left && bottom > top) {
             var image = texture.getPixels();
             for (int y = top; y < bottom; y++) for (int x = left; x < right; x++)
-                image.setPixelRGBA(x, y, DrawingAtlas.abgr(pixels[y*w + x]));
-            texture.bind();
-            image.upload(0, left, top, left, top, right - left, bottom - top, false, false, false, false);
+                image.setPixelABGR(x, y, DrawingAtlas.abgr(pixels[y*w + x]));
+            com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture.getTexture(), image,
+                    0, 0, left, top, right - left, bottom - top, left, top);
             left = w; top = h; right = bottom = 0;
         }
-        g.pose().pushPose();
+        g.pose().pushMatrix();
         // The proof uses board units on all axes. A whole unit of depth would put the ink behind the paper.
-        g.pose().translate(0, 0, -.002f);
-        g.pose().scale(width / w, height / h, 1);
-        g.blit(ID, 0, 0, 0f, 0f, w, h, w, h);
-        g.pose().popPose();
+        g.pose().translate(0, 0);
+        g.pose().scale(width / w, height / h);
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ID, 0, 0, 0f, 0f, w, h, w, h);
+        g.pose().popMatrix();
     }
     @Override public void close() {
         if (texture != null) Minecraft.getInstance().getTextureManager().release(ID);

@@ -24,6 +24,6 @@ public final class VendingHint {
         var drink = machine.button(state, hit);
         if (drink == null) return;
         var g = event.getGuiGraphics();
-        g.drawCenteredString(mc.font, DrinkVendingBlock.price(drink), g.guiWidth() / 2, g.guiHeight() / 2 + 15, 0xfff4db);
+        g.centeredText(mc.font, DrinkVendingBlock.price(drink), g.guiWidth() / 2, g.guiHeight() / 2 + 15, 0xfff4db);
     }
 }

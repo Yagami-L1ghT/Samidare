@@ -1,7 +1,7 @@
 package com.l1ght.samidare.client;
 
 import com.l1ght.samidare.court.CourtGeometry.Mode;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -38,16 +38,16 @@ final class CourtScreen extends Screen {
         key(0,129,half,text("undo"),()->{undo();onClose();},false);
         key(half+4,129,half,CommonComponents.GUI_DONE,this::onClose,true);
     }
-    @Override public void renderBackground(GuiGraphics g,int mx,int my,float t) {
-        super.renderBackground(g,mx,my,t);
+    @Override public void extractBackground(GuiGraphicsExtractor g,int mx,int my,float t) {
+        super.extractBackground(g,mx,my,t);
         BoardPaper.clipboard(g,left-8,top-21,left+w+8,top+155);
         BoardPaper.heading(g,font,title,left,top-14,false);
-        g.drawString(font,"S / 53",left+w-font.width("S / 53"),top-14,BoardPaper.SEAL,false);
+        g.text(font,"S / 53",left+w-font.width("S / 53"),top-14,BoardPaper.SEAL,false);
         BoardPaper.proof(g,left,top+44,w,28);
         var instructions=text("help."+mode.name().toLowerCase(java.util.Locale.ROOT));
-        g.drawWordWrap(font,instructions,left+6,top+49,w-12,BoardPaper.INK);
-        if(mode!=Mode.PARALLEL) g.drawWordWrap(font,text(mode==Mode.PRESET || mode==Mode.ERASE ? "floors" : "controls"),left+2,top+103,w-4,BoardPaper.PENCIL);
+        g.textWithWordWrap(font,instructions,left+6,top+49,w-12,BoardPaper.INK);
+        if(mode!=Mode.PARALLEL) g.textWithWordWrap(font,text(mode==Mode.PRESET || mode==Mode.ERASE ? "floors" : "controls"),left+2,top+103,w-4,BoardPaper.PENCIL);
     }
-    @Override protected void renderMenuBackground(GuiGraphics g) {}
+    @Override protected void extractMenuBackground(GuiGraphicsExtractor g) {}
     @Override public boolean isPauseScreen() { return false; }
 }

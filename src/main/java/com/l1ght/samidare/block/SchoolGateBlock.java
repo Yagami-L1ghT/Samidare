@@ -37,7 +37,7 @@ public final class SchoolGateBlock extends ConnBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.mayBuild() || player.isSpectator()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             boolean open = !state.getValue(BlockStateProperties.OPEN);
             Direction facing = state.getValue(FACING);
             List<BlockPos> group = new ArrayList<>();
@@ -62,6 +62,6 @@ public final class SchoolGateBlock extends ConnBlock {
             }
             level.playSound(null, pos, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, .55f, 1.06f);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 }

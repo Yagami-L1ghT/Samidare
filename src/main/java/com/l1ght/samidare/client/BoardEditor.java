@@ -10,7 +10,7 @@ import com.l1ght.samidare.board.SignTextPackets;
 import com.l1ght.samidare.board.WritableSignBlock;
 import com.l1ght.samidare.client.BoardPaper.Key;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
@@ -89,7 +89,8 @@ public final class BoardEditor extends BoardFormattingScreen {
         var input = paper.lines(font, left, top, inputWidth, areaHeight, title, limit);
         input.setValue(text);
         input.setValueListener(value -> text = BoardStyle.clean(value, limit, true));
-        addRenderableWidget(input);
+        addWidget(input);
+        addRenderableOnly(paper.sheet(input, font, limit));
         setInitialFocus(input);
         controls(controlsY, face.defaultAlign(), !raised, this::save);
         if (!palette) return;
@@ -119,7 +120,7 @@ public final class BoardEditor extends BoardFormattingScreen {
             this.paint = paint;
             setTooltip(Tooltip.create(getMessage()));
         }
-        @Override public void renderWidget(GuiGraphics g, int mx, int my, float tick) {
+        @Override public void extractContents(GuiGraphicsExtractor g, int mx, int my, float tick) {
             int x = getX(), y = getY();
             int inset = paint == color ? 3 : 1;
             g.fill(x, y, x + width, y + height, isHoveredOrFocused() ? BoardPaper.SEAL : paint == color ? BoardPaper.INK : 0xFFAB9D80);
@@ -130,14 +131,14 @@ public final class BoardEditor extends BoardFormattingScreen {
     private void save() {
         if (board != null) {
             boolean changed = sketch != null && sketch.changed();
-            PacketDistributor.sendToServer(new BoardPackets.Edit(board.pos(), text, color, background, glowing, size, style,
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new BoardPackets.Edit(board.pos(), text, color, background, glowing, size, style,
                     board.revision(), changed, changed ? sketch.data() : new byte[0]));
         }
-        else PacketDistributor.sendToServer(new SignTextPackets.Edit(sign.pos(), text, color, glowing, size, style));
+        else net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new SignTextPackets.Edit(sign.pos(), text, color, glowing, size, style));
         onClose();
     }
-    @Override public void render(GuiGraphics g, int mx, int my, float tick) {
-        super.render(g, mx, my, tick);
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float tick) {
+        super.extractRenderState(g, mx, my, tick);
         var plan = BoardLayout.get(font, face, text, size, style);
         int ink = sign != null ? color : board.kind().ink;
         int bg = raised ? background ? 0xFF000000 | color : 0xFF334354
@@ -147,12 +148,12 @@ public final class BoardEditor extends BoardFormattingScreen {
         preview(g, px, top, left + panel - px, areaHeight, face.w(), face.h(), bg, () -> {
             if (sketch != null) sketch.preview(g, face.w(), face.h());
             if (face.mode() == BoardLayout.Mode.FASCIA) {
-                g.pose().pushPose();
-                g.pose().scale(1f / 64, 1f / 64, 1);
+                g.pose().pushMatrix();
+                g.pose().scale(1f / 64, 1f / 64);
                 for (int i = 1; i < face.w(); i++) g.fill(i * 64 - 1, 0, i * 64 + 1, 64, 0xFF30313A);
-                g.pose().popPose();
+                g.pose().popMatrix();
             }
-            plan.drawPreview(g.pose(), g.bufferSource(), ink);
+            Draw261.gui(g,(pose,out)->plan.drawPreview(pose,out,ink));
         });
         if (drawing) {
             undo.active = sketch.canUndo();
@@ -163,10 +164,10 @@ public final class BoardEditor extends BoardFormattingScreen {
         int y = top + areaHeight + 5;
         if (sketch == null || font.width(label("preview")) + 20 <= left + panel - previewX - Math.min(82, panel / 4))
             BoardPaper.heading(g, font, label("preview"), previewX, top - 14, true);
-        g.drawString(font, label(face.mode() == BoardLayout.Mode.COLUMN ? "vertical" : "rows", plan.rows()), previewX, y, BoardPaper.PENCIL, false);
+        g.text(font, label(face.mode() == BoardLayout.Mode.COLUMN ? "vertical" : "rows", plan.rows()), previewX, y, BoardPaper.PENCIL, false);
         if (plan.reduced()) {
             var fit = label("fit");
-            g.drawString(font, fit, left + panel - font.width(fit), y, BoardPaper.SEAL, false);
+            g.text(font, fit, left + panel - font.width(fit), y, BoardPaper.SEAL, false);
         }
     }
     private void initDrawing() {
@@ -180,7 +181,7 @@ public final class BoardEditor extends BoardFormattingScreen {
             int paint = i, x = left + (i - 1) * panel / 15;
             var key = new Button(x, y, left + i * panel / 15 - x - 1, 16,
                     Component.literal(String.format("#%06X", BoardDrawing.color(i) & 0xffffff)), b -> sketch.ink = paint, supply -> supply.get()) {
-                @Override public void renderWidget(GuiGraphics g, int mx, int my, float tick) {
+                @Override public void extractContents(GuiGraphicsExtractor g, int mx, int my, float tick) {
                     int l = getX(), t = getY(), r = l + getWidth();
                     int inset = sketch.ink == paint ? 3 : 1;
                     g.fill(l, t, r, t + 16, isHoveredOrFocused() ? BoardPaper.SEAL : sketch.ink == paint ? BoardPaper.INK : 0xffaa9d81);
@@ -196,7 +197,7 @@ public final class BoardEditor extends BoardFormattingScreen {
         redo = addRenderableWidget(new Key(left + cell, bottom - 43, cell - 3, 18, label("redo"), b -> sketch.history(true)));
         addRenderableWidget(new Key(left + 2*cell, bottom - 43, cell - 3, 18, label("clear"), b -> sketch.clear()));
         addRenderableWidget(new Key(left + 3*cell, bottom - 43, panel - 3*cell, 18, brushLabel(), b -> {
-            sketch.tip = Math.floorMod(sketch.tip + (hasShiftDown() ? -1 : 1), BoardSketch.DIAMETERS.length);
+            sketch.tip = Math.floorMod(sketch.tip + (net.minecraft.client.Minecraft.getInstance().hasShiftDown() ? -1 : 1), BoardSketch.DIAMETERS.length);
             b.setMessage(brushLabel());
         }));
         int half = (panel - 4) / 2;
@@ -205,39 +206,46 @@ public final class BoardEditor extends BoardFormattingScreen {
     }
     private Component brushLabel() { return label("brush", BoardSketch.DIAMETERS[sketch.tip]); }
     private boolean inside(double x, double y) { return x >= canvasX && x < canvasX + canvasW && y >= canvasY && y < canvasY + canvasH; }
-    private void cursor(GuiGraphics g, int x, int y) {
+    private void cursor(GuiGraphicsExtractor g, int x, int y) {
         int r = Math.max(1, Math.round(sketch.diameter(canvasW) / 2));
         g.enableScissor((int)canvasX, (int)canvasY, Math.round(canvasX + canvasW), Math.round(canvasY + canvasH));
         for (int dy = -r; dy <= r; dy++) {
             int span = (int)Math.sqrt(r*r - dy*dy);
-            g.fill(x - span, y + dy, x + span + 1, y + dy + 1, 50, BoardDrawing.color(sketch.ink));
+            g.fill(x - span, y + dy, x + span + 1, y + dy + 1, BoardDrawing.color(sketch.ink));
         }
         g.disableScissor();
     }
-    @Override public boolean mouseClicked(double x, double y, int button) {
+    @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent mouse261, boolean doubleClick261) {
+        double x = mouse261.x(), y = mouse261.y();
+        int button = mouse261.button();
         if (drawing && button == 0 && inside(x, y)) {
             sketch.start((x - canvasX) / canvasW, (y - canvasY) / canvasH);
             return true;
         }
-        return super.mouseClicked(x, y, button);
+        return super.mouseClicked(mouse261, doubleClick261);
     }
-    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+    @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent mouse261, double dx, double dy) {
+        double x = mouse261.x(), y = mouse261.y();
+        int button = mouse261.button();
         if (drawing && button == 0 && sketch.painting()) {
             sketch.drag((x - canvasX) / canvasW, (y - canvasY) / canvasH);
             return true;
         }
-        return super.mouseDragged(x, y, button, dx, dy);
+        return super.mouseDragged(mouse261, dx, dy);
     }
-    @Override public boolean mouseReleased(double x, double y, int button) {
+    @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent mouse261) {
+        double x = mouse261.x(), y = mouse261.y();
+        int button = mouse261.button();
         if (drawing && button == 0 && sketch.painting()) { sketch.finish(); return true; }
-        return super.mouseReleased(x, y, button);
+        return super.mouseReleased(mouse261);
     }
-    @Override public boolean keyPressed(int key, int scanCode, int modifiers) {
-        if (drawing && hasControlDown() && (key == GLFW.GLFW_KEY_Z || key == GLFW.GLFW_KEY_Y)) {
-            sketch.history(key == GLFW.GLFW_KEY_Y || hasShiftDown());
+    @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent key261) {
+        int key = key261.key(), scanCode = key261.scancode(), modifiers = key261.modifiers();
+        if (drawing && net.minecraft.client.Minecraft.getInstance().hasControlDown() && (key == GLFW.GLFW_KEY_Z || key == GLFW.GLFW_KEY_Y)) {
+            sketch.history(key == GLFW.GLFW_KEY_Y || net.minecraft.client.Minecraft.getInstance().hasShiftDown());
             return true;
         }
-        return super.keyPressed(key, scanCode, modifiers);
+        return super.keyPressed(key261);
     }
     @Override public void removed() {
         if (sketch != null) sketch.close();

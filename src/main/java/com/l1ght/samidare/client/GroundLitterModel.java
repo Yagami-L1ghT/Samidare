@@ -11,28 +11,28 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.SceneModel;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import com.l1ght.samidare.client.model.SceneLayers;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.QuadTransformers;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import com.l1ght.samidare.client.model.QuadTransformers;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
+final class GroundLitterModel extends SceneDecorator<SceneModel> {
     private static final ModelProperty<List<BakedQuad>> GEOMETRY = new ModelProperty<>();
-    private static final ChunkRenderTypeSet CUTOUT = ChunkRenderTypeSet.of(RenderType.cutout());
+    private static final SceneLayers CUTOUT = SceneLayers.of(net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock());
     private static final String[] DENSITY = {"sparse", "dense"};
     // The two touching quarters in the north-facing strip's UV order after each quarter turn.
     private static final int[][] EDGE_QUARTERS = {{0, 1}, {1, 3}, {3, 2}, {2, 0}};
@@ -42,19 +42,19 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
     private static final List<String> PARTS = partNames();
     private final Geometry geometry;
 
-    private GroundLitterModel(BakedModel original, Geometry geometry) {
+    private GroundLitterModel(SceneModel original, Geometry geometry) {
         super(original);
         this.geometry = geometry;
     }
 
-    static void registerModels(ModelEvent.RegisterAdditional event) {
+    static void registerModels(com.l1ght.samidare.client.model.SceneBake261.Register event) {
         for (String name : PARTS) event.register(resource(name));
     }
 
-    static void wrap(ModelEvent.ModifyBakingResult event) {
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
         var parts = new HashMap<String, List<BakedQuad>>();
         for (String name : PARTS) {
-            BakedModel model = event.getModels().get(resource(name));
+            SceneModel model = event.getModels().get(resource(name));
             if (model != null) parts.put(name, List.copyOf(model.getQuads(null, null, RandomSource.create(0), ModelData.EMPTY, null)));
         }
         var geometry = new Geometry(Map.copyOf(parts));
@@ -63,8 +63,8 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
                 ? new GroundLitterModel(model, geometry) : model);
     }
 
-    private static ModelResourceLocation resource(String name) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "block/ground_litter/" + name));
+    private static ModelIdentifier resource(String name) {
+        return ModelIdentifier.standalone(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "block/ground_litter/" + name));
     }
 
     private static List<String> partNames() {
@@ -144,14 +144,14 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
 
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType renderType) {
-        if (renderType != null && renderType != RenderType.cutout()) return List.of();
+        if (renderType != null && renderType != net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock()) return List.of();
         List<BakedQuad> drawn = data.get(GEOMETRY);
         if (drawn == null) return super.getQuads(state, side, random, data, renderType);
         return side == null ? drawn : List.of();
     }
 
     @Override
-    public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
+    public SceneLayers getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         return CUTOUT;
     }
 

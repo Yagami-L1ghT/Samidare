@@ -65,7 +65,7 @@ public final class ApplianceBlocks {
         }
 
         @Override
-        protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+        protected boolean propagatesSkylightDown(BlockState state) {
             // The inset surface does not waterlog the whole cabinet cell.
             return true;
         }
@@ -137,11 +137,11 @@ public final class ApplianceBlocks {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (!level.isClientSide && level.getBlockEntity(pos) == null) level.setBlockEntity(newBlockEntity(pos, state));
+            if (!level.isClientSide() && level.getBlockEntity(pos) == null) level.setBlockEntity(newBlockEntity(pos, state));
             if (!washer) return super.useWithoutItem(state, level, pos, player, hit);
             boolean open = state.getValue(OPEN);
             if (!operatingFace(state, hit, open)) return InteractionResult.PASS;
-            if (player.isShiftKeyDown() && open) return InteractionResult.sidedSuccess(level.isClientSide);
+            if (player.isShiftKeyDown() && open) return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
             return UsableFurnitureBlock.toggle(level, pos, "wash", () -> {
                 BlockState next = player.isShiftKeyDown() ? state.cycle(LIT)
                         : state.setValue(OPEN, !open).setValue(LIT, false);

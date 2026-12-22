@@ -142,7 +142,7 @@ public class LiddedBinBlock extends MultiBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Lid next = state.getValue(LID).next();
             if (!isComplete(level, state, anchorPos(state, pos))) return InteractionResult.PASS;
             setAll(level, state, pos, member -> member.setValue(LID, next));
@@ -151,7 +151,7 @@ public class LiddedBinBlock extends MultiBlock {
                         SoundSource.BLOCKS, .38f, 1.1f);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private static class Single extends LiddedBinBlock {
@@ -191,12 +191,13 @@ public class LiddedBinBlock extends MultiBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction direction,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
             if (direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)) {
                 return Blocks.AIR.defaultBlockState();
             }
-            return super.updateShape(state, direction, neighbor, level, pos, neighborPos);
+            return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighbor, random);
         }
     }
 }

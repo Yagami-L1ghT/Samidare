@@ -34,22 +34,22 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
                 boolean wired = !state.getValue(RoadSignalBlock.WIRED);
                 state = state.setValue(RoadSignalBlock.WIRED, wired);
                 level.setBlock(pos, state, UPDATE_CLIENTS);
                 if (wired) setOpen(state, level, pos, level.hasNeighborSignal(pos));
-                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.samidare.parking_control."
-                        + (wired ? "wired" : "manual")), true);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.samidare.parking_control."
+                        + (wired ? "wired" : "manual")));
             } else if (!state.getValue(RoadSignalBlock.WIRED)) setOpen(state, level, pos, !state.getValue(OPEN));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
-        if (!level.isClientSide && state.getValue(RoadSignalBlock.WIRED)) {
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean moved) {
+        if (!level.isClientSide() && state.getValue(RoadSignalBlock.WIRED)) {
             setOpen(state, level, pos, level.hasNeighborSignal(pos));
         }
     }
@@ -84,15 +84,18 @@ public final class ParkingGateBlock extends FacingBlock implements EntityBlock {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        CompoundTag tag = new CompoundTag();
             tag.putLong("changed", changed);
-        }
+        storage261.store(tag);
+    }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
-            changed = tag.getLong("changed");
+        protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        CompoundTag tag = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+            changed = tag.getLongOr("changed", 0L);
         }
 
         @Override

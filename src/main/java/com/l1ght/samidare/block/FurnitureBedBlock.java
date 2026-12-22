@@ -35,22 +35,22 @@ public final class FurnitureBedBlock extends PlanarMultiBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(player instanceof ServerPlayer server)) return InteractionResult.sidedSuccess(level.isClientSide);
+        if (!(player instanceof ServerPlayer server)) return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         BlockPos anchor = anchorPos(state, pos);
         if (!isComplete(level, state, anchor)) return InteractionResult.FAIL;
         BlockPos head = pos.relative(state.getValue(FACING), state.getValue(Z));
         if (level.getBlockState(head).getValue(BlockStateProperties.OCCUPIED)) {
-            server.displayClientMessage(net.minecraft.network.chat.Component.translatable("block.minecraft.bed.occupied"), true);
+            server.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("block.minecraft.bed.occupied"));
             return InteractionResult.CONSUME;
         }
-        if (!BedBlock.canSetSpawn(level)) {
+        if (!level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.BED_RULE, head).canSetSpawn(level)) {
             level.removeBlock(head, false);
             level.explode(null, level.damageSources().badRespawnPointExplosion(net.minecraft.world.phys.Vec3.atCenterOf(head)),
                     null, head.getX() + .5, head.getY() + .5, head.getZ() + .5, 5, true, Level.ExplosionInteraction.BLOCK);
             return InteractionResult.CONSUME;
         }
         server.startSleepInBed(head).ifLeft(problem -> {
-            if (problem.getMessage() != null) server.displayClientMessage(problem.getMessage(), true);
+            if (problem.message() != null) server.sendOverlayMessage(problem.message());
         });
         return InteractionResult.CONSUME;
     }
@@ -79,6 +79,6 @@ public final class FurnitureBedBlock extends PlanarMultiBlock {
     public Optional<ServerPlayer.RespawnPosAngle> getRespawnPosition(BlockState state, EntityType<?> type,
             LevelReader level, BlockPos pos, float angle) {
         return BedBlock.findStandUpPosition(type, level, pos, state.getValue(FACING), angle)
-                .map(location -> new ServerPlayer.RespawnPosAngle(location, angle));
+                .map(location -> new ServerPlayer.RespawnPosAngle(location, angle, 0f));
     }
 }

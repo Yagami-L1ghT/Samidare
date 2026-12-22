@@ -39,28 +39,34 @@ public final class FortuneRackEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        var registries = getLevel().registryAccess();
+        CompoundTag tag = new CompoundTag();
         var list = new ListTag();
         for (var slip : slips) {
             var entry = new CompoundTag();
-            entry.putUUID("owner", slip.owner());
-            entry.put("item", slip.item().save(registries));
+            entry.store("owner", net.minecraft.core.UUIDUtil.CODEC, slip.owner());
+            entry.store("item", ItemStack.CODEC, registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), slip.item());
             list.add(entry);
         }
         tag.put("slips", list);
+        storage261.store(tag);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        var registries = storage261.lookup();
+        CompoundTag tag = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
         slips.clear();
-        for (Tag value : tag.getList("slips", Tag.TAG_COMPOUND)) {
+        for (Tag value : tag.getListOrEmpty("slips")) {
             if (slips.size() == 4) break;
-            var entry = (CompoundTag) value;
-            var item = ItemStack.parseOptional(registries, entry.getCompound("item"));
-            if (entry.hasUUID("owner") && item.getItem() instanceof ShrineItems.Omikuji) {
-                slips.add(new Slip(entry.getUUID("owner"), item.copyWithCount(1)));
+            if (!(value instanceof CompoundTag entry)) continue;
+            var item = entry.read("item", ItemStack.CODEC, registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE)).orElse(ItemStack.EMPTY);
+            var owner = entry.read("owner", net.minecraft.core.UUIDUtil.CODEC);
+            if (owner.isPresent() && item.getItem() instanceof ShrineItems.Omikuji) {
+                slips.add(new Slip(owner.get(), item.copyWithCount(1)));
             }
         }
     }

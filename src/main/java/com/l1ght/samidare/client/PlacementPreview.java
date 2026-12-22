@@ -40,7 +40,7 @@ public final class PlacementPreview {
     private static final KeyMapping ROTATE = new KeyMapping("settings.samidare.rotate", new IKeyConflictContext() {
         @Override public boolean isActive() { return CourtClient.holding() || plan != null && held(Minecraft.getInstance()) != null; }
         @Override public boolean conflicts(IKeyConflictContext other) { return this == other; }
-    }, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.samidare");
+    }, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, com.l1ght.samidare.client.SamidareClient.KEY_GROUP);
     private static ClientLevel world;
     private static BuildItem selected;
     private static int slot;
@@ -85,10 +85,10 @@ public final class PlacementPreview {
     private static BuildItem select(Minecraft mc) {
         var item = held(mc);
         if (item == null) { if (selected != null) clear(); return null; }
-        if (selected != item || slot != mc.player.getInventory().selected || world != mc.level) {
+        if (selected != item || slot != mc.player.getInventory().getSelectedSlot() || world != mc.level) {
             clear();
             selected = item;
-            slot = mc.player.getInventory().selected;
+            slot = mc.player.getInventory().getSelectedSlot();
             world = mc.level;
         }
         return item;
@@ -114,7 +114,7 @@ public final class PlacementPreview {
     }
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void beforeUse(RightClickBlock e) {
-        if (!e.getLevel().isClientSide) return;
+        if (!e.getLevel().isClientSide()) return;
         PlacementTurn.bind(e, null);
         if(e.getHand()==InteractionHand.MAIN_HAND && moving!=null){
             moving=null;carryMesh=null;
@@ -132,7 +132,7 @@ public final class PlacementPreview {
                 || locked == null || e.getItemStack().getItem() != selected) return;
         // This event runs before MultiPlayerGameMode sends vanilla's use packet, on the same connection.
         PlacementTurn.bind(e, locked, diagonal);
-        PacketDistributor.sendToServer(new PlacementTurn.Turn(e.getHand(), e.getPos(), e.getFace(), locked, diagonal));
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new PlacementTurn.Turn(e.getHand(), e.getPos(), e.getFace(), locked, diagonal));
     }
     public static void changed(ClientLevel level, BlockPos pos) {
         if (level == world && mesh != null && mesh.near(pos)) dirty = true;
@@ -144,8 +144,7 @@ public final class PlacementPreview {
                 || block instanceof com.l1ght.samidare.block.konbini.DoorBlock door
                 && door.kind != com.l1ght.samidare.block.konbini.DoorBlock.Kind.AUTO;
     }
-    @SubscribeEvent public static void render(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
+    @SubscribeEvent public static void render(RenderLevelStageEvent.AfterLevel e) {
         var mc = Minecraft.getInstance();
         if(moving!=null&&mc.player!=null&&mc.level!=null){
             if(moving.world().get()!=mc.level||moving.until()<mc.level.getGameTime()){

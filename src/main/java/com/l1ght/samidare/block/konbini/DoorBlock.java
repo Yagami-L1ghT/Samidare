@@ -56,16 +56,16 @@ public class DoorBlock extends MultiBlock {
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
         if (kind == Kind.AUTO) return InteractionResult.PASS;
         if (kind == Kind.SLIDING && pl.isShiftKeyDown() && !s.getValue(BlockStateProperties.OPEN)) {
-            if (!l.isClientSide) {
+            if (!l.isClientSide()) {
                 DoorHingeSide next = s.getValue(BlockStateProperties.DOOR_HINGE) == DoorHingeSide.LEFT
                         ? DoorHingeSide.RIGHT : DoorHingeSide.LEFT;
                 setAll(l, s, p, member -> member.setValue(BlockStateProperties.DOOR_HINGE, next));
-                pl.displayClientMessage(net.minecraft.network.chat.Component.translatable(next == DoorHingeSide.LEFT
-                        ? "samidare.door.slide_left" : "samidare.door.slide_right"), true);
+                pl.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(next == DoorHingeSide.LEFT
+                        ? "samidare.door.slide_left" : "samidare.door.slide_right"));
             }
-            return InteractionResult.sidedSuccess(l.isClientSide);
+            return (l.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
-        if (!l.isClientSide) {
+        if (!l.isClientSide()) {
             boolean open;
             if (kind == Kind.SLIDING) {
                 open = !s.getValue(BlockStateProperties.OPEN);
@@ -80,7 +80,7 @@ public class DoorBlock extends MultiBlock {
             }
             l.playSound(null, p, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 0.6f, 1.2f);
         }
-        return InteractionResult.sidedSuccess(l.isClientSide);
+        return (l.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override

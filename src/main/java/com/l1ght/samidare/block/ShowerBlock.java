@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-public final class ShowerBlock extends UsableFurnitureBlock.Appliance implements EntityBlock {
+public final class ShowerBlock extends UsableFurnitureBlock.Appliance implements EntityBlock, com.l1ght.samidare.port.Removal {
     private static final double CX = 8, CY = 12.18, CZ = 11.35, SPRAY_RADIUS = .94;
 
     public ShowerBlock(Properties properties, double[]... boxes) {
@@ -25,19 +25,18 @@ public final class ShowerBlock extends UsableFurnitureBlock.Appliance implements
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide && state.getValue(BlockStateProperties.LIT) ? (l, p, s, be) -> spray(l, p, s) : null;
+        return level.isClientSide() && state.getValue(BlockStateProperties.LIT) ? (l, p, s, be) -> spray(l, p, s) : null;
     }
 
     @Override protected void onPlace(BlockState state,Level level,BlockPos pos,BlockState old,boolean moved) {
         super.onPlace(state,level,pos,old,moved);
         if (!old.is(this) || old.getValue(BlockStateProperties.LIT)!=state.getValue(BlockStateProperties.LIT)) refresh(level,pos);
     }
-    @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moved) {
-        super.onRemove(state,level,pos,next,moved);
+    @Override public void samidare$removed(BlockState state,Level level,BlockPos pos,BlockState next,boolean moved) {
         if (!next.is(this))refresh(level,pos);
     }
     private static void refresh(Level level,BlockPos pos) {
-        if (level.isClientSide)return;
+        if (level.isClientSide())return;
         for(int i=1;i<=3;i++) {
             var q=pos.below(i);var below=level.getBlockState(q);
             if(below.getBlock() instanceof com.l1ght.samidare.home.HomeBlock home && home.id.equals("bath_wash_floor"))level.scheduleTick(q,home,1);
@@ -45,7 +44,7 @@ public final class ShowerBlock extends UsableFurnitureBlock.Appliance implements
         }
     }
     private static void spray(Level level, BlockPos pos, BlockState state) {
-        var random = level.random;
+        var random = level.getRandom();
         int turns = Shape.rotY(state.getValue(FACING)) / 90;
         for (int i = 0; i < 4; i++) {
             double angle = random.nextDouble() * Math.PI * 2;

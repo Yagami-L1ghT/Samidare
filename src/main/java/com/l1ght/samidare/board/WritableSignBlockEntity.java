@@ -43,27 +43,30 @@ public class WritableSignBlockEntity extends BlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide && !text.isEmpty()
+        if (level != null && !level.isClientSide() && !text.isEmpty()
                 && getBlockState().getBlock() instanceof WritableSignBlock sign && sign.run != WritableSignBlock.Run.NONE) {
             level.scheduleTick(worldPosition, sign, 1);
         }
     }
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        CompoundTag tag = new CompoundTag();
         tag.putString("text", text);
         tag.putInt("color", color);
         tag.putBoolean("glowing", glowing);
         tag.putFloat("size", size);
         style.save(tag);
+        storage261.store(tag);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        text = SignTextPackets.clip(tag.getString("text"));
-        color = tag.contains("color") ? tag.getInt("color") : Board.PALETTE[10];
-        glowing = tag.getBoolean("glowing");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        CompoundTag tag = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+        text = SignTextPackets.clip(tag.getStringOr("text", ""));
+        color = tag.contains("color") ? tag.getIntOr("color", 0) : Board.PALETTE[10];
+        glowing = tag.getBooleanOr("glowing", false);
         size = BoardStyle.size(tag, .8f);
         style = BoardStyle.load(tag);
         if (getBlockState().getBlock() instanceof MenuNorenBlock curtain) {

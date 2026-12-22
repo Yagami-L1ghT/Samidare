@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -89,10 +89,11 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction direction,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         return part(state) == parts.getFirst()
-                ? super.updateShape(state, direction, neighbor, level, pos, neighborPos) : state;
+                ? super.updateShape(state, level, ticks, pos, direction, neighborPos, neighbor, random) : state;
     }
 
     @Override
@@ -128,16 +129,16 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (!(stack.getItem() instanceof BlockItem item)) return super.useItemOn(stack, state, level, pos, player, hand, hit);
         BlockState next = withFitting(state, item.getBlock());
-        if (next == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (state != next && !level.isClientSide && level.setBlock(pos, next, UPDATE_CLIENTS)) {
+        if (next == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (state != next && !level.isClientSide() && level.setBlock(pos, next, UPDATE_CLIENTS)) {
             if (!player.isCreative()) dropFitting(level, pos, state);
             stack.consume(1, player);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     public BlockState withFitting(BlockState state, Block fitting) {
@@ -150,15 +151,15 @@ public final class GardenTreeBlock extends MultiBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty() || fitting(state) == null) return InteractionResult.PASS;
-        if (!level.isClientSide && level.setBlock(pos, state.setValue(partIndex, 0), UPDATE_CLIENTS) && !player.isCreative()) {
+        if (!level.isClientSide() && level.setBlock(pos, state.setValue(partIndex, 0), UPDATE_CLIENTS) && !player.isCreative()) {
             dropFitting(level, pos, state);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && player.isCreative()) {
+        if (!level.isClientSide() && player.isCreative()) {
             BlockPos base = anchorPos(state, pos);
             BlockState baseState = level.getBlockState(base);
             if (baseState.is(this) && fitting(baseState) != null) level.setBlock(base, baseState.setValue(partIndex, 0), UPDATE_CLIENTS);
@@ -167,9 +168,9 @@ public final class GardenTreeBlock extends MultiBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
-        if (!level.isClientSide && !replacement.is(this)) dropFitting(level, pos, state);
-        super.onRemove(state, level, pos, replacement, moved);
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (!level.isClientSide() && !replacement.is(this)) dropFitting(level, pos, state);
+        super.samidare$removed(state, level, pos, replacement, moved);
     }
 
     private void dropFitting(Level level, BlockPos pos, BlockState state) {

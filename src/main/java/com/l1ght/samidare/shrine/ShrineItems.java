@@ -14,7 +14,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -38,19 +38,19 @@ public final class ShrineItems {
 
     public static final class Ema extends Item {
         public Ema() {
-            super(new Properties().stacksTo(1));
+            super(com.l1ght.samidare.port.RegistryKeys.item().stacksTo(1));
         }
 
         @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
             if (player instanceof ServerPlayer serverPlayer) ShrinePackets.editHeld(serverPlayer, hand);
-            return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> lines, TooltipFlag flag) {
             Wish wish = stack.get(ShrineContent.WISH.get());
-            lines.add(Component.translatable(wish == null ? "tooltip.samidare.ema.blank" : "tooltip.samidare.ema.written")
+            lines.accept(Component.translatable(wish == null ? "tooltip.samidare.ema.blank" : "tooltip.samidare.ema.written")
                     .withStyle(ChatFormatting.GRAY));
         }
     }
@@ -91,22 +91,22 @@ public final class ShrineItems {
         private final Grade grade;
 
         public Omikuji(Grade grade) {
-            super(new Properties());
+            super(com.l1ght.samidare.port.RegistryKeys.item());
             this.grade = grade;
         }
 
         Grade grade() { return grade; }
 
         @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-            if (!level.isClientSide) ShrinePackets.readFortune((ServerPlayer) player, grade);
-            return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (!level.isClientSide()) ShrinePackets.readFortune((ServerPlayer) player, grade);
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            lines.add(grade.message().copy().withStyle(ChatFormatting.GRAY));
-            lines.add(Component.translatable("tooltip.samidare.shrine.fortune_item").withStyle(ChatFormatting.GRAY));
+        public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> lines, TooltipFlag flag) {
+            lines.accept(grade.message().copy().withStyle(ChatFormatting.GRAY));
+            lines.accept(Component.translatable("tooltip.samidare.shrine.fortune_item").withStyle(ChatFormatting.GRAY));
         }
     }
 

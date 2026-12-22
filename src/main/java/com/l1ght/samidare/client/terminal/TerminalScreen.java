@@ -7,7 +7,7 @@ import com.l1ght.samidare.terminal.TerminalPrices;
 import com.l1ght.samidare.terminal.Terminals;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -74,7 +74,8 @@ final class TerminalScreen extends Screen {
     long session() { return open.session(); }
     BlockPos desk() { return open.desk(); }
     void drawDesk(Direction facing, float deskHeight, net.neoforged.neoforge.client.event.RenderLevelStageEvent event) {
-        glass.drawDesk(desk(), facing, deskHeight, event);
+        var camera=event.getLevelRenderState().cameraRenderState;
+        glass.drawDesk(desk(),facing,deskHeight,camera.pos,camera.viewRotationMatrix,camera.projectionMatrix);
     }
 
     void exchangeChanged(boolean enabled) {
@@ -124,7 +125,13 @@ final class TerminalScreen extends Screen {
     private void setupTypeface() {
         var fonts = ((TerminalFontAccess) font).samidare$getFonts();
         var terminalFont = Terminals.id("terminal");
-        typeface = new Font(id -> fonts.apply(id.equals(net.minecraft.network.chat.Style.DEFAULT_FONT) ? terminalFont : id), false);
+        typeface = new Font(new Font.Provider() {
+            @Override public net.minecraft.client.gui.GlyphSource glyphs(net.minecraft.network.chat.FontDescription id) {
+                return fonts.glyphs(id.equals(net.minecraft.network.chat.FontDescription.DEFAULT)
+                        ? new net.minecraft.network.chat.FontDescription.Resource(terminalFont) : id);
+            }
+            @Override public net.minecraft.client.gui.font.glyphs.EffectGlyph effect() { return fonts.effect(); }
+        });
     }
 
     void resourcesChanged() {
@@ -217,7 +224,7 @@ final class TerminalScreen extends Screen {
         if (page == Page.EXAMPLE && activeExample() && minecraft.level.getGameTime() % 5 == 0) dirty = true;
     }
 
-    @Override public void render(GuiGraphics gui, int mouseX, int mouseY, float ticks) {
+    @Override public void extractRenderState(GuiGraphicsExtractor gui, int mouseX, int mouseY, float ticks) {
         if (!laptop()) glass.pose(width, height, openedAt);
         String hovered = glass.keyAt(mouseX, mouseY);
         if (phone() && !hoveredKey.equals(hovered)) {
@@ -238,7 +245,7 @@ final class TerminalScreen extends Screen {
             }
         }
         if (dirty) {
-            gui.flush();
+            gui.nextStratum();
             glass.paint(this::paint);
             dirty = false;
             painted = true;
@@ -248,12 +255,12 @@ final class TerminalScreen extends Screen {
         glass.draw(gui, open.hand(), pressed ? key : hovered, pressed);
     }
 
-    private void paint(GuiGraphics gui) {
+    private void paint(GuiGraphicsExtractor gui) {
         var skin = Terminals.id("textures/gui/terminal/" + (phone() ? "pocket" : "folio") + ".png");
         int textureW = phone() ? 360 : 768, textureH = phone() ? 360 : 480;
-        gui.blit(skin, 0, 0, w(), h(), 0, 0, textureW, textureH, textureW, textureH);
+        gui.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, skin, 0, 0, w(), h(), 0, 0, textureW, textureH, textureW, textureH);
         text(gui, t(phone() ? "pocket_title" : "title"), 23, 20, phone() ? 2 : 2.2f, INK, w() - 165);
-        gui.renderItem(new ItemStack(Terminals.coin.get()), w() - 86, 25);
+        gui.item(new ItemStack(Terminals.coin.get()), w() - 86, 25);
         text(gui, Component.literal(Integer.toString(Math.max(0, balance))), w() - 65, 25, 1.65f, VERMILION, 53);
         rule(gui, 20, 48, w() - 20);
         if (!phone()) nav(gui);
@@ -269,7 +276,7 @@ final class TerminalScreen extends Screen {
                 message == null && !hint ? FADED : VERMILION, w() - 46);
     }
 
-    private void nav(GuiGraphics gui) {
+    private void nav(GuiGraphicsExtractor gui) {
         text(gui, t("index"), 23, 64, 1.65f, page == Page.INDEX ? VERMILION : INK, 100);
         if (page == Page.EXAMPLE || TerminalClient.guide != null) {
             text(gui, t(page == Page.EXAMPLE ? "examples" : "resume"), 137, 64, 1.65f,
@@ -279,7 +286,7 @@ final class TerminalScreen extends Screen {
         rule(gui, 20, 89, w() - 20);
     }
 
-    private void index(GuiGraphics gui) {
+    private void index(GuiGraphicsExtractor gui) {
         if (catalog == null) {
             text(gui, t("catalog_loading"), 25, phone() ? 85 : 113, 1.4f, FADED, w() - 50);
             return;
@@ -311,9 +318,9 @@ final class TerminalScreen extends Screen {
         details(gui);
     }
 
-    private void tabIcon(GuiGraphics gui, int category, int x, int y) {
+    private void tabIcon(GuiGraphicsExtractor gui, int category, int x, int y) {
         int icon = category < 0 ? TerminalCatalog.ALL_ICON : catalog.categories.get(category).icon();
-        gui.blit(Terminals.id("textures/gui/terminal/index_ink.png"), x, y, 24, 24,
+        gui.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, Terminals.id("textures/gui/terminal/index_ink.png"), x, y, 24, 24,
                 icon % ICON_COLS * ICON_PX, icon / ICON_COLS * ICON_PX, ICON_PX, ICON_PX, ICON_COLS * ICON_PX, 2 * ICON_PX);
     }
 
@@ -327,13 +334,13 @@ final class TerminalScreen extends Screen {
         return index < catalog.categories.size() ? index : NO_TAB;
     }
 
-    private void drawSearch(GuiGraphics gui, int x, int y, int end) {
+    private void drawSearch(GuiGraphicsExtractor gui, int x, int y, int end) {
         rule(gui, x, y + 21, end);
         if (search.getValue().isEmpty() && !search.isFocused()) text(gui, t("search"), x + 5, y + 7, 1.2f, FADED, end - x - 5);
-        search.render(gui, -1, -1, 0);
+        search.extractRenderState(gui, -1, -1, 0);
     }
 
-    private void list(GuiGraphics gui, int x) {
+    private void list(GuiGraphicsExtractor gui, int x) {
         int y = listTop(), step = rowHeight(), end = trackX() - 5;
         for (int row = 0; row < rows() && row + first < results.size(); row++) {
             var entry = results.get(row + first);
@@ -342,7 +349,7 @@ final class TerminalScreen extends Screen {
                 gui.fill(x, at, end, at + step - 1, TAN);
                 gui.fill(x, at + 2, x + 3, at + step - 3, VERMILION);
             }
-            gui.renderItem(entry.stack(), x + 8, at + 4);
+            gui.item(entry.stack(), x + 8, at + 4);
             text(gui, entry.title(), x + 30, at + 7, phone() ? 1.52f : 1.45f, INK, end - x - 36);
             gui.fill(x + 6, at + step - 1, end, at + step, 0xffcfbc98);
         }
@@ -351,7 +358,7 @@ final class TerminalScreen extends Screen {
             gui.fill(bar, y, bar + SCROLL_WIDTH, y + step * rows(), 0xffd7c6a7);
             gui.fill(bar + 1, y + 1, bar + SCROLL_WIDTH - 1, y + step * rows() - 1, 0xffe6d9c0);
             gui.fill(bar, top, bar + SCROLL_WIDTH, top + thumb, scrollHover || scrollGrab >= 0 ? 0xff833b2e : VERMILION);
-            for (int i = -2; i <= 2; i += 2) gui.hLine(bar + 3, bar + SCROLL_WIDTH - 4, top + thumb / 2 + i, 0xffedc8a3);
+            for (int i = -2; i <= 2; i += 2) gui.horizontalLine(bar + 3, bar + SCROLL_WIDTH - 4, top + thumb / 2 + i, 0xffedc8a3);
         }
     }
 
@@ -374,11 +381,11 @@ final class TerminalScreen extends Screen {
         dirty = true;
     }
 
-    private void phoneDetail(GuiGraphics gui) {
+    private void phoneDetail(GuiGraphicsExtractor gui) {
         if (chosen != null) details(gui);
     }
 
-    private void details(GuiGraphics gui) {
+    private void details(GuiGraphicsExtractor gui) {
         var a = viewport();
         diagram(gui, a);
         rendering.item(gui, a, h(), chosen.stack(), yaw, pitch, zoom);
@@ -400,7 +407,7 @@ final class TerminalScreen extends Screen {
 
     private int exampleLinkY() { return h() - 96; }
 
-    private int drawId(GuiGraphics gui, Component label, String id, int x, int y, int span) {
+    private int drawId(GuiGraphicsExtractor gui, Component label, String id, int x, int y, int span) {
         int left = (int)Math.ceil(typeface.width(label) * 1.05) + 8;
         text(gui, label, x, y, 1.05f, FADED, left);
         float scale = 1.15f;
@@ -412,7 +419,7 @@ final class TerminalScreen extends Screen {
         return y;
     }
 
-    private void notes(GuiGraphics gui, int x, int y, int span, int count) {
+    private void notes(GuiGraphicsExtractor gui, int x, int y, int span, int count) {
         float scale = phone() ? 1.45f : 1.35f;
         int line = 0;
         for (Component note : notes) {
@@ -423,7 +430,7 @@ final class TerminalScreen extends Screen {
         }
     }
 
-    private void orderLine(GuiGraphics gui, int x, int y) {
+    private void orderLine(GuiGraphicsExtractor gui, int x, int y) {
         int price = chosen == null ? 0 : TerminalPrices.cost(chosen.id(), qty());
         if (price == 0) {
             text(gui, t("archive"), x, y, 1.45f, FADED, w() - x - 20);
@@ -433,12 +440,12 @@ final class TerminalScreen extends Screen {
         text(gui, t(confirming ? "confirm" : "buy", price), x + 111, y, 1.45f, VERMILION, w() - x - 130);
     }
 
-    private void wallet(GuiGraphics gui) {
+    private void wallet(GuiGraphicsExtractor gui) {
         int y = phone() ? 90 : 124;
         text(gui, t("coin_name"), 28, y - 20, 2.2f, INK, w() - 55);
-        gui.renderItem(new ItemStack(Items.COPPER_INGOT), 30, y + 33);
+        gui.item(new ItemStack(Items.COPPER_INGOT), 30, y + 33);
         text(gui, Component.literal("1   →   16"), 59, y + 30, 2.35f, VERMILION, 200);
-        gui.renderItem(new ItemStack(Terminals.coin.get()), 180, y + 33);
+        gui.item(new ItemStack(Terminals.coin.get()), 180, y + 33);
         text(gui, t(exchangeEnabled ? "copper_on" : "copper_off"), 28, y + 85, 1.4f, FADED, w() - 56);
         if (exchangeEnabled) {
             text(gui, t("quantity", qty()), 28, y + 133, 1.5f, INK, 110);
@@ -446,7 +453,7 @@ final class TerminalScreen extends Screen {
         }
     }
 
-    private void example(GuiGraphics gui) {
+    private void example(GuiGraphicsExtractor gui) {
         var a = viewport();
         int right = w() - 23;
         text(gui, example.name(), 23, phone() ? 61 : 103, phone() ? 1.47f : 1.68f, INK,
@@ -482,7 +489,7 @@ final class TerminalScreen extends Screen {
                 startY, phone() ? 110 : 150, VERMILION);
     }
 
-    private void command(GuiGraphics gui, Component label, int x, int y, int width, int color) {
+    private void command(GuiGraphicsExtractor gui, Component label, int x, int y, int width, int color) {
         text(gui, label, x + 2, y + 3, phone() ? 1.32f : 1.45f, color, width - 4);
         rule(gui, x, y + 19, x + width);
     }
@@ -501,33 +508,33 @@ final class TerminalScreen extends Screen {
         };
     }
 
-    private void diagram(GuiGraphics gui, TerminalPreview.Area a) {
+    private void diagram(GuiGraphicsExtractor gui, TerminalPreview.Area a) {
         gui.fill(a.x(), a.y(), a.x() + a.width(), a.y() + a.height(), 0xffe9ddc5);
         for (int x = a.x() + 11; x < a.x() + a.width(); x += 16)
-            gui.vLine(x, a.y(), a.y() + a.height() - 1, 0xffdbceb4);
+            gui.verticalLine(x, a.y(), a.y() + a.height() - 1, 0xffdbceb4);
         for (int y = a.y() + 11; y < a.y() + a.height(); y += 16)
-            gui.hLine(a.x(), a.x() + a.width() - 1, y, 0xffdbceb4);
+            gui.horizontalLine(a.x(), a.x() + a.width() - 1, y, 0xffdbceb4);
         rule(gui, a.x(), a.y(), a.x() + a.width());
         rule(gui, a.x(), a.y() + a.height(), a.x() + a.width());
     }
 
-    private void text(GuiGraphics gui, Component text, int x, int y, float scale, int color, int span) {
+    private void text(GuiGraphicsExtractor gui, Component text, int x, int y, float scale, int color, int span) {
         int available = Math.max(1, (int)(span / scale));
         String label = text.getString();
         if (typeface.width(label) > available) label = typeface.plainSubstrByWidth(label, Math.max(0, available - typeface.width("…"))) + "…";
         drawLine(gui, Component.literal(label).getVisualOrderText(), x, y, scale, color);
     }
 
-    private void drawLine(GuiGraphics gui, net.minecraft.util.FormattedCharSequence text, int x, int y, float scale, int color) {
-        gui.pose().pushPose();
-        gui.pose().translate(x, y, 0);
-        gui.pose().scale(scale, scale, 1);
-        gui.drawString(typeface, text, 0, 0, color, false);
-        gui.pose().popPose();
+    private void drawLine(GuiGraphicsExtractor gui, net.minecraft.util.FormattedCharSequence text, int x, int y, float scale, int color) {
+        gui.pose().pushMatrix();
+        gui.pose().translate(x, y);
+        gui.pose().scale(scale, scale);
+        gui.text(typeface, text, 0, 0, color, false);
+        gui.pose().popMatrix();
     }
 
-    private static void rule(GuiGraphics gui, int x, int y, int end) {
-        gui.hLine(x, end, y, RULE);
+    private static void rule(GuiGraphicsExtractor gui, int x, int y, int end) {
+        gui.horizontalLine(x, end, y, RULE);
     }
 
     private Component footer() {
@@ -551,7 +558,9 @@ final class TerminalScreen extends Screen {
         };
     }
 
-    @Override public boolean mouseClicked(double mx, double my, int button) {
+    @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent mouse261, boolean doubleClick261) {
+        double mx = mouse261.x(), my = mouse261.y();
+        int button = mouse261.button();
         if (button != 0) return false;
         String physical = glass.keyAt(mx, my);
         if (!physical.isEmpty()) {
@@ -581,7 +590,7 @@ final class TerminalScreen extends Screen {
                 if (phone()) return false;
                 if (y >= 104 && y < 126 && x >= 107 && x < split()) {
                     search.setFocused(true);
-                    search.mouseClicked(x, y, button);
+                    search.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(x, y, mouse261.buttonInfo()), doubleClick261);
                 } else {
                     search.setFocused(false);
                     int tab = tabAt(x, y);
@@ -617,7 +626,9 @@ final class TerminalScreen extends Screen {
         return true;
     }
 
-    @Override public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+    @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent mouse261, double dx, double dy) {
+        double mx = mouse261.x(), my = mouse261.y();
+        int button = mouse261.button();
         if (scrollGrab >= 0 && button == 0) {
             var point = glass.pointer(mx, my, false);
             if (point != null) scrollTo(point.y);
@@ -637,7 +648,9 @@ final class TerminalScreen extends Screen {
         return true;
     }
 
-    @Override public boolean mouseReleased(double x, double y, int button) {
+    @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent mouse261) {
+        double x = mouse261.x(), y = mouse261.y();
+        int button = mouse261.button();
         if (button != 0) return false;
         boolean handled = rotating || scrollGrab >= 0;
         scrollGrab = -1;
@@ -723,7 +736,7 @@ final class TerminalScreen extends Screen {
             return;
         }
         if (!(step.material() instanceof net.minecraft.world.item.BlockItem)) {
-            message = t("required_item", step.material().getDescription());
+            message = t("required_item", step.material().getDefaultInstance().getHoverName());
             return;
         }
         page(phone() ? Page.DETAIL : Page.INDEX);
@@ -753,7 +766,7 @@ final class TerminalScreen extends Screen {
             confirming = false;
             pending = true;
             message = t("processing");
-            PacketDistributor.sendToServer(new TerminalNetwork.Order(open.session(), ++sequence,
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new TerminalNetwork.Order(open.session(), ++sequence,
                     copper ? "" : chosen.id(), qty(), copper, copper ? null : chosen.goods()));
         }
         dirty = true;
@@ -784,7 +797,7 @@ final class TerminalScreen extends Screen {
             }
             case "tabs" -> {
                 if (page == Page.DETAIL && !examples.isEmpty()) openExample();
-                else if (page == Page.INDEX && TerminalClient.guide != null && Screen.hasShiftDown()) resumeExample();
+                else if (page == Page.INDEX && TerminalClient.guide != null && net.minecraft.client.Minecraft.getInstance().hasShiftDown()) resumeExample();
                 else { page(Page.INDEX); category(category + 1 >= catalog.categories.size() ? -1 : category + 1); }
             }
             case "wallet" -> page(page == Page.WALLET ? Page.INDEX : Page.WALLET);
@@ -822,14 +835,15 @@ final class TerminalScreen extends Screen {
         dirty = true;
     }
 
-    @Override public boolean keyPressed(int code, int scan, int mods) {
+    @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent key261) {
+        int code = key261.key(), scan = key261.scancode(), mods = key261.modifiers();
         if (search.isFocused()) {
             if (code == GLFW.GLFW_KEY_ESCAPE || code == GLFW.GLFW_KEY_ENTER) {
                 search.setFocused(false);
                 dirty = true;
                 return true;
             }
-            if (search.keyPressed(code, scan, mods)) { dirty = true; return true; }
+            if (search.keyPressed(key261)) { dirty = true; return true; }
         }
         if (phone()) {
             String control = switch (code) {
@@ -845,17 +859,17 @@ final class TerminalScreen extends Screen {
             };
             if (!control.isEmpty()) { press(control); return true; }
         }
-        return super.keyPressed(code, scan, mods);
+        return super.keyPressed(key261);
     }
 
-    @Override public boolean charTyped(char code, int mods) {
+    @Override public boolean charTyped(net.minecraft.client.input.CharacterEvent typed261) {
         if (!search.isFocused()) return false;
         dirty = true;
-        return search.charTyped(code, mods);
+        return search.charTyped(typed261);
     }
 
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void renderBackground(GuiGraphics g, int x, int y, float ticks) {}
+    @Override public void extractBackground(GuiGraphicsExtractor g, int x, int y, float ticks) {}
 
     @Override public void removed() {
         glass.close();

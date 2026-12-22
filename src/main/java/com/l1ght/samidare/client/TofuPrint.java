@@ -3,14 +3,14 @@ package com.l1ght.samidare.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /** One print per run, folded over the curved hood. Narrow fronts have their own lettering, never squeezed UVs. */
 final class TofuPrint {
-    private static final RenderType INK = RenderType.entityCutoutNoCull(
-            ResourceLocation.fromNamespaceAndPath("samidare", "textures/sign/fujiwara.png"));
+    private static final RenderType INK = net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(
+            Identifier.fromNamespaceAndPath("samidare", "textures/sign/fujiwara.png"));
 
     static void draw(PoseStack.Pose pose, MultiBufferSource buffers, int panels, int light) {
         int width = Math.min(3, panels);

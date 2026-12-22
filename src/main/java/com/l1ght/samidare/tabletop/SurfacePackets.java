@@ -46,11 +46,12 @@ public final class SurfacePackets {
         r.playToClient(Row.TYPE,Row.CODEC,(row,ctx)->row.apply(ctx.player().level()));
         r.playBidirectional(Click.TYPE,Click.CODEC,(msg,ctx)->{
             if (ctx.player() instanceof ServerPlayer player) SurfaceActions.click(player,msg);
-            else if (FMLEnvironment.dist.isClient() && msg.action==Action.OPEN) TabletopClient.open(msg);
+            }, (msg,ctx)->{
+            if (msg.action==Action.OPEN) TabletopClient.open(msg);
         });
     }
     static void changed(ServerLevel level,BlockPos pos,SurfaceStore.Tray tray) {
-        PacketDistributor.sendToPlayersTrackingChunk(level,new ChunkPos(pos),new Row(pos.immutable(),tray==null?null:tray.save()));
+        PacketDistributor.sendToPlayersTrackingChunk(level,ChunkPos.containing(pos),new Row(pos.immutable(),tray==null?null:tray.save()));
     }
     @SubscribeEvent public static void sent(ChunkWatchEvent.Sent event) {
         var store=SurfaceStore.find(event.getChunk());

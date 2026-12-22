@@ -11,7 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -96,7 +96,7 @@ public final class DrinkVendingBlock extends ColorMultiBlock {
     }
 
     public static Component price(Drink drink) {
-        return Component.translatable("message.samidare.vending.price", drink.item().getDescription(), ShrineContent.COIN.get().getDescription());
+        return Component.translatable("message.samidare.vending.price", drink.item().getDefaultInstance().getHoverName(), ShrineContent.COIN.get().getDefaultInstance().getHoverName());
     }
 
     @Override
@@ -105,42 +105,42 @@ public final class DrinkVendingBlock extends ColorMultiBlock {
         if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty() || hit.getDirection() != state.getValue(FACING)) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Drink drink = button(state, hit);
-            player.displayClientMessage(drink == null ? Component.translatable("tooltip.samidare.vending_buy") : price(drink), true);
+            player.sendOverlayMessage(drink == null ? Component.translatable("tooltip.samidare.vending_buy") : price(drink));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(ShrineContent.COIN.get()) || player.isShiftKeyDown() || hit.getDirection() != state.getValue(FACING)) {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
-        if (level instanceof ServerLevel server && !player.isSpectator() && !player.getCooldowns().isOnCooldown(stack.getItem())) {
+        if (level instanceof ServerLevel server && !player.isSpectator() && !player.getCooldowns().isOnCooldown(stack)) {
             Drink drink = button(state, hit);
             BlockPos anchor = anchorPos(state, pos);
             if (drink == null) {
-                player.displayClientMessage(Component.translatable("tooltip.samidare.vending_buy"), true);
+                player.sendOverlayMessage(Component.translatable("tooltip.samidare.vending_buy"));
             } else if (!isComplete(server, state, anchor) || !server.mayInteract(player, anchor)) {
-                player.displayClientMessage(Component.translatable("message.samidare.vending.unavailable"), true);
+                player.sendOverlayMessage(Component.translatable("message.samidare.vending.unavailable"));
             } else if (!eject(server, anchor, state.getValue(FACING), drink, player)) {
-                player.displayClientMessage(Component.translatable("message.samidare.vending.blocked"), true);
+                player.sendOverlayMessage(Component.translatable("message.samidare.vending.blocked"));
             } else {
-                player.getCooldowns().addCooldown(stack.getItem(), 10);
+                player.getCooldowns().addCooldown(stack, 10);
                 stack.shrink(1); // Pay only after the world accepts the drop, including in creative.
                 server.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, .45f, 1.35f);
                 server.playSound(null, anchor, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, .42f, .65f);
             }
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private boolean eject(ServerLevel level, BlockPos anchor, Direction front, Drink drink, Player buyer) {
         Vec3 start = Vec3.atBottomCenterOf(anchor).relative(west(front), (8 - (model.left + model.right) / 2) / 16)
                 .relative(front, (8 - 4.25) / 16).add(0, (model.floor + .05) / 16, 0);
-        Vec3 out = Vec3.atLowerCornerOf(front.getNormal());
+        Vec3 out = Vec3.atLowerCornerOf(front.getUnitVec3i());
         BlockPos exit = BlockPos.containing(start).relative(front);
         if (!level.hasChunkAt(exit) || !level.getWorldBorder().isWithinBounds(exit)) return false;
         var drop = new ItemEntity(level, start.x, start.y, start.z, new ItemStack(drink.item()), out.x * .125, .02, out.z * .125);

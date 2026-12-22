@@ -9,22 +9,22 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.QuadTransformers;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import com.l1ght.samidare.client.model.QuadTransformers;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 import org.joml.Vector3f;
 
-final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
+final class GardenPlantModel extends SceneDecorator<SceneModel> {
     private static final Set<String> ROOTED = GardenPlants.ALL.stream().filter(spec -> switch (spec.kind()) {
         case CLUMP, GROUNDCOVER, HEDGE -> true;
         default -> false;
@@ -32,12 +32,12 @@ final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<Placement> PLACEMENT = new ModelProperty<>();
     private final Map<ShiftedQuad, BakedQuad> shifted;
 
-    private GardenPlantModel(BakedModel original, Map<ShiftedQuad, BakedQuad> shifted) {
+    private GardenPlantModel(SceneModel original, Map<ShiftedQuad, BakedQuad> shifted) {
         super(original);
         this.shifted = shifted;
     }
 
-    static void wrap(ModelEvent.ModifyBakingResult event) {
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
         Map<ShiftedQuad, BakedQuad> shifted = new ConcurrentHashMap<>();
         event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals(Samidare.MOD_ID)
                 && ROOTED.contains(id.id().getPath()) && !id.variant().equals("inventory")

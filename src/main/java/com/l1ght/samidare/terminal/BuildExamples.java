@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -29,7 +29,7 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -114,13 +114,13 @@ public final class BuildExamples {
         public Component hint(Direction direction) {
             var mount = attachmentAt(BlockPos.ZERO, direction);
             if (mount != null) {
-                return Component.translatable("terminal.samidare.step." + instruction, material.getDescription(), mount.label());
+                return Component.translatable("terminal.samidare.step." + instruction, material.getDefaultInstance().getHoverName(), mount.label());
             }
             var state = cells.getFirst().state;
             Component facing = state.hasProperty(FacingBlock.FACING)
                     ? Component.translatable("terminal.samidare.direction." + rotation(direction).rotate(state.getValue(FacingBlock.FACING)).getName())
                     : Component.empty();
-            return Component.translatable("terminal.samidare.step." + instruction, material.getDescription(), facing);
+            return Component.translatable("terminal.samidare.step." + instruction, material.getDefaultInstance().getHoverName(), facing);
         }
 
         public BlockPos target(BlockPos origin, Direction direction) {
@@ -172,7 +172,7 @@ public final class BuildExamples {
         }
 
         Example(String id, String title, Item subject, List<Step> steps) {
-            this(id, title, subject.getDescription(), steps);
+            this(id, title, subject.getDefaultInstance().getHoverName(), steps);
         }
 
         public Component name() {
@@ -206,7 +206,7 @@ public final class BuildExamples {
         }
     }
 
-    private record Index(Map<String, Example> byId, Map<ResourceLocation, List<Example>> byBlock) {}
+    private record Index(Map<String, Example> byId, Map<Identifier, List<Example>> byBlock) {}
 
     private static final class Loaded {
         static final Index INDEX = index();
@@ -216,7 +216,7 @@ public final class BuildExamples {
 
     public static Example get(String id) { return Loaded.INDEX.byId.get(id); }
 
-    public static List<Example> forBlock(ResourceLocation id) {
+    public static List<Example> forBlock(Identifier id) {
         return Loaded.INDEX.byBlock.getOrDefault(id, List.of());
     }
 
@@ -297,7 +297,7 @@ public final class BuildExamples {
         InfrastructureExamples.addTo(examples);
 
         var byId = new HashMap<String, Example>();
-        var byBlock = new HashMap<ResourceLocation, List<Example>>();
+        var byBlock = new HashMap<Identifier, List<Example>>();
         for (var example : examples) {
             if (byId.putIfAbsent(example.id, example) != null) throw new IllegalStateException("Duplicate build example: " + example.id);
             var participants = example.steps.stream().flatMap(step -> {
@@ -400,19 +400,19 @@ public final class BuildExamples {
         String path = "/data/samidare/structure/static_train_" + id + ".nbt";
         try (var input = Objects.requireNonNull(BuildExamples.class.getResourceAsStream(path), path)) {
             var template = NbtIo.readCompressed(input, NbtAccounter.unlimitedHeap());
-            var palette = template.getList("palette", Tag.TAG_COMPOUND);
+            var palette = template.getListOrEmpty("palette");
             var states = new ArrayList<BlockState>();
             for (int i = 0; i < palette.size(); i++) {
-                var state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), palette.getCompound(i));
-                if (state.isAir()) throw new IllegalStateException("Missing state in " + path + ": " + palette.getCompound(i));
+                var state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK, palette.getCompoundOrEmpty(i));
+                if (state.isAir()) throw new IllegalStateException("Missing state in " + path + ": " + palette.getCompoundOrEmpty(i));
                 states.add(state);
             }
-            var parts = template.getList("blocks", Tag.TAG_COMPOUND);
+            var parts = template.getListOrEmpty("blocks");
             var cells = new HashMap<BlockPos, BlockState>();
             for (int i = 0; i < parts.size(); i++) {
-                var part = parts.getCompound(i);
-                var pos = part.getList("pos", Tag.TAG_INT);
-                cells.put(new BlockPos(pos.getInt(0), pos.getInt(1), pos.getInt(2)), states.get(part.getInt("state")));
+                var part = parts.getCompoundOrEmpty(i);
+                var pos = part.getListOrEmpty("pos");
+                cells.put(new BlockPos(pos.getInt(0).orElse(0), pos.getInt(1).orElse(0), pos.getInt(2).orElse(0)), states.get(part.getIntOr("state", 0)));
             }
             var steps = new ArrayList<Step>();
             var order = Comparator.<BlockPos>comparingInt(BlockPos::getY).thenComparingInt(BlockPos::getZ).thenComparingInt(BlockPos::getX);
@@ -435,7 +435,7 @@ public final class BuildExamples {
                             List.of(new Cell(at, state)), required, false));
                 }
             }
-            return new Example("train_" + id, "train." + id, steps.getFirst().material.getDescription(), List.copyOf(steps));
+            return new Example("train_" + id, "train." + id, steps.getFirst().material.getDefaultInstance().getHoverName(), List.copyOf(steps));
         } catch (IOException error) {
             throw new IllegalStateException("Cannot read " + path, error);
         }

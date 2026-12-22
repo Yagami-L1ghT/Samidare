@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/metal_aluminum_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/metal_aluminum_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/metal_aluminum_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

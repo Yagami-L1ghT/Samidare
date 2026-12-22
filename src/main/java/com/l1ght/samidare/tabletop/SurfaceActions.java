@@ -32,7 +32,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.util.TriState;
+import net.minecraft.util.TriState;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -40,12 +40,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 @EventBusSubscriber(modid="samidare")
 public final class SurfaceActions {
     private static void blocked(Player player) {
-        if (!player.level().isClientSide) player.displayClientMessage(Component.translatable("tooltip.samidare.tabletop.blocked"), true);
+        if (!player.level().isClientSide()) player.sendOverlayMessage(Component.translatable("tooltip.samidare.tabletop.blocked"));
     }
     private static boolean allowed(Player player, BlockPos pos) {
         var level=player.level();
         return player.mayBuild() && !player.isSpectator() && level.hasChunkAt(pos) && level.getWorldBorder().isWithinBounds(pos)
-                && player.canInteractWithBlock(pos, .25) && level.mayInteract(player,pos);
+                && player.isWithinBlockInteractionRange(pos, .25) && level.mayInteract(player,pos);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void place(PlayerInteractEvent.RightClickBlock e) {
@@ -108,7 +108,7 @@ public final class SurfaceActions {
                 && allowed(player,pos) && !stack.isEmpty() && player.mayUseItemAt(pos,Direction.UP,stack)
                 && (tray==null || tray.editable() && tray.pieces.size()<(Tabletop.id(base).equals("serving_tray")?3:SurfaceStore.LIMIT))
                 && fitsAtHeight(level,pos,base,tray,-1,piece,height)
-                && (level.isClientSide || SurfaceTarget.visibleTop(player,hit,mount));
+                && (level.isClientSide() || SurfaceTarget.visibleTop(player,hit,mount));
         if (!valid && height<0) height=hit instanceof SurfaceTarget target ? target.part.height() : local.y*16;
         return new Decoration(piece,height,valid);
     }
@@ -142,7 +142,7 @@ public final class SurfaceActions {
     }
     private static void consume(PlayerInteractEvent.RightClickBlock event,boolean success) {
         event.setCanceled(true);
-        event.setCancellationResult(success?InteractionResult.sidedSuccess(event.getLevel().isClientSide):InteractionResult.FAIL);
+        event.setCancellationResult(success?(event.getLevel().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME):InteractionResult.FAIL);
     }
     public static boolean clearOfProps(Level level,BlockPos pos,BlockState device) {
         var tray=SurfaceStore.raw(level,pos);
@@ -185,7 +185,7 @@ public final class SurfaceActions {
         return next.soda() || level.isUnobstructed(null,volume.move(pos.getX(),pos.getY(),pos.getZ()));
     }
     static void click(ServerPlayer player, Click msg) {
-        var pos=msg.pos(); var level=player.serverLevel();
+        var pos=msg.pos(); var level=player.level();
         if (msg.action()==Action.OPEN || !allowed(player,pos)) return;
         var state=level.getBlockState(pos); var tray=SurfaceStore.read(level,pos,state);
         if (tray==null || tray.revision!=msg.revision() || !tray.editable()) return;
@@ -210,7 +210,7 @@ public final class SurfaceActions {
     private static void change(ServerPlayer player,BlockPos pos,BlockState base,SurfaceStore.Tray expected,
                                SurfaceStore.Tray tray,int i,Action action,String text,BlockHitResult hit) {
         if (!tray.editable() || tray.pieces.isEmpty()) return;
-        var level=player.serverLevel(); var current=tray.pieces.get(i); var family=current.family();
+        var level=player.level(); var current=tray.pieces.get(i); var family=current.family();
         var list=new ArrayList<>(tray.pieces);
         if (action==Action.TAKE) {
             if (SurfaceStore.small(base)) return;
@@ -257,7 +257,7 @@ public final class SurfaceActions {
             level.playSound(null,pos,current.id().equals("key_tray")?SoundEvents.CHAIN_HIT:SoundEvents.ITEM_FRAME_ROTATE_ITEM,SoundSource.BLOCKS,.35f,1.2f);
         }
     }
-    public static ItemStack item(SurfacePiece p) { return new ItemStack(BuiltInRegistries.BLOCK.get(Tabletop.key(p.id()))); }
+    public static ItemStack item(SurfacePiece p) { return new ItemStack(BuiltInRegistries.BLOCK.getValue(Tabletop.key(p.id()))); }
     /** Called after actual state changes (including multi-part cleanup, explosions and /setblock). */
     public static void changed(ServerLevel level,BlockPos pos,BlockState old,BlockState now) {
         if (!(old.getBlock() instanceof com.l1ght.samidare.block.FacingBlock) || !old.getBlock().hasDynamicShape()) return;

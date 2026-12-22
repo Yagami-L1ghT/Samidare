@@ -49,7 +49,7 @@ public final class ResidentialAutoDoorBlock extends BuildingDoorBlock implements
             BlockPos anchor = anchorPos(state, pos);
             activate(server, anchor, server.getBlockState(anchor));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     void detect(ServerLevel level, BlockPos pos, BlockState state, AABB player) {

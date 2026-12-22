@@ -50,7 +50,9 @@ public class GuardrailBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos p, net.minecraft.core.Direction d,
+            BlockPos np, BlockState n, net.minecraft.util.RandomSource random) {
         return d.getAxis().isHorizontal() ? connect(s, l, p) : s;
     }
 
@@ -114,7 +116,7 @@ public class GuardrailBlock extends FacingBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
         if (!pl.isShiftKeyDown()) return InteractionResult.PASS;
-        if (!l.isClientSide) {
+        if (!l.isClientSide()) {
             Direction left = pl.getDirection().getCounterClockWise();
             boolean ns = s.getValue(BlockStateProperties.NORTH) || s.getValue(BlockStateProperties.SOUTH);
             boolean ew = s.getValue(BlockStateProperties.EAST) || s.getValue(BlockStateProperties.WEST);
@@ -129,7 +131,7 @@ public class GuardrailBlock extends FacingBlock {
             l.setBlock(p, connect(s.setValue(axis, next + 1), l, p), 3);
             l.playSound(null, p, getSoundType(s, l, p, pl).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
-        return InteractionResult.sidedSuccess(l.isClientSide);
+        return (l.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override

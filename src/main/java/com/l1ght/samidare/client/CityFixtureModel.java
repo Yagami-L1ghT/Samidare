@@ -11,41 +11,38 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.ItemOverrides;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.client.resources.model.ModelState;
+import com.l1ght.samidare.client.model.ModelIdentifier;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import com.l1ght.samidare.client.model.SceneLayers;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.joml.Vector3f;
 
-final class CityFixtureModel implements BakedModel {
+final class CityFixtureModel implements SceneModel {
     private static final Gson JSON = new Gson();
-    static final IGeometryLoader<Source> LOADER = (json, deserializer) -> JSON.fromJson(json, Source.class);
+    static final net.neoforged.neoforge.client.model.UnbakedModelLoader<com.l1ght.samidare.client.model.SceneSource> LOADER = com.l1ght.samidare.client.model.SceneSource.loader((json, deserializer) -> JSON.fromJson(json, Source.class));
     private static final ModelProperty<CityFixtureBlock.Visual> VISUAL = new ModelProperty<>();
-    private static final List<RenderType> BLOCK_LAYERS = List.of(RenderType.solid(), RenderType.cutout(), RenderType.translucent());
-    static final List<RenderType> ENTITY_LAYERS = List.of(Sheets.solidBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
+    private static final List<RenderType> BLOCK_LAYERS = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock());
+    static final List<RenderType> ENTITY_LAYERS = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.entitySolid(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS), Sheets.cutoutBlockSheet(), Sheets.translucentBlockItemSheet());
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     static final Set<String> ARTICULATED = Set.of("station_clock_double", "park_swing", "park_seesaw",
             "park_spring_pony", "coin_laundry_stack", "arcade_claw_machine");
@@ -59,9 +56,9 @@ final class CityFixtureModel implements BakedModel {
 
     static void completeReload(ModelEvent.BakingCompleted event) {
         var next = new HashMap<String,CityFixtureModel>();
-        var atlas = event.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS);
+        var atlas = net.minecraft.client.Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS);
         for (String id : ARTICULATED) {
-            var outer = event.getModelManager().getModel(resource(id));
+            var outer = com.l1ght.samidare.client.model.SceneBake261.get(resource(id));
             var model = outer instanceof CityFixtureModel direct ? direct : pending.get(id);
             if (model != null && model.source.id.equals(id) && !model.source.singleCell
                     && atlas.getSprite(model.particle.contents().name()) == model.particle) {
@@ -84,9 +81,9 @@ final class CityFixtureModel implements BakedModel {
     }
 
     record Source(String id, int[] layers, float[][] quads, Map<String,Pose> poses, int[] item, boolean singleCell, int[] cull)
-            implements IUnbakedGeometry<Source> {
+            implements com.l1ght.samidare.client.model.SceneSource.Factory {
         @Override
-        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
+        public SceneModel bake(com.l1ght.samidare.client.model.SceneSource.Context context, ModelBaker baker,
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var atlases = new TextureAtlasSprite[layers.length];
             for (int i = 0; i < atlases.length; i++) atlases[i] = sprites.apply(context.getMaterial("atlas" + i));
@@ -97,8 +94,8 @@ final class CityFixtureModel implements BakedModel {
                     || id.startsWith("light/") || id.startsWith("district/")
                     || id.startsWith("structure/") || id.startsWith("restaurant/") || id.startsWith("road/")
                     || id.equals("tram/tram_kit_enoden2000_jacobs_bogie"))) {
-                var axis = state.getRotation().getMatrix().transformDirection(new Vector3f(0, 0, -1));
-                turn = Direction.getNearest(axis.x, axis.y, axis.z);
+                var axis = state.transformation().getMatrixCopy().transformDirection(new Vector3f(0, 0, -1));
+                turn = Direction.getApproximateNearest(axis.x, axis.y, axis.z);
             }
             var model = new CityFixtureModel(this, atlases, sprites.apply(context.getMaterial("particle")),
                     context.getTransforms(), overrides, turn);
@@ -138,12 +135,12 @@ final class CityFixtureModel implements BakedModel {
     private final TextureAtlasSprite particle;
     private final ItemTransforms transforms;
     private final ItemOverrides overrides;
-    private final ChunkRenderTypeSet worldLayers;
+    private final SceneLayers worldLayers;
     private final List<RenderType> itemLayers;
     private volatile Rendered inventory;
     private volatile List<List<BakedQuad>> cellSides;
     private final boolean lamp;
-    private final List<BakedModel> itemPasses;
+    private final List<SceneModel> itemPasses;
     private final Map<Key,Rendered> baked = new ConcurrentHashMap<>();
     private final Map<MovingKey,Rendered> moving = new ConcurrentHashMap<>();
 
@@ -158,12 +155,12 @@ final class CityFixtureModel implements BakedModel {
         this.transforms = transforms;
         this.overrides = overrides;
         int[] layers = java.util.Arrays.stream(source.layers).distinct().toArray();
-        worldLayers = ChunkRenderTypeSet.of(java.util.Arrays.stream(layers).mapToObj(BLOCK_LAYERS::get).toList());
+        worldLayers = SceneLayers.of(java.util.Arrays.stream(layers).mapToObj(BLOCK_LAYERS::get).toList());
         itemLayers = java.util.Arrays.stream(layers).mapToObj(ENTITY_LAYERS::get).toList();
         // ItemRenderer requests quads without a layer. Drawing the whole glass in both
         // passes would first paint its transparent walls as solid over the drink.
         itemPasses = layers.length > 1
-                ? java.util.Arrays.stream(layers).<BakedModel>mapToObj(i -> new ItemLayer(this,i)).toList()
+                ? java.util.Arrays.stream(layers).<SceneModel>mapToObj(i -> new ItemLayer(this,i)).toList()
                 : List.of(this);
     }
 
@@ -191,7 +188,7 @@ final class CityFixtureModel implements BakedModel {
                 for (int index : source.cull) boundary.set(index);
                 for (int i = 0; i < faces.size(); i++) {
                     var face = faces.get(i);
-                    buckets.get(boundary.get(i) ? face.getDirection().ordinal() : 6).add(face);
+                    buckets.get(boundary.get(i) ? face.direction().ordinal() : 6).add(face);
                 }
                 cellSides = buckets.stream().map(List::copyOf).toList();
             }
@@ -199,7 +196,7 @@ final class CityFixtureModel implements BakedModel {
         }
     }
 
-    private static final class ItemLayer extends BakedModelWrapper<CityFixtureModel> {
+    private static final class ItemLayer extends SceneDecorator<CityFixtureModel> {
         private final List<RenderType> type;
         private final int layer;
 
@@ -219,10 +216,10 @@ final class CityFixtureModel implements BakedModel {
         }
     }
 
-    @Override public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) { return itemPasses; }
+    @Override public List<SceneModel> getRenderPasses(ItemStack stack, boolean fabulous) { return itemPasses; }
 
-    static ModelResourceLocation resource(String id) {
-        return ModelResourceLocation.standalone(CityFixtures.id("block/city_015/" + id));
+    static ModelIdentifier resource(String id) {
+        return ModelIdentifier.standalone(CityFixtures.id("block/city_015/" + id));
     }
 
     @Override
@@ -234,7 +231,7 @@ final class CityFixtureModel implements BakedModel {
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         if (state != null && source.singleCell && source.cull != null) {
-            if (layer != null && layer != RenderType.solid() && layer != ENTITY_LAYERS.get(0)) return List.of();
+            if (layer != null && layer != net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock() && layer != ENTITY_LAYERS.get(0)) return List.of();
             return cellSides().get(side == null ? 6 : side.ordinal());
         }
         if (side != null) return List.of();
@@ -267,7 +264,7 @@ final class CityFixtureModel implements BakedModel {
     }
 
     @Override
-    public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
+    public SceneLayers getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         return worldLayers;
     }
 
@@ -358,18 +355,18 @@ final class CityFixtureModel implements BakedModel {
         if (normal.lengthSquared() < 1e-12f) normal.set(0,1,0);
         else normal.normalize();
         var baker = out.baker;
-        baker.setSprite(sprite);
-        baker.setDirection(Direction.getNearest(normal.x,normal.y,normal.z));
+        com.l1ght.samidare.client.model.Mesh261.material(baker, sprite, source.layers[(int)face[0]]);
+        baker.setDirection(Direction.getApproximateNearest(normal.x,normal.y,normal.z));
         baker.setTintIndex(-1);
         baker.setShade(face[2] != 0);
-        baker.setHasAmbientOcclusion(false);
-        int light = (int)face[1]*16;
+        baker.setAmbientOcclusion(false);
+        baker.setLightEmission((int)face[1]);
         for (int i = 0; i < positions.length; i++) {
             var point = positions[i];
             int j = 6 + 5*i;
             baker.addVertex(point.x,point.y,point.z).setColor(255,255,255,255)
                     .setUv(sprite.getU(face[j]),sprite.getV(face[j+1]))
-                    .setUv2(light,lamp ? light : 0).setNormal(normal.x,normal.y,normal.z);
+                    .setNormal(normal.x,normal.y,normal.z);
         }
         return baker.bakeQuad();
     }

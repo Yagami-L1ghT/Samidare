@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/sandstone_weathered_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/sandstone_weathered_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/sandstone_weathered_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

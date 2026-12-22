@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class GardenPlantBlock extends Block {
     private static final ResourceKey<Block> PLANTER_SOIL = ResourceKey.create(Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "garden_planting_soil"));
+            Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "garden_planting_soil"));
     private final VoxelShape outline;
     private final boolean rooted;
 
@@ -78,8 +78,9 @@ public class GardenPlantBlock extends Block {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction direction,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
             return switch (direction) {
                 case EAST -> state.setValue(EAST, isGroundcover(neighbor));
                 case SOUTH -> state.setValue(SOUTH, isGroundcover(neighbor));
@@ -142,12 +143,12 @@ public class GardenPlantBlock extends Block {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 int current = state.getValue(GROWTH);
                 if (current == 0) current = randomGrowth(state, pos);
                 level.setBlock(pos, state.setValue(GROWTH, current % VARIATIONS + 1), UPDATE_CLIENTS);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
 
         private static int randomGrowth(BlockState state, BlockPos pos) {
@@ -190,8 +191,9 @@ public class GardenPlantBlock extends Block {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-                LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction direction,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
             if (direction == state.getValue(FACING).getOpposite() && !canSurvive(state, level, pos)) {
                 return Blocks.AIR.defaultBlockState();
             }

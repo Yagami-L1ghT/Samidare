@@ -69,8 +69,9 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         Direction facing = state.getValue(FACING);
         if (side != facing.getOpposite() && (side != Direction.DOWN || rowOf(state) != 0)) return state;
         BlockPos anchor = anchorPos(state, pos);
@@ -78,14 +79,14 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
                 || floorSupport(level, anchor, facing, neighborPos, neighbor) ? state : Blocks.AIR.defaultBlockState();
     }
 
-    private boolean rearSupport(LevelAccessor level, BlockPos anchor, Direction facing, BlockPos changed, BlockState replacement) {
+    private boolean rearSupport(net.minecraft.world.level.LevelReader level, BlockPos anchor, Direction facing, BlockPos changed, BlockState replacement) {
         for (BlockPos cell : cells(facing, anchor)) {
             if (!sturdy(level, cell.relative(facing.getOpposite()), facing, changed, replacement)) return false;
         }
         return true;
     }
 
-    private boolean floorSupport(LevelAccessor level, BlockPos anchor, Direction facing, BlockPos changed, BlockState replacement) {
+    private boolean floorSupport(net.minecraft.world.level.LevelReader level, BlockPos anchor, Direction facing, BlockPos changed, BlockState replacement) {
         for (int col = 0; col < w; col++) {
             BlockPos foot = anchor.relative(facing.getClockWise(), col).below();
             if (!sturdy(level, foot, Direction.UP, changed, replacement)) return false;
@@ -93,7 +94,7 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
         return true;
     }
 
-    private static boolean sturdy(LevelAccessor level, BlockPos pos, Direction side, BlockPos changed, BlockState replacement) {
+    private static boolean sturdy(net.minecraft.world.level.LevelReader level, BlockPos pos, Direction side, BlockPos changed, BlockState replacement) {
         return !level.hasChunkAt(pos) || (pos.equals(changed) ? replacement : level.getBlockState(pos))
                 .isFaceSturdy(level, pos, side, SupportType.CENTER);
     }
@@ -111,7 +112,7 @@ public class BillboardBlock extends ExportedMultiBlock implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
         if (player instanceof ServerPlayer serverPlayer) ScreenPackets.open(serverPlayer, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
 }

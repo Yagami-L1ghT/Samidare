@@ -27,7 +27,7 @@ public class ShelfBlock extends ConnBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
         if (!pl.isShiftKeyDown()) return InteractionResult.PASS;
-        if (!l.isClientSide) l.setBlock(p, s.cycle(Props.GOODS), 3);
-        return InteractionResult.sidedSuccess(l.isClientSide);
+        if (!l.isClientSide()) l.setBlock(p, s.cycle(Props.GOODS), 3);
+        return (l.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 }

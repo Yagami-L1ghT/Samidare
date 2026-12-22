@@ -112,8 +112,9 @@ public class EdgeLineBlock extends ConnBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
-                LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
             return connect(state, level, pos);
         }
 

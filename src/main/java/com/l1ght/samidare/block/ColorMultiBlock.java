@@ -24,10 +24,10 @@ public class ColorMultiBlock extends MultiBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
         if (!pl.isShiftKeyDown()) return InteractionResult.PASS;
-        if (!l.isClientSide) {
+        if (!l.isClientSide()) {
             Props.Paint next = s.cycle(Props.COLOR).getValue(Props.COLOR);
             setAll(l, s, p, o -> o.setValue(Props.COLOR, next));
         }
-        return InteractionResult.sidedSuccess(l.isClientSide);
+        return (l.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 }

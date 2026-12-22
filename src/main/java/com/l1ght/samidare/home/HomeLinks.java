@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.util.TriState;
+import net.minecraft.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.WeakHashMap;
@@ -50,7 +50,7 @@ public final class HomeLinks {
                         p.immutable(),
                         l.getGameTime() + 400,
                         new java.lang.ref.WeakReference<>(m)));
-        user.displayClientMessage(Component.translatable("home.samidare.link." + b.id), true);
+        user.sendOverlayMessage(Component.translatable("home.samidare.link." + b.id));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -61,7 +61,7 @@ public final class HomeLinks {
                 || e.getUseBlock() == TriState.FALSE) return;
         var link = PAIRING.remove(user);
         if (link == null) return;
-        var l = user.serverLevel();
+        var l = user.level();
         var p = link.pos;
         var q = e.getPos();
         var m = at(l, p);
@@ -73,7 +73,7 @@ public final class HomeLinks {
                 || !l.mayInteract(user, p)
                 || !l.mayInteract(user, q)
                 || p.distSqr(q) > 32 * 32
-                || !user.canInteractWithBlock(q, .25)
+                || !user.isWithinBlockInteractionRange(q, .25)
                 || !l.hasChunkAt(q)) return;
         var s = l.getBlockState(p);
         var other = l.getBlockState(q);
@@ -103,8 +103,8 @@ public final class HomeLinks {
         m.sync();
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        user.displayClientMessage(
-                Component.translatable("home.samidare.paired", other.getBlock().getName()), true);
+        user.sendOverlayMessage(
+                Component.translatable("home.samidare.paired", other.getBlock().getName()));
     }
 
     public static boolean television(BlockState s) {
@@ -192,7 +192,7 @@ public final class HomeLinks {
                 || !p.equals(heater.source)
                 || !l.mayInteract(user, m.target)) {
             if (HomePower.active(s)) set(l, m, 2);
-            user.displayClientMessage(Component.translatable("home.samidare.not_ready"), true);
+            user.sendOverlayMessage(Component.translatable("home.samidare.not_ready"));
             return;
         }
         if (HomePower.active(s) || HomePower.active(heater.getBlockState())) {
@@ -201,7 +201,7 @@ public final class HomeLinks {
             return;
         }
         if (!permittedBath(l, heater.target, user)) {
-            user.displayClientMessage(Component.translatable("home.samidare.not_ready"), true);
+            user.sendOverlayMessage(Component.translatable("home.samidare.not_ready"));
             return;
         }
         var tub = l.getBlockState(heater.target);

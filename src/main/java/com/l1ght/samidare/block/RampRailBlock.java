@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class RampRailBlock extends OffsetRailBlock {
+public final class RampRailBlock extends OffsetRailBlock implements com.l1ght.samidare.port.Removal {
     public enum Part implements Props.Named { BOTTOM, MIDDLE, TOP }
 
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
@@ -70,16 +70,17 @@ public final class RampRailBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
-        if (side == Direction.DOWN || side.getAxis().isHorizontal()) level.scheduleTick(pos, this, 1);
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
+        if (side == Direction.DOWN || side.getAxis().isHorizontal()) ticks.scheduleTick(pos, this, 1);
         return state;
     }
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
         super.onPlace(state, level, pos, old, moved);
-        if (!level.isClientSide && (!old.is(this) || old.getValue(FACING) != state.getValue(FACING))) {
+        if (!level.isClientSide() && (!old.is(this) || old.getValue(FACING) != state.getValue(FACING))) {
             level.scheduleTick(pos, this, 1);
             refreshLower(level, pos, state.getValue(FACING));
             if (old.is(this)) refreshLower(level, pos, old.getValue(FACING));
@@ -87,9 +88,8 @@ public final class RampRailBlock extends OffsetRailBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
-        super.onRemove(state, level, pos, next, moved);
-        if (!level.isClientSide && !next.is(this)) refreshLower(level, pos, state.getValue(FACING));
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
+        if (!level.isClientSide() && !next.is(this)) refreshLower(level, pos, state.getValue(FACING));
     }
 
     private void refreshLower(Level level, BlockPos pos, Direction facing) {

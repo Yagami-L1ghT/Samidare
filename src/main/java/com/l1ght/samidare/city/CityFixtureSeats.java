@@ -55,7 +55,7 @@ public final class CityFixtureSeats {
     }
 
     public static InteractionResult sit(CityFixtureBlock block, BlockState state, Level level, BlockPos anchor, Player player, int slot) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!block.isComplete(level, state, anchor) || player.isPassenger() || player.isSleeping()) return InteractionResult.FAIL;
         if (block.spec().id().equals("hospital_nursing_bed")) {
             return lieDown(block, state, (ServerLevel) level, anchor, player);

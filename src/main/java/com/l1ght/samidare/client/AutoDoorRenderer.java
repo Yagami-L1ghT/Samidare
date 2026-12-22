@@ -12,20 +12,18 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
+import com.l1ght.samidare.client.model.ModelIdentifier;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelData;
 
-final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity> {
-    static final ModelResourceLocation[][] LEAVES = new ModelResourceLocation[AutoDoorBlock.Pair.values().length][2];
-    static final ModelResourceLocation[][][] RESIDENTIAL = new ModelResourceLocation[2][2][2];
+final class AutoDoorRenderer implements com.l1ght.samidare.client.Renderer261<AutoDoorBlockEntity> {
+    static final ModelIdentifier[][] LEAVES = new ModelIdentifier[AutoDoorBlock.Pair.values().length][2];
+    static final ModelIdentifier[][][] RESIDENTIAL = new ModelIdentifier[2][2][2];
     static {
         for (var pair : AutoDoorBlock.Pair.values()) {
             for (int row = 0; row < 2; row++) LEAVES[pair.ordinal()][row] = leaf(pair, row);
@@ -33,17 +31,16 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         for (int panel = 0; panel < 2; panel++) {
             for (int col = 0; col < 2; col++) {
                 for (int row = 0; row < 2; row++) {
-                    RESIDENTIAL[panel][col][row] = ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
+                    RESIDENTIAL[panel][col][row] = ModelIdentifier.standalone(Identifier.fromNamespaceAndPath(
                             Samidare.MOD_ID, "block/door/door_sliding_automatic_travel_" + panel + "_c" + col + "_r" + row));
                 }
             }
         }
     }
-    private final BlockRenderDispatcher blocks;
     private final RandomSource random = RandomSource.create();
 
     AutoDoorRenderer(BlockEntityRendererProvider.Context context) {
-        blocks = context.getBlockRenderDispatcher();
+
     }
 
     @Override
@@ -77,7 +74,7 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         pose.popPose();
     }
 
-    private void drawRows(AutoDoorBlockEntity door, ModelResourceLocation[] leaves, PoseStack pose, MultiBufferSource buffers,
+    private void drawRows(AutoDoorBlockEntity door, ModelIdentifier[] leaves, PoseStack pose, MultiBufferSource buffers,
             int overlay, int sharedLight, float x, int column) {
         var models = Minecraft.getInstance().getModelManager();
         var state = door.getBlockState();
@@ -86,15 +83,15 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         pose.pushPose();
         pose.translate(x, 0, 0);
         for (int row = 0; row < 2; row++) {
-            var model = models.getModel(leaves[row]);
-            if (model == models.getMissingModel()) continue;
-            int light = sharedLight != -1 ? sharedLight : LevelRenderer.getLightColor(level, cell.above(row));
+            var model = com.l1ght.samidare.client.model.SceneBake261.get(leaves[row]);
+            if (com.l1ght.samidare.client.model.SceneBake261.missing(model)) continue;
+            int light = sharedLight != -1 ? sharedLight : LevelRenderer.getLightCoords(level, cell.above(row));
             pose.pushPose();
             pose.translate(0, row, 0);
             random.setSeed(42);
             for (var layer : model.getRenderTypes(state, random, ModelData.EMPTY)) {
-                var consumer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-                blocks.getModelRenderer().renderModel(pose.last(), consumer, state, model,
+                var consumer = buffers.getBuffer(com.l1ght.samidare.client.model.Mesh261.entity(layer, false));
+                com.l1ght.samidare.client.model.Mesh261.render(pose.last(), consumer, state, model,
                         1, 1, 1, light, overlay, ModelData.EMPTY, layer);
             }
             pose.popPose();
@@ -108,8 +105,8 @@ final class AutoDoorRenderer implements BlockEntityRenderer<AutoDoorBlockEntity>
         return new AABB(pos).inflate(1, 0, 1).expandTowards(0, 1, 0);
     }
 
-    private static ModelResourceLocation leaf(AutoDoorBlock.Pair pair, int row) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+    private static ModelIdentifier leaf(AutoDoorBlock.Pair pair, int row) {
+        return ModelIdentifier.standalone(Identifier.fromNamespaceAndPath(Samidare.MOD_ID,
                 "block/konbini/konbini_auto_door" + pair.suffix() + "_leaf_cell_0_" + row));
     }
 }

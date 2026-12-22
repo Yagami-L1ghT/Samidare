@@ -15,12 +15,12 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
@@ -56,7 +56,7 @@ public final class EscalatorMotion {
         if (index.cells.isEmpty()) return;
         var chunk=event.getChunk().getPos();
         index.cells.drop(world,chunk);
-        index.spans.keySet().removeIf(p->chunk.x==p.getX()>>4 && chunk.z==p.getZ()>>4);
+        index.spans.keySet().removeIf(p->chunk.x()==p.getX()>>4 && chunk.z()==p.getZ()>>4);
     }
     private static final class Span {
         final AABB bounds;
@@ -76,7 +76,7 @@ public final class EscalatorMotion {
                 && block.colOf(state)==block.colOf(next) && next.getValue(Escalator.TRAVEL)==state.getValue(Escalator.TRAVEL);
     }
     private void update(Minecraft mc, ClientLevel world) {
-        var eye=mc.gameRenderer.getMainCamera().getPosition();
+        var eye=mc.gameRenderer.getMainCamera().position();
         for (var candidate : cells.nearest(eye,32,128)) {
             var p=candidate.pos();
             var s=world.getBlockState(p);
@@ -88,7 +88,7 @@ public final class EscalatorMotion {
             var span=spans.computeIfAbsent(p,Span::new);
             span.seen=tick;
             span.sign=s.getValue(Escalator.TRAVEL).sign;
-            span.light=LevelRenderer.getLightColor(world,p.above());
+            span.light=LevelRenderer.getLightCoords(world,p.above());
             span.turns=f.get2DDataValue();
             span.left=((HomeBlock)s.getBlock()).colOf(s)==0;
             span.low=!continues(s,world.getBlockState(p.relative(f).below()));
@@ -96,31 +96,31 @@ public final class EscalatorMotion {
         }
         spans.values().removeIf(span->span.seen!=tick);
     }
-    @SubscribeEvent public static void draw(RenderLevelStageEvent event) {
-        if (event.getStage()==RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES && !current.spans.isEmpty())
+    @SubscribeEvent public static void draw(RenderLevelStageEvent.AfterOpaqueFeatures event) {
+        if (!current.spans.isEmpty())
             current.render(event);
     }
     private void render(RenderLevelStageEvent event) {
         var mc=Minecraft.getInstance();
         if (mc.level==null) return;
         if (tread==null) {
-            var atlas=mc.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS);
-            tread=atlas.getSprite(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,"block/district/tread_pair"));
-            steel=atlas.getSprite(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,"block/district/flint"));
-            rubber=atlas.getSprite(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,"block/district/inkblack"));
+            var atlas=net.minecraft.client.Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS);
+            tread=atlas.getSprite(Identifier.fromNamespaceAndPath(Samidare.MOD_ID,"block/district/tread_pair"));
+            steel=atlas.getSprite(Identifier.fromNamespaceAndPath(Samidare.MOD_ID,"block/district/flint"));
+            rubber=atlas.getSprite(Identifier.fromNamespaceAndPath(Samidare.MOD_ID,"block/district/inkblack"));
         }
-        var eye=event.getCamera().getPosition();
+        var eye=event.getLevelRenderState().cameraRenderState.pos;
         var poses=event.getPoseStack();
         var buffers=mc.renderBuffers().bufferSource();
-        var layer=RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS);
+        var layer=net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS);
         VertexConsumer out=null;
-        float phase=(float)(((mc.level.getGameTime()&31L)+event.getPartialTick().getGameTimeDeltaPartialTick(false))*Escalator.SPEED);
+        float phase=(float)(((mc.level.getGameTime()&31L)+net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false))*Escalator.SPEED);
         for (var e:spans.entrySet()) {
             var p=e.getKey(); var span=e.getValue();
-            if (!event.getFrustum().isVisible(span.bounds)) continue;
+            if (!event.getLevelRenderState().cameraRenderState.cullFrustum.isVisible(span.bounds)) continue;
             if (out==null) out=buffers.getBuffer(layer);
             poses.pushPose();
-            poses.translate(p.getX()+.5-eye.x,p.getY()-eye.y,p.getZ()+.5-eye.z);
+            poses.translate(p.getX()+.5-eye.x(),p.getY()-eye.y,p.getZ()+.5-eye.z());
             if (span.turns!=0) poses.mulPose(Axis.YP.rotationDegrees(-90*span.turns));
             poses.translate(-.5,0,-.5);
             drawSpan(out,poses.last(),span,span.sign==1?phase:1-phase);

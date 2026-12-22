@@ -21,6 +21,6 @@ public final class DynamicRenderPolicy {
         var mc = Minecraft.getInstance();
         if (entity.getLevel() != mc.level) return true;
         var camera = mc.gameRenderer.getMainCamera();
-        return !camera.isInitialized() || entity.getBlockPos().distToCenterSqr(camera.getPosition()) <= part.distanceSquared;
+        return !camera.isInitialized() || entity.getBlockPos().distToCenterSqr(camera.position()) <= part.distanceSquared;
     }
 }

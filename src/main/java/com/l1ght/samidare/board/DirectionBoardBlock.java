@@ -60,8 +60,9 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
-            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         return side == state.getValue(FACING).getOpposite() && level.hasChunkAt(neighborPos)
                 && !canSurvive(state, level, pos)
                 ? Blocks.AIR.defaultBlockState() : state;
@@ -102,7 +103,7 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.mayBuild() || player.isSpectator()) return InteractionResult.PASS;
         if (player instanceof ServerPlayer server) DirectionBoardPackets.open(server, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     private enum Mount implements StringRepresentable {
@@ -159,20 +160,23 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        CompoundTag tag = new CompoundTag();
             tag.putString("primary", text.primary());
             if (!text.secondary().isEmpty()) tag.putString("secondary", text.secondary());
             tag.putString("english", text.english());
             tag.putString("arrow", text.arrow().id);
             if (text.size() != 1f) tag.putFloat("size", text.size());
             text.style().save(tag);
-        }
+        storage261.store(tag);
+    }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
-            String arrowId = tag.getString("arrow");
+        protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        CompoundTag tag = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+            String arrowId = tag.getStringOr("arrow", "");
             Arrow arrow = Arrow.NONE;
             for (Arrow candidate : Arrow.values()) {
                 if (candidate.id.equals(arrowId)) {
@@ -181,9 +185,9 @@ public final class DirectionBoardBlock extends MultiBlock implements EntityBlock
                 }
             }
             String secondary = getBlockState().getBlock() instanceof DirectionBoardBlock board && board.supportsSecondLine()
-                    ? DirectionBoardPackets.clean(tag.getString("secondary"), Text.PRIMARY_LIMIT) : "";
-            text = new Text(DirectionBoardPackets.clean(tag.getString("primary"), Text.PRIMARY_LIMIT), secondary,
-                    DirectionBoardPackets.clean(tag.getString("english"), Text.ENGLISH_LIMIT), arrow,
+                    ? DirectionBoardPackets.clean(tag.getStringOr("secondary", ""), Text.PRIMARY_LIMIT) : "";
+            text = new Text(DirectionBoardPackets.clean(tag.getStringOr("primary", ""), Text.PRIMARY_LIMIT), secondary,
+                    DirectionBoardPackets.clean(tag.getStringOr("english", ""), Text.ENGLISH_LIMIT), arrow,
                     BoardStyle.size(tag, 1f), BoardStyle.load(tag));
         }
 

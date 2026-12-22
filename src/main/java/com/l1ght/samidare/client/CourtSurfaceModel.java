@@ -8,27 +8,27 @@ import com.l1ght.samidare.court.CourtStore.Stroke;
 import com.l1ght.samidare.tabletop.Tabletop;
 import java.util.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 import static com.l1ght.samidare.court.CourtGeometry.*;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.*;
+import static com.l1ght.samidare.client.model.Quad261.*;
 
 /** Paint is baked into the terrain pass. One visible layer of paint even at intersections. */
-final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
+final class CourtSurfaceModel extends SceneDecorator<SceneModel> {
     private record Tile(Cell cell,List<Stroke> strokes) {}
     private static final ModelProperty<Tile> TILE=new ModelProperty<>();
     private record Key(Tile tile,BakedQuad face) {}
@@ -44,8 +44,8 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
         final Cache<Key,List<BakedQuad>> meshes=CacheBuilder.newBuilder().maximumWeight(RenderBudget.MASONRY_FACES)
                 .weigher((Key k,List<BakedQuad> v)->v.size()).build();
     }
-    static void wrap(ModelEvent.ModifyBakingResult e) {
-        var white=e.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS,Tabletop.key("block/school/chalk")));
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake e) {
+        var white=e.getTextureGetter().apply(Tabletop.key("block/school/chalk"));
         var cache=new Library();
         e.getModels().replaceAll((id,model)->{
             if(!id.id().getNamespace().equals("samidare") || id.variant().equals("inventory")) return model;
@@ -56,7 +56,7 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
     private final int height;
     private final TextureAtlasSprite white;
     private final Library library;
-    private CourtSurfaceModel(BakedModel base,int h,TextureAtlasSprite white,Library library) {
+    private CourtSurfaceModel(SceneModel base,int h,TextureAtlasSprite white,Library library) {
         super(base); height=h; this.white=white; this.library=library;
     }
     @Override public ModelData getModelData(BlockAndTintGetter region,BlockPos pos,BlockState state,ModelData input) {
@@ -70,7 +70,7 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
         if(tile==null || side!=null && side!=Direction.UP) return base;
         for(int i=0;i<base.size();i++) {
             var face=base.get(i);
-            if(face.getDirection()!=Direction.UP || !top(face.getVertices())) continue;
+            if(face.direction()!=Direction.UP || !top(com.l1ght.samidare.client.model.Quad261.unpack(face))) continue;
             var extra=library.meshes.asMap().computeIfAbsent(new Key(tile,face),this::mesh);
             if(base.size()==1) return extra;
             var out=new ArrayList<>(base); out.remove(i); out.addAll(i,extra); return out;
@@ -104,14 +104,14 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
             if(library.preserveFloor && !f.paint()) continue;
             var p=f.polygon().reversed();
             for(int i=1;i+1<p.size();i+=2) {
-                int[] v=key.face.getVertices().clone();
+                int[] v=com.l1ght.samidare.client.model.Quad261.unpack(key.face);
                 for(int j=0;j<4;j++) {
                     var pt=p.get(j==0 ? 0 : Math.min(i+j-1,p.size()-1));
                     float x=(float)(Math.round(pt.x()*65536)/65536d),z=(float)(Math.round(pt.z()*65536)/65536d);
                     int k=j*STRIDE;
                     v[k+POSITION]=Float.floatToRawIntBits(x); v[k+POSITION+2]=Float.floatToRawIntBits(z);
                     for(int t=0;t<2;t++) {
-                        float uv=f.paint() ? (t==0 ? white.getU(.05f+.90f*x) : white.getV(.05f+.90f*z)) : uv(key.face.getVertices(),x,z,t);
+                        float uv=f.paint() ? (t==0 ? white.getU(.05f+.90f*x) : white.getV(.05f+.90f*z)) : uv(com.l1ght.samidare.client.model.Quad261.unpack(key.face),x,z,t);
                         v[k+UV0+t]=Float.floatToRawIntBits(uv);
                     }
                     if(f.paint()) {
@@ -119,8 +119,8 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
                         if(library.preserveFloor) v[k+POSITION+1]=Float.floatToRawIntBits(height*.5f+PAINT_LIFT);
                     }
                 }
-                out.add(new BakedQuad(v,f.paint() ? -1 : key.face.getTintIndex(),Direction.UP,
-                        f.paint() ? white : key.face.getSprite(),key.face.isShade(),key.face.hasAmbientOcclusion()));
+                out.add(com.l1ght.samidare.client.model.Quad261.bake(key.face, v,f.paint() ? -1 : key.face.materialInfo().tintIndex(),Direction.UP,
+                        f.paint() ? white : key.face.materialInfo().sprite(),key.face.materialInfo().shade(),key.face.materialInfo().ambientOcclusion()));
             }
         }
         return List.copyOf(out);

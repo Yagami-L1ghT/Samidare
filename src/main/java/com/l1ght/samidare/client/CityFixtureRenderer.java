@@ -14,7 +14,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -22,12 +22,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity> {
+final class CityFixtureRenderer implements com.l1ght.samidare.client.Renderer261<CityFixtureEntity> {
     private final Font font;
     private final java.util.Map<BlockState,AABB> bounds = new java.util.concurrent.ConcurrentHashMap<>();
 
     CityFixtureRenderer(BlockEntityRendererProvider.Context context) {
-        font = context.getFont();
+        font = context.font();
     }
 
     @Override
@@ -54,7 +54,7 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
         if (model != null) {
             switch (spec.id()) {
                 case "station_clock_double" -> {
-                    double day = Math.floorMod(level.getDayTime(), 24000) + partialTick;
+                    double day = Math.floorMod(level.getDefaultClockTime(), 24000) + partialTick;
                     float hour = (float)((day / 1000 + 6) * 30 % 360);
                     float minute = (float)(day * .36 % 360);
                     rotate(model,phase,"front_hour",spec.pivot(phase,"front_hour"),Axis.ZP,hour-57,pose,buffers,light,overlay);
@@ -136,7 +136,7 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
             var faces = parts.layer(layer);
             if (faces.isEmpty()) continue;
             var out = buffers.getBuffer(CityFixtureModel.ENTITY_LAYERS.get(layer));
-            for (var face : faces) out.putBulkData(pose.last(),face,1,1,1,1,light,overlay);
+            for (var face : faces) com.l1ght.samidare.client.model.Mesh261.quad(pose.last(),out,face,1,1,1,1,light,overlay);
         }
     }
 
@@ -144,10 +144,10 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
         switch (fixture) {
             case "tram_arrival_display" -> text(fields.getFirst(),16,5.87,6.24,24,2.8,
                     switch (phase) { case "express" -> 0xffffcd75; case "delay" -> 0xffff8b6a; default -> 0xffa1eab6; },
-                    pose,out,LightTexture.FULL_BRIGHT);
+                    pose,out,LightCoordsUtil.FULL_BRIGHT);
             case "sports_scoreboard" -> {
-                text(digits(fields.get(0)),23.46,19.53,6.19,8.2,6.3,0xffe7a865,pose,out,LightTexture.FULL_BRIGHT);
-                text(digits(fields.get(1)),8.54,19.53,6.19,8.2,6.3,0xffe7a865,pose,out,LightTexture.FULL_BRIGHT);
+                text(digits(fields.get(0)),23.46,19.53,6.19,8.2,6.3,0xffe7a865,pose,out,LightCoordsUtil.FULL_BRIGHT);
+                text(digits(fields.get(1)),8.54,19.53,6.19,8.2,6.3,0xffe7a865,pose,out,LightCoordsUtil.FULL_BRIGHT);
             }
             case "school_duty_roster" -> {
                 text(fields.getFirst(),8,12.27,14.68,10.8,1.87,0xfff2f1e0,pose,out,light);
@@ -157,9 +157,9 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
                 }
             }
             case "clinic_queue_display" -> {
-                text(fields.get(0),24.1,10.35,12.73,10.4,3.0,0xffade6c4,pose,out,LightTexture.FULL_BRIGHT);
-                text(fields.get(1),24.1,6.05,12.73,9.0,2.35,0xffebb16a,pose,out,LightTexture.FULL_BRIGHT);
-                text(fields.get(2).isBlank() ? "---" : fields.get(2),8.77,8.69,12.73,9.9,5.1,0xffade6c4,pose,out,LightTexture.FULL_BRIGHT);
+                text(fields.get(0),24.1,10.35,12.73,10.4,3.0,0xffade6c4,pose,out,LightCoordsUtil.FULL_BRIGHT);
+                text(fields.get(1),24.1,6.05,12.73,9.0,2.35,0xffebb16a,pose,out,LightCoordsUtil.FULL_BRIGHT);
+                text(fields.get(2).isBlank() ? "---" : fields.get(2),8.77,8.69,12.73,9.9,5.1,0xffade6c4,pose,out,LightCoordsUtil.FULL_BRIGHT);
             }
             default -> {}
         }

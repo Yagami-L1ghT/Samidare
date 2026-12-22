@@ -65,7 +65,7 @@ public final class ShrineContent {
     public record Fixture(String id, Kind kind, Material material, ParkAssets.Label name, double[][] boxes, double[][] infill,
                           List<ParkAssets.Part> parts) {
         Block create() {
-            var properties = BlockBehaviour.Properties.of().mapColor(material.color).sound(material.sound).strength(1.5f, 6);
+            var properties = com.l1ght.samidare.port.RegistryKeys.block().mapColor(material.color).sound(material.sound).strength(1.5f, 6);
             if (kind != Kind.SOLID) properties.noOcclusion().isViewBlocking((state, level, pos) -> false);
             return switch (kind) {
                 case WALL -> new EmaWallBlock(properties, boxes);
@@ -79,7 +79,7 @@ public final class ShrineContent {
                 case ROOF -> new ShrineRoofBlock(properties, boxes, infill);
                 case BOULDER -> new ParkAssemblyBlock(properties, new ParkAssets.Assembly(id, name, "shrine", 3, true,
                         List.of(new ParkAssets.Form(0, ParkAssets.Rail.NONE, false, id + "_item", parts))));
-                case ROPE -> new ShrineRopeBlock(properties.strength(.5f).noCollission(), boxes);
+                case ROPE -> new ShrineRopeBlock(properties.strength(.5f).noCollision(), boxes);
                 case PERIMETER_WALL -> new ShrineBoundaryBlock(properties, ShrineBoundaryBlock.Form.STRAIGHT);
                 case PERIMETER_CORNER -> new ShrineBoundaryBlock(properties, ShrineBoundaryBlock.Form.CORNER);
                 case PERIMETER_POST -> new ShrineBoundaryBlock.Post(properties);
@@ -97,14 +97,14 @@ public final class ShrineContent {
             COMPONENTS.registerComponentType("ema_wish", builder -> builder.persistent(ShrineItems.Wish.CODEC)
                     .networkSynchronized(ShrineItems.Wish.STREAM_CODEC));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EmaWallBlockEntity>> EMA_WALL_BE =
-            SamidareContent.BLOCK_ENTITY_TYPES.register("shrine_ema_wall", () -> BlockEntityType.Builder.of(
-                    EmaWallBlockEntity::new, SamidareContent.BLOCKS_BY_ID.get(EMA_WALL).get()).build(null));
+            SamidareContent.BLOCK_ENTITY_TYPES.register("shrine_ema_wall", () -> new BlockEntityType<>(
+                    EmaWallBlockEntity::new, SamidareContent.BLOCKS_BY_ID.get(EMA_WALL).get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FortuneRackEntity>> FORTUNE_RACK_BE =
-            SamidareContent.BLOCK_ENTITY_TYPES.register(FORTUNE_RACK, () -> BlockEntityType.Builder.of(
-                    FortuneRackEntity::new, SamidareContent.BLOCKS_BY_ID.get(FORTUNE_RACK).get()).build(null));
+            SamidareContent.BLOCK_ENTITY_TYPES.register(FORTUNE_RACK, () -> new BlockEntityType<>(
+                    FortuneRackEntity::new, SamidareContent.BLOCKS_BY_ID.get(FORTUNE_RACK).get()));
     public static final DeferredItem<ShrineItems.Ema> EMA = item("shrine_ema", ShrineItems.Ema::new);
-    public static final DeferredItem<Item> COIN = item("shrine_copper_coin", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> INCENSE = item("shrine_incense", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> COIN = item("shrine_copper_coin", () -> new Item(com.l1ght.samidare.port.RegistryKeys.item()));
+    public static final DeferredItem<Item> INCENSE = item("shrine_incense", () -> new Item(com.l1ght.samidare.port.RegistryKeys.item()));
 
     public static void register(IEventBus modBus) {
         for (var fixture : FIXTURES) SamidareContent.registerBlock(fixture.id(), fixture::create, TAB);

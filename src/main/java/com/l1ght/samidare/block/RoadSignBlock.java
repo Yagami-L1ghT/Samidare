@@ -79,7 +79,7 @@ public final class RoadSignBlock extends FacingBlock {
         Mount mount = state.getValue(MOUNT);
         String mast = mount.mastId();
         if (mast != null && !player.isCreative()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             BlockState next = switch (mount) {
                 case OUTER -> state.setValue(MOUNT, Mount.CENTER);
                 case CENTER -> state.setValue(MOUNT, Mount.POLE);
@@ -90,7 +90,7 @@ public final class RoadSignBlock extends FacingBlock {
             };
             level.setBlockAndUpdate(pos, next);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override

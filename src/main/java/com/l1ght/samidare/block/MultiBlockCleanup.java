@@ -23,13 +23,15 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 @EventBusSubscriber(modid = Samidare.MOD_ID)
 public final class MultiBlockCleanup extends SavedData {
     private static final String FILE = "samidare_assembly_cleanup";
-    private static final Factory<MultiBlockCleanup> FACTORY =
-            new Factory<>(MultiBlockCleanup::new, MultiBlockCleanup::load, null);
+    private static final net.minecraft.world.level.saveddata.SavedDataType<MultiBlockCleanup> FACTORY =
+            new net.minecraft.world.level.saveddata.SavedDataType<>(net.minecraft.resources.Identifier.withDefaultNamespace(FILE),
+                    level -> new MultiBlockCleanup(), level -> CompoundTag.CODEC.xmap(
+                            tag -> load(tag, level.registryAccess()), data -> data.save(new CompoundTag(), level.registryAccess())));
     private record Orphan(BlockState group, BlockPos anchor) {}
     private final LinkedHashMap<Long, Map<BlockPos, Orphan>> pending = new LinkedHashMap<>();
 
     private static MultiBlockCleanup get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
+        return level.getDataStorage().computeIfAbsent(FACTORY);
     }
 
     static void defer(ServerLevel level, BlockPos pos, BlockState group, BlockPos anchor) {
@@ -39,19 +41,19 @@ public final class MultiBlockCleanup extends SavedData {
     }
 
     private void put(BlockPos pos, Orphan orphan) {
-        pending.computeIfAbsent(new ChunkPos(pos).toLong(), key -> new HashMap<>()).put(pos.immutable(), orphan);
+        pending.computeIfAbsent(ChunkPos.containing(pos).pack(), key -> new HashMap<>()).put(pos.immutable(), orphan);
     }
 
     static void reconcile(ServerLevel level, ChunkPos chunk) {
-        var data = level.getDataStorage().get(FACTORY, FILE);
+        var data = level.getDataStorage().get(FACTORY);
         if (data == null) return;
-        data.reconcile(level, chunk.toLong());
+        data.reconcile(level, chunk.pack());
     }
 
     @SubscribeEvent
     public static void retryLoadedChunks(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
-        var data = level.getDataStorage().get(FACTORY, FILE);
+        var data = level.getDataStorage().get(FACTORY);
         if (data == null || data.pending.isEmpty()) return;
         // Load events can precede publication of the FULL chunk. Retain the journal
         // and retry using non-loading lookups instead of assuming the first event was enough.
@@ -83,18 +85,17 @@ public final class MultiBlockCleanup extends SavedData {
     private static MultiBlockCleanup load(CompoundTag tag, HolderLookup.Provider registries) {
         var result = new MultiBlockCleanup();
         var blocks = registries.lookupOrThrow(Registries.BLOCK);
-        for (Tag entry : tag.getList("pending", Tag.TAG_COMPOUND)) {
-            var cell = (CompoundTag) entry;
-            var state = NbtUtils.readBlockState(blocks, cell.getCompound("state"));
+        for (Tag entry : tag.getListOrEmpty("pending")) {
+            if (!(entry instanceof CompoundTag cell)) continue;
+            var state = NbtUtils.readBlockState(blocks, cell.getCompoundOrEmpty("state"));
             if (state.getBlock() instanceof MultiBlock) {
-                result.put(BlockPos.of(cell.getLong("cell")), new Orphan(state, BlockPos.of(cell.getLong("anchor"))));
+                result.put(BlockPos.of(cell.getLongOr("cell", 0L)), new Orphan(state, BlockPos.of(cell.getLongOr("anchor", 0L))));
             }
         }
         return result;
     }
 
-    @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    private CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         var cells = new ListTag();
         for (var entries : pending.values()) entries.forEach((pos, orphan) -> {
             var cell = new CompoundTag();

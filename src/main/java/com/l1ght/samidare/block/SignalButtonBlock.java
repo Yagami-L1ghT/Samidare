@@ -52,10 +52,10 @@ public class SignalButtonBlock extends SignalMountBlock {
             level.updateNeighborsAt(pos, this);
             if (!latched) level.scheduleTick(pos, this, 20);
             level.playSound(null, pos, next ? SoundEvents.STONE_BUTTON_CLICK_ON : SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS);
-            player.displayClientMessage(Component.translatable(latched ? next ? "message.samidare.signal_control.on"
-                    : "message.samidare.signal_control.off" : "message.samidare.signal_control.pulse"), true);
+            player.sendOverlayMessage(Component.translatable(latched ? next ? "message.samidare.signal_control.on"
+                    : "message.samidare.signal_control.off" : "message.samidare.signal_control.pulse"));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override

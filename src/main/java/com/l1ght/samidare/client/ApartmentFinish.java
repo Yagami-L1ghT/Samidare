@@ -22,7 +22,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
@@ -81,9 +81,9 @@ public final class ApartmentFinish {
     private void update(ClientLevel level) {
         if (!boundaries.isEmpty()) {
             for (var pos : published.keySet()) {
-                if (boundaries.contains(new ChunkPos(pos))) requests.add(pos);
+                if (boundaries.contains(ChunkPos.containing(pos))) requests.add(pos);
                 else for (var d : Direction.Plane.HORIZONTAL) {
-                    if (boundaries.contains(new ChunkPos(pos.relative(d)))) { requests.add(pos); break; }
+                    if (boundaries.contains(ChunkPos.containing(pos.relative(d)))) { requests.add(pos); break; }
                 }
             }
             boundaries.clear();

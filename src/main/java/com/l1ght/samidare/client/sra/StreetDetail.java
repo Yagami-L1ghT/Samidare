@@ -1,7 +1,7 @@
 package com.l1ght.samidare.client.sra;
 
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 
 /** The exporter assigns whole parts to 1 (small shoots/pins) or 2 (larger shoots/bolts).
  *  Missing metadata and unregistered render paths always mean full geometry. */

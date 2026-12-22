@@ -33,10 +33,10 @@ public class BoardBlockEntity extends BlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide && getBlockState().getBlock() instanceof StationSignBlock station) {
+        if (level != null && !level.isClientSide() && getBlockState().getBlock() instanceof StationSignBlock station) {
             level.scheduleTick(worldPosition, station, 1);
         }
-        if (level != null && !level.isClientSide && getBlockState().getBlock() instanceof BoardBlock panel
+        if (level != null && !level.isClientSide() && getBlockState().getBlock() instanceof BoardBlock panel
                 && (w * h > 1 || panel.kind == Board.Kind.SIGN && w > 0
                 && (getBlockState().getValue(BoardBlock.BACKGROUND) != bg
                 || getBlockState().getValue(BoardBlock.GLOWING) != (glowing && !text.isBlank())))) {
@@ -45,8 +45,9 @@ public class BoardBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.saveAdditional(t, r);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput storage261) {
+        super.saveAdditional(storage261);
+        CompoundTag t = new CompoundTag();
         t.putString("text", text);
         t.putInt("color", color);
         t.putBoolean("bg", bg);
@@ -57,15 +58,17 @@ public class BoardBlockEntity extends BlockEntity {
         t.putInt("span", span);
         t.putInt("w", w);
         t.putInt("h", h);
+        storage261.store(t);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.loadAdditional(t, r);
-        text = BoardPackets.clip(t.getString("text"));
-        color = t.contains("color") ? t.getInt("color") : Board.PALETTE[0];
-        bg = !t.contains("bg") || t.getBoolean("bg");
-        glowing = t.getBoolean("glowing");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput storage261) {
+        super.loadAdditional(storage261);
+        CompoundTag t = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+        text = BoardPackets.clip(t.getStringOr("text", ""));
+        color = t.contains("color") ? t.getIntOr("color", 0) : Board.PALETTE[0];
+        bg = !t.contains("bg") || t.getBooleanOr("bg", false);
+        glowing = t.getBooleanOr("glowing", false);
         size = BoardStyle.size(t, .8f);
         style = BoardStyle.load(t);
         drawing = BoardDrawing.load(t, getBlockState());
@@ -76,9 +79,9 @@ public class BoardBlockEntity extends BlockEntity {
             text = BoardStyle.clean(text, BoardStyle.LETTER_LIMIT, true);
             if (style.flatOnly()) style = BoardStyle.DEFAULT;
         }
-        span = Math.max(1, t.getInt("span"));
-        w = t.contains("w") ? Math.clamp(t.getInt("w"), 0, 20) : 1;
-        h = t.contains("h") ? Math.clamp(t.getInt("h"), 0, 8) : 1;
+        span = Math.max(1, t.getIntOr("span", 0));
+        w = t.contains("w") ? Math.clamp(t.getIntOr("w", 0), 0, 20) : 1;
+        h = t.contains("h") ? Math.clamp(t.getIntOr("h", 0), 0, 8) : 1;
     }
 
     @Override

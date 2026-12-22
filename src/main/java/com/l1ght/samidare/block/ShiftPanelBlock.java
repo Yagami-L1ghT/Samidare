@@ -85,7 +85,7 @@ public class ShiftPanelBlock extends ConnectedPanelBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty() || !player.mayBuild()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             boolean ns = state.getValue(GuardrailBlock.ARMS.get(Direction.NORTH)) || state.getValue(GuardrailBlock.ARMS.get(Direction.SOUTH));
             boolean ew = state.getValue(GuardrailBlock.ARMS.get(Direction.EAST)) || state.getValue(GuardrailBlock.ARMS.get(Direction.WEST));
             Direction left = player.getDirection().getCounterClockWise();
@@ -103,7 +103,7 @@ public class ShiftPanelBlock extends ConnectedPanelBlock {
             }
             level.playSound(null, pos, getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override

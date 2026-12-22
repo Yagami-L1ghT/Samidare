@@ -1,19 +1,21 @@
 package com.l1ght.samidare.city.mixin;
 
 import com.l1ght.samidare.client.sra.MultipartRule;
-import net.minecraft.client.resources.model.MultiPartBakedModel;
-import org.apache.commons.lang3.tuple.ImmutablePair;
+import net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Optional: a different builder implementation simply uses its own original entries. */
-@Mixin(MultiPartBakedModel.Builder.class)
+/** An already baked selector can be shared only for identical predicate and model objects. */
+@Mixin(MultiPartModel.Selector.class)
 abstract class MultipartPairMixin {
-    @ModifyArg(method = "add", at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z"),
-            index = 0, require = 0)
-    private Object samidare$reusePair(Object entry) {
-        return entry instanceof ImmutablePair<?, ?> pair && pair.getLeft() instanceof MultipartRule rule
-                ? rule.share(pair) : entry;
+    @Inject(method = "with", at = @At("RETURN"), cancellable = true)
+    private <S> void samidare$share(S model, CallbackInfoReturnable<MultiPartModel.Selector<S>> cir) {
+        var entry = cir.getReturnValue();
+        if (entry.condition() instanceof MultipartRule rule) {
+            @SuppressWarnings("unchecked") var shared = (MultiPartModel.Selector<S>) rule.share(entry);
+            if (shared != entry) cir.setReturnValue(shared);
+        }
     }
 }

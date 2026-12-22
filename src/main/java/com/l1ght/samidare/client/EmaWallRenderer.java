@@ -11,33 +11,30 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
+import com.l1ght.samidare.client.model.ModelIdentifier;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelData;
 
-final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
-    private static final ModelResourceLocation[] PLAQUES = {
+final class EmaWallRenderer implements com.l1ght.samidare.client.Renderer261<EmaWallBlockEntity> {
+    private static final ModelIdentifier[] PLAQUES = {
             plaque("maple"), plaque("cedar"), plaque("seal")
     };
-    private final BlockRenderDispatcher blocks;
 
     EmaWallRenderer(BlockEntityRendererProvider.Context context) {
-        blocks = context.getBlockRenderDispatcher();
+
     }
 
-    private static ModelResourceLocation plaque(String tone) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
+    private static ModelIdentifier plaque(String tone) {
+        return ModelIdentifier.standalone(Identifier.fromNamespaceAndPath(
                 Samidare.MOD_ID, "block/shrine/ema_hanging_" + tone));
     }
 
-    static void registerModels(ModelEvent.RegisterAdditional event) {
+    static void registerModels(com.l1ght.samidare.client.model.SceneBake261.Register event) {
         for (var model : PLAQUES) event.register(model);
     }
 
@@ -49,7 +46,7 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
         var state = wall.getBlockState();
         var facing = state.getValue(EmaWallBlock.FACING);
         var manager = Minecraft.getInstance().getModelManager();
-        var consumer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(RenderType.solid(), false));
+        var consumer = buffers.getBuffer(com.l1ght.samidare.client.model.Mesh261.entity(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock(), false));
         pose.pushPose();
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(facing)));
@@ -63,14 +60,14 @@ final class EmaWallRenderer implements BlockEntityRenderer<EmaWallBlockEntity> {
             double y = EmaWallBlock.slotY(slot);
             int variant = Math.floorMod(seed + slot * 7 + slot / 6, PLAQUES.length);
             float roll = Math.floorMod(seed + slot * 11, 9) - 4;
-            int localLight = !localLighting ? light : LevelRenderer.getLightColor(level,
+            int localLight = !localLighting ? light : LevelRenderer.getLightCoords(level,
                     front.relative(facing.getCounterClockWise(), 2 - (int) x / 16).above((int) y / 16));
             pose.pushPose();
             pose.translate(x / 16, (y + EmaWallBlock.CORD_Y) / 16, EmaWallBlock.PLAQUE_BACK / 16);
             pose.mulPose(Axis.ZP.rotationDegrees(roll));
             pose.translate(-.5, -.5 - EmaWallBlock.CORD_Y / 16, -.5);
-            blocks.getModelRenderer().renderModel(pose.last(), consumer, state, manager.getModel(PLAQUES[variant]),
-                    1, 1, 1, localLight, overlay, ModelData.EMPTY, RenderType.solid());
+            com.l1ght.samidare.client.model.Mesh261.render(pose.last(), consumer, state, com.l1ght.samidare.client.model.SceneBake261.get(PLAQUES[variant]),
+                    1, 1, 1, localLight, overlay, ModelData.EMPTY, net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock());
             pose.popPose();
         }
         pose.popPose();

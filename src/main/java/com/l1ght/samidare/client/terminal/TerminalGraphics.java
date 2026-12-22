@@ -3,52 +3,40 @@ package com.l1ght.samidare.client.terminal;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.l1ght.samidare.terminal.Terminals;
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.pipeline.TextureTarget;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexSorting;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL30;
 
 final class TerminalGraphics implements AutoCloseable {
     static final int RASTER_SCALE = 2;
-    private static final int SHADER_TEXTURE_SLOTS = 12;
     record Geometry(String[] models, float[] panel, int[] resolution, float[] hinge, float tilt, float height,
                     Map<String, float[]> keys) {}
 
     private static final Map<Terminals.Device, Geometry> DEVICES = loadGeometry();
     private final Geometry geometry;
     private final Terminals.Device device;
-    private TextureTarget target;
+    private TerminalSurface surface;
     private Matrix4f frame = new Matrix4f();
     private Matrix4f lid = new Matrix4f();
     private Matrix4f deskInverse;
@@ -60,8 +48,8 @@ final class TerminalGraphics implements AutoCloseable {
 
     static Geometry geometry(Terminals.Device device) { return DEVICES.get(device); }
 
-    static ModelResourceLocation model(String id) {
-        return ModelResourceLocation.standalone(Terminals.id("block/terminal/" + id));
+    static ModelIdentifier model(String id) {
+        return ModelIdentifier.standalone(Terminals.id("block/terminal/" + id));
     }
 
     private static Map<Terminals.Device, Geometry> loadGeometry() {
@@ -76,50 +64,9 @@ final class TerminalGraphics implements AutoCloseable {
     int width() { return geometry.resolution[0]; }
     int height() { return geometry.resolution[1]; }
 
-    void paint(Consumer<GuiGraphics> screen) {
-        var mc = Minecraft.getInstance();
-        int drawFramebuffer = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
-        int readFramebuffer = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
-        int[] viewport = new int[4];
-        GL11.glGetIntegerv(GL11.GL_VIEWPORT, viewport);
-        int activeTexture = GlStateManager._getActiveTexture();
-        int boundTexture = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
-        int[] shaderTextures = new int[SHADER_TEXTURE_SLOTS];
-        for (int slot = 0; slot < shaderTextures.length; slot++) shaderTextures[slot] = RenderSystem.getShaderTexture(slot);
-        var shader = RenderSystem.getShader();
-        if (target == null) {
-            target = new TextureTarget(width() * RASTER_SCALE, height() * RASTER_SCALE, true, Minecraft.ON_OSX);
-            target.setClearColor(0.92f, 0.87f, 0.77f, 1);
-            target.setFilterMode(GL11.GL_LINEAR);
-        }
-        var projection = new Matrix4f(RenderSystem.getProjectionMatrix());
-        var sorter = RenderSystem.getVertexSorting();
-        var modelView = RenderSystem.getModelViewStack();
-        modelView.pushMatrix().translation(0, 0, -3000);
-        try {
-            target.clear(Minecraft.ON_OSX);
-            target.bindWrite(true);
-            RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0, width(), height(), 0, 1000, 8000), VertexSorting.ORTHOGRAPHIC_Z);
-            RenderSystem.applyModelViewMatrix();
-            RenderSystem.setShaderColor(1, 1, 1, 1);
-            var gui = new GuiGraphics(mc, mc.renderBuffers().bufferSource());
-            screen.accept(gui);
-            gui.flush();
-            GlStateManager._bindTexture(target.getColorTextureId());
-            GlStateManager._texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR_MIPMAP_LINEAR);
-            GL30.glGenerateMipmap(GL11.GL_TEXTURE_2D);
-        } finally {
-            modelView.popMatrix();
-            RenderSystem.applyModelViewMatrix();
-            RenderSystem.setProjectionMatrix(projection, sorter);
-            GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, drawFramebuffer);
-            GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, readFramebuffer);
-            GlStateManager._viewport(viewport[0], viewport[1], viewport[2], viewport[3]);
-            GlStateManager._activeTexture(activeTexture);
-            GlStateManager._bindTexture(boundTexture);
-            for (int slot = 0; slot < shaderTextures.length; slot++) RenderSystem.setShaderTexture(slot, shaderTextures[slot]);
-            RenderSystem.setShader(() -> shader);
-        }
+    void paint(Consumer<GuiGraphicsExtractor> screen) {
+        if (surface == null) surface = new TerminalSurface(width(), height(), RASTER_SCALE);
+        surface.paint(screen);
     }
 
     void pose(int width, int height, long openedAt) {
@@ -183,25 +130,15 @@ final class TerminalGraphics implements AutoCloseable {
                 .translate(-h[0] / 16, -h[1] / 16, -h[2] / 16);
     }
 
-    void drawDesk(BlockPos pos, Direction facing, float deskHeight, net.neoforged.neoforge.client.event.RenderLevelStageEvent event) {
-        var local = deskGeometry(pos, facing, event.getCamera().getPosition(), deskHeight);
-        var view = new Matrix4f(event.getModelViewMatrix()).mul(local);
-        var projection = event.getProjectionMatrix();
+    void drawDesk(BlockPos pos, Direction facing, float deskHeight, net.minecraft.world.phys.Vec3 cameraPos,
+                  Matrix4f modelView, Matrix4f projection) {
+        var local = deskGeometry(pos, facing, cameraPos, deskHeight);
+        var view = new Matrix4f(modelView).mul(local);
         deskInverse = new Matrix4f(projection).mul(view).invert();
-        if (target == null) return;
-        var model = RenderSystem.getModelViewStack();
-        var priorProjection = new Matrix4f(RenderSystem.getProjectionMatrix());
-        var sorter = RenderSystem.getVertexSorting();
-        model.pushMatrix().identity();
-        try {
-            RenderSystem.applyModelViewMatrix();
-            RenderSystem.setProjectionMatrix(projection, VertexSorting.DISTANCE_TO_ORIGIN);
-            drawTexture(target.getColorTextureId(), view, geometry.panel);
-        } finally {
-            model.popMatrix();
-            RenderSystem.applyModelViewMatrix();
-            RenderSystem.setProjectionMatrix(priorProjection, sorter);
-        }
+        if (surface == null) return;
+        var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        var layer = drawTexture(buffers, view, geometry.panel);
+        buffers.endBatch(layer);
     }
 
     private static Vector2f pick(Matrix4f matrix, float[] r, double x, double y, boolean withinPanel) {
@@ -216,47 +153,44 @@ final class TerminalGraphics implements AutoCloseable {
         return withinPanel && (u < 0 || v < 0 || u >= 1 || v >= 1) ? null : new Vector2f(u, v);
     }
 
-    void draw(GuiGraphics gui, InteractionHand held, String key, boolean pressed) {
+    void draw(GuiGraphicsExtractor gui, InteractionHand held, String key, boolean pressed) {
         var mc = Minecraft.getInstance();
-        gui.flush();
-        RenderSystem.enableDepthTest();
-        Lighting.setupFor3DItems();
-        var buffers = gui.bufferSource();
-        drawHands(mc, buffers, held);
-        for (int i = 0; i < geometry.models.length; i++) {
+        gui.nextStratum();
+        var pass = surface.hardware(gui, gui.guiWidth(), gui.guiHeight());
+        var buffers = pass.mesh;
+        drawHands(mc, pass.nodes, held);
+        for (int i = 0; i < geometry.models.length; i++)
             drawHardware(mc, buffers, geometry.models[i], i == 1 ? lid : frame);
-        }
         if (device == Terminals.Device.PHONE) {
             geometry.keys.forEach((button, bounds) -> {
                 var position = pressed && button.equals(key) ? new Matrix4f(frame).translate(0, 0, -.14f / 16) : frame;
                 drawHardware(mc, buffers, "phone_key_" + button, position);
             });
         }
-        buffers.endBatch();
-        if (target != null) {
-            float[] r = geometry.panel;
-            var top = vertex(lid, r[0], r[3], r[4]);
-            var right = vertex(lid, r[2], r[3], r[4]);
-            var bottom = vertex(lid, r[0], r[1], r[4]);
-            if ((right.x - top.x) * (bottom.y - top.y) - (right.y - top.y) * (bottom.x - top.x) > 0) {
-                drawTexture(target.getColorTextureId(), lid, r);
-            }
-        }
+        float[] r = geometry.panel;
+        var top = vertex(lid, r[0], r[3], r[4]);
+        var right = vertex(lid, r[2], r[3], r[4]);
+        var bottom = vertex(lid, r[0], r[1], r[4]);
+        if ((right.x - top.x) * (bottom.y - top.y) - (right.y - top.y) * (bottom.x - top.x) > 0)
+            drawTexture(buffers, lid, r);
         float[] control = geometry.keys.get(key);
-        if (control != null && (!pressed || device != Terminals.Device.PHONE)) drawKey(control, pressed);
+        if (control != null && (!pressed || device != Terminals.Device.PHONE)) {
+            gui.nextStratum();
+            com.l1ght.samidare.client.Draw261.gui(gui, (pose, out) -> drawKey(out, control, pressed));
+        }
     }
 
     private static void drawHardware(Minecraft mc, MultiBufferSource buffers, String model, Matrix4f transform) {
         var pose = new PoseStack();
         pose.mulPose(transform);
-        var baked = mc.getModelManager().getModel(model(model));
-        var layer = RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS);
-        mc.getBlockRenderer().getModelRenderer().renderModel(pose.last(), buffers.getBuffer(layer), null,
-                baked, 1, 1, 1, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        var baked = com.l1ght.samidare.client.model.SceneBake261.get(model(model));
+        var layer = net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS);
+        com.l1ght.samidare.client.model.Mesh261.render(pose.last(), buffers.getBuffer(layer), null,
+                baked, 1, 1, 1, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
     }
 
-    private void drawHands(Minecraft mc, MultiBufferSource buffers, InteractionHand held) {
-        if (mc.player.isInvisible() || !(mc.getEntityRenderDispatcher().getRenderer(mc.player) instanceof PlayerRenderer renderer)) return;
+    private void drawHands(Minecraft mc, net.minecraft.client.renderer.SubmitNodeCollector buffers, InteractionHand held) {
+        if (mc.player.isInvisible() || !(mc.getEntityRenderDispatcher().getRenderer(mc.player) instanceof AvatarRenderer renderer)) return;
         if (device == Terminals.Device.TABLET) {
             grip(mc, renderer, buffers, HumanoidArm.LEFT, 1.03f, 3.85f);
             grip(mc, renderer, buffers, HumanoidArm.RIGHT, 14.97f, 3.85f);
@@ -266,52 +200,37 @@ final class TerminalGraphics implements AutoCloseable {
         }
     }
 
-    private void grip(Minecraft mc, PlayerRenderer renderer, MultiBufferSource buffers, HumanoidArm arm, float x, float y) {
+    private void grip(Minecraft mc, AvatarRenderer renderer, net.minecraft.client.renderer.SubmitNodeCollector buffers, HumanoidArm arm, float x, float y) {
         float side = arm == HumanoidArm.RIGHT ? 1 : -1;
         var pose = new PoseStack();
         pose.mulPose(new Matrix4f(frame).translate(x / 16, y / 16, 8.12f / 16)
                 .rotateZ(side * 24 * Mth.DEG_TO_RAD).rotateX(-32 * Mth.DEG_TO_RAD)
                 .scale(.48f, .67f, .48f).translate(side * 6 / 16, -.72f, 0));
-        if (arm == HumanoidArm.RIGHT) renderer.renderRightHand(pose, buffers, LightTexture.FULL_BRIGHT, mc.player);
-        else renderer.renderLeftHand(pose, buffers, LightTexture.FULL_BRIGHT, mc.player);
+        var skin = mc.player.getSkin().body().texturePath();
+        if (arm == HumanoidArm.RIGHT) renderer.renderRightHand(pose, buffers, net.minecraft.util.LightCoordsUtil.FULL_BRIGHT, skin,
+                mc.player.isModelPartShown(net.minecraft.world.entity.player.PlayerModelPart.RIGHT_SLEEVE));
+        else renderer.renderLeftHand(pose, buffers, net.minecraft.util.LightCoordsUtil.FULL_BRIGHT, skin,
+                mc.player.isModelPartShown(net.minecraft.world.entity.player.PlayerModelPart.LEFT_SLEEVE));
     }
 
-    private static void drawTexture(int tex, Matrix4f matrix, float[] r) {
-        int priorTexture = RenderSystem.getShaderTexture(0);
-        var priorShader = RenderSystem.getShader();
-        RenderSystem.disableCull();
-        RenderSystem.enableDepthTest();
-        RenderSystem.disableBlend();
-        try {
-            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-            RenderSystem.setShaderTexture(0, tex);
-            var mesh = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-            mesh.addVertex(vertex(matrix, r[0], r[3], r[4])).setUv(0, 1).setColor(-1);
-            mesh.addVertex(vertex(matrix, r[0], r[1], r[4])).setUv(0, 0).setColor(-1);
-            mesh.addVertex(vertex(matrix, r[2], r[1], r[4])).setUv(1, 0).setColor(-1);
-            mesh.addVertex(vertex(matrix, r[2], r[3], r[4])).setUv(1, 1).setColor(-1);
-            BufferUploader.drawWithShader(mesh.buildOrThrow());
-        } finally {
-            RenderSystem.setShaderTexture(0, priorTexture);
-            RenderSystem.setShader(() -> priorShader);
-            RenderSystem.enableCull();
-        }
+    private net.minecraft.client.renderer.rendertype.RenderType drawTexture(MultiBufferSource buffers, Matrix4f matrix, float[] r) {
+        var layer = net.minecraft.client.renderer.rendertype.RenderTypes.text(surface.id());
+        var mesh = buffers.getBuffer(layer);
+        int light = net.minecraft.util.LightCoordsUtil.FULL_BRIGHT;
+        mesh.addVertex(vertex(matrix, r[0], r[3], r[4])).setColor(-1).setUv(0, 1).setLight(light);
+        mesh.addVertex(vertex(matrix, r[0], r[1], r[4])).setColor(-1).setUv(0, 0).setLight(light);
+        mesh.addVertex(vertex(matrix, r[2], r[1], r[4])).setColor(-1).setUv(1, 0).setLight(light);
+        mesh.addVertex(vertex(matrix, r[2], r[3], r[4])).setColor(-1).setUv(1, 1).setLight(light);
+        return layer;
     }
 
-    private void drawKey(float[] r, boolean pressed) {
+    private void drawKey(MultiBufferSource buffers, float[] r, boolean pressed) {
         int color = pressed ? 0x885b291b : 0x80ffd39c;
-        RenderSystem.disableCull();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        var mesh = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        var mesh = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.debugQuads());
         mesh.addVertex(vertex(frame, r[0], r[3], r[4])).setColor(color);
         mesh.addVertex(vertex(frame, r[0], r[3] - .16f, r[4])).setColor(color);
         mesh.addVertex(vertex(frame, r[2], r[3] - .16f, r[4])).setColor(color);
         mesh.addVertex(vertex(frame, r[2], r[3], r[4])).setColor(color);
-        BufferUploader.drawWithShader(mesh.buildOrThrow());
-        RenderSystem.disableBlend();
-        RenderSystem.enableCull();
     }
 
     private static Vector3f vertex(Matrix4f m, float x, float y, float z) {
@@ -319,21 +238,7 @@ final class TerminalGraphics implements AutoCloseable {
     }
 
     @Override public void close() {
-        if (target != null) {
-            int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
-            int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
-            int texture = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
-            int framebuffer = target.frameBufferId;
-            int color = target.getColorTextureId(), depth = target.getDepthTextureId();
-            for (int slot = 0; slot < SHADER_TEXTURE_SLOTS; slot++) {
-                int id = RenderSystem.getShaderTexture(slot);
-                if (id == color || id == depth) RenderSystem.setShaderTexture(slot, 0);
-            }
-            target.destroyBuffers();
-            GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, read == framebuffer ? 0 : read);
-            GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, draw == framebuffer ? 0 : draw);
-            if (texture != color && texture != depth) GlStateManager._bindTexture(texture);
-        }
-        target = null;
+        if (surface != null) surface.close();
+        surface = null;
     }
 }

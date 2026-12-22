@@ -3,7 +3,7 @@ package com.l1ght.samidare.block;
 import com.l1ght.samidare.registry.SamidareContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -39,25 +39,25 @@ public final class RoadSignalBlock extends SignalMountBlock implements EntityBlo
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(Items.REDSTONE) || !player.mayBuild()) return super.useItemOn(stack, state, level, pos, player, hand, hit);
-        if (!level.isClientSide && level.mayInteract(player, pos)) {
+        if (!level.isClientSide() && level.mayInteract(player, pos)) {
             boolean wired = !state.getValue(WIRED);
             level.setBlock(pos, state.setValue(WIRED, wired).setValue(POWERED, wired && level.hasNeighborSignal(pos)), UPDATE_ALL);
             modeMessage(player, wired);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     public static void modeMessage(Player player, boolean wired) {
-        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.samidare.signal_control."
-                + (wired ? "wired" : "automatic")), true);
+        player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.samidare.signal_control."
+                + (wired ? "wired" : "automatic")));
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
-        if (!level.isClientSide && state.getValue(WIRED)) {
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean moved) {
+        if (!level.isClientSide() && state.getValue(WIRED)) {
             var next = state.setValue(POWERED, level.hasNeighborSignal(pos));
             if (next != state) level.setBlock(pos, next, UPDATE_CLIENTS);
         }

@@ -4,7 +4,7 @@ import com.l1ght.samidare.client.music.mixin.Mp3GlyphAccess;
 import com.l1ght.samidare.client.terminal.mixin.TerminalFontAccess;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.Mth;
@@ -33,33 +33,33 @@ public final class LcdTitle {
                               int color, Matrix4f pose, MultiBufferSource buffers) {
         int width = font.width(title);
         if (width <= end-start) {
-            font.drawInBatch(title, start, 0, color, false, pose, buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+            font.drawInBatch(title, start, 0, color, false, pose, buffers, Font.DisplayMode.NORMAL, 0, LightCoordsUtil.FULL_BRIGHT);
             return;
         }
         if (font.isBidirectional()) title = font.bidirectionalShaping(title);
-        var set = ((TerminalFontAccess) font).samidare$getFonts().apply(Style.DEFAULT_FONT);
+        var set = ((TerminalFontAccess) font).samidare$getFonts().glyphs(net.minecraft.network.chat.FontDescription.DEFAULT);
         float x = start - offset(age, width + 1 - end + start);
         for (int i = 0; i < title.length() && x < end + 2;) {
             int cp = title.codePointAt(i);
             i += Character.charCount(cp);
             var glyph = set.getGlyph(cp);
-            var uv = (Mp3GlyphAccess) glyph;
+            if (!(glyph instanceof Mp3GlyphAccess uv)) { x+=glyph.info().getAdvance(); continue; }
             float left = x + uv.samidare$left(), right = x + uv.samidare$right();
             float a = Math.max(start, left), b = Math.min(end, right);
             if (!Character.isWhitespace(cp) && b > a) {
                 float u0 = Mth.lerp((a-left)/(right-left), uv.samidare$u0(), uv.samidare$u1());
                 float u1 = Mth.lerp((b-left)/(right-left), uv.samidare$u0(), uv.samidare$u1());
-                var sink = buffers.getBuffer(glyph.renderType(Font.DisplayMode.NORMAL));
+                var sink = buffers.getBuffer(uv.samidare$types().select(Font.DisplayMode.NORMAL));
                 add(sink, pose, a, uv.samidare$up(), u0, uv.samidare$v0(), color);
                 add(sink, pose, a, uv.samidare$down(), u0, uv.samidare$v1(), color);
                 add(sink, pose, b, uv.samidare$down(), u1, uv.samidare$v1(), color);
                 add(sink, pose, b, uv.samidare$up(), u1, uv.samidare$v0(), color);
             }
-            x += set.getGlyphInfo(cp, true).getAdvance();
+            x += glyph.info().getAdvance();
         }
     }
 
     private static void add(VertexConsumer sink, Matrix4f pose, float x, float y, float u, float v, int color) {
-        sink.addVertex(pose, x, y, 0).setColor(color).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
+        sink.addVertex(pose, x, y, 0).setColor(color).setUv(u, v).setLight(LightCoordsUtil.FULL_BRIGHT);
     }
 }

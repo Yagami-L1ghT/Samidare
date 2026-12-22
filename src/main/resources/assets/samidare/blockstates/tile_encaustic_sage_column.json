@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/tile_encaustic_sage_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/tile_encaustic_sage_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/tile_encaustic_sage_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

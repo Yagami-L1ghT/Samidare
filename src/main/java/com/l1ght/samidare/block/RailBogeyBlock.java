@@ -66,9 +66,10 @@ public final class RailBogeyBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-                                    BlockPos pos, BlockPos neighborPos) {
-        var updated = super.updateShape(state, side, neighbor, level, pos, neighborPos);
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
+        var updated = super.updateShape(state, level, ticks, pos, side, neighborPos, neighbor, random);
         if (side == Direction.DOWN) return updated.setValue(MOUNT, mountOn(neighbor));
         return side.getAxis() == updated.getValue(BlockStateProperties.HORIZONTAL_AXIS)
                 ? refreshCarFloor(updated, level, pos, true) : updated;
@@ -122,7 +123,7 @@ public final class RailBogeyBlock extends Block {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult hit, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         return new ItemStack(SamidareContent.ITEMS_BY_ID.get(item).get());
     }
 

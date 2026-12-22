@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/wood_herringbone_oak_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/wood_herringbone_oak_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/wood_herringbone_oak_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

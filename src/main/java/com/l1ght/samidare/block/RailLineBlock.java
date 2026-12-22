@@ -79,10 +79,10 @@ public class RailLineBlock extends ConnBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
         if (!pl.isShiftKeyDown() || !pl.getMainHandItem().isEmpty() || !pl.mayBuild()) return InteractionResult.PASS;
-        if (!l.isClientSide) {
+        if (!l.isClientSide()) {
             l.setBlock(p, connect(s.setValue(Props.OFFSET, s.getValue(Props.OFFSET).next()), l, p), UPDATE_ALL);
             l.playSound(null, p, getSoundType(s, l, p, pl).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
-        return InteractionResult.sidedSuccess(l.isClientSide);
+        return (l.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 }

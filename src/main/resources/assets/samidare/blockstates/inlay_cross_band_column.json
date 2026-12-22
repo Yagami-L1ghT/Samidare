@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/inlay_cross_band_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/inlay_cross_band_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/inlay_cross_band_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

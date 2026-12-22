@@ -11,25 +11,25 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import com.l1ght.samidare.client.model.Quad261;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
 
 /** Projects the block below's surface onto the existing roof backing. */
-public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
+public final class RoofWallModel extends SceneDecorator<SceneModel> {
     private static final ModelProperty<Surface[]> SURFACES = new ModelProperty<>();
     private static final float EPS = .0001f;
     // Just over half a step in a chunk renderer's packed 15-bit atlas UV.
@@ -39,11 +39,11 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
                                LinkedHashMap<BlockPos, Optional<Surface[]>> resolved) {}
     private static final ThreadLocal<ColumnCache> COLUMNS = new ThreadLocal<>();
 
-    private RoofWallModel(BakedModel original) {
+    private RoofWallModel(SceneModel original) {
         super(original);
     }
 
-    static void wrap(ModelEvent.ModifyBakingResult event) {
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
         REVISION.incrementAndGet();
         event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals("samidare")
                 && !id.variant().equals("inventory") && RoofBlock.inheritsWall(id.id().getPath())
@@ -79,7 +79,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         stack.add(pos.immutable());
         BlockPos materialPos = pos.below();
         BlockState material = level.getBlockState(materialPos);
-        while (materialPos.getY() > level.getMinBuildHeight() && hasWall(level, materialPos, material)) {
+        while (materialPos.getY() > level.getMinY() && hasWall(level, materialPos, material)) {
             hit = resolved.get(materialPos);
             if (hit != null) break;
             stack.add(materialPos);
@@ -138,7 +138,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         if (faces == null || quads.isEmpty()) return quads;
         var result = new ArrayList<BakedQuad>(quads.size());
         for (var q : quads) {
-            var surface = faces[q.getDirection().ordinal()];
+            var surface = faces[q.direction().ordinal()];
             result.add(surface != null && concrete(q) ? surface.project(q) : q);
         }
         return result;
@@ -147,7 +147,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     // The legacy atlas mixes concrete with rail stock, coping, anchor plates and drains.
     // Only test subregions on the apartment families, in original 512px page coordinates.
     private static boolean concrete(BakedQuad q) {
-        return switch (q.getSprite().contents().name().getPath()) {
+        return switch (q.materialInfo().sprite().contents().name().getPath()) {
             case "block/street_kit/viaduct_cast_concrete", "block/street_kit/apartment_deck_aggregate",
                  "block/street_kit/apartment_parapet_concrete", "block/urban_city/city_extension_01" -> true;
             case "block/urban_city/city_extension_03" -> !patch(q, 343,495,345,500) && !patch(q,483,495,484,500)
@@ -166,29 +166,29 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     private static Surface[] readSurfaces(BlockAndTintGetter level, BlockPos materialPos, BlockState material) {
         if (material.getRenderShape() != RenderShape.MODEL) return null;
         Minecraft mc = Minecraft.getInstance();
-        BakedModel model = mc.getBlockRenderer().getBlockModel(material);
+        SceneModel model = com.l1ght.samidare.client.model.SceneBake261.block(material);
         ModelData supportData = model.getModelData(level, materialPos, material, level.getModelData(materialPos));
         RandomSource random = RandomSource.create(material.getSeed(materialPos));
-        if (!model.getRenderTypes(material, random, supportData).contains(RenderType.solid())) return null;
+        if (!model.getRenderTypes(material, random, supportData).contains(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())) return null;
 
         Surface[] surfaces = new Surface[Direction.values().length];
         random.setSeed(material.getSeed(materialPos));
         var colors = mc.getBlockColors();
-        for (BakedQuad quad : model.getQuads(material, null, random, supportData, RenderType.solid())) {
-            offer(surfaces, quad, quad.isTinted() ? colors.getColor(material, level, materialPos, quad.getTintIndex()) : -1);
+        for (BakedQuad quad : model.getQuads(material, null, random, supportData, net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())) {
+            offer(surfaces, quad, (quad.materialInfo().tintIndex() >= 0) ? java.util.Optional.ofNullable(colors.getTintSource(material, quad.materialInfo().tintIndex())).map(tint -> tint.colorInWorld(material, level, materialPos)).orElse(-1) : -1);
         }
         for (Direction side : Direction.values()) {
             random.setSeed(material.getSeed(materialPos));
-            for (BakedQuad quad : model.getQuads(material, side, random, supportData, RenderType.solid())) {
-                offer(surfaces, quad, quad.isTinted() ? colors.getColor(material, level, materialPos, quad.getTintIndex()) : -1);
+            for (BakedQuad quad : model.getQuads(material, side, random, supportData, net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())) {
+                offer(surfaces, quad, (quad.materialInfo().tintIndex() >= 0) ? java.util.Optional.ofNullable(colors.getTintSource(material, quad.materialInfo().tintIndex())).map(tint -> tint.colorInWorld(material, level, materialPos)).orElse(-1) : -1);
             }
         }
         return java.util.Arrays.stream(surfaces).allMatch(java.util.Objects::isNull) ? null : surfaces;
     }
 
     private static void offer(Surface[] surfaces, BakedQuad quad, int tint) {
-        if (quad.getSprite().contents().name().equals(MissingTextureAtlasSprite.getLocation())) return;
-        int i = quad.getDirection().ordinal();
+        if (quad.materialInfo().sprite().contents().name().equals(MissingTextureAtlasSprite.getLocation())) return;
+        int i = quad.direction().ordinal();
         Surface candidate = Surface.from(quad, tint);
         if (candidate != null && (surfaces[i] == null || candidate.area > surfaces[i].area)) surfaces[i] = candidate;
     }
@@ -221,8 +221,8 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         if (surfaces == null) return quads;
         var projected = new ArrayList<BakedQuad>(quads.size());
         for (BakedQuad quad : quads) {
-            var surface = surfaces[quad.getDirection().ordinal()];
-            projected.add(surface != null && quad.getSprite().contents().name().getPath().equals(marker)
+            var surface = surfaces[quad.direction().ordinal()];
+            projected.add(surface != null && quad.materialInfo().sprite().contents().name().getPath().equals(marker)
                     && surface.isAtBoundary(quad) ? surface.project(quad) : quad);
         }
         return projected;
@@ -233,7 +233,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         if (surfaces == null) return side == null ? quads : List.of();
         var out = new ArrayList<BakedQuad>();
         for (BakedQuad quad : quads) {
-            if (side != null && quad.getDirection() != side) continue;
+            if (side != null && quad.direction() != side) continue;
             Surface surface = backingSurface(surfaces, quad);
             boolean lightFromOutside = surface != null && surface.isAtBoundary(quad);
             if ((side != null) != lightFromOutside) continue;
@@ -244,12 +244,12 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
 
     private static Surface backingSurface(Surface[] surfaces, BakedQuad quad) {
         if (!isBacking(quad)) return null;
-        Surface surface = surfaces[quad.getDirection().ordinal()];
-        return surface != null ? surface : surfaces[quad.getDirection().getOpposite().ordinal()];
+        Surface surface = surfaces[quad.direction().ordinal()];
+        return surface != null ? surface : surfaces[quad.direction().getOpposite().ordinal()];
     }
 
     private static boolean isBacking(BakedQuad quad) {
-        var sprite = quad.getSprite();
+        var sprite = quad.materialInfo().sprite();
         var name = sprite.contents().name();
         if (!name.getNamespace().equals("samidare")) return false;
         // These are the authored plaster islands in eave.py and roof.py. Their trim and tiles use other islands.
@@ -262,12 +262,12 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     }
 
     private static boolean inside(BakedQuad quad, float minU, float minV, float maxU, float maxV) {
-        var sprite = quad.getSprite();
-        int[] vertices = quad.getVertices();
+        var sprite = quad.materialInfo().sprite();
+        int[] vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
         for (int i = 0; i < 4; i++) {
-            int at = i * IQuadTransformer.STRIDE + IQuadTransformer.UV0;
-            float u = sprite.getUOffset(read(vertices, at)) * 16;
-            float v = sprite.getVOffset(read(vertices, at + 1)) * 16;
+            int at = i * Quad261.STRIDE + Quad261.UV0;
+            float u = ((read(vertices, at) - sprite.getU0()) / (sprite.getU1() - sprite.getU0())) * 16;
+            float v = ((read(vertices, at + 1) - sprite.getV0()) / (sprite.getV1() - sprite.getV0())) * 16;
             if (u < minU - EPS || u > maxU + EPS || v < minV - EPS || v > maxV + EPS) return false;
         }
         return true;
@@ -277,17 +277,17 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     // sprite also replaces the mask. Cut the side to y < run - 1/16 before
     // mapping wall UVs; leave every other plaster island and the baked source alone.
     private static void cutSlopePlate(BakedQuad quad, int[] out, int horizontal) {
-        var sprite = quad.getSprite();
-        if (!quad.getDirection().getAxis().isHorizontal()
+        var sprite = quad.materialInfo().sprite();
+        if (!quad.direction().getAxis().isHorizontal()
                 || !sprite.contents().name().getPath().equals("block/structure/roof")
                 || !inside(quad, 11.5f, 4, 15.5f, 6)) return;
-        int stride = IQuadTransformer.STRIDE;
-        int[] source = quad.getVertices();
+        int stride = Quad261.STRIDE;
+        int[] source = com.l1ght.samidare.client.model.Quad261.unpack(quad);
         // The high end is the common U seam, independent of blockstate yaw.
         int foot = -1;
         for (int i = 0; i < 4; i++) {
             int at = i * stride;
-            float u = sprite.getUOffset(read(source, at + IQuadTransformer.UV0)) * 16;
+            float u = ((read(source, at + Quad261.UV0) - sprite.getU0()) / (sprite.getU1() - sprite.getU0())) * 16;
             if (Math.abs(u - 13.5f) < 1 && read(source, at + 1) < EPS) foot = i;
         }
         if (foot < 0) return;
@@ -315,11 +315,11 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     record Surface(TextureAtlasSprite sprite, float area, int color, float plane,
                            float u0, float ux, float uy, float v0, float vx, float vy) {
         static Surface from(BakedQuad quad, int tint) {
-            Direction.Axis axis = quad.getDirection().getAxis();
+            Direction.Axis axis = quad.direction().getAxis();
             int horizontal = axis == Direction.Axis.X ? 2 : 0;
             int vertical = axis == Direction.Axis.Y ? 2 : 1;
-            int[] vs = quad.getVertices();
-            int stride = IQuadTransformer.STRIDE;
+            int[] vs = com.l1ght.samidare.client.model.Quad261.unpack(quad);
+            int stride = Quad261.STRIDE;
             for (int i = 1; i < 3; i++) {
                 int b = i * stride, c = (i + 1) * stride;
                 float x = read(vs, horizontal), y = read(vs, vertical);
@@ -327,25 +327,25 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
                 float x2 = read(vs, c + horizontal) - x, y2 = read(vs, c + vertical) - y;
                 float area = x1 * y2 - y1 * x2;
                 if (Math.abs(area) < .18f) continue;
-                int uv = IQuadTransformer.UV0;
+                int uv = Quad261.UV0;
                 float u = read(vs, uv), v = read(vs, uv + 1);
                 float u1 = read(vs, b + uv) - u, u2 = read(vs, c + uv) - u;
                 float v1 = read(vs, b + uv + 1) - v, v2 = read(vs, c + uv + 1) - v;
                 float ux = (u1 * y2 - u2 * y1) / area, uy = (u2 * x1 - u1 * x2) / area;
                 float vx = (v1 * y2 - v2 * y1) / area, vy = (v2 * x1 - v1 * x2) / area;
                 int color = tint == -1 ? -1 : 0xff000000 | (tint & 255) << 16 | (tint & 0xff00) | (tint >> 16 & 255);
-                return new Surface(quad.getSprite(), Math.abs(area), color, read(vs, normalAxis(quad.getDirection())),
+                return new Surface(quad.materialInfo().sprite(), Math.abs(area), color, read(vs, normalAxis(quad.direction())),
                         u - ux * x - uy * y, ux, uy, v - vx * x - vy * y, vx, vy);
             }
             return null;
         }
 
         BakedQuad project(BakedQuad original) {
-            var direction = original.getDirection();
+            var direction = original.direction();
             Direction.Axis axis = direction.getAxis();
             int horizontal = axis == Direction.Axis.X ? 2 : 0;
             int vertical = axis == Direction.Axis.Y ? 2 : 1;
-            int[] vs = original.getVertices().clone();
+            int[] vs = com.l1ght.samidare.client.model.Quad261.unpack(original);
             cutSlopePlate(original, vs, horizontal);
             // A projected edge must round inside its own sprite. Limit the
             // guard to a fraction of one texel so narrow courses retain the
@@ -355,27 +355,27 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
             float minU = sprite.getU0() + uInset, maxU = sprite.getU1() - uInset;
             float minV = sprite.getV0() + vInset, maxV = sprite.getV1() - vInset;
             for (int i = 0; i < 4; i++) {
-                int at = i * IQuadTransformer.STRIDE;
+                int at = i * Quad261.STRIDE;
                 float x = read(vs, at + horizontal), y = read(vs, at + vertical);
                 float u = Math.clamp(u0 + ux * x + uy * y, minU, maxU);
                 float v = Math.clamp(v0 + vx * x + vy * y, minV, maxV);
-                vs[at + IQuadTransformer.UV0] = Float.floatToRawIntBits(u);
-                vs[at + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(v);
-                vs[at + IQuadTransformer.COLOR] = color;
+                vs[at + Quad261.UV0] = Float.floatToRawIntBits(u);
+                vs[at + Quad261.UV0 + 1] = Float.floatToRawIntBits(v);
+                vs[at + Quad261.COLOR] = color;
             }
-            return new BakedQuad(vs, -1, direction, sprite, original.isShade(), original.hasAmbientOcclusion());
+            return com.l1ght.samidare.client.model.Quad261.bake(original, vs, -1, direction, sprite, original.materialInfo().shade(), original.materialInfo().ambientOcclusion());
         }
 
         boolean isAtBoundary(BakedQuad quad) {
-            Direction direction = quad.getDirection();
+            Direction direction = quad.direction();
             float border = direction.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;
             if (!direction.getAxis().isHorizontal() || Math.abs(plane - border) >= EPS) return false;
             int coordinate = normalAxis(direction);
-            int[] vertices = quad.getVertices();
+            int[] vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
             // The 0.01-model-unit inset hides the join behind the tiles. Use the exterior
             // light for this nearly flush face without moving it onto the tile's plane.
             for (int i = 0; i < 4; i++) {
-                if (Math.abs(read(vertices, i * IQuadTransformer.STRIDE + coordinate) - border) >= .001f) return false;
+                if (Math.abs(read(vertices, i * Quad261.STRIDE + coordinate) - border) >= .001f) return false;
             }
             return true;
         }
@@ -392,7 +392,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     /** The renderer already dirties a one-block margin. Extend it for taller roof backing stacks. */
     public static void refreshStack(ClientLevel level, BlockPos changed) {
         BlockPos top = changed.above();
-        while (top.getY() < level.getMaxBuildHeight() && hasWall(level, top, level.getBlockState(top))) top = top.above();
+        while (top.getY() < level.getMaxY() + 1 && hasWall(level, top, level.getBlockState(top))) top = top.above();
         if (top.getY() > changed.getY() + 1 || hasWall(level, changed, level.getBlockState(changed))) {
             REVISION.incrementAndGet();
         }

@@ -46,7 +46,7 @@ record GuideFace(List<Segment> segments) {
         var c = point(origin, axis, lift, centerU + width, centerV + height);
         var d = point(origin, axis, lift, centerU - width, centerV + height);
         var tip = point(origin, axis, lift, centerU, centerV);
-        var normal = Vec3.atLowerCornerOf(face.getNormal());
+        var normal = Vec3.atLowerCornerOf(face.getUnitVec3i());
         var tail = tip.add(normal.scale(.47));
         var arrowHead = tip.add(normal.scale(.14));
         var wingU = point(Vec3.ZERO, axis, 0, .095, 0);

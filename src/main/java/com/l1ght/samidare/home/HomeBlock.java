@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -354,7 +354,7 @@ public class HomeBlock extends MultiBlock {
         return connected(s, level, pos);
     }
 
-    private Boolean joins(BlockState s, LevelAccessor level, BlockPos pos, Direction side) {
+    private Boolean joins(BlockState s, net.minecraft.world.level.LevelReader level, BlockPos pos, Direction side) {
         var near = pos.relative(side);
         BlockState t;
         if (level instanceof ServerLevel server) {
@@ -370,7 +370,7 @@ public class HomeBlock extends MultiBlock {
         return a.regionMatches(0, b, 0, a.indexOf('_') + 1);
     }
 
-    BlockState connected(BlockState s, LevelAccessor l, BlockPos p) {
+    BlockState connected(BlockState s, net.minecraft.world.level.LevelReader l, BlockPos p) {
         if (!CONNECTED.contains(id)) return s;
         var f = s.getValue(FACING);
         String k = key(s);
@@ -407,7 +407,7 @@ public class HomeBlock extends MultiBlock {
                 && !(id.equals("stick_vacuum") && key(s).endsWith("wall"));
     }
 
-    private boolean supported(BlockState s, LevelAccessor l, BlockPos p, BlockState below) {
+    private boolean supported(BlockState s, net.minecraft.world.level.LevelReader l, BlockPos p, BlockState below) {
         if (spec.device() && Tabletop.isTable(below)) return SurfaceDevices.height(s, below) >= 0;
         return below.isFaceSturdy(l, p, Direction.UP, SupportType.CENTER);
     }
@@ -428,13 +428,9 @@ public class HomeBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(
-            BlockState s,
-            Direction d,
-            BlockState other,
-            LevelAccessor level,
-            BlockPos pos,
-            BlockPos near) {
+    protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction d,
+            BlockPos near, BlockState other, net.minecraft.util.RandomSource random) {
         if (d == Direction.DOWN
                 && ground(s)
                 && cell(s)[1] == 0
@@ -461,19 +457,19 @@ public class HomeBlock extends MultiBlock {
     }
 
     @Override
-    protected void onRemove(BlockState s, Level level, BlockPos pos, BlockState next, boolean moving) {
+    public void samidare$removed(BlockState s, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (LinePorts.ROLLER.equals(id) && RollerCargo.drive != null && level instanceof ServerLevel server)
             RollerCargo.drive.invalidate(server);
         if (id.equals(ToolRail.ID) && !next.is(this) && !moving && level instanceof ServerLevel server)
             ToolRail.drop(server, pos, mode(s));
-        super.onRemove(s, level, pos, next, moving);
+        super.samidare$removed(s, level, pos, next, moving);
     }
 
     @Override
     protected void neighborChanged(
-            BlockState s, Level l, BlockPos pos, Block block, BlockPos from, boolean moving) {
+            BlockState s, Level l, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean moving) {
         if (district == null && l instanceof ServerLevel server && colOf(s) == 0 && block != this)
-            HomePower.neighbor(this, s, server, pos, from);
+            HomePower.neighbor(this, s, server, pos);
     }
 
     @Override
@@ -552,7 +548,7 @@ public class HomeBlock extends MultiBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
+    protected InteractionResult useItemOn(
             ItemStack stack,
             BlockState s,
             Level level,
@@ -563,8 +559,8 @@ public class HomeBlock extends MultiBlock {
         if (id.equals(ToolRail.ID) && !stack.isEmpty())
             return ToolRail.hang(this, s, level, pos, player, stack, hit);
         if (district == null && !stack.isEmpty() && HomeLinks.item(this, s, level, pos, player, hand, hit, stack))
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     @Override
@@ -581,7 +577,7 @@ public class HomeBlock extends MultiBlock {
                 if (!world.mayInteract(player, q)) return InteractionResult.FAIL;
             HomeActions.use(this, s, world, p, user, hit);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override
@@ -614,6 +610,6 @@ public class HomeBlock extends MultiBlock {
             BlockState s, EntityType<?> type, LevelReader l, BlockPos p, float angle) {
         if (!bed(id) || key(s).endsWith("folded")) return Optional.empty();
         return BedBlock.findStandUpPosition(type, l, p, getBedDirection(s, l, p), angle)
-                .map(loc -> new ServerPlayer.RespawnPosAngle(loc, angle));
+                .map(loc -> new ServerPlayer.RespawnPosAngle(loc, angle, 0f));
     }
 }

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/decor_marble_checker_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/decor_marble_checker_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/decor_marble_checker_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

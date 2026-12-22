@@ -1,0 +1,34 @@
+license="MIT (code) / CC BY-NC-ND 4.0 (assets)"
+[[mods]]
+modId="samidare"
+version="0.1.8"
+displayName="五月雨"
+displayURL="https://github.com/Yagami-L1ghT/Samidare"
+logoFile="samidare-icon.png"
+logoBlur=false
+authors="Yagami-L1ghT"
+description="Samidare is a creative-mode building mod for modern Japanese streets and interiors. Build neighborhoods with roads, tracks, static trains, convenience stores, housing, furniture, and street fixtures. Customize station signs, storefront lettering, and digital displays.\n"
+[[mixins]]
+config="samidare.city.mixins.json"
+[[mixins]]
+config="samidare.terminal.mixins.json"
+[[mixins]]
+config="samidare.music.mixins.json"
+[[dependencies.samidare]]
+modId="minecraft"
+type="required"
+versionRange="[26.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.samidare]]
+modId="neoforge"
+type="required"
+versionRange="[26.1.0.19-beta]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.samidare]]
+modId="netmusic"
+type="optional"
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"

@@ -29,9 +29,9 @@ public final class LegacyAssemblyStates {
     }
 
     public static CompoundTag upgrade(CompoundTag original) {
-        String name = original.getString("Name");
-        if (!name.startsWith(MOD_PREFIX) || !original.contains("Properties", Tag.TAG_COMPOUND)) return original;
-        CompoundTag properties = original.getCompound("Properties");
+        String name = original.getStringOr("Name", "");
+        if (!name.startsWith(MOD_PREFIX) || !(original.get("Properties") instanceof net.minecraft.nbt.CompoundTag)) return original;
+        CompoundTag properties = original.getCompoundOrEmpty("Properties");
         String id = name.substring(MOD_PREFIX.length());
         if (id.equals("outdoor_parasol")) return parasol(original, properties);
         MeshPostLayout layout = MeshPostLayout.forId(id);
@@ -43,9 +43,9 @@ public final class LegacyAssemblyStates {
                 || properties.contains("model_z") || properties.contains("open"))) return original;
         int row = gridCoordinate(properties, "row", 0);
         int x = gridCoordinate(properties, "model_x", 1), z = gridCoordinate(properties, "model_z", 1);
-        var part = ParasolBlock.Piece.fromLegacy(row, x, z, properties.getString("open").equals("true"));
+        var part = ParasolBlock.Piece.fromLegacy(row, x, z, properties.getStringOr("open", "").equals("true"));
         CompoundTag copy = original.copy();
-        CompoundTag values = copy.getCompound("Properties");
+        CompoundTag values = copy.getCompoundOrEmpty("Properties");
         values.putString("part", part.getSerializedName());
         values.remove("row");
         values.remove("model_x");
@@ -55,7 +55,7 @@ public final class LegacyAssemblyStates {
     }
 
     private static int gridCoordinate(CompoundTag properties, String name, int fallback) {
-        return switch (properties.getString(name)) {
+        return switch (properties.getStringOr(name, "")) {
             case "0" -> 0;
             case "1" -> 1;
             case "2" -> 2;
@@ -66,10 +66,10 @@ public final class LegacyAssemblyStates {
     private static CompoundTag meshPost(CompoundTag original, CompoundTag properties, MeshPostLayout layout) {
         if (!(properties.contains("north") || properties.contains("east") || properties.contains("south")
                 || properties.contains("west") || properties.contains("post"))) return original;
-        Direction facing = Direction.byName(properties.getString("facing"));
+        Direction facing = Direction.byName(properties.getStringOr("facing", ""));
         if (facing == null || !facing.getAxis().isHorizontal()) facing = Direction.NORTH;
         CompoundTag copy = original.copy();
-        CompoundTag values = copy.getCompound("Properties");
+        CompoundTag values = copy.getCompoundOrEmpty("Properties");
         for (var port : layout.ports()) {
             String name = port.property().getName();
             if (!values.contains(name)) values.putString(name,

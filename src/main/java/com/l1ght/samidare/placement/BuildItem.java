@@ -38,7 +38,7 @@ public class BuildItem extends BlockItem {
         }
     }
 
-    public BuildItem(Block block) { super(block, new Properties()); }
+    public BuildItem(Block block) { super(block, com.l1ght.samidare.port.RegistryKeys.item()); }
 
     // Ordinary BlockItems are never opted in by registry namespace alone.
     public boolean supportsPreview() {
@@ -101,7 +101,7 @@ public class BuildItem extends BlockItem {
         boolean valid = !occupied && placed != null && initial.canPlace() && getBlock().isEnabled(level.enabledFeatures())
                 && level.getWorldBorder().isWithinBounds(support) && level.getWorldBorder().isWithinBounds(pos)
                 && level.mayInteract(player, support) && player.mayUseItemAt(pos, context.getClickedFace(), stack)
-                && !player.getCooldowns().isOnCooldown(this) && canPlace(context, placed);
+                && !player.getCooldowns().isOnCooldown(stack) && canPlace(context, placed);
         if (placed != null) state = placed;
         else if (state.hasProperty(HorizontalDirectionalBlock.FACING)) {
             state = state.setValue(HorizontalDirectionalBlock.FACING, getBlock() instanceof DoorBlock ? look : look.getOpposite());

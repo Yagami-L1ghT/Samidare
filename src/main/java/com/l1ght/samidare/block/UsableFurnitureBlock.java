@@ -72,7 +72,7 @@ public final class UsableFurnitureBlock {
             };
             level.playSound(null, pos, sound, SoundSource.BLOCKS, .4f, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     public static final class Single extends FacingBlock {
@@ -149,13 +149,13 @@ public final class UsableFurnitureBlock {
             if (control.equals("gas") && hit.getDirection() == net.minecraft.core.Direction.UP && !player.getMainHandItem().isEmpty())
                 return InteractionResult.PASS;
             if (control.equals("flush") && player.isShiftKeyDown()) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     level.setBlock(pos, state.cycle(BlockStateProperties.OPEN), UPDATE_ALL);
                     level.playSound(null, pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, .4f, 1.4f);
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
             }
-            if (control.equals("flush") && state.getValue(BlockStateProperties.LIT)) return InteractionResult.sidedSuccess(level.isClientSide);
+            if (control.equals("flush") && state.getValue(BlockStateProperties.LIT)) return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
             if (control.equals("flush")) return toggle(level, pos, control, () -> {
                 level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), UPDATE_ALL);
                 level.scheduleTick(pos, this, 25);

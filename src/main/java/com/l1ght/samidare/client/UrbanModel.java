@@ -18,39 +18,36 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import com.l1ght.samidare.client.model.ItemOverrides;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelState;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.IQuadTransformer;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
+import com.l1ght.samidare.client.model.SceneLayers;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import com.l1ght.samidare.client.model.Quad261;
 import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.joml.Vector3f;
 
-final class UrbanModel implements BakedModel {
-    static final IGeometryLoader<Source> LOADER = (json, context) -> new Source(json.get("family").getAsString());
-    private static final List<RenderType> WORLD = List.of(RenderType.solid(), RenderType.cutout(), RenderType.translucent());
-    private static final List<RenderType> PAINT = List.of(RenderType.solid(), RenderType.cutoutMipped(), RenderType.translucent());
-    private static final List<RenderType> ITEM = List.of(Sheets.solidBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
+final class UrbanModel implements SceneModel {
+    static final net.neoforged.neoforge.client.model.UnbakedModelLoader<com.l1ght.samidare.client.model.SceneSource> LOADER = com.l1ght.samidare.client.model.SceneSource.loader((json, context) -> new Source(json.get("family").getAsString()));
+    private static final List<RenderType> WORLD = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock());
+    private static final List<RenderType> PAINT = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock());
+    private static final List<RenderType> ITEM = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.entitySolid(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS), Sheets.cutoutBlockSheet(), Sheets.translucentBlockItemSheet());
     private static final ModelProperty<Integer> MASONRY_PHASE = new ModelProperty<>();
     private static final ModelProperty<Integer> FASCIA_SEAMS = new ModelProperty<>();
     private static final ModelProperty<Integer> GLASS_CAPS = new ModelProperty<>();
@@ -77,9 +74,9 @@ final class UrbanModel implements BakedModel {
         static final Geometry STREET = UrbanParts.read("street_geometry", Geometry.class);
     }
 
-    record Source(String family) implements IUnbakedGeometry<Source> {
+    record Source(String family) implements com.l1ght.samidare.client.model.SceneSource.Factory {
         @Override
-        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
+        public SceneModel bake(com.l1ght.samidare.client.model.SceneSource.Context context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
                                ModelState state, ItemOverrides overrides) {
             boolean street = StreetKit.blocks().containsKey(family);
             var geometry = street ? Assets.STREET : Assets.GEOMETRY;
@@ -118,13 +115,13 @@ final class UrbanModel implements BakedModel {
     private final ItemOverrides overrides;
     private final MeshPool meshes;
     private final boolean glassCorner, graded;
-    private record Inventory(Mesh mesh, List<RenderType> layers, List<BakedModel> passes) {}
+    private record Inventory(Mesh mesh, List<RenderType> layers, List<SceneModel> passes) {}
     private final int[][] itemCells;
     private volatile Inventory inventory;
     private final List<RenderType> worldLayers;
     private final boolean street;
     private final boolean masonry;
-    private final ChunkRenderTypeSet streetLayers;
+    private final SceneLayers streetLayers;
     private final Geometry geometry;
 
     private UrbanModel(String family, TextureAtlasSprite[] sprites, TextureAtlasSprite particle, ItemTransforms transforms, ItemOverrides overrides) {
@@ -156,7 +153,7 @@ final class UrbanModel implements BakedModel {
             }
             var layers = new ArrayList<RenderType>(3);
             for (int i = 0; i < used.length; i++) if (used[i]) layers.add(worldLayers.get(i));
-            streetLayers = ChunkRenderTypeSet.of(layers);
+            streetLayers = SceneLayers.of(layers);
             overrides = ItemOverrides.EMPTY;
             // The original crossing starts with a clipped edge. Preview a complete paint
             // sample without changing world placement, saved part IDs or brush order.
@@ -169,15 +166,15 @@ final class UrbanModel implements BakedModel {
             itemCells = cells.stream().map(c -> new int[]{c.at()[0], c.at()[1], c.at()[2], c.mesh()}).toArray(int[][]::new);
             return;
         }
-        streetLayers = ChunkRenderTypeSet.none();
+        streetLayers = SceneLayers.none();
         var spec = UrbanParts.families().get(family);
         String defaultRecipe = family + '/' + spec.defaultState();
         var source = UrbanParts.recipe(heldRecipe == null ? defaultRecipe : heldRecipe);
         overrides = heldRecipe == null ? new ItemOverrides() {
-            private final Map<String, BakedModel> variants = new ConcurrentHashMap<>();
+            private final Map<String, SceneModel> variants = new ConcurrentHashMap<>();
 
             @Override
-            public BakedModel resolve(BakedModel model, ItemStack stack, ClientLevel level, LivingEntity entity, int seed) {
+            public SceneModel resolve(SceneModel model, ItemStack stack, ClientLevel level, LivingEntity entity, int seed) {
                 String key = UrbanBlock.recipeFrom(stack);
                 var part = UrbanParts.recipe(key);
                 if (part == null || !family.equals(part.family()) || defaultRecipe.equals(key)) {
@@ -198,8 +195,8 @@ final class UrbanModel implements BakedModel {
             if (inventory == null) {
                 var mesh = item(itemCells);
                 var layers = itemLayers(mesh);
-                List<BakedModel> passes = layers.size() > 1
-                        ? layers.stream().<BakedModel>map(layer -> new ItemLayer(this, layer, mesh.at(ITEM.indexOf(layer)))).toList()
+                List<SceneModel> passes = layers.size() > 1
+                        ? layers.stream().<SceneModel>map(layer -> new ItemLayer(this, layer, mesh.at(ITEM.indexOf(layer)))).toList()
                         : List.of(this);
                 inventory = new Inventory(mesh, layers, passes);
             }
@@ -287,7 +284,7 @@ final class UrbanModel implements BakedModel {
             }
             if (ApartmentFinish.accepts(state)) return RoofWallModel.finishApartment(quads, data);
             String marker = block.wallSkin();
-            return marker != null && RoofWallModel.hasSupport(data) && layer != RenderType.translucent()
+            return marker != null && RoofWallModel.hasSupport(data) && layer != net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock()
                     ? RoofWallModel.inheritWindowWall(quads, data, marker) : quads;
         }
         if (side != null && (!side.getAxis().isHorizontal() || !RoofWallModel.hasSupport(data))) return List.of();
@@ -300,14 +297,14 @@ final class UrbanModel implements BakedModel {
     }
 
     private static boolean coveredCanopyFace(BakedQuad quad, boolean roof, int seams) {
-        var side = quad.getDirection();
+        var side = quad.direction();
         if (side.getAxis().isVertical() || !roof && (seams & 1 << side.get2DDataValue()) == 0) return false;
         int index = side.getAxis() == Direction.Axis.X ? 0 : 2;
         float boundary = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;
         float minY = Float.POSITIVE_INFINITY, maxY = Float.NEGATIVE_INFINITY;
-        int[] vertices = quad.getVertices();
+        int[] vertices = com.l1ght.samidare.client.model.Quad261.unpack(quad);
         for (int i = 0; i < 4; i++) {
-            int offset = i * IQuadTransformer.STRIDE + IQuadTransformer.POSITION;
+            int offset = i * Quad261.STRIDE + Quad261.POSITION;
             if (Math.abs(Float.intBitsToFloat(vertices[offset + index]) - boundary) > .0001f) return false;
             float y = Float.intBitsToFloat(vertices[offset + 1]);
             minY = Math.min(minY, y);
@@ -323,10 +320,10 @@ final class UrbanModel implements BakedModel {
     }
 
     @Override
-    public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
+    public SceneLayers getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         if (street) return streetLayers;
         var components = data.get(UrbanCell.GEOMETRY);
-        if (components == null || components.isEmpty()) return ChunkRenderTypeSet.none();
+        if (components == null || components.isEmpty()) return SceneLayers.none();
         var layers = new ArrayList<RenderType>(3);
         for (int i = 0; i < WORLD.size(); i++) {
             for (var draw : components) if (!bake(draw).at(i).isEmpty()) {
@@ -334,12 +331,12 @@ final class UrbanModel implements BakedModel {
                 break;
             }
         }
-        return ChunkRenderTypeSet.of(layers);
+        return SceneLayers.of(layers);
     }
 
     // ItemRenderer asks each pass for quads with a null layer. Returning the full
     // assembly for every type paints translucent and cutout faces as solid first.
-    private static final class ItemLayer extends BakedModelWrapper<UrbanModel> {
+    private static final class ItemLayer extends SceneDecorator<UrbanModel> {
         private final List<RenderType> type;
         private final List<BakedQuad> faces;
         ItemLayer(UrbanModel parent, RenderType type, List<BakedQuad> faces) {
@@ -357,7 +354,7 @@ final class UrbanModel implements BakedModel {
         }
     }
 
-    @Override public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) { return inventory().passes; }
+    @Override public List<SceneModel> getRenderPasses(ItemStack stack, boolean fabulous) { return inventory().passes; }
     @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) { return inventory().layers; }
     @Override public boolean useAmbientOcclusion() { return street; }
     @Override public boolean isGui3d() { return true; }
@@ -370,7 +367,7 @@ final class UrbanModel implements BakedModel {
     private Mesh joinGlass(Mesh source, int flags) {
         // This profile has six viewing quads and two end caps. A changed mesh must opt in again.
         if (source.all.size() != 8 || source.transparent.size() != 8) return source;
-        var panes = source.transparent.stream().filter(q -> switch (q.getDirection()) {
+        var panes = source.transparent.stream().filter(q -> switch (q.direction()) {
             case DOWN -> (flags & 1) == 0;
             case UP -> (flags & 2) == 0;
             default -> true;
@@ -481,11 +478,11 @@ final class UrbanModel implements BakedModel {
         var page = geometry.atlases()[atlas];
         var sprite = sprites[atlas];
         var builder = out.consumer;
-        builder.setSprite(sprite);
-        builder.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
+        com.l1ght.samidare.client.model.Mesh261.material(builder, sprite, page.layer());
+        builder.setDirection(Direction.getApproximateNearest(normal.x, normal.y, normal.z));
         builder.setTintIndex(-1);
         builder.setShade(true);
-        builder.setHasAmbientOcclusion(street && page.layer() == 0);
+        builder.setAmbientOcclusion(street && page.layer() == 0);
         for (int corner = 0; corner < 4; ++corner) {
             var v = switch (corner) { case 0 -> a; case 1 -> b; case 2 -> c; default -> d; };
             builder.addVertex(v[0],v[1],v[2]).setColor(255,255,255,255)

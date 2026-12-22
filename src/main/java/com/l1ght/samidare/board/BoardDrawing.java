@@ -88,10 +88,10 @@ public final class BoardDrawing {
         else tag.putByteArray("ink_v1", bytes());
     }
     static BoardDrawing load(CompoundTag tag, BlockState state) {
-        if (!tag.contains("ink_v1", 7)) return EMPTY;
+        if (!(tag.get("ink_v1") instanceof net.minecraft.nbt.ByteArrayTag)) return EMPTY;
         var grid = grid(state, 1, 1);
         if (grid == null) return EMPTY;
-        byte[] data = tag.getByteArray("ink_v1");
+        byte[] data = tag.getByteArray("ink_v1").orElseGet(() -> new byte[0]);
         if (data.length < 5 || data.length > MAX_BYTES) return EMPTY;
         int w = grid.tileW, h = grid.tileH;
         if (state.getBlock() instanceof BoardBlock) {

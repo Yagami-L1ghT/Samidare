@@ -9,7 +9,7 @@ import java.util.*;
 import java.util.function.BiConsumer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -73,7 +73,7 @@ public final class Tabletop {
         TABLES = Collections.unmodifiableSet(tables);
         PROPS = Collections.unmodifiableSet(props);
     }
-    public static ResourceLocation key(String path) { return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path); }
+    public static Identifier key(String path) { return Identifier.fromNamespaceAndPath(Samidare.MOD_ID, path); }
     public static String id(BlockState state) {
         var name = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         return name.getNamespace().equals(Samidare.MOD_ID) ? name.getPath() : "";

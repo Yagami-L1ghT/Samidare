@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/siding_yakisugi_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/siding_yakisugi_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/siding_yakisugi_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

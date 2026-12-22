@@ -7,43 +7,43 @@ import com.l1ght.samidare.tabletop.SurfaceStore;
 import com.l1ght.samidare.tabletop.Tabletop;
 import java.util.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import com.l1ght.samidare.client.model.SceneLayers;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import static net.neoforged.neoforge.client.model.IQuadTransformer.*;
+import com.l1ght.samidare.client.model.SceneDecorator;
+import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.model.data.ModelProperty;
+import static com.l1ght.samidare.client.model.Quad261.*;
 
 /** Resolves tabletop geometry during terrain meshing. Nothing here runs once per piece per frame. */
-final class TabletopModel extends BakedModelWrapper<BakedModel> {
+final class TabletopModel extends SceneDecorator<SceneModel> {
     private static final ModelProperty<Layers> CONTENT = new ModelProperty<>();
     private static final ModelProperty<Float> OFFSET = new ModelProperty<>();
     private static final String SODA = "heisei_futurism/cube/aero_soda_glass";
-    private record Layers(Map<RenderType,List<BakedQuad>> byType,ChunkRenderTypeSet types,List<BakedQuad> all) {}
-    static ModelResourceLocation model(String name) {
-        return ModelResourceLocation.standalone(Tabletop.key("block/"+name));
+    private record Layers(Map<RenderType,List<BakedQuad>> byType,SceneLayers types,List<BakedQuad> all) {}
+    static ModelIdentifier model(String name) {
+        return ModelIdentifier.standalone(Tabletop.key("block/"+name));
     }
-    static void register(ModelEvent.RegisterAdditional event) {
+    static void register(com.l1ght.samidare.client.model.SceneBake261.Register event) {
         event.register(model(SODA));
         for (var f:Tabletop.FAMILIES.values()) if (!f.furniture())
             for (var view:f.views()) event.register(model(view.modelPath()));
     }
-    static void wrap(ModelEvent.ModifyBakingResult event) {
-        var atlas=event.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS,Tabletop.key("block/tabletop/number_faces")));
-        var models=new HashMap<String,BakedModel>();
+    static void wrap(com.l1ght.samidare.client.model.SceneBake261.Bake event) {
+        var atlas=event.getTextureGetter().apply(Tabletop.key("block/tabletop/number_faces"));
+        var models=new HashMap<String,SceneModel>();
         models.put(SODA,event.getModels().get(model(SODA)));
         for (var f:Tabletop.FAMILIES.values()) if (!f.furniture()) for (var view:f.views()) {
             models.put(view.model(),Objects.requireNonNull(event.getModels().get(model(view.modelPath())),view.model()));
@@ -58,7 +58,7 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
     }
     private final Library library;
     private final boolean standalone,device;
-    private TabletopModel(BakedModel original,Library library,boolean standalone,boolean device) {
+    private TabletopModel(SceneModel original,Library library,boolean standalone,boolean device) {
         super(original); this.library=library; this.standalone=standalone; this.device=device;
     }
     ModelData previewData(BlockState state) {
@@ -82,10 +82,10 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
         var layers=library.cache.asMap().computeIfAbsent(geometry,library::bake);
         return data.derive().with(CONTENT,layers).build();
     }
-    @Override public ChunkRenderTypeSet getRenderTypes(BlockState state,RandomSource random,ModelData data) {
+    @Override public SceneLayers getRenderTypes(BlockState state,RandomSource random,ModelData data) {
         Layers layers=data.get(CONTENT);
         if (layers==null) return super.getRenderTypes(state,random,data);
-        return standalone?layers.types:ChunkRenderTypeSet.union(layers.types,super.getRenderTypes(state,random,data));
+        return standalone?layers.types:SceneLayers.union(layers.types,super.getRenderTypes(state,random,data));
     }
     @Override public List<BakedQuad> getQuads(BlockState state,Direction side,RandomSource random,ModelData data,RenderType type) {
         Layers layers=data.get(CONTENT);
@@ -106,7 +106,7 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
     }
     // Per-bake generation. Entries disappear when their chunk/old tray is released. Bound retained vertices too.
     private static final class Library {
-        final Map<String,BakedModel> models;
+        final Map<String,SceneModel> models;
         final TextureAtlasSprite numbers;
         final Map<BlockState,SurfaceStore.Tray> defaults=new java.util.concurrent.ConcurrentHashMap<>();
         // Split the existing budget, never increase it. Snapshot the list because a renderer
@@ -121,14 +121,14 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
         }
         final Cache<SurfaceStore.Geometry,Layers> cache=CacheBuilder.newBuilder().weakKeys().maximumWeight(BUDGET-BUDGET/4)
                 .weigher((SurfaceStore.Geometry k,Layers v)->Math.max(1,v.all.size())).build();
-        Library(Map<String,BakedModel> models,TextureAtlasSprite numbers) { this.models=models; this.numbers=numbers; }
+        Library(Map<String,SceneModel> models,TextureAtlasSprite numbers) { this.models=models; this.numbers=numbers; }
         Layers bake(SurfaceStore.Geometry geometry) {
             var out=new IdentityHashMap<RenderType,List<BakedQuad>>();
             var random=RandomSource.create(42);
             for (var part:geometry.parts()) {
                 var p=part.piece();
                 var model=models.get(p.soda()?SODA:p.family().view(p.view()).model());
-                var s=BuiltInRegistries.BLOCK.get(Tabletop.key(p.id())).defaultBlockState();
+                var s=BuiltInRegistries.BLOCK.getValue(Tabletop.key(p.id())).defaultBlockState();
                 for (var layer:model.getRenderTypes(s,random,ModelData.EMPTY)) {
                     var faces=out.computeIfAbsent(layer,ignored->new ArrayList<>());
                     // Standalone files have no cull faces; also accept resource packs with directional faces.
@@ -139,13 +139,13 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
                 }
             }
             out.replaceAll((layer,quads)->List.copyOf(quads));
-            return new Layers(Map.copyOf(out),ChunkRenderTypeSet.of(out.keySet()),out.values().stream().flatMap(List::stream).toList());
+            return new Layers(Map.copyOf(out),SceneLayers.of(out.keySet()),out.values().stream().flatMap(List::stream).toList());
         }
     }
     static BakedQuad rotatePreview(BakedQuad q,int turns) { return transform(q,turns,0,0,0,null,null); }
     private static BakedQuad transform(BakedQuad q,int turns,float dx,float dy,float dz,String number,TextureAtlasSprite atlas) {
-        int[] v=q.getVertices().clone();
-        var side=q.getDirection(); var sprite=q.getSprite();
+        int[] v=com.l1ght.samidare.client.model.Quad261.unpack(q);
+        var side=q.direction(); var sprite=q.materialInfo().sprite();
         boolean sign=number!=null && side.getAxis()==Direction.Axis.Z;
         if (sign) {
             for (int i=0;i<4;i++) {
@@ -182,6 +182,6 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
             v[k]=Float.floatToRawIntBits(x+dx); v[k+1]=Float.floatToRawIntBits(y+dy); v[k+2]=Float.floatToRawIntBits(z+dz);
         }
         if (side.getAxis().isHorizontal()) for(int t=0;t<(turns&3);t++) side=side.getClockWise();
-        return new BakedQuad(v,q.getTintIndex(),side,sprite,q.isShade(),q.hasAmbientOcclusion());
+        return com.l1ght.samidare.client.model.Quad261.bake(q, v,q.materialInfo().tintIndex(),side,sprite,q.materialInfo().shade(),q.materialInfo().ambientOcclusion());
     }
 }

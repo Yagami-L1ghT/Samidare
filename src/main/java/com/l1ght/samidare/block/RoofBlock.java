@@ -121,9 +121,8 @@ public class RoofBlock extends FacingBlock {
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult hit,
-            net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
-        var stack = super.getCloneItemStack(state, hit, level, pos, player);
+    public net.minecraft.world.item.ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        var stack = super.getCloneItemStack(level, pos, state, includeData, player);
         keepWall(state, stack);
         return stack;
     }
@@ -160,11 +159,11 @@ public class RoofBlock extends FacingBlock {
 
     static InteractionResult cycle(Block block, BlockState s, Level level, BlockPos pos, Player player, boolean bare, boolean glass) {
         if (!player.isShiftKeyDown() || !player.mayBuild()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlock(pos, next(s, bare, glass), UPDATE_ALL);
             level.playSound(null, pos, block.getSoundType(s, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     @Override
@@ -177,19 +176,19 @@ public class RoofBlock extends FacingBlock {
     protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (s.hasProperty(FULL_WALL)) {
             if (!player.isShiftKeyDown() || !player.mayBuild()) return InteractionResult.PASS;
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 boolean bare = s.getValue(Props.BARE);
                 level.setBlock(pos, s.setValue(Props.BARE, s.getValue(FULL_WALL))
                         .setValue(FULL_WALL, !bare && !s.getValue(FULL_WALL)), UPDATE_ALL);
                 var sound = s.getSoundType(level, pos, player);
                 level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, 1, 1);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
         return cycle(this, s, level, pos, player, bare, glass);
     }
 
-    private static boolean ridgeAt(net.minecraft.world.level.LevelAccessor l, BlockPos p) {
+    private static boolean ridgeAt(net.minecraft.world.level.LevelReader l, BlockPos p) {
         String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(l.getBlockState(p).getBlock()).getPath();
         return id.startsWith("kawara_") && (id.contains("_ridge_") || id.contains("_oni_"));
     }
@@ -247,12 +246,12 @@ public class RoofBlock extends FacingBlock {
             registerDefaultState(defaultBlockState().setValue(HIP, 0));
         }
 
-        private static boolean hip(net.minecraft.world.level.LevelAccessor l, BlockPos p) {
+        private static boolean hip(net.minecraft.world.level.LevelReader l, BlockPos p) {
             String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(l.getBlockState(p).getBlock()).getPath();
             return id.startsWith("kawara_") && id.contains("_hip_");
         }
 
-        private static BlockState connect(net.minecraft.world.level.LevelAccessor l, BlockPos p, BlockState s) {
+        private static BlockState connect(net.minecraft.world.level.LevelReader l, BlockPos p, BlockState s) {
             var f = s.getValue(FACING);
             return s.setValue(HIP, (hip(l, p.relative(f.getClockWise())) ? 1 : 0) + (hip(l, p.relative(f.getCounterClockWise())) ? 2 : 0));
         }
@@ -269,8 +268,9 @@ public class RoofBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState s, net.minecraft.core.Direction d, BlockState n,
-                                         net.minecraft.world.level.LevelAccessor l, BlockPos p, BlockPos np) {
+        protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos p, net.minecraft.core.Direction d,
+            BlockPos np, BlockState n, net.minecraft.util.RandomSource random) {
             return d.getAxis().isHorizontal() ? connect(l, p, s) : s;
         }
     }

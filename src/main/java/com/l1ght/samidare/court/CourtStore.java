@@ -15,13 +15,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import static com.l1ght.samidare.court.CourtGeometry.*;
 
 /** Sparse, independently loadable fragments. No root chunk, ticking block or persisted mesh. */
-public final class CourtStore implements INBTSerializable<CompoundTag> {
+public final class CourtStore implements ValueIOSerializable {
     private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,Samidare.MOD_ID);
     private static final Supplier<AttachmentType<CourtStore>> DATA=TYPES.register("court_lines",()->AttachmentType.serializable(CourtStore::new).build());
     public static void register(IEventBus bus) { TYPES.register(bus); bus.addListener(CourtPackets::register); }
@@ -54,13 +54,13 @@ public final class CourtStore implements INBTSerializable<CompoundTag> {
         static Part load(CompoundTag t) {
             // The NBT getters silently coerce missing fields to zero. Never interpret
             // a malformed coordinate as a valid line through the origin.
-            if(!t.contains("id",Tag.TAG_LONG) || !t.contains("plane",Tag.TAG_INT) || !t.contains("w",Tag.TAG_BYTE)
-                    || !t.contains("x",Tag.TAG_DOUBLE) || !t.contains("z",Tag.TAG_DOUBLE)
-                    || !t.contains("u",Tag.TAG_DOUBLE) || !t.contains("v",Tag.TAG_DOUBLE)
-                    || !t.contains("a",Tag.TAG_DOUBLE) || !t.contains("cells",Tag.TAG_LONG_ARRAY)) return null;
-            var path=new Path(new Point(t.getDouble("x"),t.getDouble("z")),new Point(t.getDouble("u"),t.getDouble("v")),t.getDouble("a"));
-            var stroke=new Stroke(t.getLong("id"),t.getInt("plane"),t.getByte("w"),path);
-            var mask=t.getLongArray("cells");
+            if(!(t.get("id") instanceof net.minecraft.nbt.LongTag) || !(t.get("plane") instanceof net.minecraft.nbt.IntTag) || !(t.get("w") instanceof net.minecraft.nbt.ByteTag)
+                    || !(t.get("x") instanceof net.minecraft.nbt.DoubleTag) || !(t.get("z") instanceof net.minecraft.nbt.DoubleTag)
+                    || !(t.get("u") instanceof net.minecraft.nbt.DoubleTag) || !(t.get("v") instanceof net.minecraft.nbt.DoubleTag)
+                    || !(t.get("a") instanceof net.minecraft.nbt.DoubleTag) || !(t.get("cells") instanceof net.minecraft.nbt.LongArrayTag)) return null;
+            var path=new Path(new Point(t.getDoubleOr("x", 0d),t.getDoubleOr("z", 0d)),new Point(t.getDoubleOr("u", 0d),t.getDoubleOr("v", 0d)),t.getDoubleOr("a", 0d));
+            var stroke=new Stroke(t.getLongOr("id", 0L),t.getIntOr("plane", 0),t.getByteOr("w", (byte) 0),path);
+            var mask=t.getLongArray("cells").orElseGet(() -> new long[0]);
             if(stroke.id==0 || stroke.plane < -8192 || stroke.plane>8192 || !path.valid(stroke.width) || mask.length>4) return null;
             return new Part(stroke,BitSet.valueOf(mask));
         }
@@ -97,13 +97,13 @@ public final class CourtStore implements INBTSerializable<CompoundTag> {
         var updates=new LinkedHashMap<LevelChunk,Snapshot>();
         for(var e:edits.entrySet()) {
             var c=e.getKey(); var store=find(c);
-            if(level.getChunkSource().getChunkNow(c.getPos().x,c.getPos().z)!=c || store!=null && store.unknown!=null) return false;
+            if(level.getChunkSource().getChunkNow(c.getPos().x(),c.getPos().z())!=c || store!=null && store.unknown!=null) return false;
             var next=replace(store,e.getValue());
             if(next==null) return false;
             updates.put(c,next);
         }
         for(var e:updates.entrySet()) {
-            install(e.getKey(),e.getValue()); e.getKey().setUnsaved(true);
+            install(e.getKey(),e.getValue()); e.getKey().markUnsaved();
         }
         edits.forEach((c,parts)->CourtPackets.changed(level,c,parts));
         return !updates.isEmpty();
@@ -125,9 +125,9 @@ public final class CourtStore implements INBTSerializable<CompoundTag> {
     }
     ListTag all() { return rows(data.parts.values()); }
     static void sync(Level level,LevelChunk c,boolean full,ListTag rows) {
-        if(rows.size()>MAX_STROKES || !rows.isEmpty() && rows.getElementType()!=Tag.TAG_COMPOUND) return;
+        if(rows.size()>MAX_STROKES || !rows.isEmpty() && rows.stream().anyMatch(row -> !(row instanceof CompoundTag))) return;
         var changes=new ArrayList<Part>();
-        for(int i=0;i<rows.size();i++) { var p=Part.load(rows.getCompound(i)); if(p==null) return; changes.add(p); }
+        for(int i=0;i<rows.size();i++) { var p=Part.load(rows.getCompoundOrEmpty(i)); if(p==null) return; changes.add(p); }
         var old=find(c); var next=replace(full?null:old,changes);
         if(next==null) return;
         var dirty=new HashSet<Integer>();
@@ -168,20 +168,24 @@ public final class CourtStore implements INBTSerializable<CompoundTag> {
         var tiles=new HashMap<>(current.tiles);
         tiles.remove(tile);
         install(c,parts.isEmpty() ? EMPTY : new Snapshot(parts,tiles));
-        c.setUnsaved(true);
+        c.markUnsaved();
         CourtPackets.changed(l,c,changes);
     }
-    @Override public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+    @Override public void serialize(net.minecraft.world.level.storage.ValueOutput output) {
+        output.store(asTag());
+    }
+    private CompoundTag asTag() {
         if(unknown!=null) return unknown.copy();
         var t=new CompoundTag(); t.putInt("version",1); t.put("lines",all()); return t;
     }
-    @Override public void deserializeNBT(HolderLookup.Provider provider,CompoundTag t) {
+    @Override public void deserialize(net.minecraft.world.level.storage.ValueInput input) {
+        CompoundTag t = input.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
         data=EMPTY; unknown=t.copy();
-        if(!t.contains("version",Tag.TAG_INT) || t.getInt("version")!=1 || !(t.get("lines") instanceof ListTag rows)
-                || rows.size()>MAX_STROKES || !rows.isEmpty() && rows.getElementType()!=Tag.TAG_COMPOUND) return;
+        if(!(t.get("version") instanceof net.minecraft.nbt.IntTag) || t.getIntOr("version", 0)!=1 || !(t.get("lines") instanceof ListTag rows)
+                || rows.size()>MAX_STROKES || !rows.isEmpty() && rows.stream().anyMatch(row -> !(row instanceof CompoundTag))) return;
         var stored=new LinkedHashMap<Long,Part>();
         for(int i=0;i<rows.size();i++) {
-            var p=Part.load(rows.getCompound(i));
+            var p=Part.load(rows.getCompoundOrEmpty(i));
             if(p==null || p.cells.isEmpty() || stored.put(p.stroke.id,p)!=null) return;
         }
         var loaded=snapshot(stored);

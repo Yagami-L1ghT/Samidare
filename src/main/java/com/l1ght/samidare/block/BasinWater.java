@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -40,18 +40,18 @@ public final class BasinWater extends Fluid {
             TYPES.register("basin_water", () -> new FluidType(FluidType.Properties.create()
                     .descriptionId("block.minecraft.water").canPushEntity(false).canSwim(false).canDrown(false)));
     public static final DeferredHolder<Fluid, BasinWater> WATER = FLUIDS.register("basin_water", BasinWater::new);
-    private static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    private static final EnumProperty<net.minecraft.core.Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final EnumProperty<Basin> BASIN = EnumProperty.create("basin", Basin.class);
 
     public interface Fixture extends IBlockExtension {
         @Override
         default boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
-                boolean willHarvest, FluidState fluid) {
+                net.minecraft.world.item.ItemStack tool261, boolean willHarvest, FluidState fluid) {
             if (fluid.getType() != WATER.get()) {
-                return IBlockExtension.super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+                return IBlockExtension.super.onDestroyedByPlayer(state, level, pos, player, tool261, willHarvest, fluid);
             }
             return level.setBlock(pos, Blocks.AIR.defaultBlockState(),
-                    level.isClientSide ? Block.UPDATE_ALL_IMMEDIATE : Block.UPDATE_ALL);
+                    level.isClientSide() ? Block.UPDATE_ALL_IMMEDIATE : Block.UPDATE_ALL);
         }
     }
 

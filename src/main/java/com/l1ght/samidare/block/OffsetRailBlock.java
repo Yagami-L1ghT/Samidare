@@ -47,12 +47,12 @@ public abstract class OffsetRailBlock extends FacingBlock {
         if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty() || !player.mayBuild()) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             BlockState shifted = state.setValue(Props.OFFSET, state.getValue(Props.OFFSET).next());
             level.setBlock(pos, updateOffset(shifted, level, pos), UPDATE_ALL);
             level.playSound(null, pos, getSoundType(state, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
     }
 
     protected abstract BlockState updateOffset(BlockState state, Level level, BlockPos pos);

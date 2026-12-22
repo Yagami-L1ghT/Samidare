@@ -4,7 +4,7 @@ import com.l1ght.samidare.shrine.ShrineItems;
 import com.l1ght.samidare.shrine.ShrinePackets;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -62,8 +62,8 @@ public final class ShrineNoteScreen extends Screen {
         top = Math.max(4, (height - bodyHeight - padding) / 2);
         int buttonY = top + footer + bodyHeight;
         if (editing()) {
-            var input = new MultiLineEditBox(font, left + 12, top + 40, inner, bodyHeight,
-                    Component.translatable("screen.samidare.ema.placeholder"), title);
+            var input = MultiLineEditBox.builder().setX(left+12).setY(top+40)
+                    .setPlaceholder(Component.translatable("screen.samidare.ema.placeholder")).build(font,inner,bodyHeight,title);
             input.setCharacterLimit(ShrineItems.WISH_LIMIT);
             input.setValue(draft);
             input.setValueListener(value -> draft = value);
@@ -72,7 +72,7 @@ public final class ShrineNoteScreen extends Screen {
             int buttonWidth = (inner - 6) / 2;
             addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> {
                 if (draft.isBlank()) return;
-                PacketDistributor.sendToServer(new ShrinePackets.Write(note.token(), draft));
+                net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new ShrinePackets.Write(note.token(), draft));
                 onClose();
             }).bounds(left + 12, buttonY, buttonWidth, 20).build());
             addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())
@@ -96,7 +96,7 @@ public final class ShrineNoteScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int x, int y, float partial) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float partial) {
         graphics.fill(0, 0, width, height, 0xA01A120F);
         int end = left + paperWidth;
         int bottom = top + bodyHeight + (editing() ? 86 : 76);
@@ -110,7 +110,7 @@ public final class ShrineNoteScreen extends Screen {
         if (!editing()) {
             int visible = Math.min(visibleLines(), lines.size() - firstLine);
             for (int row = 0; row < visible; row++)
-                graphics.drawString(font, lines.get(firstLine + row), left + 14, top + 43 + row * 12, INK, false);
+                graphics.text(font, lines.get(firstLine + row), left + 14, top + 43 + row * 12, INK, false);
             if (lastScroll() > 0) {
                 int start = top + 39;
                 graphics.fill(end - 12, start, end - 10, start + bodyHeight, 0xFFCFA879);
@@ -120,9 +120,9 @@ public final class ShrineNoteScreen extends Screen {
         }
     }
 
-    private void centred(GuiGraphics graphics, Component text, int y) {
+    private void centred(GuiGraphicsExtractor graphics, Component text, int y) {
         var label = font.substrByWidth(text, paperWidth - 18);
-        graphics.drawString(font, Language.getInstance().getVisualOrder(label), (width - font.width(label)) / 2, y, INK, false);
+        graphics.text(font, Language.getInstance().getVisualOrder(label), (width - font.width(label)) / 2, y, INK, false);
     }
 
     @Override

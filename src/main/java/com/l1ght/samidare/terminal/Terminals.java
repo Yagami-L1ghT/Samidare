@@ -11,11 +11,11 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -48,11 +48,11 @@ public final class Terminals {
     private Terminals() {}
 
     public static void register() {
-        coin = item(COIN_ID, () -> new Item(new Item.Properties().stacksTo(64)));
+        coin = item(COIN_ID, () -> new Item(com.l1ght.samidare.port.RegistryKeys.item().stacksTo(64)));
         tablet = item(TABLET_ID, () -> new Handheld(Device.TABLET));
         phone = item(PHONE_ID, () -> new Handheld(Device.PHONE));
         laptop = SamidareContent.registerBlock(LAPTOP_ID,
-                () -> new Laptop(BlockBehaviour.Properties.of().strength(0.8f).dynamicShape().noOcclusion().sound(SoundType.METAL)), "electronics");
+                () -> new Laptop(com.l1ght.samidare.port.RegistryKeys.block().strength(0.8f).dynamicShape().noOcclusion().sound(SoundType.METAL)), "electronics");
     }
 
     private static <T extends Item> DeferredItem<T> item(String id, Supplier<T> factory) {
@@ -63,11 +63,11 @@ public final class Terminals {
     }
 
     public static int balance(Player player) {
-        return player.getInventory().items.stream().filter(stack -> stack.is(coin.get())).mapToInt(ItemStack::getCount).sum();
+        return player.getInventory().getNonEquipmentItems().stream().filter(stack -> stack.is(coin.get())).mapToInt(ItemStack::getCount).sum();
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("samidare", path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath("samidare", path);
     }
 
     public static void translations(int language, BiConsumer<String, String> add) {
@@ -84,14 +84,14 @@ public final class Terminals {
         public final Device device;
 
         private Handheld(Device device) {
-            super(new Item.Properties().stacksTo(1));
+            super(com.l1ght.samidare.port.RegistryKeys.item().stacksTo(1));
             this.device = device;
         }
 
         @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
             if (player instanceof ServerPlayer server) TerminalNetwork.open(server, device, hand, null, "");
-            return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
 
         @Override
@@ -102,7 +102,7 @@ public final class Terminals {
                 String selected = player.isSecondaryUseActive() && blockId.getNamespace().equals("samidare") ? blockId.getPath() : "";
                 TerminalNetwork.open(player, device, context.getHand(), null, selected);
             }
-            return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+            return (context.getLevel().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
     }
 
@@ -126,6 +126,7 @@ public final class Terminals {
         }
 
         private static double top(BlockGetter level, BlockPos pos, Direction facing) {
+            if (level == net.minecraft.world.level.EmptyBlockGetter.INSTANCE) return 0;
             var below = pos.below();
             var base = level.getBlockState(below);
             // A laptop cannot support another. Single-state views (e.g. Voxy opacity probes)
@@ -171,6 +172,7 @@ public final class Terminals {
         protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             // FacingBlock already aligns tagged desktops. The older four-foot check is for other supports.
             var shape = super.getShape(state, level, pos, context);
+            if (level == net.minecraft.world.level.EmptyBlockGetter.INSTANCE) return shape;
             return Tabletop.isTable(level.getBlockState(pos.below())) ? shape : shape.move(0, offset(state, level, pos), 0);
         }
 
@@ -180,8 +182,9 @@ public final class Terminals {
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
-                net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos adjacent) {
+        protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction side,
+            BlockPos adjacent, BlockState neighbor, net.minecraft.util.RandomSource random) {
             if (side == Direction.DOWN && !canSurvive(state, level, pos)) return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
             return state;
         }
@@ -189,7 +192,7 @@ public final class Terminals {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (player instanceof ServerPlayer server) TerminalNetwork.open(server, Device.LAPTOP, InteractionHand.MAIN_HAND, pos, "");
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         }
     }
 }

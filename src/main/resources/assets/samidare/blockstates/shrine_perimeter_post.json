@@ -1,0 +1,212 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post"
+      },
+      "when": {
+        "down": "false",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "south": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm"
+      },
+      "when": {
+        "down": "false",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_top"
+      },
+      "when": {
+        "down": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_top",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_top",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_top",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "south": "true",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_top"
+      },
+      "when": {
+        "down": "true",
+        "up": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_base"
+      },
+      "when": {
+        "down": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_base",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_base",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_base",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "south": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_base"
+      },
+      "when": {
+        "down": "false",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_middle"
+      },
+      "when": {
+        "down": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_middle",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_middle",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_middle",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "south": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shrine/shrine_perimeter_post_arm_middle"
+      },
+      "when": {
+        "down": "true",
+        "up": "true",
+        "west": "true"
+      }
+    }
+  ]
+}

@@ -38,8 +38,9 @@ public final class StreetLampLightBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+            net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, net.minecraft.core.Direction direction,
+            BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random) {
         var facing = state.getValue(FACING);
         if (direction == facing.getOpposite()
                 && (!(neighbor.getBlock() instanceof StreetLampBlock) || neighbor.getValue(FACING) != facing)) {
