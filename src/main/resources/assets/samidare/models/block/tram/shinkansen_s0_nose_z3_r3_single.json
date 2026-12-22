@@ -1,1 +1,170 @@
-{"ambientocclusion":false,"render_type":"minecraft:cutout","textures":{"particle":"samidare:block/tram/s0_cube_cab_0"},"loader":"neoforge:composite","children":{"part_000":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[-0.5168787,0.0,-0.0,0.5096875],[0.0,0.0099032,0.0249907,0.7153702],[0.0,0.3631178,-0.0006816,0.7409977]]},"textures":{"atlas6":"samidare:block/tram/s0_cube_cab_6","particle":"samidare:block/tram/s0_cube_cab_0"},"elements":[{"name":"08 · Continuous cab-to-coach roof profile/Formed shoulder transition","from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[12.21875,11.625,13.53125,12.5625],"texture":"#atlas6","tintindex":65280},"north":{"uv":[13.78125,11.625,15.09375,12.5625],"texture":"#atlas6","tintindex":130816}}}]},"part_001":{"ambientocclusion":false,"render_type":"minecraft:cutout","transform":{"matrix":[[-0.5168787,0.0,0.0,1.0071912],[0.0,0.0099032,0.0249907,0.7153702],[0.0,0.3631178,-0.0006816,0.7409977]]},"textures":{"atlas6":"samidare:block/tram/s0_cube_cab_6","particle":"samidare:block/tram/s0_cube_cab_0"},"elements":[{"name":"08 · Continuous cab-to-coach roof profile/Formed shoulder transition","from":[0,0,0],"to":[16,16,16],"shade":false,"rotation":{"axis":"y","angle":0,"origin":[0,0,0]},"faces":{"south":{"uv":[0.125,12.8125,1.4375,13.75],"texture":"#atlas6","tintindex":65280},"north":{"uv":[1.6875,12.8125,3.0,13.75],"texture":"#atlas6","tintindex":130816}}}]}},"item_render_order":["part_000","part_001"]}
+{
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "samidare:block/tram/s0_cube_cab_0"
+ },
+ "loader": "neoforge:composite",
+ "children": {
+  "part_000": {
+   "ambientocclusion": false,
+   "render_type": "minecraft:cutout",
+   "transform": {
+    "matrix": [
+     [
+      -0.5168787,
+      0.0,
+      -0.0,
+      0.5096875
+     ],
+     [
+      0.0,
+      0.0099032,
+      0.0249907,
+      0.7153702
+     ],
+     [
+      0.0,
+      0.3631178,
+      -0.0006816,
+      0.7409977
+     ]
+    ]
+   },
+   "textures": {
+    "atlas6": "samidare:block/tram/s0_cube_cab_6",
+    "particle": "samidare:block/tram/s0_cube_cab_0",
+    "sumi_tram_s0_cube_cab_11": "samidare:block/tram/s0_cube_cab_11"
+   },
+   "elements": [
+    {
+     "name": "08 · Continuous cab-to-coach roof profile/Formed shoulder transition",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "shade": false,
+     "rotation": {
+      "axis": "y",
+      "angle": 0,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     },
+     "faces": {
+      "south": {
+       "uv": [
+        12.21875,
+        11.625,
+        13.53125,
+        12.5625
+       ],
+       "texture": "#atlas6",
+       "tintindex": 65280
+      },
+      "north": {
+       "uv": [
+        13.28125,
+        13.53125,
+        13.53968934,
+        13.71287641
+       ],
+       "texture": "#sumi_tram_s0_cube_cab_11",
+       "tintindex": 130816
+      }
+     }
+    }
+   ]
+  },
+  "part_001": {
+   "ambientocclusion": false,
+   "render_type": "minecraft:cutout",
+   "transform": {
+    "matrix": [
+     [
+      -0.5168787,
+      0.0,
+      0.0,
+      1.0071912
+     ],
+     [
+      0.0,
+      0.0099032,
+      0.0249907,
+      0.7153702
+     ],
+     [
+      0.0,
+      0.3631178,
+      -0.0006816,
+      0.7409977
+     ]
+    ]
+   },
+   "textures": {
+    "atlas6": "samidare:block/tram/s0_cube_cab_6",
+    "particle": "samidare:block/tram/s0_cube_cab_0",
+    "sumi_tram_s0_cube_cab_11": "samidare:block/tram/s0_cube_cab_11"
+   },
+   "elements": [
+    {
+     "name": "08 · Continuous cab-to-coach roof profile/Formed shoulder transition",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "shade": false,
+     "rotation": {
+      "axis": "y",
+      "angle": 0,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     },
+     "faces": {
+      "south": {
+       "uv": [
+        0.125,
+        12.8125,
+        1.4375,
+        13.75
+       ],
+       "texture": "#atlas6",
+       "tintindex": 65280
+      },
+      "north": {
+       "uv": [
+        13.28125,
+        13.53125,
+        13.53968934,
+        13.71287641
+       ],
+       "texture": "#sumi_tram_s0_cube_cab_11",
+       "tintindex": 130816
+      }
+     }
+    }
+   ]
+  }
+ },
+ "item_render_order": [
+  "part_000",
+  "part_001"
+ ]
+}

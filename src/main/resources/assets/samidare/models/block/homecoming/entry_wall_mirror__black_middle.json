@@ -1,0 +1,201 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/coal",
+  "coal": "samidare:block/homecoming/coal",
+  "hall_mirror": "samidare:block/homecoming/hall_mirror",
+  "steel": "samidare:block/school/steel",
+  "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans"
+ },
+ "elements": [
+  {
+   "name": "stiles",
+   "from": [
+    2.5,
+    0.0,
+    0.0
+   ],
+   "to": [
+    3.0,
+    16.0,
+    1.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.5,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.5,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.46875,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.46875,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "stiles",
+   "from": [
+    13.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    13.5,
+    16.0,
+    1.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.5,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.5,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.46875,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.4375,
+      11.0,
+      0.46875,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "silvering",
+   "from": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    13.0,
+    16.0,
+    0.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#hall_mirror",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

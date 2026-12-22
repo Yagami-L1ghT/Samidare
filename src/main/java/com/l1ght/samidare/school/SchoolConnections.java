@@ -11,6 +11,9 @@ import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
 
 /** Local adjacency only. A missing neighbouring chunk means unknown, not an exposed edge. */
 final class SchoolConnections {
+    // Preserve the 0.1.7 ordinals: 0..3 dry segments, 4 fountain, 5 single stream.
+    static final int POUR=5;
+
     static BlockState read(LevelReader level, BlockPos pos) {
         if (level instanceof ServerLevel server) {
             var chunk = server.getChunkSource().getChunkNow(pos.getX()>>4, pos.getZ()>>4);
@@ -22,7 +25,8 @@ final class SchoolConnections {
         var action = b.spec.action();
         if (!action.connected()) return s;
         if (action==Action.TILE) return tile(b,s,level,pos);
-        if (action==Action.BASIN && b.pose(s).equals("pour") || action==Action.WINDOW && b.pose(s).equals("vent")) return s;
+        if (action==Action.PARTITION) return SchoolPartitions.resolve(b,s,level,pos);
+        if (action==Action.WINDOW && b.pose(s).equals("vent")) return s;
         var front=s.getValue(FACING);
         var x = front.getCounterClockWise();
         var start=b.anchorPos(s,pos);
@@ -34,6 +38,7 @@ final class SchoolConnections {
         boolean right=z.is(b) && z.getValue(FACING)==front && b.spec.cells()[b.part(z)][1]==0;
         int segment = !left && !right ? 0 : !left ? 1 : right ? 2 : 3;
         return switch (action) {
+            case BASIN -> b.withMode(s, (b.mode(s)>=POUR ? POUR : 0)+segment);
             case SEATS -> b.withMode(s, left && right ? 1 : 0);
             case BOARD -> b.withMode(s, b.mode(s)/4*4+segment);
             case WINDOW -> b.withMode(s, segment==0 ? 0 : segment+1);

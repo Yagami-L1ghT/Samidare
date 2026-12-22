@@ -1,0 +1,537 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/inox",
+  "inox": "samidare:block/homecoming/inox",
+  "pile_red": "samidare:block/homecoming/pile_red",
+  "rubber": "samidare:block/school/rubber",
+  "slate": "samidare:block/school/slate",
+  "steel": "samidare:block/school/steel",
+  "tea_red": "samidare:block/homecoming/tea_red",
+  "sumi_home_housing_service": "samidare:block/home/housing_service"
+ },
+ "elements": [
+  {
+   "name": "sole",
+   "from": [
+    3.0,
+    0.0,
+    6.5
+   ],
+   "to": [
+    13.0,
+    0.5,
+    11.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      4.5
+     ]
+    },
+    "north": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "head",
+   "from": [
+    3.5,
+    0.5,
+    7.0
+   ],
+   "to": [
+    13.0,
+    1.5,
+    11.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      9.5,
+      4.0
+     ]
+    },
+    "north": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      9.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      9.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "roller",
+   "from": [
+    4.0,
+    1.5,
+    9.5
+   ],
+   "to": [
+    12.5,
+    2.0,
+    10.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#pile_red",
+     "uv": [
+      0.0,
+      0.0,
+      8.5,
+      2.0
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      7.625,
+      11.5,
+      8.15625,
+      11.53125
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      7.625,
+      11.5,
+      8.15625,
+      11.53125
+     ]
+    }
+   }
+  },
+  {
+   "name": "knuckle",
+   "from": [
+    6.5,
+    1.5,
+    8.0
+   ],
+   "to": [
+    9.5,
+    2.5,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "tube",
+   "from": [
+    7.5,
+    2.5,
+    8.0
+   ],
+   "to": [
+    8.5,
+    3.0,
+    9.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      15.0,
+      1.0,
+      15.5
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      15.0,
+      1.0,
+      15.5
+     ]
+    },
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      15.0,
+      1.0,
+      15.5
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      15.0,
+      1.0,
+      15.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "tube",
+   "from": [
+    7.5,
+    3.5,
+    8.0
+   ],
+   "to": [
+    8.5,
+    16.0,
+    9.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      14.5
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      14.5
+     ]
+    },
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      14.5
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      14.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "band",
+   "from": [
+    7.0,
+    3.0,
+    8.0
+   ],
+   "to": [
+    9.0,
+    3.5,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#tea_red",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "wheel",
+   "from": [
+    4.0,
+    0.5,
+    6.5
+   ],
+   "to": [
+    5.0,
+    1.5,
+    7.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "wheel",
+   "from": [
+    11.0,
+    0.5,
+    6.5
+   ],
+   "to": [
+    12.0,
+    1.5,
+    7.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

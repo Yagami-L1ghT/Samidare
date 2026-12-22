@@ -1,0 +1,395 @@
+{
+  "textures": {
+    "particle": "#label",
+    "label": "samidare:item/vending/drink_soda"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        17,
+        -28,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.16,
+        1.16,
+        1.16
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.7,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        14,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.51,
+        0.51,
+        0.51
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        155,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.53,
+        0.53,
+        0.53
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.51,
+        0.51,
+        0.51
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        155,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.53,
+        0.53,
+        0.53
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "foot",
+      "from": [
+        5.5,
+        2.75,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.25,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            10.0,
+            5.0,
+            15.0
+          ],
+          "texture": "#label"
+        }
+      }
+    },
+    {
+      "name": "print",
+      "from": [
+        5.0,
+        3.25,
+        5.0
+      ],
+      "to": [
+        11.0,
+        12.25,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            9.0
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            0.0,
+            12.0,
+            9.0
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            6.0,
+            9.0
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            0.0,
+            12.0,
+            9.0
+          ],
+          "texture": "#label"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            10.0,
+            6.0,
+            16.0
+          ],
+          "texture": "#label"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            10.0,
+            6.0,
+            16.0
+          ],
+          "texture": "#label"
+        }
+      }
+    },
+    {
+      "name": "rim",
+      "from": [
+        5.5,
+        12.25,
+        5.5
+      ],
+      "to": [
+        10.5,
+        12.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            9.5,
+            5.0,
+            10.0
+          ],
+          "texture": "#label"
+        }
+      }
+    },
+    {
+      "name": "lid",
+      "from": [
+        5.25,
+        12.75,
+        5.25
+      ],
+      "to": [
+        10.75,
+        13.25,
+        10.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            9.0,
+            5.5,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            9.0,
+            5.5,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            9.0,
+            5.5,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            9.0,
+            5.5,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "up": {
+          "uv": [
+            6.0,
+            10.0,
+            11.5,
+            15.5
+          ],
+          "texture": "#label"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            10.0,
+            5.5,
+            15.5
+          ],
+          "texture": "#label"
+        }
+      }
+    }
+  ]
+}

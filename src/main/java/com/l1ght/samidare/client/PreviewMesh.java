@@ -1,6 +1,8 @@
 package com.l1ght.samidare.client;
 
 import com.l1ght.samidare.placement.BuildItem;
+import com.l1ght.samidare.home.HomeBlock;
+import com.l1ght.samidare.home.ToolRail;
 import com.l1ght.samidare.tabletop.SurfaceStore;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -40,8 +42,10 @@ record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
             var delta = pos.subtract(origin);
             watch = watch.minmax(new AABB(pos));
             var model = mc.getBlockRenderer().getBlockModel(state);
+            if (cell.insert() != null) model = mc.getModelManager().getModel(TabletopModel.model(
+                    cell.insert().family().view(cell.insert().view()).modelPath()));
             // Do not reuse an existing item's edited number/view or register a projected tree in SRA.
-            ModelData data = SurfaceStore.small(state) && model instanceof TabletopModel table
+            ModelData data = cell.insert() != null ? ModelData.EMPTY : SurfaceStore.small(state) && model instanceof TabletopModel table
                     ? table.previewData(state) : model.getModelData(mc.level, pos, state,
                     state.getBlock() instanceof com.l1ght.samidare.urban.StreetBlock
                             ? com.l1ght.samidare.client.sra.StreetDetail.PREVIEW : ModelData.EMPTY);
@@ -53,7 +57,18 @@ record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
                     faces.addAll(model.getQuads(state, d < 0 ? null : Direction.from3DDataValue(d), random, data, layer));
                 }
             }
+            if (state.getBlock() instanceof HomeBlock b && b.id.equals(ToolRail.ID) && b.mode(state) >= 2) {
+                // The bare shelf is a shared, uncullable multipart component. Strip it
+                // once when the aim changes; don't draw the whole shelf over the real one.
+                var bare = b.with(state, 0);
+                var shelf = mc.getBlockRenderer().getBlockModel(bare);
+                var shared = new java.util.HashSet<>(shelf.getQuads(bare, null, RandomSource.create(seed), ModelData.EMPTY, null));
+                faces.removeIf(shared::contains);
+            }
             if (faces.isEmpty()) continue;
+            if (cell.insert() != null && cell.insert().turn()!=0)
+                faces.replaceAll(q -> TabletopModel.rotatePreview(q,cell.insert().turn()));
+            if (cell.diagonal()) faces.replaceAll(q -> TabletopModel.rotatePreview(q,4));
             parts.add(new Part(delta, faces));
             double x0=Double.POSITIVE_INFINITY, y0=x0, z0=x0, x1=-x0, y1=-y0, z1=-z0;
             for (var q : faces) {

@@ -44,7 +44,14 @@ public final class SignTextPackets {
 
     public static void open(ServerPlayer player, BlockPos pos) {
         WritableSignBlockEntity sign = target(player, pos);
-        if (sign != null) Messages.sendToPlayer(player, new Open(pos, sign.text, sign.color, sign.glowing, sign.size, sign.style));
+        if (sign == null) return;
+        String text = sign.text;
+        if (sign.getBlockState().getBlock() instanceof WritableSignBlock block && block.isTofu()) {
+            if (text.isEmpty()) text = WritableSignBlock.HOUSE_PRINT;
+            else if (!text.contains("\n") && text.length() + WritableSignBlock.HOUSE_CAPTION.length() + 1 <= LIMIT)
+                text = WritableSignBlock.HOUSE_CAPTION + "\n" + text;
+        }
+        Messages.sendToPlayer(player, new Open(pos, text, sign.color, sign.glowing, sign.size, sign.style));
     }
 
     static String clip(String text) {
@@ -77,6 +84,9 @@ public final class SignTextPackets {
         for (int i = 0; i < length; i++) {
             if (!level.mayInteract(player, root.relative(along, i))) return;
         }
+        // An unprinted module must remain compatible with an existing custom run.
+        if (block.isTofu() && (WritableSignBlock.HOUSE_PRINT.equals(text) || WritableSignBlock.HOUSE_NAME.equals(text)) && payload.style.equals(BoardStyle.DEFAULT)
+                && payload.color == block.ink && !payload.glowing && payload.size == .8f) text = "";
         sign.text = text;
         sign.color = payload.color;
         sign.glowing = payload.glowing;

@@ -84,7 +84,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     private CityFixtureBlock(Properties properties, CityFixtures.Spec spec, IntegerProperty part, IntegerProperty pose) {
-        super(properties.dynamicShape().lightLevel(state -> ((CityFixtureBlock) state.getBlock()).light(state)),
+        super(withLight(properties.dynamicShape(), spec, part, pose),
                 1, 1, properties(spec, part, pose));
         this.spec = spec;
         this.layout = spec.layout();
@@ -492,13 +492,23 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
         return isSignalSource(state) && (pose(state).equals("accepted") || pose(state).equals("calling")) ? 15 : 0;
     }
 
-    private int light(BlockState state) {
-        if (spec == null) return 0;
-        return switch (spec.id()) {
-            case "purikura_booth" -> pose(state).endsWith("lit") && layout(state).y(part(state)) == 1 ? 10 : 0;
-            case "yakitori_charcoal_grill" -> pose(state).equals("embers") ? 8 : 0;
-            default -> 0;
-        };
+    // State emission is computed before super() returns. Read only the constructor inputs here.
+    private static Properties withLight(Properties properties, CityFixtures.Spec spec,
+                                        IntegerProperty part, IntegerProperty pose) {
+        if (spec.id().equals("yakitori_charcoal_grill")) {
+            int embers = spec.sequence().indexOf("embers");
+            return properties.lightLevel(s -> s.getValue(pose) == embers ? 8 : 0);
+        }
+        if (spec.id().equals("purikura_booth")) {
+            var grid = spec.layout();
+            int oldSize = spec.legacyCells();
+            return properties.lightLevel(s -> {
+                int cell = s.getValue(part);
+                int row = cell < oldSize ? spec.legacy_layout().y(cell) : grid.y(cell - oldSize);
+                return row == 1 && spec.sequence().get(s.getValue(pose)).endsWith("lit") ? 10 : 0;
+            });
+        }
+        return properties;
     }
 
     @Override

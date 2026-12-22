@@ -1,0 +1,693 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/coal",
+  "coal": "samidare:block/homecoming/coal",
+  "keys_black": "samidare:block/homecoming/keys_black",
+  "mouse_graphite": "samidare:block/homecoming/mouse_graphite",
+  "steel": "samidare:block/school/steel",
+  "sumi_appliance_fridge_packed_goods": "samidare:block/appliance/fridge_packed_goods",
+  "sumi_home_housing_service": "samidare:block/home/housing_service",
+  "sumi_home_housing_service_refuse": "samidare:block/home/housing_service_refuse"
+ },
+ "elements": [
+  {
+   "name": "keyboard",
+   "from": [
+    0.5,
+    0.0,
+    5.5
+   ],
+   "to": [
+    11.0,
+    0.5,
+    10.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      5.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      2.125,
+      11.125,
+      2.78125,
+      11.4375
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      11.6875,
+      15.625,
+      12.34375,
+      15.9375
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      14.75,
+      15.6875,
+      15.40625,
+      15.71875
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      14.75,
+      15.6875,
+      15.40625,
+      15.71875
+     ]
+    }
+   }
+  },
+  {
+   "name": "keys",
+   "from": [
+    0.5,
+    0.5,
+    6.0
+   ],
+   "to": [
+    11.0,
+    1.0,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#keys_black",
+     "uv": [
+      3.0,
+      4.0,
+      13.5,
+      12.0
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      14.75,
+      15.6875,
+      15.40625,
+      15.71875
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      14.75,
+      15.6875,
+      15.40625,
+      15.71875
+     ]
+    }
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    13.5,
+    0.0,
+    6.0
+   ],
+   "to": [
+    14.5,
+    1.0,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_service_refuse",
+     "uv": [
+      1.3125,
+      13.0,
+      1.5625,
+      13.0625
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_service_refuse",
+     "uv": [
+      1.3125,
+      13.0,
+      1.5625,
+      13.0625
+     ]
+    },
+    "down": {
+     "texture": "#sumi_home_housing_service_refuse",
+     "uv": [
+      1.3125,
+      13.0,
+      1.375,
+      13.25
+     ]
+    },
+    "up": {
+     "texture": "#mouse_graphite",
+     "uv": [
+      6.0,
+      0.0,
+      10.0,
+      16.0
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    13.0,
+    0.0,
+    6.5
+   ],
+   "to": [
+    13.5,
+    1.0,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    14.5,
+    0.0,
+    6.5
+   ],
+   "to": [
+    15.0,
+    1.0,
+    9.5
+   ],
+   "faces": {
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    13.146447,
+    0.006,
+    6.146447
+   ],
+   "to": [
+    13.5,
+    0.994,
+    6.853553
+   ],
+   "faces": {
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.353553,
+      0.707106
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.353553,
+      0.707106
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     13.5,
+     0.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    13.146447,
+    0.0,
+    6.146447
+   ],
+   "to": [
+    13.5,
+    1.0,
+    6.853553
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     13.5,
+     0.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    13.146447,
+    0.006,
+    9.5
+   ],
+   "to": [
+    13.853553,
+    0.994,
+    9.853553
+   ],
+   "faces": {
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      0.353553
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      0.353553
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     13.5,
+     0.0,
+     9.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    13.146447,
+    0.0,
+    9.5
+   ],
+   "to": [
+    13.853553,
+    1.0,
+    9.853553
+   ],
+   "faces": {
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     13.5,
+     0.0,
+     9.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    14.146447,
+    0.006,
+    6.146447
+   ],
+   "to": [
+    14.853553,
+    0.994,
+    6.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      0.353553
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      0.353553
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     14.5,
+     0.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    14.146447,
+    0.0,
+    6.146447
+   ],
+   "to": [
+    14.853553,
+    1.0,
+    6.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     14.5,
+     0.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    14.5,
+    0.006,
+    9.146447
+   ],
+   "to": [
+    14.853553,
+    0.994,
+    9.853553
+   ],
+   "faces": {
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.353553,
+      0.707106
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.353553,
+      0.707106
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     14.5,
+     0.0,
+     9.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "mouse",
+   "from": [
+    14.5,
+    0.0,
+    9.146447
+   ],
+   "to": [
+    14.853553,
+    1.0,
+    9.853553
+   ],
+   "faces": {
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.707106,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     14.5,
+     0.0,
+     9.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "wheel",
+   "from": [
+    14.0,
+    1.0,
+    7.0
+   ],
+   "to": [
+    14.5,
+    1.5,
+    7.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/coal",
+  "coal": "samidare:block/homecoming/coal",
+  "dock_pads": "samidare:block/homecoming/dock_pads",
+  "gun": "samidare:block/homecoming/gun",
+  "led": "samidare:block/school/led",
+  "slate": "samidare:block/school/slate",
+  "void": "samidare:block/school/void",
+  "sumi_home_housing_service": "samidare:block/home/housing_service"
+ },
+ "elements": [
+  {
+   "name": "dock",
+   "from": [
+    4.5,
+    0.0,
+    0.0
+   ],
+   "to": [
+    11.5,
+    4.5,
+    3.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      1.375,
+      15.625,
+      1.5625,
+      15.90625
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      1.375,
+      15.625,
+      1.5625,
+      15.90625
+     ]
+    },
+    "down": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      12.875,
+      14.8125,
+      13.3125,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      12.875,
+      14.8125,
+      13.3125,
+      15.0
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      14.3125,
+      12.0625,
+      14.75,
+      12.34375
+     ]
+    },
+    "south": {
+     "texture": "#gun",
+     "uv": [
+      9.0,
+      11.5,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "dock",
+   "from": [
+    5.0,
+    1.0,
+    3.0
+   ],
+   "to": [
+    11.0,
+    3.0,
+    3.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#dock_pads",
+     "uv": [
+      2.0,
+      6.0,
+      14.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "dock",
+   "from": [
+    7.5,
+    3.5,
+    3.0
+   ],
+   "to": [
+    8.5,
+    4.0,
+    3.25
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#led",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -2,7 +2,8 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/tram/kit_hiroden",
-  "particle": "samidare:block/tram/kit_hiroden"
+  "particle": "samidare:block/tram/kit_hiroden",
+  "mill_roof": "samidare:block/structure/roof"
  },
  "elements": [
   {
@@ -89,21 +90,12 @@
    "faces": {
     "north": {
      "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.9
      ],
-     "texture": "#body"
-    },
-    "south": {
-     "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
-     ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "east": {
      "uv": [
@@ -125,21 +117,21 @@
     },
     "up": {
      "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.9
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "down": {
      "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.9
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     }
    }
   },
@@ -200,15 +192,6 @@
       14.0
      ],
      "texture": "#body"
-    },
-    "down": {
-     "uv": [
-      0.0,
-      10.375,
-      4.0,
-      14.0
-     ],
-     "texture": "#body"
     }
    }
   },
@@ -262,15 +245,6 @@
      "texture": "#body"
     },
     "up": {
-     "uv": [
-      0.0,
-      11.0,
-      4.0,
-      14.0
-     ],
-     "texture": "#body"
-    },
-    "down": {
      "uv": [
       0.0,
       11.0,

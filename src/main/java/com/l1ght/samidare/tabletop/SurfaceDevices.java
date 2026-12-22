@@ -17,10 +17,17 @@ public final class SurfaceDevices {
     private static final Map<BlockState,AABB> FEET = new ConcurrentHashMap<>();
     private static AABB feet(BlockState state) {
         Direction f=state.getValue(HorizontalDirectionalBlock.FACING);
+        if (state.getBlock() instanceof com.l1ght.samidare.home.HomeBlock)f=f.getOpposite();
         double[] box=switch (Tabletop.id(state)) {
+            case "serving_tray" -> new double[]{2,0,2.5,14,1,13.5};
+            case "induction_hob" -> new double[]{2,0,2,14,1,14};
+            case "microwave_oven" -> new double[]{2.5,0,4,13.5,1,11.5};
+            case "counter_water_filter", "bedside_lamp" -> new double[]{5,0,5,11,1,11};
+            case "game_console","wifi_router","home_telephone" -> new double[]{2.5,0,4.5,13.5,1,11.5};
+            case "electric_kettle","pop_up_toaster","drip_coffee_maker","rice_cooker" -> new double[]{3,0,4,13,1,13};
             case "vinyl_turntable" -> new double[]{2.5,0,2.5,13.5,1,13.5};
             case "build_laptop" -> new double[]{2.75,0,5,13.25,1,13};
-            case "fan_desk" -> new double[]{4,0,4,12,1,12};
+            case "fan_desk" -> new double[]{4.75,0,5.25,11.25,0.75,11.85};
             case "desk_lamp" -> new double[]{4.8,0,3.57,11.2,1,10};
             case "television","monitor" -> new double[]{3,0,6.4,13,1,10.6};
             case "aero_aquarium" -> new double[]{1,0,3,15,1,13};
@@ -38,10 +45,18 @@ public final class SurfaceDevices {
     }
     public static double height(BlockState state, BlockState below) {
         if (!Tabletop.isDevice(state) || !Tabletop.isTable(below)) return -1;
+        if (below.getBlock() instanceof com.l1ght.samidare.home.HomeBlock shelf && shelf.id.equals("microwave_hutch")) {
+            if (!Tabletop.id(state).equals("microwave_oven") || state.getValue(HorizontalDirectionalBlock.FACING)!=below.getValue(HorizontalDirectionalBlock.FACING))return -1;
+            return shelf.mode(below)==0?1:-1;
+        }
+        if (Tabletop.isDevice(below))return -1; // No unbounded chains of dependent heights.
         return SurfaceGeometry.height(below, FEET.computeIfAbsent(state,SurfaceDevices::feet));
     }
     public static double offset(BlockState state,BlockGetter level,BlockPos pos) {
         if (!Tabletop.isDevice(state)) return 0;
+        // Never request a live chunk from a server lighting worker. A surface appliance
+        // is non-occluding at both heights. Chunk views still supply their own geometry.
+        if (level instanceof net.minecraft.server.level.ServerLevel server && !server.getServer().isSameThread()) return 0;
         double h=height(state,level.getBlockState(pos.below()));
         return h<=0?0:h/16-1;
     }

@@ -18,6 +18,7 @@ abstract class RoofBackingRefreshMixin {
                                          int flags, CallbackInfo callback) {
         if (level instanceof ClientLevel clientLevel) {
             RoofWallModel.refreshStack(clientLevel, pos);
+            com.l1ght.samidare.client.ApartmentFinish.changed(clientLevel, pos, before, after);
             com.l1ght.samidare.client.PlacementPreview.changed(clientLevel, pos);
             com.l1ght.samidare.client.terminal.TerminalClient.guideBlockChanged(clientLevel, pos);
         }

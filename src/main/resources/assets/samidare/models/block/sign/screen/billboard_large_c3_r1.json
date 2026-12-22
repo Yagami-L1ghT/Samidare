@@ -2,7 +2,8 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/sign/screen",
-  "particle": "samidare:block/sign/screen"
+  "particle": "samidare:block/sign/screen",
+  "sumi_sign_sign": "samidare:block/sign/sign"
  },
  "elements": [
   {
@@ -29,12 +30,12 @@
     },
     "south": {
      "uv": [
-      1.0625,
-      0.0625,
+      0.21875,
+      11.1875,
       1.1875,
-      0.1875
+      12.1875
      ],
-     "texture": "#body"
+     "texture": "#sumi_sign_sign"
     },
     "east": {
      "uv": [
@@ -62,30 +63,30 @@
    "faces": {
     "north": {
      "uv": [
-      2.0625,
-      0.0625,
-      2.1875,
-      0.1875
+      0.03125,
+      12.875,
+      0.11875,
+      13.875
      ],
-     "texture": "#body"
+     "texture": "#sumi_sign_sign"
     },
     "east": {
      "uv": [
-      2.8125,
-      0.0625,
-      2.9375,
-      0.1875
+      2.03125,
+      10.96875,
+      2.0625,
+      11.96875
      ],
-     "texture": "#body"
+     "texture": "#sumi_sign_sign"
     },
     "west": {
      "uv": [
-      2.8125,
-      0.0625,
-      2.9375,
-      0.1875
+      2.03125,
+      10.96875,
+      2.0625,
+      11.96875
      ],
-     "texture": "#body"
+     "texture": "#sumi_sign_sign"
     }
    }
   }
