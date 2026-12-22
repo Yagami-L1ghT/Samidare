@@ -46,11 +46,18 @@ public final class SchoolBlock extends MultiBlock {
             var result = new ArrayList<Property<?>>(2);
             if (part != null) result.add(part);
             if (mode != null) result.add(mode);
-            if (hasEdge(spec)) result.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED);
+            if (spec.action().powered()) result.add(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED);
             return result.toArray(Property<?>[]::new);
         }
     }
-    private static boolean hasEdge(Spec spec) { return spec.action().powered() && spec.action()!=Action.LIGHT; }
+    // BlockState caches emission inside super(), before this.layout exists. Capture the property itself.
+    private static Properties configure(Properties p, Spec spec, Layout layout) {
+        if (spec.action()==Action.LIGHT || spec.action()==Action.SENSOR) {
+            var mode=layout.mode();
+            p.lightLevel(s -> s.getValue(mode)==0 ? 0 : 15);
+        }
+        return p;
+    }
     final Spec spec;
     private final Layout layout;
     private final int[] canonical;
@@ -60,11 +67,11 @@ public final class SchoolBlock extends MultiBlock {
     SchoolBlock(Properties p, Spec spec) { this(p, spec, new Layout(spec)); }
     private SchoolBlock(Properties p, Spec spec, Layout layout) {
         // MultiBlockItem owns preview, placement validation, rollback, single drop and deferred cleanup.
-        super(p, 1, 1, layout.properties(spec));
+        super(configure(p, spec, layout), 1, 1, layout.properties(spec));
         this.spec = spec;
         this.layout = layout;
         registerDefaultState(withMode(memberAt(defaultBlockState(), 0), 0));
-        if (hasEdge(spec)) registerDefaultState(defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED, false));
+        if (spec.action().powered()) registerDefaultState(defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED, false));
         int count = spec.cells().length;
         canonical = new int[spec.shapes().length];
         java.util.Arrays.fill(canonical, -1);
@@ -103,6 +110,25 @@ public final class SchoolBlock extends MultiBlock {
     @Override public BlockPos anchorPos(BlockState s, BlockPos pos) {
         return pos.subtract(offsets[s.getValue(FACING).get2DDataValue()][part(s)]);
     }
+    public boolean needsJoinRefresh(BlockState s) {
+        return spec.action()==Action.PARTITION || spec.action()==Action.BASIN
+                || spec.action()==Action.LIGHT && mode(s)!=0;
+    }
+    public BlockState refreshJoin(ServerLevel level, BlockPos pos, BlockState s) {
+        if (spec.action()==Action.PARTITION || spec.action()==Action.BASIN) {
+            return SchoolConnections.resolve(this,s,level,pos);
+        }
+        if (spec.action()==Action.LIGHT && mode(s)!=0) {
+            var anchor=anchorPos(s,pos);
+            if (level.hasChunkAt(anchor)) level.scheduleTick(anchor.immutable(),this,1);
+        }
+        return s;
+    }
+    @Override public boolean memberMatches(BlockState state, BlockState group, BlockPos p, BlockPos anchor) {
+        // Both cells of a vertical panel keep their anchor even as one corner rotates before the other.
+        if (spec.action()==Action.PARTITION) return state.is(this) && anchorPos(state,p).equals(anchor);
+        return super.memberMatches(state,group,p,anchor);
+    }
     @Override public List<BlockPos> cells(Direction front, BlockPos origin) {
         BlockPos[] grid = offsets[front.get2DDataValue()];
         if (grid.length == 1) return List.of(origin);
@@ -118,6 +144,12 @@ public final class SchoolBlock extends MultiBlock {
             case CURTAIN -> withMode(result, (mode(s)+15)%30);
             case SLIDE, SATCHEL -> mode(s) == 0 ? result : withMode(result, 3-mode(s));
             case STALL -> withMode(result, (mode(s)+3)%6);
+            case PARTITION -> SchoolPartitions.mirror(this,result);
+            case BASIN -> withMode(result, switch (mode(s)) {
+                case 1, 3 -> 4-mode(s);
+                case 6, 8 -> 14-mode(s);
+                default -> mode(s);
+            });
             case SWITCH -> spec.modes().size()==4 && (mode(s)==1 || mode(s)==2) ? withMode(result, 3-mode(s)) : result;
             default -> result;
         };
@@ -151,7 +183,8 @@ public final class SchoolBlock extends MultiBlock {
         Direction front = spec.mount()==Mount.WALL ? EdgePlacement.mountedFront(c) : EdgePlacement.front(c);
         var prev = pos.relative(c.getClickedFace().getOpposite());
         var level = c.getLevel();
-        if ((spec.action().connected() || spec.action()==Action.CURTAIN) && level.hasChunkAt(prev)) {
+        if (spec.action()!=Action.PARTITION && (spec.action().connected() || spec.action()==Action.CURTAIN)
+                && level.hasChunkAt(prev)) {
             var other = level.getBlockState(prev);
             if (other.is(this)) front = other.getValue(FACING);
         }

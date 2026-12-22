@@ -2,6 +2,7 @@ package com.l1ght.samidare.registry;
 
 import com.l1ght.samidare.platform.Entries;
 import com.l1ght.samidare.platform.Entries.Ref;
+import com.l1ght.samidare.block.Trueno;
 import com.l1ght.samidare.tabletop.Tabletop;
 
 import com.l1ght.samidare.Samidare;
@@ -11,6 +12,8 @@ import com.l1ght.samidare.block.AeroChairBlock;
 import com.l1ght.samidare.block.AeroJellyGlassBlock;
 import com.l1ght.samidare.block.AuroraPaneBlock;
 import com.l1ght.samidare.block.ColorMultiBlock;
+import com.l1ght.samidare.vending.Drink;
+import com.l1ght.samidare.vending.DrinkVendingBlock;
 import com.l1ght.samidare.block.ApplianceBlocks;
 import com.l1ght.samidare.block.BathtubBlock;
 import com.l1ght.samidare.block.BusShelterBlock;
@@ -19,6 +22,7 @@ import com.l1ght.samidare.block.LargeTelevisionBlock;
 import com.l1ght.samidare.block.DiningTableBlock;
 import com.l1ght.samidare.block.FurnitureBedBlock;
 import com.l1ght.samidare.block.FurnitureSeat;
+import com.l1ght.samidare.home.RollerCargo;
 import com.l1ght.samidare.block.MeshPostBlock;
 import com.l1ght.samidare.block.UsableFurnitureBlock;
 import com.l1ght.samidare.board.StationSignBlock;
@@ -92,6 +96,10 @@ public final class SamidareContent {
 
     private static final Entries<net.minecraft.world.entity.EntityType<?>> ENTITIES =
             new Entries<>(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE);
+    public static final Ref<net.minecraft.world.entity.EntityType<RollerCargo>> ROLLER_CARGO =
+            ENTITIES.register("roller_cargo", () -> net.minecraft.world.entity.EntityType.Builder
+                    .<RollerCargo>of(RollerCargo::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(.34f, .3f).fireImmune().noSummon().clientTrackingRange(4).updateInterval(2).build("samidare:roller_cargo"));
     public static final Ref<net.minecraft.world.entity.EntityType<FurnitureSeat>> FURNITURE_SEAT =
             ENTITIES.register("furniture_seat", () -> net.minecraft.world.entity.EntityType.Builder
                     .<FurnitureSeat>of(FurnitureSeat::new, net.minecraft.world.entity.MobCategory.MISC)
@@ -102,6 +110,9 @@ public final class SamidareContent {
     public static final Entries<Item> ITEMS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.ITEM);
     public static final Entries<CreativeModeTab> TABS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB);
     public static final Entries<BlockEntityType<?>> BLOCK_ENTITY_TYPES = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE);
+    public static final Ref<BlockEntityType<com.l1ght.samidare.home.HomeMemory>> HOME_BE =
+            BLOCK_ENTITY_TYPES.register("home_control", () -> BlockEntityType.Builder.of(com.l1ght.samidare.home.HomeMemory::new,
+                    com.l1ght.samidare.home.HomeCatalog.memoryBlocks()).build(null));
     public static final Ref<BlockEntityType<GroundLitterBlock.Entity>> GROUND_LITTER_BE =
             BLOCK_ENTITY_TYPES.register("ground_litter", () -> BlockEntityType.Builder.of(GroundLitterBlock.Entity::new,
                     java.util.Arrays.stream(GroundLitterBlock.Material.values())
@@ -156,6 +167,9 @@ public final class SamidareContent {
             () -> new StationSignBlock(decoration(), false));
     private static final Ref<StationSignBlock> HANGING_STATION_SIGN = BLOCKS.register("tram_station_name_sign_hanging",
             () -> new StationSignBlock(decoration(), true));
+    public static final Ref<BlockEntityType<Trueno.Hinges>> TRUENO_BE =
+            BLOCK_ENTITY_TYPES.register("ae86_hinges", () -> BlockEntityType.Builder.of(Trueno.Hinges::new,
+                    BLOCKS_BY_ID.get("ae86_trueno").get()).build(null));
     public static final Ref<BlockEntityType<BoardBlockEntity>> BOARD_BE =
             BLOCK_ENTITY_TYPES.register("board", () -> BlockEntityType.Builder.of(BoardBlockEntity::new,
                     BOARD_SIGN.get(), BOARD_BLACK.get(), BOARD_WHITE.get(), STANDING_BLACK.get(), STANDING_WHITE.get(),
@@ -232,6 +246,8 @@ public final class SamidareContent {
         com.l1ght.samidare.terminal.Terminals.register();
         com.l1ght.samidare.music.MusicPlayers.register();
         com.l1ght.samidare.school.SchoolCatalog.register();
+        com.l1ght.samidare.home.HomeCatalog.register();
+        com.l1ght.samidare.home.DistrictCatalog.register();
         boolean createLoaded = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("create");
         if (createLoaded) com.l1ght.samidare.compat.create.CreateCompat.init();
         BLOCKS.publish();
@@ -333,10 +349,11 @@ public final class SamidareContent {
         registerBlock("konbini_register", () -> new CountertopApplianceBlock(common().dynamicShape(), CountertopApplianceBlock.Kind.REGISTER), "commerce");
         registerBlock("konbini_hot_case", () -> new CountertopApplianceBlock(decoration().dynamicShape(), CountertopApplianceBlock.Kind.HOT_CASE), "commerce");
         registerBlock("konbini_oden", () -> new CountertopApplianceBlock(decoration().dynamicShape(), CountertopApplianceBlock.Kind.ODEN), "commerce");
-        registerBlock("vending_drink_1x2", () -> vending(1), "municipal");
-        registerBlock("vending_coffee_1x2", () -> vending(1), "municipal");
-        registerBlock("vending_drink_2x2", () -> vending(2), "municipal");
+        registerBlock("vending_drink_1x2", () -> new DrinkVendingBlock(decoration(), DrinkVendingBlock.Model.NARROW), "municipal");
+        registerBlock("vending_coffee_1x2", () -> new DrinkVendingBlock(decoration(), DrinkVendingBlock.Model.COFFEE), "municipal");
+        registerBlock("vending_drink_2x2", () -> new DrinkVendingBlock(decoration(), DrinkVendingBlock.Model.WIDE), "municipal");
         registerBlock("vending_snack_2x2", () -> vending(2), "municipal");
+        Drink.register();
         registerBlock("rail_red_straight", () -> new RedRailBlock(decoration(), RedRailBlock.Part.STRAIGHT), "roads_traffic");
         registerBlock("rail_red_ramp", () -> new RampRailBlock(decoration()), "roads_traffic");
         registerBlock("rail_red_end_left", () -> new RedRailBlock(decoration(), RedRailBlock.Part.LEFT), "roads_traffic");
@@ -476,6 +493,7 @@ public final class SamidareContent {
             return new com.l1ght.samidare.block.ConcreteJoinBlock(properties,
                     asset.id().startsWith("concrete_fair_faced_beam"), asset.boxes());
         }
+        if (asset.id().equals("ae86_trueno")) return new Trueno(properties.noOcclusion());
         var appliance = ApplianceBlocks.create(asset, properties);
         if (appliance != null) return appliance;
         if (com.l1ght.samidare.block.RoadSignBlock.handles(asset.id(), asset.family())) {
@@ -544,10 +562,12 @@ public final class SamidareContent {
         if (com.l1ght.samidare.board.WritableSignBlock.writable(asset.id())) {
             boolean powered = asset.style() == ExportedBlocks.Style.POWERED;
             if (powered) properties.lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? asset.light() : 0);
-            var run = asset.id().equals("shop_sign_horizontal") ? com.l1ght.samidare.board.WritableSignBlock.Run.HORIZONTAL
+            boolean tofu = com.l1ght.samidare.board.WritableSignBlock.TOFU.equals(asset.id());
+            if (tofu) properties.lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? asset.light() : 0);
+            var run = tofu || asset.id().equals("shop_sign_horizontal") ? com.l1ght.samidare.board.WritableSignBlock.Run.HORIZONTAL
                     : asset.id().equals("shop_sign_vertical") ? com.l1ght.samidare.board.WritableSignBlock.Run.VERTICAL
                     : com.l1ght.samidare.board.WritableSignBlock.Run.NONE;
-            return new com.l1ght.samidare.board.WritableSignBlock(properties, run, powered, asset.boxes()[0]).plane(asset.id());
+            return new com.l1ght.samidare.board.WritableSignBlock(properties, run, powered || tofu, asset.boxes()[0]).plane(asset.id());
         }
         switch (asset.id()) {
             case "phone_booth": return new com.l1ght.samidare.block.PhoneBoothBlock(properties);

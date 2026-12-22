@@ -1,0 +1,1555 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/amber",
+  "amber": "samidare:block/homecoming/amber",
+  "brass": "samidare:block/school/brass",
+  "door": "samidare:block/homecoming/door",
+  "flue_grate": "samidare:block/homecoming/flue_grate",
+  "heat_note": "samidare:block/homecoming/heat_note",
+  "inox": "samidare:block/homecoming/inox",
+  "pool": "samidare:block/school/pool",
+  "shell": "samidare:block/school/shell",
+  "silver": "samidare:block/school/silver",
+  "slate": "samidare:block/school/slate",
+  "steel": "samidare:block/school/steel",
+  "vent": "samidare:block/homecoming/vent",
+  "vermilion": "samidare:block/school/vermilion",
+  "warm": "samidare:block/homecoming/warm",
+  "sumi_appliance_appliance_kitchen": "samidare:block/appliance/appliance_kitchen",
+  "sumi_appliance_appliance_machines": "samidare:block/appliance/appliance_machines",
+  "sumi_appliance_fridge_packed_goods": "samidare:block/appliance/fridge_packed_goods"
+ },
+ "elements": [
+  {
+   "name": "bracket",
+   "from": [
+    1.5,
+    4.5,
+    0.0
+   ],
+   "to": [
+    15.0,
+    5.5,
+    0.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "bracket",
+   "from": [
+    1.5,
+    14.0,
+    0.0
+   ],
+   "to": [
+    15.0,
+    15.0,
+    0.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      13.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "shell",
+   "from": [
+    1.5,
+    4.5,
+    0.5
+   ],
+   "to": [
+    14.5,
+    15.5,
+    6.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_appliance_appliance_machines",
+     "uv": [
+      0.0625,
+      14.125,
+      0.8125,
+      15.5
+     ]
+    },
+    "east": {
+     "texture": "#sumi_appliance_appliance_machines",
+     "uv": [
+      0.0625,
+      12.625,
+      0.8125,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      0.0625,
+      15.5,
+      0.875,
+      15.875
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      4.5,
+      14.8125,
+      5.3125,
+      15.1875
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_appliance_kitchen",
+     "uv": [
+      10.4375,
+      13.3125,
+      12.0625,
+      14.6875
+     ]
+    },
+    "south": {
+     "texture": "#door",
+     "uv": [
+      3.0,
+      5.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "flue",
+   "from": [
+    2.5,
+    12.5,
+    6.5
+   ],
+   "to": [
+    13.5,
+    14.5,
+    7.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#flue_grate",
+     "uv": [
+      2.5,
+      6.0,
+      13.5,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "hood",
+   "from": [
+    2.5,
+    14.5,
+    6.5
+   ],
+   "to": [
+    13.5,
+    15.0,
+    7.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#silver",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#silver",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#silver",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#silver",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#silver",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "caution",
+   "from": [
+    3.0,
+    6.0,
+    6.5
+   ],
+   "to": [
+    7.0,
+    8.0,
+    6.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#heat_note",
+     "uv": [
+      0.0,
+      4.0,
+      16.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "intake",
+   "from": [
+    14.5,
+    6.0,
+    1.5
+   ],
+   "to": [
+    15.0,
+    8.0,
+    5.0
+   ],
+   "faces": {
+    "east": {
+     "texture": "#vent",
+     "uv": [
+      0.0,
+      0.0,
+      3.5,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.5
+     ]
+    },
+    "north": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    12.0,
+    6.5,
+    6.5
+   ],
+   "to": [
+    12.5,
+    7.0,
+    7.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#amber",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "pipe",
+   "from": [
+    3.0,
+    0.0,
+    2.5
+   ],
+   "to": [
+    4.0,
+    4.5,
+    3.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "collar",
+   "from": [
+    2.75,
+    3.0,
+    2.25
+   ],
+   "to": [
+    4.25,
+    4.0,
+    3.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "stem",
+   "from": [
+    3.0,
+    1.0,
+    3.5
+   ],
+   "to": [
+    4.0,
+    2.0,
+    4.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "valve",
+   "from": [
+    2.5,
+    1.25,
+    4.0
+   ],
+   "to": [
+    4.5,
+    1.75,
+    4.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#pool",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#pool",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#pool",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#pool",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#pool",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#pool",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "pipe",
+   "from": [
+    6.0,
+    0.0,
+    2.5
+   ],
+   "to": [
+    7.0,
+    4.5,
+    3.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "collar",
+   "from": [
+    5.75,
+    3.0,
+    2.25
+   ],
+   "to": [
+    7.25,
+    4.0,
+    3.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "stem",
+   "from": [
+    6.0,
+    1.0,
+    3.5
+   ],
+   "to": [
+    7.0,
+    2.0,
+    4.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "valve",
+   "from": [
+    5.5,
+    1.25,
+    4.0
+   ],
+   "to": [
+    7.5,
+    1.75,
+    4.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#vermilion",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#vermilion",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#vermilion",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#vermilion",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#vermilion",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#vermilion",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "pipe",
+   "from": [
+    9.0,
+    0.0,
+    2.5
+   ],
+   "to": [
+    10.0,
+    4.5,
+    3.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "collar",
+   "from": [
+    8.75,
+    3.0,
+    2.25
+   ],
+   "to": [
+    10.25,
+    4.0,
+    3.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "stem",
+   "from": [
+    9.0,
+    1.0,
+    3.5
+   ],
+   "to": [
+    10.0,
+    2.0,
+    4.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "valve",
+   "from": [
+    8.5,
+    1.25,
+    4.0
+   ],
+   "to": [
+    10.5,
+    1.75,
+    4.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "pipe",
+   "from": [
+    12.0,
+    0.0,
+    2.5
+   ],
+   "to": [
+    13.0,
+    4.5,
+    3.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "collar",
+   "from": [
+    11.75,
+    3.0,
+    2.25
+   ],
+   "to": [
+    13.25,
+    4.0,
+    3.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#brass",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "stem",
+   "from": [
+    12.0,
+    1.0,
+    3.5
+   ],
+   "to": [
+    13.0,
+    2.0,
+    4.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "valve",
+   "from": [
+    11.5,
+    1.25,
+    4.0
+   ],
+   "to": [
+    13.5,
+    1.75,
+    4.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

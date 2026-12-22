@@ -21,15 +21,18 @@ import com.l1ght.samidare.platform.Messages;
 /** A one-click yaw preference, never a request to modify the world. The vanilla use packet
  * still supplies the hit, reach, item and interaction. No packets for aiming or spinning. */
 public final class PlacementTurn {
-    public record Turn(InteractionHand hand, BlockPos support, Direction face, Direction look) implements Message {
+    public record Turn(InteractionHand hand, BlockPos support, Direction face, Direction look, boolean diagonal) implements Message {
+        public Turn(InteractionHand hand, BlockPos support, Direction face, Direction look) {
+            this(hand,support,face,look,false);
+        }
         static final Type<Turn> TYPE = new Type<>(new ResourceLocation(Samidare.MOD_ID, "placement_turn"));
         static final StreamCodec<FriendlyByteBuf, Turn> CODEC = StreamCodec.of(
-                (b, t) -> b.writeEnum(t.hand).writeBlockPos(t.support).writeEnum(t.face).writeEnum(t.look),
-                b -> new Turn(b.readEnum(InteractionHand.class), b.readBlockPos(), b.readEnum(Direction.class), b.readEnum(Direction.class)));
+                (b, t) -> b.writeEnum(t.hand).writeBlockPos(t.support).writeEnum(t.face).writeEnum(t.look).writeBoolean(t.diagonal),
+                b -> new Turn(b.readEnum(InteractionHand.class), b.readBlockPos(), b.readEnum(Direction.class), b.readEnum(Direction.class), b.readBoolean()));
         @Override public Type<Turn> type() { return TYPE; }
     }
     private record Pending(Turn turn, Item item, long tick) {}
-    private record Click(InteractionHand hand, Vec3 point, Direction look) {}
+    private record Click(InteractionHand hand, Vec3 point, Direction look, boolean diagonal) {}
     // Pending is server-thread only. Client and integrated server have distinct player objects.
     private static final Map<ServerPlayer, Pending> PENDING = new WeakHashMap<>();
     private static final Map<Player, Click> ACTIVE = Collections.synchronizedMap(new WeakHashMap<>());
@@ -53,11 +56,18 @@ public final class PlacementTurn {
         if (pending == null || player.level().getGameTime() - pending.tick > 3) return;
         var turn = pending.turn;
         if (pending.item == event.getItemStack().getItem() && event.getHand() == turn.hand
-                && event.getPos().equals(turn.support) && event.getFace() == turn.face) bind(event, turn.look);
+                && event.getPos().equals(turn.support) && event.getFace() == turn.face) bind(event, turn.look, turn.diagonal);
     }
     public static void bind(SurfaceUse event, Direction look) {
+        bind(event,look,false);
+    }
+    public static void bind(SurfaceUse event, Direction look, boolean diagonal) {
         if (look == null) ACTIVE.remove(event.getEntity());
-        else ACTIVE.put(event.getEntity(), new Click(event.getHand(), event.getHitVec().getLocation(), look));
+        else ACTIVE.put(event.getEntity(), new Click(event.getHand(), event.getHitVec().getLocation(), look, diagonal));
+    }
+    public static boolean diagonal(Player player, InteractionHand hand, Vec3 point) {
+        var click=ACTIVE.get(player);
+        return click!=null && click.hand==hand && click.point==point && click.diagonal;
     }
     public static Direction look(Player player, InteractionHand hand, Vec3 point) {
         var click = ACTIVE.get(player);

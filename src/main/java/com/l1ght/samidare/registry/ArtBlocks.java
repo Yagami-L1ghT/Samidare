@@ -115,8 +115,11 @@ public final class ArtBlocks {
             new Asset("sign_hanging_platform", "悬挂标识·站台", "吊り下げ標識・ホーム", "Hanging Sign: Platform", "signage", "sign/sign_hanging", "sign_hanging_platform", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 8.2, 7, 15.5, 16, 9)}),
             new Asset("sign_hanging_reception", "悬挂标识·接待处", "吊り下げ標識・受付", "Hanging Sign: Reception", "signage", "sign/sign_hanging", "sign_hanging_reception", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 8.2, 7, 15.5, 16, 9)}),
             new Asset("sign_hanging_toilet", "悬挂标识·厕所", "吊り下げ標識・トイレ", "Hanging Sign: Toilet", "signage", "sign/sign_hanging", "sign_hanging_toilet", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 8.2, 7, 15.5, 16, 9)}),
-            new Asset("sign_road_block", "道路标识·禁止通行", "道路標識・通行止め", "Road Sign: Road Closed", "signage", "sign/sign_road", "sign_road_block", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 4.25, 14.9, 15.5, 11.75, 16)}),
-            new Asset("sign_road_block_pole", "立杆道路标识·禁止通行", "支柱付き道路標識・通行止め", "Pole Road Sign: Road Closed", "signage", "sign/sign_road", "sign_road_block_pole", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 0, 6.2, 15.5, 16, 9.4)}),
+            new Asset("sign_road_block", "道路标识·街区地址", "道路標識・街区表示", "Road Sign: Block Address", "signage", "sign/sign_road", "sign_road_block", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 4.25, 14.9, 15.5, 11.75, 16)}),
+            new Asset("sign_road_block_pole", "立杆道路标识·街区地址", "支柱付き道路標識・街区表示", "Pole Road Sign: Block Address", "signage", "sign/sign_road", "sign_road_block_pole", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 0, 6.2, 15.5, 16, 9.4)}),
+            new Asset("sign_road_no_entry", "道路标识·立入禁止", "道路標識・立入禁止", "Road Sign: No Entry", "signage", "sign/sign_road", "sign_road_no_entry", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(1, 4, 14.75, 15, 12, 16)}),
+            new Asset("sign_road_stop", "道路标识·止まれ", "道路標識・止まれ", "Road Sign: Stop", "signage", "sign/sign_road", "sign_road_stop", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(1, 2, 14.75, 15, 14, 16)}),
+            new Asset("fujiwara_tofu_fascia", "商铺灯箱", "店舗用電飾看板", "Shop Lightbox", "signage", "sign/writable", "fujiwara_tofu_fascia", Style.SINGLE, 1, 1, 10, new double[][]{Shape.b(0, 0, 7, 16, 16, 16)}),
             new Asset("sign_road_bus", "道路标识·公交站", "道路標識・バス停", "Road Sign: Bus Stop", "signage", "sign/sign_road", "sign_road_bus", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(3, 3, 14.9, 13, 13, 16)}),
             new Asset("sign_road_bus_pole", "立杆道路标识·公交站", "支柱付き道路標識・バス停", "Pole Road Sign: Bus Stop", "signage", "sign/sign_road", "sign_road_bus_pole", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(3, 0, 6.2, 13, 16, 9.4)}),
             new Asset("sign_road_detour", "道路标识·绕行", "道路標識・迂回", "Road Sign: Detour", "signage", "sign/sign_road", "sign_road_detour", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(0.5, 4.25, 14.9, 15.5, 11.75, 16)}),
@@ -255,6 +258,7 @@ public final class ArtBlocks {
             new Asset("barrier_construction", "施工围挡", "工事用バリケード", "Construction Barrier", "roads_traffic", "rail/barrier_construction", "barrier_construction", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 3.6, 16, 15, 12.4)}),
             new Asset("barrier_jersey", "混凝土隔离墩", "ジャージーバリア", "Jersey Barrier", "roads_traffic", "rail/barrier_jersey", "barrier_jersey", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 2.5, 16, 16, 13.5)}),
             new Asset("guardrail_thrie_beam", "三波护栏", "三山ガードレール", "Thrie-Beam Guardrail", "roads_traffic", "rail/guardrail_thrie_beam", "guardrail_thrie_beam", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 4.2, 16, 13.1, 9.3)}),
+            new Asset("ae86_trueno", "AE86", "AE86", "AE86", "roads_traffic", "road", "ae86_trueno", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(2, 3, 6, 16, 11, 16)}),
             new Asset("guardrail_w_beam_white", "白色波形护栏", "白色ガードレール", "White W-Beam Guardrail", "roads_traffic", "rail/guardrail_w_beam_white", "guardrail_w_beam_white", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 4.2, 16, 12.9, 9.3)})
     );
 

@@ -24,6 +24,7 @@ public final class CreateCompat {
 
     public static void init() {
         SamidareBogey.init();
+        RollerBridge.install();
         if (com.l1ght.samidare.platform.Messages.client()) CabConsoleMovement.loadModels();
     }
 

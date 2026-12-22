@@ -38,6 +38,8 @@ public final class Samidare implements ModInitializer {
         var last=net.minecraft.resources.ResourceLocation.tryBuild("samidare","tabletop");
         UseBlockCallback.EVENT.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE,last);
         UseBlockCallback.EVENT.register(last,com.l1ght.samidare.tabletop.SurfaceActions::place);
+        UseBlockCallback.EVENT.register(last,com.l1ght.samidare.tabletop.TrayMove::confirm);
+        UseBlockCallback.EVENT.register(last,com.l1ght.samidare.home.HomeLinks::pair);
         ServerTickEvents.END_SERVER_TICK.register(TerminalSettings::tick);
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(com.l1ght.samidare.school.SchoolActions::motion));
         ServerChunkEvents.CHUNK_LOAD.register(PanelChunkRefresh::load);

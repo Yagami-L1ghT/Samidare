@@ -1,0 +1,23 @@
+package com.l1ght.samidare.client;
+
+import com.l1ght.samidare.client.model.*;
+import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.registry.ShrineContent;
+import com.l1ght.samidare.vending.DrinkVendingBlock;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+
+public final class VendingHint {
+    public static void price(net.minecraft.client.gui.GuiGraphics g) {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || mc.screen != null || mc.options.hideGui || mc.player.isSpectator()
+                || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
+                || !mc.player.isHolding(ShrineContent.COIN.get()) || mc.player.isShiftKeyDown()) return;
+        var state = mc.level.getBlockState(hit.getBlockPos());
+        if (!(state.getBlock() instanceof DrinkVendingBlock machine)) return;
+        var drink = machine.button(state, hit);
+        if (drink == null) return;
+        g.drawCenteredString(mc.font, DrinkVendingBlock.price(drink), g.guiWidth() / 2, g.guiHeight() / 2 + 15, 0xfff4db);
+    }
+}

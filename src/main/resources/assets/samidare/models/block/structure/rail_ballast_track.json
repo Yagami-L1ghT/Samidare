@@ -2,7 +2,11 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/structure/seaside",
-  "particle": "samidare:block/structure/seaside"
+  "particle": "samidare:block/structure/seaside",
+  "sumi_street_trash_can_stainless": "samidare:block/street/trash_can_stainless",
+  "sumi_street_recycling_bin_bottles": "samidare:block/street/recycling_bin_bottles",
+  "sumi_street_park_litter_bin": "samidare:block/street/park_litter_bin",
+  "sumi_street_wastebasket_plastic_mesh": "samidare:block/street/wastebasket_plastic_mesh"
  },
  "elements": [
   {
@@ -65,12 +69,12 @@
     },
     "down": {
      "uv": [
-      5.5625,
-      8.0625,
-      5.6875,
-      8.1875
+      12.25,
+      10.6875,
+      13.25,
+      11.6875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_trash_can_stainless"
     }
    }
   },
@@ -89,39 +93,39 @@
    "faces": {
     "north": {
      "uv": [
-      3.0625,
-      12.0625,
-      3.1875,
-      12.1875
+      7.25,
+      14.875,
+      8.1875,
+      14.95
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "south": {
      "uv": [
-      3.0625,
-      12.0625,
-      3.1875,
-      12.1875
+      7.25,
+      14.875,
+      8.1875,
+      14.95
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "east": {
      "uv": [
-      3.8125,
-      12.0625,
-      3.9375,
-      12.1875
+      11.25,
+      10.8125,
+      11.53125,
+      10.8875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "west": {
      "uv": [
-      3.8125,
-      12.0625,
-      3.9375,
-      12.1875
+      11.25,
+      10.8125,
+      11.53125,
+      10.8875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "up": {
      "uv": [
@@ -134,12 +138,12 @@
     },
     "down": {
      "uv": [
-      3.5625,
-      12.0625,
-      3.6875,
-      12.1875
+      7.25,
+      11.0625,
+      8.1875,
+      11.34375
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     }
    }
   },
@@ -194,21 +198,21 @@
     },
     "up": {
      "uv": [
-      10.3125,
-      8.0625,
-      10.4375,
-      8.1875
+      11.1875,
+      11.5625,
+      11.375,
+      11.71875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "down": {
      "uv": [
-      10.5625,
-      8.0625,
-      10.6875,
-      8.1875
+      15.5,
+      11.1875,
+      15.6875,
+      11.34375
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     }
    }
   },
@@ -263,21 +267,21 @@
     },
     "up": {
      "uv": [
-      10.3125,
-      8.0625,
-      10.4375,
-      8.1875
+      11.1875,
+      11.5625,
+      11.375,
+      11.71875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "down": {
      "uv": [
-      10.5625,
-      8.0625,
-      10.6875,
-      8.1875
+      15.5,
+      11.1875,
+      15.6875,
+      11.34375
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     }
    }
   },
@@ -296,39 +300,39 @@
    "faces": {
     "north": {
      "uv": [
-      3.0625,
-      12.0625,
-      3.1875,
-      12.1875
+      7.25,
+      14.875,
+      8.1875,
+      14.95
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "south": {
      "uv": [
-      3.0625,
-      12.0625,
-      3.1875,
-      12.1875
+      7.25,
+      14.875,
+      8.1875,
+      14.95
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "east": {
      "uv": [
-      3.8125,
-      12.0625,
-      3.9375,
-      12.1875
+      11.25,
+      10.8125,
+      11.53125,
+      10.8875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "west": {
      "uv": [
-      3.8125,
-      12.0625,
-      3.9375,
-      12.1875
+      11.25,
+      10.8125,
+      11.53125,
+      10.8875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "up": {
      "uv": [
@@ -341,12 +345,12 @@
     },
     "down": {
      "uv": [
-      3.5625,
-      12.0625,
-      3.6875,
-      12.1875
+      7.25,
+      11.0625,
+      8.1875,
+      11.34375
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     }
    }
   },
@@ -401,21 +405,21 @@
     },
     "up": {
      "uv": [
-      10.3125,
-      8.0625,
-      10.4375,
-      8.1875
+      11.1875,
+      11.5625,
+      11.375,
+      11.71875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "down": {
      "uv": [
-      10.5625,
-      8.0625,
-      10.6875,
-      8.1875
+      15.5,
+      11.1875,
+      15.6875,
+      11.34375
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     }
    }
   },
@@ -470,21 +474,21 @@
     },
     "up": {
      "uv": [
-      10.3125,
-      8.0625,
-      10.4375,
-      8.1875
+      11.1875,
+      11.5625,
+      11.375,
+      11.71875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "down": {
      "uv": [
-      10.5625,
-      8.0625,
-      10.6875,
-      8.1875
+      15.5,
+      11.1875,
+      15.6875,
+      11.34375
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     }
    }
   },
@@ -503,39 +507,39 @@
    "faces": {
     "east": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      1.5625,
+      10.0625,
+      2.5625,
+      10.0875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      1.5625,
+      10.0625,
+      2.5625,
+      10.0875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
-      9.3125,
-      8.0625,
-      9.4375,
-      8.1875
+      4.6875,
+      10.8125,
+      4.8375,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_park_litter_bin"
     },
     "down": {
      "uv": [
-      9.5625,
-      8.0625,
-      9.6875,
-      8.1875
+      0.4375,
+      12.0625,
+      0.5875,
+      13.0625
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_park_litter_bin"
     },
     "north": {
      "uv": [
@@ -572,39 +576,39 @@
    "faces": {
     "east": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      5.25,
+      10.75,
+      6.25,
+      10.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      5.25,
+      10.75,
+      6.25,
+      10.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
-      9.3125,
-      8.0625,
-      9.4375,
-      8.1875
+      1.1875,
+      14.1875,
+      1.225,
+      15.1875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "down": {
      "uv": [
-      9.5625,
-      8.0625,
-      9.6875,
-      8.1875
+      2.3125,
+      10.8125,
+      2.35,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "north": {
      "uv": [
@@ -641,39 +645,39 @@
    "faces": {
     "east": {
      "uv": [
-      8.8125,
-      8.0625,
-      8.9375,
-      8.1875
+      1.5625,
+      11.9375,
+      2.5625,
+      12.0
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      8.8125,
-      8.0625,
-      8.9375,
-      8.1875
+      1.5625,
+      11.9375,
+      2.5625,
+      12.0
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
-      6.3125,
-      8.0625,
-      6.4375,
-      8.1875
+      1.5625,
+      10.8125,
+      1.65,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "down": {
      "uv": [
-      8.5625,
-      8.0625,
-      8.6875,
-      8.1875
+      1.9375,
+      10.8125,
+      2.025,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "north": {
      "uv": [
@@ -710,39 +714,39 @@
    "faces": {
     "east": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      1.5625,
+      10.0625,
+      2.5625,
+      10.0875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      1.5625,
+      10.0625,
+      2.5625,
+      10.0875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
-      9.3125,
-      8.0625,
-      9.4375,
-      8.1875
+      4.6875,
+      10.8125,
+      4.8375,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_park_litter_bin"
     },
     "down": {
      "uv": [
-      9.5625,
-      8.0625,
-      9.6875,
-      8.1875
+      0.4375,
+      12.0625,
+      0.5875,
+      13.0625
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_park_litter_bin"
     },
     "north": {
      "uv": [
@@ -779,39 +783,39 @@
    "faces": {
     "east": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      5.25,
+      10.75,
+      6.25,
+      10.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      9.8125,
-      8.0625,
-      9.9375,
-      8.1875
+      5.25,
+      10.75,
+      6.25,
+      10.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
-      9.3125,
-      8.0625,
-      9.4375,
-      8.1875
+      1.1875,
+      14.1875,
+      1.225,
+      15.1875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "down": {
      "uv": [
-      9.5625,
-      8.0625,
-      9.6875,
-      8.1875
+      2.3125,
+      10.8125,
+      2.35,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "north": {
      "uv": [
@@ -848,39 +852,39 @@
    "faces": {
     "east": {
      "uv": [
-      8.8125,
-      8.0625,
-      8.9375,
-      8.1875
+      1.5625,
+      11.9375,
+      2.5625,
+      12.0
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      8.8125,
-      8.0625,
-      8.9375,
-      8.1875
+      1.5625,
+      11.9375,
+      2.5625,
+      12.0
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
-      6.3125,
-      8.0625,
-      6.4375,
-      8.1875
+      1.5625,
+      10.8125,
+      1.65,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "down": {
      "uv": [
-      8.5625,
-      8.0625,
-      8.6875,
-      8.1875
+      1.9375,
+      10.8125,
+      2.025,
+      11.8125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "north": {
      "uv": [
@@ -935,21 +939,21 @@
     },
     "east": {
      "uv": [
-      5.8125,
-      8.0625,
-      5.9375,
-      8.1875
+      1.5625,
+      10.4375,
+      2.5625,
+      10.4875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      5.8125,
-      8.0625,
-      5.9375,
-      8.1875
+      1.5625,
+      10.4375,
+      2.5625,
+      10.4875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
@@ -962,12 +966,12 @@
     },
     "down": {
      "uv": [
-      5.5625,
-      8.0625,
-      5.6875,
-      8.1875
+      1.1875,
+      13.0625,
+      1.21875,
+      14.0625
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     }
    }
   }
