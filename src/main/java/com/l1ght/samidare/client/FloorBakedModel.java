@@ -110,7 +110,15 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
         int[] vertices = quad.getVertices().clone();
         Direction.Axis axis = quad.getDirection().getAxis();
         boolean flip = quad.getDirection() == Direction.NORTH || quad.getDirection() == Direction.EAST;
-        float uMin = flip ? 3f - cell : cell;
+        // Unlike a full cube the sill has a 45-degree face. Use its true run,
+        // independent of which cardinal direction wins the normal tie after yaw.
+        int p = IQuadTransformer.POSITION;
+        int d = p + 2 * IQuadTransformer.STRIDE;
+        float rise = Math.abs(Float.intBitsToFloat(vertices[d + 1]) - Float.intBitsToFloat(vertices[p + 1]));
+        float dx = Math.abs(Float.intBitsToFloat(vertices[d]) - Float.intBitsToFloat(vertices[p]));
+        float dz = Math.abs(Float.intBitsToFloat(vertices[d + 2]) - Float.intBitsToFloat(vertices[p + 2]));
+        boolean bevel = Math.abs(rise - .25f) < 1e-5f && Math.abs(Math.min(dx, dz) - rise) < 1e-5f
+                && Math.abs(Math.max(dx, dz) - 1f) < 1e-5f;
         for (int index = 0; index < 4; index++) {
             int offset = index * IQuadTransformer.STRIDE;
             float x = Float.intBitsToFloat(vertices[offset + IQuadTransformer.POSITION]);
@@ -119,13 +127,28 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
             float u = cell + (axis == Direction.Axis.X ? z : x);
             if (flip) u = 4f - u;
             float v = axis == Direction.Axis.Y ? row + z : 4f - (row + y);
-            u = Math.clamp(u, uMin, uMin + 1f);
-            float vMin = axis == Direction.Axis.Y ? row : 3f - row;
-            v = Math.clamp(v, vMin, vMin + 1f);
+            if (bevel) {
+                // The slope is always from one quarter to half a block up.
+                float run = (y - .25f) * 1.41421356f;
+                if (axis != Direction.Axis.Y) v = 4f - row - .25f - run;
+                else if (dx < dz) u = cell + (x < .5f ? run : 1f - run);
+                else v = row + (z < .5f ? run : 1f - run);
+            } else {
+                // Copings are split at both edges. Mirror each narrow lip instead
+                // of clamping its two vertices onto the same texture coordinate.
+                float uMin = flip ? 3f - cell : cell;
+                float vMin = axis == Direction.Axis.Y ? row : 3f - row;
+                u = fold(u, uMin);
+                v = fold(v, vMin);
+            }
             vertices[offset + IQuadTransformer.UV0] = Float.floatToRawIntBits(sprite.getU(u / 4f));
             vertices[offset + IQuadTransformer.UV0 + 1] = Float.floatToRawIntBits(sprite.getV(v / 4f));
         }
         return new MeshQuad(vertices, quad.getTintIndex(), quad.getDirection(), sprite, quad.isShade(), MeshQuad.ambient(quad));
+    }
+
+    private static float fold(float value, float start) {
+        return start + 1f - Math.abs(Math.abs(value - start) - 1f);
     }
 
     private static boolean[] compatibleEdges(TextureAtlasSprite[] sprites) {

@@ -35,6 +35,18 @@ import net.minecraft.server.packs.PackType;
 public final class SamidareClient implements net.fabricmc.api.ClientModInitializer {
     @Override public void onInitializeClient() {
         registerRenderers();
+        ClientChunkEvents.CHUNK_LOAD.register(ApartmentFinish::boundary);
+        ClientChunkEvents.CHUNK_UNLOAD.register(ApartmentFinish::boundary);
+        ClientChunkEvents.CHUNK_UNLOAD.register(RollerMotion::drop);
+        ClientChunkEvents.CHUNK_UNLOAD.register(EscalatorMotion::drop);
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            ApartmentFinish.tick();
+            RollerMotion.tick();
+            EscalatorMotion.tick();
+        });
+        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(RollerMotion::draw);
+        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(EscalatorMotion::draw);
+        HudRenderCallback.EVENT.register((gui, time) -> VendingHint.price(gui));
         com.l1ght.samidare.client.settings.SamidareConfigScreen.register();
         PlacementPreview.keys();
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> FixtureVisibility.install());
@@ -101,11 +113,14 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
     }
 
     public static void registerRenderers() {
+        BlockEntityRendererRegistry.register(SamidareContent.HOME_BE.get(), HomeRenderer::new);
         BlockEntityRendererRegistry.register(SamidareContent.FAN_BE.get(), FanRenderer::new);
         BlockEntityRendererRegistry.register(SamidareContent.CROSSING_BE.get(), CrossingRenderer::new);
         BlockEntityRendererRegistry.register(SamidareContent.ROAD_SIGNAL_BE.get(), RoadSignalRenderer::new);
+        EntityRendererRegistry.register(SamidareContent.ROLLER_CARGO.get(), RollerCargoRenderer::new);
         EntityRendererRegistry.register(SamidareContent.FURNITURE_SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         BlockEntityRendererRegistry.register(SamidareContent.BOARD_BE.get(), BoardRenderer::new);
+        BlockEntityRendererRegistry.register(SamidareContent.TRUENO_BE.get(), TruenoRenderer::new);
         BlockEntityRendererRegistry.register(SamidareContent.WRITABLE_SIGN_BE.get(), WritableSignRenderer::new);
         BlockEntityRendererRegistry.register(SamidareContent.DIRECTION_BOARD_BE.get(), DirectionBoardRenderer::new);
         BlockEntityRendererRegistry.register(SamidareContent.SCREEN_BE.get(), ScreenRenderer::new);
@@ -118,15 +133,19 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
     }
 
     public static void additionalModels(ModelEvent.RegisterAdditional event) {
+        TruenoRenderer.register(event);
         CityFixtureModel.beginReload();
         UrbanModel.beginReload();
         for (var spec : com.l1ght.samidare.city.CityFixtures.ALL) {
             if (spec.needsEntity()) event.register(CityFixtureModel.resource(spec.id()));
         }
+        JoineryModel.register(event);
         TabletopModel.register(event);
         AeroGlassModel.registerModels(event);
         GroundLitterModel.registerModels(event);
         FanRenderer.registerModels(event);
+        TatamiModel.register(event);
+        HomeRenderer.models(event);
         EmaWallRenderer.registerModels(event);
         com.l1ght.samidare.client.music.TurntableRenderer.registerModels(event);
         event.register(CrossingRenderer.ARM);
@@ -148,8 +167,16 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         }
     }
 
+    public static void clearCityLevel() {
+        ApartmentFinish.reload();
+        RollerMotion.clear();
+        EscalatorMotion.clear();
+    }
+
     public static void movingModels(net.minecraft.client.resources.model.ModelManager manager) {
         CityFixtureModel.completeReload(manager);
+        RollerMotion.clear();
+        EscalatorMotion.clear();
         PlacementPreview.clear();
     }
 
@@ -158,10 +185,12 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         AeroGlassModel.wrap(event);
         GroundLitterModel.wrap(event);
         GardenPlantModel.wrap(event);
+        TatamiModel.wrap(event);
         NameplateMountModel.wrap(event);
         com.l1ght.samidare.client.sra.StructuralDetail.wrap(event);
         RoofWallModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
+        JoineryModel.wrap(event);
         TabletopModel.wrap(event);
         CourtSurfaceModel.wrap(event);
         var samples = new FloorBakedModel.Samples();

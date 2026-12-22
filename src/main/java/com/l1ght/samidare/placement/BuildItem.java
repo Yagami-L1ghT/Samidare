@@ -1,6 +1,10 @@
 package com.l1ght.samidare.placement;
 
+import com.l1ght.samidare.home.HomeBlock;
+import com.l1ght.samidare.home.ToolRail;
 import com.l1ght.samidare.tabletop.SurfaceActions;
+import com.l1ght.samidare.tabletop.HomeSurfaces;
+import com.l1ght.samidare.tabletop.SurfacePiece;
 import com.l1ght.samidare.tabletop.SurfaceTarget;
 import com.l1ght.samidare.tabletop.Tabletop;
 import java.util.List;
@@ -23,7 +27,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** Only Samidare construction items opt in. There is no fake world and no speculative setBlock. */
 public class BuildItem extends BlockItem {
-    public record Cell(BlockPos pos, BlockState state) {
+    public record Cell(BlockPos pos, BlockState state, SurfacePiece insert, boolean diagonal) {
+        public Cell(BlockPos pos, BlockState state, SurfacePiece insert) { this(pos,state,insert,false); }
+        public Cell(BlockPos pos, BlockState state) { this(pos,state,null); }
         public Cell { pos = pos.immutable(); }
     }
     public record Plan(List<Cell> cells, Vec3 offset, boolean valid) {
@@ -37,7 +43,9 @@ public class BuildItem extends BlockItem {
     // Ordinary BlockItems are never opted in by registry namespace alone.
     public boolean supportsPreview() {
         var state = getBlock().defaultBlockState();
-        return getBlock() instanceof DoorBlock || state.is(Tabletop.PLACEABLES) && Tabletop.PROPS.contains(Tabletop.id(state));
+        var id = Tabletop.id(state);
+        return getBlock() instanceof DoorBlock || state.is(Tabletop.PLACEABLES) && Tabletop.PROPS.contains(id)
+                || id.equals("cleaning_mop") || id.equals("school_satchel");
     }
 
     /** Snap BEFORE the replaceability check, just as on an actual click. */
@@ -52,6 +60,9 @@ public class BuildItem extends BlockItem {
     }
 
     public Plan preview(Player player, InteractionHand hand, BlockHitResult hit, Direction look) {
+        return preview(player,hand,hit,look,false);
+    }
+    public Plan preview(Player player, InteractionHand hand, BlockHitResult hit, Direction look, boolean diagonal) {
         if (!supportsPreview()) return null;
         var level = player.level();
         var stack = player.getItemInHand(hand);
@@ -60,12 +71,19 @@ public class BuildItem extends BlockItem {
         var base = level.getBlockState(support);
         var state = getBlock().defaultBlockState();
         String id = Tabletop.id(state);
-        if ((hit.getDirection() == Direction.UP || hit instanceof SurfaceTarget) && Tabletop.isTable(base)
-                && state.is(Tabletop.PLACEABLES) && Tabletop.isSmall(id)) {
-            var decor = SurfaceActions.decoration(player, hand, hit, base, id, look);
+        if (base.getBlock() instanceof HomeBlock b && b.id.equals(ToolRail.ID)) {
+            var hanging = ToolRail.preview(b, base, player, hit, stack);
+            if (hanging != null) return hanging;
+        }
+        boolean mount = HomeSurfaces.mount(base,id);
+        if (Tabletop.isTable(base) && (mount || (hit.getDirection() == Direction.UP || hit instanceof SurfaceTarget)
+                && state.is(Tabletop.PLACEABLES) && Tabletop.isSmall(id))) {
+            var decor = SurfaceActions.decoration(player, hand, hit, base, id, look, diagonal);
             var piece = decor.piece();
-            state = state.setValue(HorizontalDirectionalBlock.FACING, piece.facing());
-            return new Plan(List.of(new Cell(support, state)),
+            if (state.hasProperty(HorizontalDirectionalBlock.FACING)) state = state.setValue(HorizontalDirectionalBlock.FACING, piece.facing());
+            if (mount) return new Plan(List.of(new Cell(support,state,piece)),
+                    new Vec3((piece.x()-16)/32d,(decor.height()-piece.base())/16d,(piece.z()-16)/32d),decor.valid());
+            return new Plan(List.of(new Cell(support, state, null, piece.diagonal())),
                     new Vec3((piece.x() - 16) / 32d, decor.height() / 16d, (piece.z() - 16) / 32d), decor.valid());
         }
         // TabletopClient consumes a hit on an existing prop. Show a blocked device over the

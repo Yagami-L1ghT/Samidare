@@ -21,7 +21,8 @@ public class MultiBlockItem extends BuildItem {
         super(multi);
         this.multi = multi;
         // City fixtures and street modules can have w=h=1 but non-rectangular footprints.
-        this.structure = multi instanceof com.l1ght.samidare.urban.StreetBlock street
+        this.structure = multi instanceof com.l1ght.samidare.home.HomeBlock home ? home.multiple()
+                : multi instanceof com.l1ght.samidare.urban.StreetBlock street
                 ? street.hasStructure() : multi.cells(multi.defaultBlockState(), BlockPos.ZERO).size() > 1;
     }
 

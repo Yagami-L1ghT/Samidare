@@ -23,9 +23,11 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
 
     @Override
     public void render(WritableSignBlockEntity sign, float tick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (sign.text.isBlank() || sign.getLevel() == null) return;
+        if (sign.getLevel() == null) return;
         var state = sign.getBlockState();
         if (!(state.getBlock() instanceof WritableSignBlock block)) return;
+        boolean housePrint = sign.text.isEmpty() && block.isTofu();
+        if (!housePrint && sign.text.isBlank()) return;
         var pos = sign.getBlockPos();
         if (!block.anchor(sign.getLevel(), pos, state).equals(pos)) return;
         int length = block.length(sign.getLevel(), pos, state);
@@ -39,6 +41,15 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
         pose.translate(.5, 1, (b[2] - .05) / 16 - .5 + block.mountInset(sign.getLevel(), pos, state));
         pose.mulPose(Axis.ZP.rotationDegrees(180));
+        if (block.isTofu() && length > 1) pose.translate(1, 0, 0);
+        if (block.isTofu()) {
+            lit = state.getValue(BlockStateProperties.LIT) ? LightTexture.FULL_BRIGHT : light;
+            if (housePrint) TofuPrint.draw(pose.last(), buffers, Math.max(1, length - 1), lit);
+            else BoardLayout.get(font, face, sign.text, sign.size, sign.style)
+                    .draw(pose, buffers, color, lit, false);
+            pose.popPose();
+            return;
+        }
         pose.translate(x0, y0, 0);
         if (block instanceof com.l1ght.samidare.board.MenuNorenBlock) {
             MenuNorenEditor.draw(font, sign.text, sign.style, pose, buffers, color, lit);

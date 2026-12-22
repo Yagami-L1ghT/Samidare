@@ -74,10 +74,15 @@ public class RoofBlock extends FacingBlock {
     }
 
     private static double[][] readBacking(String model) {
-        String resource = "/assets/samidare/models/block/structure/" + model + ".json";
+        String path = "block/structure/" + model + ".json";
+        String payload = "/META-INF/samidare/geometry/" + path;
+        String resource = RoofBlock.class.getResource(payload) != null ? payload : "/assets/samidare/models/" + path;
         try (var reader = new InputStreamReader(Objects.requireNonNull(RoofBlock.class.getResourceAsStream(resource), resource),
                 StandardCharsets.UTF_8)) {
-            var elements = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("elements");
+            // The sealed wall has an exact pitched skin; keep its original stepped
+            // collision separately. Legacy eaves still describe both with elements.
+            var modelData = JsonParser.parseReader(reader).getAsJsonObject();
+            var elements = modelData.getAsJsonArray(modelData.has("collision_courses") ? "collision_courses" : "elements");
             var boxes = new ArrayList<double[]>();
             for (var value : elements) {
                 var element = value.getAsJsonObject();

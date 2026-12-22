@@ -1,0 +1,112 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/school/mosaic",
+  "mosaic": "samidare:block/school/mosaic",
+  "shell": "samidare:block/school/shell",
+  "warm": "samidare:block/homecoming/warm",
+  "sumi_appliance_appliance_machines": "samidare:block/appliance/appliance_machines",
+  "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans"
+ },
+ "elements": [
+  {
+   "name": "base",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    0.5,
+    16.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.0625,
+      13.25,
+      1.0625,
+      13.28125
+     ]
+    },
+    "down": {
+     "texture": "#sumi_appliance_appliance_machines",
+     "uv": [
+      6.5625,
+      13.75,
+      7.5625,
+      14.75
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_appliance_machines",
+     "uv": [
+      5.375,
+      14.8125,
+      6.375,
+      15.8125
+     ]
+    }
+   }
+  },
+  {
+   "name": "left wall",
+   "from": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "to": [
+    1.0,
+    16.0,
+    16.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      3.75,
+      4.0,
+      7.75,
+      7.875
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      7.875
+     ]
+    }
+   }
+  },
+  {
+   "name": "floor",
+   "from": [
+    1.0,
+    0.5,
+    0.0
+   ],
+   "to": [
+    16.0,
+    1.0,
+    16.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#mosaic",
+     "uv": [
+      1.0,
+      0.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  }
+ ]
+}

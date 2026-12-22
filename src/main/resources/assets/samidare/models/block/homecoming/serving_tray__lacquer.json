@@ -1,0 +1,627 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/coal",
+  "coal": "samidare:block/homecoming/coal",
+  "wine": "samidare:block/school/wine",
+  "sumi_appliance_fridge_packed_goods": "samidare:block/appliance/fridge_packed_goods",
+  "sumi_home_housing_service": "samidare:block/home/housing_service"
+ },
+ "elements": [
+  {
+   "name": "tray",
+   "from": [
+    2.0,
+    0.0,
+    2.5
+   ],
+   "to": [
+    14.0,
+    0.5,
+    13.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#wine",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#wine",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#wine",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "#wine",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      11.0
+     ]
+    },
+    "north": {
+     "texture": "#wine",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#wine",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "rim",
+   "from": [
+    2.0,
+    0.5,
+    2.5
+   ],
+   "to": [
+    14.0,
+    1.0,
+    3.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      10.8125,
+      13.625,
+      11.5625,
+      13.65625
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      10.8125,
+      13.625,
+      11.5625,
+      13.65625
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      10.8125,
+      13.625,
+      11.5625,
+      13.65625
+     ]
+    }
+   }
+  },
+  {
+   "name": "rim",
+   "from": [
+    2.0,
+    0.5,
+    13.0
+   ],
+   "to": [
+    14.0,
+    1.0,
+    13.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      10.8125,
+      13.625,
+      11.5625,
+      13.65625
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      10.8125,
+      13.625,
+      11.5625,
+      13.65625
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      10.8125,
+      13.625,
+      11.5625,
+      13.65625
+     ]
+    }
+   }
+  },
+  {
+   "name": "rim",
+   "from": [
+    2.0,
+    0.5,
+    3.0
+   ],
+   "to": [
+    2.5,
+    1.0,
+    13.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      4.4375,
+      12.3125,
+      5.0625,
+      12.34375
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      4.4375,
+      12.3125,
+      5.0625,
+      12.34375
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      1.6875,
+      15.1875,
+      1.71875,
+      15.8125
+     ]
+    }
+   }
+  },
+  {
+   "name": "grip",
+   "from": [
+    2.0,
+    1.0,
+    6.0
+   ],
+   "to": [
+    2.5,
+    1.5,
+    6.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "grip",
+   "from": [
+    2.0,
+    1.0,
+    9.5
+   ],
+   "to": [
+    2.5,
+    1.5,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "grip",
+   "from": [
+    2.0,
+    1.5,
+    6.0
+   ],
+   "to": [
+    2.5,
+    2.0,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      4.0
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "rim",
+   "from": [
+    13.5,
+    0.5,
+    3.0
+   ],
+   "to": [
+    14.0,
+    1.0,
+    13.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      4.4375,
+      12.3125,
+      5.0625,
+      12.34375
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      4.4375,
+      12.3125,
+      5.0625,
+      12.34375
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_housing_service",
+     "uv": [
+      1.6875,
+      15.1875,
+      1.71875,
+      15.8125
+     ]
+    }
+   }
+  },
+  {
+   "name": "grip",
+   "from": [
+    13.5,
+    1.0,
+    6.0
+   ],
+   "to": [
+    14.0,
+    1.5,
+    6.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "grip",
+   "from": [
+    13.5,
+    1.0,
+    9.5
+   ],
+   "to": [
+    14.0,
+    1.5,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "grip",
+   "from": [
+    13.5,
+    1.5,
+    6.0
+   ],
+   "to": [
+    14.0,
+    2.0,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      4.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      4.0
+     ]
+    },
+    "north": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{
+ "textures": {
+  "particle": "samidare:block/school/drain",
+  "drain": "samidare:block/school/drain",
+  "glass": "samidare:block/school/glass",
+  "inox": "samidare:block/homecoming/inox",
+  "ivory": "samidare:block/homecoming/ivory",
+  "mosaic": "samidare:block/school/mosaic",
+  "shell": "samidare:block/school/shell",
+  "silver": "samidare:block/school/silver",
+  "steel": "samidare:block/school/steel",
+  "warm": "samidare:block/homecoming/warm"
+ },
+ "loader": "neoforge:composite",
+ "children": {
+  "solid": {
+   "textures": {
+    "particle": "samidare:block/school/drain",
+    "drain": "samidare:block/school/drain",
+    "glass": "samidare:block/school/glass",
+    "inox": "samidare:block/homecoming/inox",
+    "ivory": "samidare:block/homecoming/ivory",
+    "mosaic": "samidare:block/school/mosaic",
+    "shell": "samidare:block/school/shell",
+    "silver": "samidare:block/school/silver",
+    "steel": "samidare:block/school/steel",
+    "warm": "samidare:block/homecoming/warm",
+    "sumi_appliance_appliance_kitchen": "samidare:block/appliance/appliance_kitchen",
+    "sumi_appliance_appliance_machines": "samidare:block/appliance/appliance_machines",
+    "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans"
+   },
+   "render_type": "minecraft:solid",
+   "elements": [
+    {
+     "name": "base",
+     "from": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      16.0,
+      0.5,
+      16.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        0.0625,
+        13.25,
+        1.0625,
+        13.28125
+       ]
+      },
+      "down": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        6.5625,
+        13.75,
+        7.5625,
+        14.75
+       ]
+      },
+      "up": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        5.375,
+        13.6875,
+        6.375,
+        14.6875
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        0.0625,
+        13.25,
+        1.0625,
+        13.28125
+       ]
+      }
+     }
+    },
+    {
+     "name": "left wall",
+     "from": [
+      0.0,
+      0.5,
+      0.0
+     ],
+     "to": [
+      1.0,
+      16.0,
+      16.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#shell",
+       "uv": [
+        7.5,
+        8.0,
+        15.5,
+        15.75
+       ]
+      },
+      "east": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        8.0,
+        8.0,
+        15.75
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        8.0,
+        0.5,
+        15.75
+       ]
+      }
+     }
+    },
+    {
+     "name": "floor",
+     "from": [
+      1.0,
+      0.5,
+      0.0
+     ],
+     "to": [
+      16.0,
+      1.0,
+      15.0
+     ],
+     "faces": {
+      "up": {
+       "texture": "#mosaic",
+       "uv": [
+        1.0,
+        0.0,
+        16.0,
+        15.0
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_appliance_kitchen",
+       "uv": [
+        8.4375,
+        12.75,
+        10.3125,
+        12.8125
+       ]
+      }
+     }
+    },
+    {
+     "name": "grate",
+     "from": [
+      12.0,
+      1.0,
+      8.5
+     ],
+     "to": [
+      15.5,
+      1.25,
+      11.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#drain",
+       "uv": [
+        4.0,
+        5.0,
+        11.0,
+        11.0
+       ]
+      },
+      "north": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        3.5,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        3.5,
+        0.25
+       ]
+      }
+     }
+    },
+    {
+     "name": "jamb",
+     "from": [
+      1.0,
+      0.5,
+      15.0
+     ],
+     "to": [
+      1.5,
+      16.0,
+      16.0
+     ],
+     "faces": {
+      "east": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        8.0,
+        0.5,
+        15.75
+       ]
+      },
+      "north": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        8.0,
+        0.25,
+        15.75
+       ]
+      },
+      "south": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        8.0,
+        0.25,
+        15.75
+       ]
+      }
+     }
+    },
+    {
+     "name": "jamb",
+     "from": [
+      1.5,
+      0.5,
+      15.0
+     ],
+     "to": [
+      16.0,
+      1.75,
+      16.0
+     ],
+     "faces": {
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        7.25,
+        0.5
+       ]
+      },
+      "north": {
+       "texture": "#steel",
+       "uv": [
+        7.25,
+        0.0,
+        14.5,
+        0.625
+       ]
+      },
+      "south": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        7.25,
+        0.625
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_0",
+     "from": [
+      1.5,
+      1.75,
+      15.0
+     ],
+     "to": [
+      2.5,
+      16.0,
+      16.0
+     ],
+     "faces": {
+      "east": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.5,
+        14.625
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.5,
+        14.625
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.5,
+        14.625
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_0",
+     "from": [
+      8.5,
+      1.75,
+      15.0
+     ],
+     "to": [
+      9.0,
+      16.0,
+      16.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.5,
+        14.625
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.25,
+        14.625
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.25,
+        14.625
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_0",
+     "from": [
+      2.5,
+      1.75,
+      15.0
+     ],
+     "to": [
+      8.5,
+      2.0,
+      16.0
+     ],
+     "faces": {
+      "up": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.25
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_0",
+     "from": [
+      2.5,
+      11.5,
+      15.0
+     ],
+     "to": [
+      8.5,
+      12.0,
+      16.0
+     ],
+     "faces": {
+      "down": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.5
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_1",
+     "from": [
+      9.0,
+      1.75,
+      15.0
+     ],
+     "to": [
+      9.5,
+      16.0,
+      16.0
+     ],
+     "faces": {
+      "east": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.5,
+        14.625
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.25,
+        14.625
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.25,
+        14.625
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_1",
+     "from": [
+      15.5,
+      1.75,
+      15.0
+     ],
+     "to": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.5,
+        14.625
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.25,
+        7.5,
+        0.5,
+        14.625
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        7.5,
+        0.25,
+        14.625
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_1",
+     "from": [
+      9.5,
+      1.75,
+      15.0
+     ],
+     "to": [
+      15.5,
+      2.0,
+      16.0
+     ],
+     "faces": {
+      "up": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.25
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_1",
+     "from": [
+      9.5,
+      11.5,
+      15.0
+     ],
+     "to": [
+      15.5,
+      12.0,
+      16.0
+     ],
+     "faces": {
+      "down": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.5
+       ]
+      },
+      "south": {
+       "texture": "#shell",
+       "uv": [
+        0.0,
+        0.0,
+        6.0,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_1",
+     "from": [
+      15.5,
+      12.5,
+      16.0
+     ],
+     "to": [
+      16.0,
+      13.0,
+      16.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_1",
+     "from": [
+      15.5,
+      12.5,
+      16.5
+     ],
+     "to": [
+      16.0,
+      16.0,
+      16.75
+     ],
+     "faces": {
+      "west": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        1.0,
+        0.25,
+        4.5
+       ]
+      },
+      "east": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        1.0,
+        0.25,
+        4.5
+       ]
+      },
+      "down": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.25
+       ]
+      },
+      "north": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        1.0,
+        0.5,
+        4.5
+       ]
+      },
+      "south": {
+       "texture": "#silver",
+       "uv": [
+        0.0,
+        1.0,
+        0.5,
+        4.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "hinge",
+     "from": [
+      8.5,
+      5.0,
+      16.0
+     ],
+     "to": [
+      9.5,
+      6.5,
+      16.25
+     ],
+     "faces": {
+      "west": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.5
+       ]
+      },
+      "east": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.5
+       ]
+      },
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        0.25
+       ]
+      },
+      "north": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.5
+       ]
+      },
+      "south": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.5
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "translucent": {
+   "textures": {
+    "particle": "samidare:block/school/drain",
+    "drain": "samidare:block/school/drain",
+    "glass": "samidare:block/school/glass",
+    "inox": "samidare:block/homecoming/inox",
+    "ivory": "samidare:block/homecoming/ivory",
+    "mosaic": "samidare:block/school/mosaic",
+    "shell": "samidare:block/school/shell",
+    "silver": "samidare:block/school/silver",
+    "steel": "samidare:block/school/steel",
+    "warm": "samidare:block/homecoming/warm"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "name": "door_0",
+     "from": [
+      2.5,
+      2.0,
+      15.5
+     ],
+     "to": [
+      8.5,
+      16.0,
+      15.75
+     ],
+     "faces": {
+      "north": {
+       "texture": "#glass",
+       "uv": [
+        0.0,
+        7.25,
+        3.0,
+        14.25
+       ]
+      },
+      "south": {
+       "texture": "#glass",
+       "uv": [
+        0.0,
+        7.25,
+        3.0,
+        14.25
+       ]
+      }
+     }
+    },
+    {
+     "name": "door_1",
+     "from": [
+      9.5,
+      2.0,
+      15.5
+     ],
+     "to": [
+      15.5,
+      16.0,
+      15.75
+     ],
+     "faces": {
+      "north": {
+       "texture": "#glass",
+       "uv": [
+        0.0,
+        7.25,
+        3.0,
+        14.25
+       ]
+      },
+      "south": {
+       "texture": "#glass",
+       "uv": [
+        0.0,
+        7.25,
+        3.0,
+        14.25
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

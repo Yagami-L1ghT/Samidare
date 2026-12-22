@@ -2,7 +2,8 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/sign/screen",
-  "particle": "samidare:block/sign/screen"
+  "particle": "samidare:block/sign/screen",
+  "sumi_sign_sign": "samidare:block/sign/sign"
  },
  "elements": [
   {
@@ -29,12 +30,12 @@
     },
     "south": {
      "uv": [
-      2.5625,
-      0.0625,
-      2.6875,
-      0.1875
+      0.21875,
+      10.125,
+      1.21875,
+      11.125
      ],
-     "texture": "#body"
+     "texture": "#sumi_sign_sign"
     },
     "west": {
      "uv": [

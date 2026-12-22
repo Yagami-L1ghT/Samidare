@@ -157,8 +157,8 @@ final class CityFixtureRenderer implements BlockEntityRenderer<CityFixtureEntity
                 }
             }
             case "clinic_queue_display" -> {
-                text(fields.get(0),24.1,10.15,12.73,10.4,3.4,0xffade6c4,pose,out,LightTexture.FULL_BRIGHT);
-                text(fields.get(1),22.94,6.21,12.73,8.8,2.5,0xffebb16a,pose,out,LightTexture.FULL_BRIGHT);
+                text(fields.get(0),24.1,10.35,12.73,10.4,3.0,0xffade6c4,pose,out,LightTexture.FULL_BRIGHT);
+                text(fields.get(1),24.1,6.05,12.73,9.0,2.35,0xffebb16a,pose,out,LightTexture.FULL_BRIGHT);
                 text(fields.get(2).isBlank() ? "---" : fields.get(2),8.77,8.69,12.73,9.9,5.1,0xffade6c4,pose,out,LightTexture.FULL_BRIGHT);
             }
             default -> {}

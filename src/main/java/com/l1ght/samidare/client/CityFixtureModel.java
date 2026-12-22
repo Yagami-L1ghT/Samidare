@@ -74,15 +74,18 @@ final class CityFixtureModel implements LayeredModel {
         }
     }
 
-    record Source(String id, int[] layers, float[][] quads, Map<String,Pose> poses, int[] item, boolean singleCell) {
+    record Source(String id, int[] layers, float[][] quads, Map<String,Pose> poses, int[] item, boolean singleCell, int[] cull) {
         public BakedModel bake(net.minecraft.client.renderer.block.model.BlockModel context, ModelBaker baker,
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var atlases = new TextureAtlasSprite[layers.length];
             for (int i = 0; i < atlases.length; i++) atlases[i] = sprites.apply(context.getMaterial("atlas" + i));
-            // Single-cell packed school parts use the same blockstate Y rotation as elements.
+            // Single-cell static parts use the same blockstate Y rotation as elements.
             // The original fixture and tabletop renderers already supply their own orientation.
             Direction turn = Direction.NORTH;
-            if (singleCell && id != null && id.startsWith("school/")) {
+            if (singleCell && id != null && (id.startsWith("school/")
+                    || id.startsWith("light/") || id.startsWith("district/")
+                    || id.startsWith("structure/") || id.startsWith("restaurant/") || id.startsWith("road/")
+                    || id.equals("tram/tram_kit_enoden2000_jacobs_bogie"))) {
                 var axis = state.getRotation().getMatrix().transformDirection(new Vector3f(0, 0, -1));
                 turn = Direction.getNearest(axis.x, axis.y, axis.z);
             }
@@ -127,6 +130,8 @@ final class CityFixtureModel implements LayeredModel {
     private final ChunkRenderTypeSet worldLayers;
     private final List<RenderType> itemLayers;
     private volatile Rendered inventory;
+    private volatile List<List<BakedQuad>> cellSides;
+    private final boolean lamp;
     private final List<BakedModel> itemPasses;
     private final Map<Key,Rendered> baked = new ConcurrentHashMap<>();
     private final Map<MovingKey,Rendered> moving = new ConcurrentHashMap<>();
@@ -134,6 +139,7 @@ final class CityFixtureModel implements LayeredModel {
     private CityFixtureModel(Source source, TextureAtlasSprite[] atlases, TextureAtlasSprite particle,
             ItemTransforms transforms, ItemOverrides overrides, Direction bakedTurn) {
         this.bakedTurn = bakedTurn;
+        this.lamp = source.singleCell && source.id != null && source.id.startsWith("light/");
         this.source = source;
         this.frame = ItemFrame.from(source);
         this.atlases = atlases;
@@ -157,6 +163,28 @@ final class CityFixtureModel implements LayeredModel {
         synchronized (this) {
             if (inventory == null) inventory = render(source.item, bakedTurn, true);
             return inventory;
+        }
+    }
+
+    // Optional cull indices belong only to solid, single-cell meshes. Partition
+    // the already baked faces once, after rotation. Items still use all faces.
+    private List<List<BakedQuad>> cellSides() {
+        var result = cellSides;
+        if (result != null) return result;
+        synchronized (this) {
+            if (cellSides == null) {
+                var buckets = new ArrayList<List<BakedQuad>>(7);
+                for (int i = 0; i < 7; i++) buckets.add(new ArrayList<>());
+                var faces = held().all();
+                var boundary = new java.util.BitSet(faces.size());
+                for (int index : source.cull) boundary.set(index);
+                for (int i = 0; i < faces.size(); i++) {
+                    var face = faces.get(i);
+                    buckets.get(boundary.get(i) ? face.getDirection().ordinal() : 6).add(face);
+                }
+                cellSides = buckets.stream().map(List::copyOf).toList();
+            }
+            return cellSides;
         }
     }
 
@@ -194,6 +222,10 @@ final class CityFixtureModel implements LayeredModel {
 
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
+        if (state != null && source.singleCell && source.cull != null) {
+            if (layer != null && layer != RenderType.solid() && layer != ENTITY_LAYERS.get(0)) return List.of();
+            return cellSides().get(side == null ? 6 : side.ordinal());
+        }
         if (side != null) return List.of();
         // A standalone tabletop asset is already in local block space. No fixture ID,
         // pose cache, or world lookup is needed to reuse its baked faces.
@@ -326,7 +358,7 @@ final class CityFixtureModel implements LayeredModel {
             int j = 6 + 5*i;
             baker.point(point.x,point.y,point.z).setColor(255,255,255,255)
                     .setUv(sprite.getU(face[j]),sprite.getV(face[j+1]))
-                    .setUv2(light,0).setNormal(normal.x,normal.y,normal.z);
+                    .setUv2(light,lamp ? light : 0).setNormal(normal.x,normal.y,normal.z);
         }
         return baker.finish();
     }

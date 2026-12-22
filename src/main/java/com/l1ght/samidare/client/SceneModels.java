@@ -54,7 +54,22 @@ public final class SceneModels {
                 if (part == null) continue;
                 var child = BlockModel.fromString(part.toString());
                 child.resolveParents(baker::getModel);
-                elements(mesh, child, part, state, sprites, layer(part, layer));
+                // Roof metal, wall infill and stair mitres are nested static meshes,
+                // not element lists. Resolve each child's own atlas and rotation.
+                var nested = ModelSource.loader(part);
+                if (nested != null && "samidare:city_fixture".equals(nested.getAsString())) {
+                    var sourcePart = JSON.fromJson(part, CityFixtureModel.Source.class);
+                    if (!sourcePart.singleCell()) throw new IllegalArgumentException("Dynamic child: " + key);
+                    var fixture = (CityFixtureModel) sourcePart.bake(child, baker, sprites, state, overrides);
+                    var random = net.minecraft.util.RandomSource.create(42L);
+                    for (var pass : java.util.List.of(RenderType.solid(), RenderType.cutout(), RenderType.translucent())) {
+                        for (var quad : fixture.getQuads(null, null, random, ModelData.EMPTY, pass)) {
+                            mesh.add(pass, null, quad);
+                        }
+                    }
+                } else {
+                    elements(mesh, child, part, state, sprites, layer(part, layer));
+                }
             }
         } else if (loader.equals("neoforge:obj")) {
             obj(mesh, ResourceLocation.parse(source.get("model").getAsString()), sprites, state, layer);
