@@ -18,6 +18,11 @@ abstract class BedRespawnMixin {
     private static void samidare$bed(ServerLevel level, BlockPos pos, float yaw, boolean forced, boolean consume,
                                      CallbackInfoReturnable<Optional<net.minecraft.world.phys.Vec3>> result) {
         var state = level.getBlockState(pos);
+        if (state.getBlock() instanceof com.l1ght.samidare.home.HomeBlock bed
+                && BedBlock.canSetSpawn(level) && bed.isBed(state,level,pos,null)) {
+            result.setReturnValue(BedBlock.findStandUpPosition(EntityType.PLAYER,level,pos,bed.getBedDirection(state,level,pos),yaw));
+            return;
+        }
         if (state.getBlock() instanceof FurnitureBedBlock && BedBlock.canSetSpawn(level)) {
             result.setReturnValue(BedBlock.findStandUpPosition(EntityType.PLAYER, level, pos,
                     state.getValue(FurnitureBedBlock.FACING), yaw));

@@ -4,6 +4,7 @@ import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.block.konbini.FasciaBlock;
 import com.l1ght.samidare.board.DirectionBoardBlock;
 import com.l1ght.samidare.city.CityFixtureBlock;
+import com.l1ght.samidare.school.SchoolBlock;
 import com.l1ght.samidare.shrine.ShrineBoundaryBlock;
 import com.l1ght.samidare.shrine.ShrineRopeBlock;
 import com.l1ght.samidare.shrine.ShrineRitualBlock;
@@ -180,6 +181,7 @@ public final class PanelChunkRefresh {
         return state.getBlock() instanceof ConnectedPanelBlock || state.getBlock() instanceof MeshPostBlock
                 || state.getBlock() instanceof MeshTransitionPostBlock
                 || state.getBlock() instanceof AuroraPaneBlock || state.getBlock() instanceof OfficeDeskBlock || RailBogeyBlock.needsFloor(state)
+                || state.getBlock() instanceof SchoolBlock school && school.needsJoinRefresh(state)
                 || state.getBlock() instanceof DirectionBoardBlock
                 || state.getBlock() instanceof ShrineRopeBlock || state.getBlock() instanceof ShrineRitualBlock.FortuneRack
                 || StreetBlock.isAccessConnector(state)
@@ -190,6 +192,8 @@ public final class PanelChunkRefresh {
     private static boolean needsRefresh(BlockState state) {
         return needsNeighborRefresh(state) || state.getBlock() instanceof FasciaBlock || state.getBlock() instanceof AeroJellyGlassBlock
                 || state.getBlock() instanceof CityFixtureBlock fixture && fixture.isVacantMember(state)
+                || (state.getBlock() instanceof CityFixtureBlock || state.getBlock() instanceof SchoolBlock)
+                    && state.getLightEmission() > 0
                 || state.getBlock() instanceof StreetBlock signal && signal.cyclesSignal();
     }
 
@@ -215,6 +219,8 @@ public final class PanelChunkRefresh {
             signal.refreshSignal(level, pos, before);
         } else if (before.getBlock() instanceof CityFixtureBlock fixture && fixture.isVacantMember(before)) {
             level.removeBlock(pos.immutable(), false);
+        } else if (before.getBlock() instanceof SchoolBlock school) {
+            after = school.refreshJoin(level, pos, before);
         } else if (before.getBlock() instanceof ShrineBoundaryBlock wall) {
             after = wall.connect(before, level, pos);
         } else if (before.getBlock() instanceof ShrineRopeBlock rope) {
@@ -251,6 +257,12 @@ public final class PanelChunkRefresh {
             after = RailBogeyBlock.matchCarFloor(before, level, pos);
         }
         if (after != before) level.setBlock(pos.immutable(), after, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        // Pre-fix saves can store a lit pose with a dark lightmap. Recheck only affected sources,
+        // in the existing published-chunk pass; no block replacement, neighbour broadcast or force load.
+        if ((after.getBlock() instanceof CityFixtureBlock || after.getBlock() instanceof SchoolBlock)
+                && after.getLightEmission() > 0 && level.getBrightness(LightLayer.BLOCK, pos) < after.getLightEmission()) {
+            level.getChunkSource().getLightEngine().checkBlock(pos.immutable());
+        }
     }
 
 }

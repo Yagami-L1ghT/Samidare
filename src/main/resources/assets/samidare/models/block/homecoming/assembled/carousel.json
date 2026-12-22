@@ -1,0 +1,841 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/amber",
+  "amber": "samidare:block/homecoming/amber",
+  "coal": "samidare:block/homecoming/coal",
+  "control_row": "samidare:block/homecoming/control_row",
+  "edge": "samidare:block/school/edge",
+  "glass": "samidare:block/school/glass",
+  "grid": "samidare:block/homecoming/grid",
+  "gun": "samidare:block/homecoming/gun",
+  "inox": "samidare:block/homecoming/inox",
+  "keypad_dark": "samidare:block/homecoming/keypad_dark",
+  "lamp": "samidare:block/school/lamp",
+  "putty": "samidare:block/school/putty",
+  "rubber": "samidare:block/school/rubber",
+  "slate": "samidare:block/school/slate",
+  "small_timer": "samidare:block/homecoming/small_timer",
+  "steel": "samidare:block/school/steel",
+  "kitchen_stoneware": "samidare:block/homecoming/stoneware",
+  "kitchen_indigo": "samidare:block/homecoming/indigo",
+  "kitchen_ivory": "samidare:block/homecoming/ivory",
+  "kitchen_clay": "samidare:block/district/clay",
+  "kitchen_stock": "samidare:block/kitchen/stock"
+ },
+ "elements": [
+  {
+   "name": "carousel",
+   "from": [
+    5.5,
+    1.0,
+    4.5
+   ],
+   "to": [
+    8.0,
+    1.5,
+    11.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      6.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      6.5
+     ]
+    },
+    "north": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    3.5,
+    1.0,
+    6.5
+   ],
+   "to": [
+    5.5,
+    1.5,
+    9.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      2.5
+     ]
+    },
+    "north": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    8.0,
+    1.0,
+    6.5
+   ],
+   "to": [
+    10.0,
+    1.5,
+    9.0
+   ],
+   "faces": {
+    "east": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      2.5
+     ]
+    },
+    "north": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    4.085786,
+    1.006,
+    5.085786
+   ],
+   "to": [
+    5.5,
+    1.494,
+    7.914214
+   ],
+   "faces": {
+    "down": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      1.414214,
+      2.828428
+     ]
+    },
+    "up": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      1.414214,
+      2.828428
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.5,
+     1.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    4.085786,
+    1.0,
+    5.085786
+   ],
+   "to": [
+    5.5,
+    1.5,
+    7.914214
+   ],
+   "faces": {
+    "west": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      0.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.5,
+     1.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    4.085786,
+    1.006,
+    9.0
+   ],
+   "to": [
+    6.914214,
+    1.494,
+    10.414214
+   ],
+   "faces": {
+    "down": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      1.414214
+     ]
+    },
+    "up": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      1.414214
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.5,
+     1.0,
+     9.0
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    4.085786,
+    1.0,
+    9.0
+   ],
+   "to": [
+    6.914214,
+    1.5,
+    10.414214
+   ],
+   "faces": {
+    "south": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      0.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.5,
+     1.0,
+     9.0
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    6.585786,
+    1.006,
+    5.085786
+   ],
+   "to": [
+    9.414214,
+    1.494,
+    6.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      1.414214
+     ]
+    },
+    "up": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      1.414214
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     1.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    6.585786,
+    1.0,
+    5.085786
+   ],
+   "to": [
+    9.414214,
+    1.5,
+    6.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      0.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     1.0,
+     6.5
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    8.0,
+    1.006,
+    7.585786
+   ],
+   "to": [
+    9.414214,
+    1.494,
+    10.414214
+   ],
+   "faces": {
+    "down": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      1.414214,
+      2.828428
+     ]
+    },
+    "up": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      1.414214,
+      2.828428
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     1.0,
+     9.0
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "name": "carousel",
+   "from": [
+    8.0,
+    1.0,
+    7.585786
+   ],
+   "to": [
+    9.414214,
+    1.5,
+    10.414214
+   ],
+   "faces": {
+    "east": {
+     "texture": "#putty",
+     "uv": [
+      0.0,
+      0.0,
+      2.828428,
+      0.5
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     1.0,
+     9.0
+    ],
+    "axis": "y",
+    "angle": -45
+   }
+  },
+  {
+   "from": [
+    5.25,
+    1.5,
+    6.25
+   ],
+   "to": [
+    8.25,
+    1.75,
+    9.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#kitchen_stoneware",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#kitchen_stoneware",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "#kitchen_stoneware",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#kitchen_stoneware",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      1.0
+     ]
+    }
+   },
+   "name": "kitchen_carousel"
+  },
+  {
+   "from": [
+    4.5,
+    1.75,
+    5.5
+   ],
+   "to": [
+    9,
+    2,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#kitchen_indigo",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#kitchen_indigo",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#kitchen_indigo",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#kitchen_indigo",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#kitchen_indigo",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      4.5
+     ]
+    }
+   },
+   "name": "kitchen_carousel"
+  },
+  {
+   "from": [
+    4.5,
+    2,
+    5.5
+   ],
+   "to": [
+    9,
+    2.5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      4.5,
+      4.5
+     ]
+    }
+   },
+   "name": "kitchen_carousel"
+  },
+  {
+   "from": [
+    4.75,
+    2.5,
+    5.75
+   ],
+   "to": [
+    8.75,
+    2.75,
+    9.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#kitchen_clay",
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#kitchen_clay",
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#kitchen_clay",
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#kitchen_clay",
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#kitchen_stock",
+     "uv": [
+      0.0,
+      8.0,
+      8.0,
+      16.0
+     ]
+    }
+   },
+   "name": "kitchen_carousel"
+  },
+  {
+   "from": [
+    4,
+    2.25,
+    7
+   ],
+   "to": [
+    4.5,
+    2.5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.5
+     ]
+    }
+   },
+   "name": "kitchen_carousel"
+  },
+  {
+   "from": [
+    9,
+    2.25,
+    7
+   ],
+   "to": [
+    9.5,
+    2.5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#kitchen_ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.5
+     ]
+    }
+   },
+   "name": "kitchen_carousel"
+  }
+ ]
+}

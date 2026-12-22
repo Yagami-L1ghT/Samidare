@@ -1,0 +1,395 @@
+{
+  "textures": {
+    "particle": "#label",
+    "label": "samidare:item/vending/drink_green_tea"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        17,
+        -28,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.03,
+        1.03,
+        1.03
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.7,
+        0
+      ],
+      "scale": [
+        0.29,
+        0.29,
+        0.29
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        14,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.51,
+        0.51,
+        0.51
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        155,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.53,
+        0.53,
+        0.53
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.51,
+        0.51,
+        0.51
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        155,
+        0
+      ],
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.53,
+        0.53,
+        0.53
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "pet",
+      "from": [
+        5.5,
+        1.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        11.0,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            10.0,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            10.0,
+            9.5
+          ],
+          "texture": "#label"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            0.0,
+            15.0,
+            5.0
+          ],
+          "texture": "#label"
+        },
+        "down": {
+          "uv": [
+            10.0,
+            5.0,
+            15.0,
+            10.0
+          ],
+          "texture": "#label"
+        }
+      }
+    },
+    {
+      "name": "shoulder",
+      "from": [
+        6.0,
+        11.0,
+        6.0
+      ],
+      "to": [
+        10.0,
+        12.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            10.0,
+            11.5,
+            11.0
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            10.0,
+            11.5,
+            11.0
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            10.0,
+            11.5,
+            11.0
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            10.0,
+            11.5,
+            11.0
+          ],
+          "texture": "#label"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            10.0,
+            4.0,
+            14.0
+          ],
+          "texture": "#label"
+        }
+      }
+    },
+    {
+      "name": "neck",
+      "from": [
+        7.0,
+        12.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        13.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            11.0,
+            9.5,
+            12.0
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            11.0,
+            9.5,
+            12.0
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            11.0,
+            9.5,
+            12.0
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            11.0,
+            9.5,
+            12.0
+          ],
+          "texture": "#label"
+        }
+      }
+    },
+    {
+      "name": "seal",
+      "from": [
+        6.5,
+        13.0,
+        6.5
+      ],
+      "to": [
+        9.5,
+        14.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            12.0,
+            10.5,
+            13.5
+          ],
+          "texture": "#label"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            12.0,
+            10.5,
+            13.5
+          ],
+          "texture": "#label"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            12.0,
+            10.5,
+            13.5
+          ],
+          "texture": "#label"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            12.0,
+            10.5,
+            13.5
+          ],
+          "texture": "#label"
+        },
+        "up": {
+          "uv": [
+            4.0,
+            10.0,
+            7.0,
+            13.0
+          ],
+          "texture": "#label"
+        },
+        "down": {
+          "uv": [
+            13.0,
+            10.0,
+            16.0,
+            13.0
+          ],
+          "texture": "#label"
+        }
+      }
+    }
+  ]
+}

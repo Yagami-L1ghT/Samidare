@@ -1,0 +1,203 @@
+{
+  "loader": "neoforge:composite",
+  "textures": {
+    "body": "samidare:block/sign/sign_road_stop",
+    "particle": "samidare:block/sign/sign_road_stop"
+  },
+  "children": {
+    "sign": {
+      "parent": "block/block",
+      "textures": {
+        "body": "samidare:block/sign/sign_road_stop",
+        "particle": "samidare:block/sign/sign_road_stop",
+        "rear": "samidare:block/sign/sign_road_stop_back"
+      },
+      "elements": [
+        {
+          "name": "plate",
+          "from": [
+            1,
+            2,
+            5.5
+          ],
+          "to": [
+            15,
+            14,
+            5.875
+          ],
+          "faces": {
+            "north": {
+              "texture": "#body",
+              "uv": [
+                1,
+                2,
+                15,
+                14
+              ]
+            },
+            "south": {
+              "texture": "#rear",
+              "uv": [
+                15,
+                2,
+                1,
+                14
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                14.0,
+                1.5
+              ]
+            }
+          }
+        },
+        {
+          "name": "clamp",
+          "from": [
+            6.5,
+            8.5,
+            5.875
+          ],
+          "to": [
+            9.5,
+            9.0,
+            6.75
+          ],
+          "faces": {
+            "north": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "east": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "down": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            }
+          }
+        },
+        {
+          "name": "clamp",
+          "from": [
+            6.5,
+            10.5,
+            5.875
+          ],
+          "to": [
+            9.5,
+            11.0,
+            6.75
+          ],
+          "faces": {
+            "north": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "south": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "east": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "west": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "up": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            },
+            "down": {
+              "texture": "#body",
+              "uv": [
+                0.0,
+                0.0,
+                3.0,
+                0.75
+              ]
+            }
+          }
+        }
+      ],
+      "render_type": "minecraft:cutout"
+    },
+    "pole": {
+      "parent": "samidare:block/street/street_light_pole"
+    }
+  }
+}

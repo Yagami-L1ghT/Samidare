@@ -1,4 +1,5 @@
 {
+ "render_type": "minecraft:cutout",
  "loader": "neoforge:composite",
  "textures": {
   "body": "samidare:block/fence/net",
@@ -6,6 +7,7 @@
  },
  "children": {
   "pole": {
+   "render_type": "minecraft:cutout",
    "parent": "block/block",
    "textures": {
     "body": "samidare:block/fence/net",
@@ -1353,6 +1355,7 @@
    ]
   },
   "hardware": {
+   "render_type": "minecraft:cutout",
    "parent": "block/block",
    "textures": {
     "body": "samidare:block/structure/assembly_parts",

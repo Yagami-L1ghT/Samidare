@@ -45,22 +45,23 @@ public final class SurfaceActions {
         if (level.isClientSide) com.l1ght.samidare.client.PlacementPreview.beforeUse(e);
         else PlacementTurn.bind(e);
         var stack=e.getItemStack(); var pos=e.getPos();
-        if (e.getFace()!=Direction.UP || !(stack.getItem() instanceof BlockItem item)) return InteractionResult.PASS;
+        if (!(stack.getItem() instanceof BlockItem item)) return InteractionResult.PASS;
         var base=level.getBlockState(pos);
         if (!Tabletop.isTable(base)) return InteractionResult.PASS;
         var state=item.getBlock().defaultBlockState(); String id=Tabletop.id(state);
-        if (!state.is(Tabletop.PLACEABLES) || !Tabletop.PROPS.contains(id)) return InteractionResult.PASS;
+        boolean mounting = HomeSurfaces.mount(base,id);
+        if (!mounting && (e.getFace()!=Direction.UP || !state.is(Tabletop.PLACEABLES) || !Tabletop.PROPS.contains(id))) return InteractionResult.PASS;
         var tray=SurfaceStore.read(level,pos,base);
         var look=PlacementTurn.look(player,hand,hit.getLocation());
-        if (Tabletop.isDevice(state)) {
+        if (!mounting && Tabletop.isDevice(state)) {
             var ctx=PlacementTurn.orient(new BlockPlaceContext(player,hand,stack,hit),look);
             var placed=state.getBlock().getStateForPlacement(ctx);
             if (placed!=null && deviceFits(player,pos,base,placed,stack)) return InteractionResult.PASS;
             blocked(player); return InteractionResult.FAIL;
         }
-        if (!allowed(player,pos) || !player.mayUseItemAt(pos,Direction.UP,stack) || stack.isEmpty()) return InteractionResult.FAIL;
+        if (!allowed(player,pos) || !player.mayUseItemAt(pos,e.getFace(),stack) || stack.isEmpty()) return InteractionResult.FAIL;
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
-        var decor=decoration(player,hand,hit,base,id,look);
+        var decor=decoration(player,hand,hit,base,id,look,PlacementTurn.diagonal(player,hand,hit.getLocation()),tray);
         if (!decor.valid()) { blocked(player); return InteractionResult.FAIL; }
         var list=new ArrayList<SurfacePiece>(); if (tray!=null) list.addAll(tray.pieces); list.add(decor.piece());
         if (!SurfaceStore.replace(server,pos,tray,Tabletop.id(base),list)) return InteractionResult.FAIL;
@@ -77,18 +78,24 @@ public final class SurfaceActions {
     /** The red ghost still needs a height when a handle hangs over the edge. Never clamp a
      * rejected footprint into a different, apparently valid location. */
     public static Decoration decoration(Player player, InteractionHand hand, BlockHitResult hit,
-                                        BlockState base, String id, Direction look) {
+                                        BlockState base, String id, Direction look, boolean diagonal) {
+        return decoration(player,hand,hit,base,id,look,diagonal,SurfaceStore.read(player.level(),hit.getBlockPos(),base));
+    }
+    private static Decoration decoration(Player player, InteractionHand hand, BlockHitResult hit,
+                                         BlockState base, String id, Direction look, boolean diagonal, SurfaceStore.Tray tray) {
         var level=player.level(); var pos=hit.getBlockPos(); var stack=player.getItemInHand(hand);
         var local=hit.getLocation().subtract(Vec3.atLowerCornerOf(pos));
-        var piece=SurfacePiece.at(id,(int)Math.round(local.x*32),(int)Math.round(local.z*32),look.getOpposite());
-        double height=SurfaceGeometry.height(base,piece.footprint());
-        var tray=SurfaceStore.read(level,pos,base);
-        boolean valid=height>=0 && !(hit instanceof SurfaceTarget) && hit.getDirection()==Direction.UP
+        var piece=HomeSurfaces.select(base,id,local,look,diagonal);
+        double height=HomeSurfaces.height(base,piece);
+        boolean mount=HomeSurfaces.mount(base,id);
+        boolean supported=height>=0;
+        if (supported) height+=16*SurfaceDevices.offset(base,level,pos);
+        boolean valid=supported && piece.known() && !HomeSurfaces.sealed(base) && !(hit instanceof SurfaceTarget) && (mount||hit.getDirection()==Direction.UP)
                 && allowed(player,pos) && !stack.isEmpty() && player.mayUseItemAt(pos,Direction.UP,stack)
-                && (tray==null || tray.editable() && tray.pieces.size()<SurfaceStore.LIMIT)
-                && fits(level,pos,base,tray,-1,piece)
-                && (level.isClientSide || SurfaceTarget.visibleTop(player,hit));
-        if (height<0) height=hit instanceof SurfaceTarget target ? target.part.height() : local.y*16;
+                && (tray==null || tray.editable() && tray.pieces.size()<(Tabletop.id(base).equals("serving_tray")?3:SurfaceStore.LIMIT))
+                && fitsAtHeight(level,pos,base,tray,-1,piece,height)
+                && (level.isClientSide || SurfaceTarget.visibleTop(player,hit,mount));
+        if (!valid && height<0) height=hit instanceof SurfaceTarget target ? target.part.height() : local.y*16;
         return new Decoration(piece,height,valid);
     }
     static void standalone(ServerPlayer player, BlockPos pos, BlockState base, BlockHitResult hit) {
@@ -105,7 +112,7 @@ public final class SurfaceActions {
         if (state.isAir()) return false;
         if (Tabletop.isDevice(state)) return SurfaceDevices.height(state,base)<0 || !clearOfProps(level,under,state);
         var tray = SurfaceStore.read(level,under,base);
-        return tray!=null && tray.geometry(base).parts().stream().anyMatch(p -> p.outline().bounds().maxY>1);
+        return tray!=null && tray.geometry(base,level,under).parts().stream().anyMatch(p -> p.outline().bounds().maxY>1);
     }
     public static boolean clearOfProps(Level level,BlockPos pos,BlockState device) {
         var tray=SurfaceStore.raw(level,pos);
@@ -113,21 +120,37 @@ public final class SurfaceActions {
         var base=level.getBlockState(pos);
         if (!Tabletop.isTable(base) || !tray.editable()) return false;
         var shape=device.getShape(level,pos.above()).move(0,1,0);
-        for (var part:tray.geometry(base).parts()) if (Shapes.joinIsNotEmpty(shape,part.outline(),BooleanOp.AND)) return false;
+        for (var part:tray.geometry(base,level,pos).parts()) if (Shapes.joinIsNotEmpty(shape,part.outline(),BooleanOp.AND)) return false;
         return true;
     }
     private static boolean fits(Level level,BlockPos pos,BlockState base,SurfaceStore.Tray tray,int ignore,SurfacePiece next) {
         if (!next.known()) return false;
-        double h=SurfaceGeometry.height(base,next.footprint());
-        if (h<0) return false;
+        double h=HomeSurfaces.height(base,next);
+        if (h<0 || HomeSurfaces.sealed(base)) return false;
+        return fitsAtHeight(level,pos,base,tray,ignore,next,h+16*SurfaceDevices.offset(base,level,pos));
+    }
+    private static boolean fitsAtHeight(Level level,BlockPos pos,BlockState base,SurfaceStore.Tray tray,
+                                        int ignore,SurfacePiece next,double h) {
         var volume=next.shape(h,false);
-        if (tray!=null) for (var part:tray.geometry(base).parts()) {
-            if (part.index()!=ignore && volume.bounds().intersects(part.outline().bounds())) return false;
+        if (tray!=null) for (var part:tray.geometry(base,level,pos).parts()) {
+            if (part.index()!=ignore && volume.bounds().intersects(part.outline().bounds())
+                    && ((!next.diagonal() && !part.piece().diagonal())
+                        || Shapes.joinIsNotEmpty(volume,part.outline(),BooleanOp.AND))) return false;
         }
         var above=pos.above(); var upper=level.getBlockState(above);
         if (volume.bounds().maxY>1 && level.isOutsideBuildHeight(above)) return false;
         if (!upper.isAir() && (volume.bounds().maxY>1 || Tabletop.isDevice(upper))) {
-            if (!Tabletop.isDevice(upper) || Shapes.joinIsNotEmpty(volume,upper.getShape(level,above).move(0,1,0),BooleanOp.AND)) return false;
+            if (!Tabletop.isDevice(upper) && !HomeSurfaces.ownUpperPart(base,upper)) return false;
+            if (Shapes.joinIsNotEmpty(volume,upper.getShape(level,above).move(0,1,0),BooleanOp.AND)) return false;
+        }
+        if (next.id().equals("microwave_oven") && next.view()%3==1) {
+            var front=base.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING);
+            var near=pos.relative(front);
+            if(!level.hasChunkAt(near))return false;
+            for(int dy=0;dy<=1;dy++){
+                var door=near.above(dy);
+                if(Shapes.joinIsNotEmpty(volume,level.getBlockState(door).getCollisionShape(level,door).move(front.getStepX(),dy,front.getStepZ()),BooleanOp.AND))return false;
+            }
         }
         return next.soda() || level.isUnobstructed(null,volume.move(pos.getX(),pos.getY(),pos.getZ()));
     }
@@ -160,7 +183,9 @@ public final class SurfaceActions {
         if (action==Action.TAKE) {
             if (SurfaceStore.small(base)) return;
             list.remove(i);
-            if (SurfaceStore.replace(level,pos,expected,tray.owner,list) && !player.getAbilities().instabuild) {
+            if (!SurfaceStore.replace(level,pos,expected,tray.owner,list))return;
+            HomeSurfaces.taken(level,pos,base,current);
+            if (!player.getAbilities().instabuild) {
                 var stack=item(current);
                 if (!player.addItem(stack)) player.drop(stack,false);
             }
@@ -168,7 +193,7 @@ public final class SurfaceActions {
         }
         if (!player.getMainHandItem().isEmpty()) return;
         SurfacePiece next;
-        if (action==Action.ROTATE) next=current.rotate();
+        if (action==Action.ROTATE) next=HomeSurfaces.rotate(base,current);
         else if (family!=null && family.sign()) {
             if (action==Action.USE) {
                 if (expected==null) {
@@ -180,13 +205,25 @@ public final class SurfaceActions {
             }
             if (action!=Action.EDIT || !SurfacePiece.validNumber(text)) return;
             next=current.edit(text);
-        } else if (action==Action.USE) next=current.use(hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)));
+        } else if (action==Action.USE) next=current.use(hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)).subtract(0,hit instanceof SurfaceTarget part?part.part.height()/16:0,0));
         else return;
         if (next.equals(current)) return;
-        if (!SurfaceStore.small(base) && !fits(level,pos,base,tray,i,next)) { blocked(player); return; }
+        if (SurfaceStore.small(base)) {
+            var extra=Shapes.joinUnoptimized(next.shape(0,false),current.shape(0,false),BooleanOp.ONLY_FIRST);
+            if (!extra.isEmpty() && !level.isUnobstructed(null,extra.move(pos.getX(),pos.getY(),pos.getZ()))) { blocked(player); return; }
+        } else if (!fits(level,pos,base,tray,i,next)) {
+            // A large prop may fit both cardinal directions but not the intermediate
+            // diagonal. Keep the original quarter turn available in that case.
+            if (action!=Action.ROTATE || !next.diagonal() || !fits(level,pos,base,tray,i,next.rotate())) {
+                blocked(player); return;
+            }
+            next=next.rotate();
+        }
         list.set(i,next);
-        if (SurfaceStore.replace(level,pos,expected,tray.owner,list))
-            level.playSound(null,pos,SoundEvents.ITEM_FRAME_ROTATE_ITEM,SoundSource.BLOCKS,.35f,1.2f);
+        if (SurfaceStore.replace(level,pos,expected,tray.owner,list)) {
+            HomeSurfaces.scheduleOven(level,pos,base,next);
+            level.playSound(null,pos,current.id().equals("key_tray")?SoundEvents.CHAIN_HIT:SoundEvents.ITEM_FRAME_ROTATE_ITEM,SoundSource.BLOCKS,.35f,1.2f);
+        }
     }
     public static ItemStack item(SurfacePiece p) { return new ItemStack(BuiltInRegistries.BLOCK.get(Tabletop.key(p.id()))); }
     /** Called after actual state changes (including multi-part cleanup, explosions and /setblock). */
@@ -199,7 +236,7 @@ public final class SurfaceActions {
         var keep=new ArrayList<SurfacePiece>(); var drop=new ArrayList<SurfacePiece>();
         boolean same=old.is(now.getBlock());
         for (var p:tray.pieces) {
-            if (same && (SurfaceStore.small(old) || !p.known() || SurfaceGeometry.height(now,p.footprint())>=0)) keep.add(p);
+            if (same && (SurfaceStore.small(old) || !p.known() || HomeSurfaces.height(now,p)>=0)) keep.add(p);
             else if (p.known() && !SurfaceStore.small(old)) drop.add(p);
         }
         if (same && keep.size()==tray.pieces.size()) return;

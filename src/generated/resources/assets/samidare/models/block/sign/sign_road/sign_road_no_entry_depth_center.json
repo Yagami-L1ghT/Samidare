@@ -1,0 +1,218 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "body": "samidare:block/sign/sign_road_no_entry",
+    "particle": "samidare:block/sign/sign_road_no_entry",
+    "rear": "samidare:block/sign/sign_road_no_entry_back"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        1,
+        4,
+        7.35
+      ],
+      "to": [
+        15,
+        12,
+        7.725
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            1,
+            4,
+            15,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#rear",
+          "uv": [
+            15,
+            4,
+            1,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            1.5
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            14.0,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "clamp",
+      "from": [
+        6.5,
+        8.5,
+        7.725
+      ],
+      "to": [
+        9.5,
+        9.0,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "clamp",
+      "from": [
+        6.5,
+        10.5,
+        7.725
+      ],
+      "to": [
+        9.5,
+        11.0,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        },
+        "down": {
+          "texture": "#body",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            0.75
+          ]
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

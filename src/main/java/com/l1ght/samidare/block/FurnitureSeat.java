@@ -74,7 +74,8 @@ public final class FurnitureSeat extends Entity {
             // Leave room for the seated rider's torso. The seat and low upholstery lie below this box.
             var body = new AABB(location.x - .22, location.y + .23, location.z - .22,
                     location.x + .22, location.y + 1.25, location.z + .22);
-            if (occupied || !level.noCollision(player, body)) return InteractionResult.FAIL;
+            if (occupied || !(level.getBlockState(support).getBlock() instanceof Trueno
+                    ? Trueno.clearSeat(level, support, body) : level.noCollision(player, body))) return InteractionResult.FAIL;
             Block block = level.getBlockState(support).getBlock();
             if (!mount(server, support, player, facing, location, block, slot)) return InteractionResult.FAIL;
         }
@@ -172,6 +173,17 @@ public final class FurnitureSeat extends Entity {
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         if (support != null) {
+            if (furniture instanceof Trueno) {
+                Direction front = Direction.fromYRot(getYRot());
+                Direction side = (slot & 1) == 0 ? front.getCounterClockWise() : front.getClockWise();
+                for (int distance : new int[]{1, 2}) {
+                    var at = support.relative(side, distance);
+                    if (!level().hasChunkAt(at)) continue;
+                    Vec3 exit = Vec3.atBottomCenterOf(at);
+                    if (level().getBlockState(at.below()).isFaceSturdy(level(), at.below(), Direction.UP)
+                            && level().noCollision(passenger, passenger.getDimensions(passenger.getPose()).makeBoundingBox(exit))) return exit;
+                }
+            }
             if (slot >= 0 && furniture instanceof CityFixtureBlock block) {
                 BlockPos root = support;
                 var state = level().getBlockState(root);

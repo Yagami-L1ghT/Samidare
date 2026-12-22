@@ -1,0 +1,528 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/bay_duct",
+  "bay_duct": "samidare:block/homecoming/bay_duct",
+  "inox": "samidare:block/homecoming/inox",
+  "ivory": "samidare:block/homecoming/ivory",
+  "outlet": "samidare:block/homecoming/outlet",
+  "steel": "samidare:block/school/steel",
+  "warm": "samidare:block/homecoming/warm",
+  "sumi_home_housing_room_pattern": "samidare:block/home/housing_room_pattern",
+  "sumi_home_housing_room": "samidare:block/home/housing_room",
+  "sumi_home_apartment": "samidare:block/home/apartment",
+  "sumi_home_housing_materials": "samidare:block/home/housing_materials"
+ },
+ "elements": [
+  {
+   "name": "carcass",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.5,
+    12.0,
+    12.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      9.5625,
+      13.3125,
+      10.3125,
+      14.0625
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      9.5625,
+      12.4375,
+      10.3125,
+      13.1875
+     ]
+    },
+    "down": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      10.4375,
+      15.0625,
+      10.46875,
+      15.8125
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      10.4375,
+      15.0625,
+      10.46875,
+      15.8125
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      10.4375,
+      15.0625,
+      10.46875,
+      15.8125
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      4.4375,
+      10.125,
+      4.5,
+      11.625
+     ]
+    }
+   }
+  },
+  {
+   "name": "carcass",
+   "from": [
+    15.5,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    12.0,
+    12.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.625,
+      14.5,
+      9.375,
+      15.25
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      9.5625,
+      13.3125,
+      10.3125,
+      14.0625
+     ]
+    },
+    "down": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      10.4375,
+      15.0625,
+      10.46875,
+      15.8125
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      10.4375,
+      15.0625,
+      10.46875,
+      15.8125
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      10.4375,
+      15.0625,
+      10.46875,
+      15.8125
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      4.4375,
+      10.125,
+      4.5,
+      11.625
+     ]
+    }
+   }
+  },
+  {
+   "name": "carcass",
+   "from": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "to": [
+    15.5,
+    0.5,
+    12.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      6.125,
+      11.5,
+      7.0625,
+      12.25
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      6.125,
+      12.375,
+      7.0625,
+      13.125
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      10.75,
+      10.625,
+      11.6875,
+      10.65625
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_room_pattern",
+     "uv": [
+      12.6875,
+      13.75,
+      14.5625,
+      13.8125
+     ]
+    }
+   }
+  },
+  {
+   "name": "carcass",
+   "from": [
+    0.5,
+    11.0,
+    0.0
+   ],
+   "to": [
+    15.5,
+    12.0,
+    12.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      6.125,
+      10.625,
+      7.0625,
+      11.375
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      6.125,
+      13.25,
+      7.0625,
+      14.0
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      10.75,
+      10.625,
+      11.6875,
+      10.6875
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_room_pattern",
+     "uv": [
+      12.6875,
+      13.75,
+      14.5625,
+      13.875
+     ]
+    }
+   }
+  },
+  {
+   "name": "carcass",
+   "from": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "to": [
+    15.5,
+    11.0,
+    0.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      15.0,
+      10.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      15.0,
+      10.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "vent",
+   "from": [
+    2.0,
+    9.0,
+    0.5
+   ],
+   "to": [
+    14.0,
+    10.5,
+    0.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#bay_duct",
+     "uv": [
+      2.0,
+      6.0,
+      14.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "socket",
+   "from": [
+    11.5,
+    6.5,
+    0.5
+   ],
+   "to": [
+    13.0,
+    8.0,
+    0.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.125,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.125,
+      0.75
+     ]
+    },
+    "down": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.75,
+      0.125
+     ]
+    },
+    "up": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.75,
+      0.125
+     ]
+    },
+    "south": {
+     "texture": "#outlet",
+     "uv": [
+      5.0,
+      5.0,
+      11.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "shelf",
+   "from": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "to": [
+    15.5,
+    1.0,
+    12.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      15.0,
+      11.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      15.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "trim",
+   "from": [
+    1.0,
+    1.0,
+    0.5
+   ],
+   "to": [
+    1.5,
+    11.0,
+    0.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "trim",
+   "from": [
+    14.5,
+    1.0,
+    0.5
+   ],
+   "to": [
+    15.0,
+    11.0,
+    0.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      10.0
+     ]
+    }
+   }
+  }
+ ]
+}

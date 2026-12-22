@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  *  The vanilla renderer still owns visibility and draws all structural and functional parts. */
 public final class DynamicRenderPolicy {
     public enum Part {
-        BLADE_TIPS(32), ROSTER_FINE_PRINT(32), INDIVIDUAL_LIGHT(40), COVER_ART(48);
+        HOME_DETAIL(24), BLADE_TIPS(32), ROSTER_FINE_PRINT(32), INDIVIDUAL_LIGHT(40), COVER_ART(48);
 
         private final double distanceSquared;
         Part(int distance) { distanceSquared = distance * distance; }
