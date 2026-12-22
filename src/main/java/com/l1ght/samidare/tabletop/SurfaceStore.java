@@ -38,11 +38,12 @@ public final class SurfaceStore implements INBTSerializable<CompoundTag> {
         public final String owner;
         public final long revision;
         public final List<SurfacePiece> pieces;
-        private volatile Geometry cached;
+        private record Snapshot(double offset,Geometry geometry) {}
+        private volatile Snapshot cached;
         private record Collision(Geometry geometry, VoxelShape base, VoxelShape combined) {}
         private volatile Collision collision;
-        private VoxelShape collision(BlockState state, VoxelShape base) {
-            var g = geometry(state);
+        private VoxelShape collision(BlockState state, VoxelShape base,BlockGetter level,BlockPos pos) {
+            var g = geometry(state,level,pos);
             if (g.solid.isEmpty()) return base;
             if (small(state)) return g.solid;
             var last = collision;
@@ -56,22 +57,29 @@ public final class SurfaceStore implements INBTSerializable<CompoundTag> {
             this.owner=owner; this.revision=revision; this.pieces=List.copyOf(pieces); this.future=future;
         }
         public boolean editable() { return future==null && pieces.stream().allMatch(SurfacePiece::known); }
-        public Geometry geometry(BlockState state) {
+        public Geometry geometry(BlockState state) { return geometry(state,0); }
+        public Geometry geometry(BlockState state,BlockGetter level,BlockPos pos) {
+            return geometry(state,level==null?0:SurfaceDevices.offset(state,level,pos));
+        }
+        private Geometry geometry(BlockState state,double offset) {
             var result=cached;
-            if (result!=null && result.state==state) return result;
+            if (result!=null && result.geometry.state==state && result.offset==offset) return result.geometry;
             var parts=new ArrayList<Placed>();
             var solid=Shapes.empty();
             boolean standalone=state.getBlock() instanceof TableFurniture.Small;
             for (int index=0;index<pieces.size();index++) {
                 var p=pieces.get(index);
                 if (!p.known()) continue;
-                double height=standalone ? 0 : SurfaceGeometry.height(state,p.footprint());
+                double height=standalone ? 0 : HomeSurfaces.height(state,p);
                 if (height<0) continue;
+                height+=16*offset;
                 var collision=p.soda()?Shapes.empty():p.shape(height,false);
                 if (!collision.isEmpty()) solid=Shapes.or(solid,collision);
                 parts.add(new Placed(index,p,height,p.shape(height,true),collision));
             }
-            return cached=new Geometry(state,List.copyOf(parts),solid);
+            var geometry=new Geometry(state,List.copyOf(parts),solid);
+            cached=new Snapshot(offset,geometry);
+            return geometry;
         }
         CompoundTag save() {
             if (future!=null) return future.copy();
@@ -110,7 +118,7 @@ public final class SurfaceStore implements INBTSerializable<CompoundTag> {
     }
     public static VoxelShape collision(BlockState s,BlockGetter level,BlockPos pos,VoxelShape base) {
         var tray=read(level,pos,s);
-        return tray == null ? base : tray.collision(s, base);
+        return tray == null ? base : tray.collision(s, base,level,pos);
     }
     static void put(LevelChunk c,BlockPos pos,Tray next) {
         if (next==null) {

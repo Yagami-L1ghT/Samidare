@@ -25,6 +25,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class WritableSignBlock extends FacingBlock implements EntityBlock {
+    public static final String TOFU = "fujiwara_tofu_fascia";
+    public static final String HOUSE_CAPTION = "手づくりの店";
+    public static final String HOUSE_NAME = "藤原豆腐店";
+    public static final String HOUSE_PRINT = HOUSE_CAPTION + "\n" + HOUSE_NAME;
+    private boolean tofu;
+
+    public boolean isTofu() { return tofu; }
+
     public enum Run { NONE, HORIZONTAL, VERTICAL }
 
     public static final int MAX_RUN = 32;
@@ -47,14 +55,17 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     }
 
     public static boolean writable(String id) {
-        return id.startsWith("nameplate_") || id.equals("shop_sign_horizontal") || id.equals("shop_sign_vertical")
+        return TOFU.equals(id) || id.startsWith("nameplate_") || id.equals("shop_sign_horizontal") || id.equals("shop_sign_vertical")
                 || id.equals("building_number") || id.equals("floor_sign") || id.equals("menu_board") || id.startsWith("sign_blank_") || id.equals("lightbox_blank");
     }
 
     public WritableSignBlock plane(String id) {
+        tofu = TOFU.equals(id);
+        if (tofu) registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, true));
         nameplate = id.startsWith("nameplate_");
         plane = switch (id) {
             // The end caps are wider and deeper than the actual insert. Keep even aligned italics inside it.
+            case TOFU -> new double[]{1, 1, 7, 15, 9, 16};
             case "shop_sign_horizontal" -> new double[]{1.6, 2.6, 13.3, 14.4, 13.4, 16};
             case "shop_sign_vertical" -> new double[]{2.6, 1.6, 13.3, 13.4, 14.4, 16};
             case "menu_board" -> new double[]{2, 2, 14.9, 14, 14, 16};
@@ -176,7 +187,15 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
         if (context.getClickedFace().getAxis().isHorizontal()) state = state.setValue(FACING, context.getClickedFace());
-        return connect(state, context.getLevel(), context.getClickedPos());
+        var level = context.getLevel();
+        var pos = context.getClickedPos();
+        if (tofu) {
+            var along = forward(state);
+            var side = linked(level, pos, state, along.getOpposite()) ? along.getOpposite() : along;
+            if (linked(level, pos, state, side)) state = state.setValue(BlockStateProperties.LIT,
+                    level.getBlockState(pos.relative(side)).getValue(BlockStateProperties.LIT));
+        }
+        return connect(state, level, pos);
     }
 
     @Override
@@ -217,12 +236,22 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
         var root = anchor(level, pos, state);
         int length = length(level, root, state);
         var direction = forward(state);
+        if (tofu) setLamp(level, root, direction, length, level.getBlockState(root).getValue(BlockStateProperties.LIT));
         WritableSignBlockEntity source = null;
         for (int i = 0; i < length; i++) {
             source = content(level, root.relative(direction, i));
             if (source != null) break;
         }
         if (source != null) applyContent(level, root, state, length, source);
+    }
+
+    private void setLamp(Level level, BlockPos root, Direction along, int length, boolean lit) {
+        for (int i = 0; i < length; i++) {
+            var pos = root.relative(along, i);
+            var state = level.getBlockState(pos);
+            if (state.is(this) && state.getValue(BlockStateProperties.LIT) != lit)
+                level.setBlock(pos, state.setValue(BlockStateProperties.LIT, lit), UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE);
+        }
     }
 
     void applyContent(Level level, BlockPos root, BlockState state, int length, WritableSignBlockEntity artwork) {
@@ -253,7 +282,15 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
         if (powered && !player.isShiftKeyDown()) {
             if (!level.isClientSide) {
                 boolean lit = !state.getValue(BlockStateProperties.LIT);
-                level.setBlock(pos, state.setValue(BlockStateProperties.LIT, lit), UPDATE_ALL);
+                if (tofu) {
+                    var root = anchor(level, pos, state);
+                    int count = length(level, root, state);
+                    var along = forward(state);
+                    if (!player.mayBuild()) return InteractionResult.FAIL;
+                    for (int i = 0; i < count; i++)
+                        if (!level.mayInteract(player, root.relative(along, i))) return InteractionResult.FAIL;
+                    setLamp(level, root, along, count, lit);
+                } else level.setBlock(pos, state.setValue(BlockStateProperties.LIT, lit), UPDATE_ALL);
                 level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, .4f, lit ? 1.2f : .9f);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);

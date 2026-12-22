@@ -1,6 +1,8 @@
 package com.l1ght.samidare.client.sra;
 
 import com.l1ght.samidare.Samidare;
+import com.l1ght.samidare.block.GuardrailBlock;
+import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.client.sra.StreetDetail.Tier;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -170,13 +172,22 @@ public final class StructuralDetail extends BakedModelWrapper<BakedModel> {
         boolean valid = switch (family) {
             case ROOF -> first == 144 && second == 120;
             case PLATFORM -> first == 2 && second == 180;
-            case NET -> switch (com.l1ght.samidare.block.MultiBlock.rowOf(state)) {
-                case 0 -> first == 0 && second * 38 == all.size() * 20;
-                case 1 -> first * 28 == all.size() * 18 && second * 28 == all.size() * 8;
-                default -> first * 74 == all.size() * 40 && second == 0;
-            };
+            case NET -> netMatches(state, all.size(), first, second);
         };
         return valid && !distant.isEmpty() ? new Levels(state, List.copyOf(medium), List.copyOf(distant)) : null;
+    }
+
+    private static boolean netMatches(BlockState state, int total, int first, int second) {
+        // Posts now share the cutout pass with the mesh. Keep every post quad at all tiers.
+        int arms = 0;
+        for (var arm : GuardrailBlock.ARMS.values()) if (state.getValue(arm)) ++arms;
+        boolean post = arms == 0 || state.getValue(GuardrailBlock.POST);
+        return switch (MultiBlock.rowOf(state)) {
+            case 0 -> total == arms * 38 + (post ? 69 : 0) && first == 0 && second == arms * 20;
+            case 1 -> total == arms * 28 + (post ? 41 : 0) && first == arms * 18 && second == arms * 8;
+            case 2 -> total == arms * 74 + (post ? 69 : 0) && first == arms * 40 && second == 0;
+            default -> false;
+        };
     }
 
     // Edge lengths are invariant under facing rotation and reflection, unlike vertex order or UVs.

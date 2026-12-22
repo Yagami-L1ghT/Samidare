@@ -2,7 +2,9 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/paving/kerb_ramp",
-  "particle": "samidare:block/paving/kerb_ramp"
+  "particle": "samidare:block/paving/kerb_ramp",
+  "sumi_street_trash_can_stainless": "samidare:block/street/trash_can_stainless",
+  "sumi_street_recycling_bin_bottles": "samidare:block/street/recycling_bin_bottles"
  },
  "elements": [
   {
@@ -56,12 +58,12 @@
     },
     "down": {
      "uv": [
-      2.25,
-      0.25,
-      2.75,
-      0.75
+      14.5,
+      10.6875,
+      15.5,
+      11.6875
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_trash_can_stainless"
     }
    }
   },
@@ -116,12 +118,12 @@
     },
     "up": {
      "uv": [
-      1.25,
-      0.25,
-      1.75,
-      0.75
+      5.25,
+      11.75,
+      6.25,
+      11.8625
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     }
    }
   },
@@ -140,12 +142,12 @@
    "faces": {
     "north": {
      "uv": [
-      1.25,
-      0.25,
-      1.75,
-      0.75
+      2.6875,
+      13.0625,
+      3.6875,
+      13.1125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "east": {
      "uv": [
@@ -167,12 +169,12 @@
     },
     "up": {
      "uv": [
-      1.25,
-      0.25,
-      1.75,
-      0.75
+      2.6875,
+      13.0625,
+      3.6875,
+      13.088125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     }
    },
    "rotation": {
@@ -200,21 +202,21 @@
    "faces": {
     "north": {
      "uv": [
-      2.25,
-      0.25,
-      2.75,
-      0.75
+      1.5625,
+      13.4375,
+      2.5625,
+      13.4625
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "south": {
      "uv": [
-      2.25,
-      0.25,
-      2.75,
-      0.75
+      1.5625,
+      13.4375,
+      2.5625,
+      13.4625
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "east": {
      "uv": [
@@ -245,12 +247,12 @@
     },
     "down": {
      "uv": [
-      2.25,
-      0.25,
-      2.75,
-      0.75
+      1.5625,
+      13.4375,
+      2.5625,
+      13.66614375
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     }
    },
    "rotation": {

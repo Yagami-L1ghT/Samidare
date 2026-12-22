@@ -2,7 +2,9 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/tram/kit_common",
-  "particle": "samidare:block/tram/kit_common"
+  "particle": "samidare:block/tram/kit_common",
+  "mill_roof": "samidare:block/structure/roof",
+  "mill_assembly_parts": "samidare:block/structure/assembly_parts"
  },
  "elements": [
   {
@@ -54,15 +56,6 @@
      ],
      "texture": "#body"
     },
-    "up": {
-     "uv": [
-      0.0,
-      4.0,
-      4.0,
-      8.0
-     ],
-     "texture": "#body"
-    },
     "down": {
      "uv": [
       12.0,
@@ -89,57 +82,48 @@
    "faces": {
     "north": {
      "uv": [
-      0.0,
-      7.2,
-      4.0,
-      7.65
+      12.53125,
+      12.46875,
+      13.53125,
+      12.58125
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "south": {
      "uv": [
-      0.0,
-      7.2,
-      4.0,
-      7.65
+      12.53125,
+      12.46875,
+      13.53125,
+      12.58125
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "east": {
      "uv": [
-      0.0,
-      7.2,
-      4.0,
-      7.65
+      12.53125,
+      12.46875,
+      13.53125,
+      12.58125
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "west": {
      "uv": [
-      0.0,
-      7.2,
-      4.0,
-      7.65
+      12.53125,
+      12.46875,
+      13.53125,
+      12.58125
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "up": {
      "uv": [
-      0.0,
-      4.0,
-      4.0,
-      8.0
+      10.5625,
+      8.625,
+      12.5625,
+      10.625
      ],
-     "texture": "#body"
-    },
-    "down": {
-     "uv": [
-      0.0,
-      4.0,
-      4.0,
-      8.0
-     ],
-     "texture": "#body"
+     "texture": "#mill_assembly_parts"
     }
    }
   }

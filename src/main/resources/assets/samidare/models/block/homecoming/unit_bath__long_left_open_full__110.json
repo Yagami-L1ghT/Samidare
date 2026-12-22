@@ -1,0 +1,262 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/birch",
+  "birch": "samidare:block/homecoming/birch",
+  "inox": "samidare:block/homecoming/inox",
+  "ivory": "samidare:block/homecoming/ivory",
+  "panel": "samidare:block/homecoming/panel",
+  "shell": "samidare:block/school/shell",
+  "steel": "samidare:block/school/steel",
+  "sumi_appliance_appliance_machines": "samidare:block/appliance/appliance_machines",
+  "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans"
+ },
+ "elements": [
+  {
+   "name": "back",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    1.0
+   ],
+   "faces": {
+    "east": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.8125,
+      11.0,
+      0.875,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      0.0625,
+      13.625,
+      1.0625,
+      13.6875
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_appliance_machines",
+     "uv": [
+      6.5625,
+      14.875,
+      7.5625,
+      15.875
+     ]
+    },
+    "south": {
+     "texture": "#panel",
+     "uv": [
+      8.0,
+      0.25,
+      16.0,
+      8.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "right wall",
+   "from": [
+    15.0,
+    0.0,
+    1.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      3.75,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      8.0,
+      0.0,
+      11.75,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      3.75
+     ]
+    }
+   }
+  },
+  {
+   "name": "trim",
+   "from": [
+    0.0,
+    9.5,
+    1.0
+   ],
+   "to": [
+    15.0,
+    10.0,
+    1.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#birch",
+     "uv": [
+      7.5,
+      0.0,
+      15.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#birch",
+     "uv": [
+      7.5,
+      0.0,
+      15.0,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#birch",
+     "uv": [
+      7.5,
+      0.0,
+      15.0,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "handrail",
+   "from": [
+    2.5,
+    0.5,
+    1.0
+   ],
+   "to": [
+    3.0,
+    1.5,
+    2.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "handrail",
+   "from": [
+    0.0,
+    0.5,
+    2.0
+   ],
+   "to": [
+    3.5,
+    1.5,
+    2.5
+   ],
+   "faces": {
+    "east": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#inox",
+     "uv": [
+      7.0,
+      0.0,
+      10.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#inox",
+     "uv": [
+      7.0,
+      0.0,
+      10.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#inox",
+     "uv": [
+      0.0,
+      0.0,
+      3.5,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#inox",
+     "uv": [
+      7.0,
+      0.0,
+      10.5,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

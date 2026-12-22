@@ -57,7 +57,7 @@ public final class ExportedBlocks {
                     Shape.b(.2, 7.4, 6.9, 15.8, 15.05, 16), Shape.b(14.1, 0, 14.9, 15.1, 5.5, 16),
                     Shape.b(13, 2, 15.4, 13.5, 7.4, 16)),
             single("dining_chair", "餐椅", "ダイニングチェア", "Dining Chair", "furniture", "furniture", "dining_chair", Shape.b(2.2, 0, 2.2, 13.8, 7.5, 13.8), Shape.b(2.2, 7.5, 11.5, 13.8, 16, 13.8)),
-            single("fan_desk", "台式风扇", "卓上扇風機", "Desk Fan", "kitchen_bath_appliances", "furniture", "fan_desk", Shape.b(2.55, 0, 4.5, 13.45, 15.85, 12.6)),
+            single("fan_desk", "台式风扇", "卓上扇風機", "Desk Fan", "kitchen_bath_appliances", "furniture", "fan_desk", Shape.b(4, 0, 5, 12, 11.4, 11.85)),
             single("fan_floor", "落地风扇", "床置き扇風機", "Floor Fan", "kitchen_bath_appliances", "furniture", "fan_floor", Shape.b(3.25, 0, 2.7, 12.75, 16, 13.5)),
             single("fan_wall", "壁挂风扇", "壁掛け扇風機", "Wall Fan", "kitchen_bath_appliances", "furniture", "fan_wall", Shape.b(1.95, 0, 4.9, 14.05, 15.65, 16)),
             powered("television", "电视", "テレビ", "Television", "electronics", "furniture", "television", 0, Shape.b(.6, 2.9, 6.8, 15.4, 12.2, 8.8), Shape.b(3, 0, 6.4, 13, .7, 10.6), Shape.b(7, .7, 8.6, 9, 6.25, 9.48)),

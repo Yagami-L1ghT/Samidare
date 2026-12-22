@@ -28,6 +28,22 @@ public final class ShowerBlock extends UsableFurnitureBlock.Appliance implements
         return level.isClientSide && state.getValue(BlockStateProperties.LIT) ? (l, p, s, be) -> spray(l, p, s) : null;
     }
 
+    @Override public void onPlace(BlockState state,Level level,BlockPos pos,BlockState old,boolean moved) {
+        super.onPlace(state,level,pos,old,moved);
+        if (!old.is(this) || old.getValue(BlockStateProperties.LIT)!=state.getValue(BlockStateProperties.LIT)) refresh(level,pos);
+    }
+    @Override public void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moved) {
+        super.onRemove(state,level,pos,next,moved);
+        if (!next.is(this))refresh(level,pos);
+    }
+    private static void refresh(Level level,BlockPos pos) {
+        if (level.isClientSide)return;
+        for(int i=1;i<=3;i++) {
+            var q=pos.below(i);var below=level.getBlockState(q);
+            if(below.getBlock() instanceof com.l1ght.samidare.home.HomeBlock home && home.id.equals("bath_wash_floor"))level.scheduleTick(q,home,1);
+            if(!below.isAir())break;
+        }
+    }
     private static void spray(Level level, BlockPos pos, BlockState state) {
         var random = level.random;
         int turns = Shape.rotY(state.getValue(FACING)) / 90;

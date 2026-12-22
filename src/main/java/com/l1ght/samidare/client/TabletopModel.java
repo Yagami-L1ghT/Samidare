@@ -32,7 +32,7 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<Float> OFFSET = new ModelProperty<>();
     private static final String SODA = "heisei_futurism/cube/aero_soda_glass";
     private record Layers(Map<RenderType,List<BakedQuad>> byType,ChunkRenderTypeSet types,List<BakedQuad> all) {}
-    private static net.minecraft.resources.ResourceLocation model(String name) {
+    static net.minecraft.resources.ResourceLocation model(String name) {
         return (Tabletop.key("block/"+name));
     }
     static void register(ModelEvent.RegisterAdditional event) {
@@ -69,13 +69,14 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
         var data=super.getModelData(region,pos,state,input);
         if (device) {
             float dy=(float)SurfaceDevices.offset(state,region,pos);
-            return dy==0 ? data : data.derive().with(OFFSET,dy).build();
+            if(dy!=0)data=data.derive().with(OFFSET,dy).build();
+            if(!Tabletop.isTable(state))return data;
         }
         // RenderChunkRegion and Sodium's world slice do not expose attachments. getChunkNow never loads a chunk.
         var tray=SurfaceStore.read(Minecraft.getInstance().level,pos,state);
         if (tray==null && standalone) tray=library.defaults.computeIfAbsent(state,SurfaceStore::standalone);
         if (tray==null) return data;
-        var geometry=tray.geometry(state);
+        var geometry=tray.geometry(state,region,pos);
         if (geometry.parts().isEmpty()) return data;
         var layers=library.cache.asMap().computeIfAbsent(geometry,library::bake);
         return data.derive().with(CONTENT,layers).build();
@@ -91,11 +92,13 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
             var base=super.getQuads(state,side,random,data,type);
             var dy=data.get(OFFSET);
             if (dy==null || base.isEmpty()) return base;
-            return base.stream().map(q->transform(q,0,0,dy,0,null,null)).toList();
+            return library.shift(base,dy);
         }
         List<BakedQuad> extra=side!=null ? List.of() : type==null ? layers.all : layers.byType.getOrDefault(type,List.of());
         if (standalone || type!=null && !super.getRenderTypes(state,random,data).contains(type)) return extra;
         var base=super.getQuads(state,side,random,data,type);
+        var dy=data.get(OFFSET);
+        if(dy!=null&&!base.isEmpty())base=library.shift(base,dy);
         if (extra.isEmpty()) return base;
         if (base.isEmpty()) return extra;
         var joined=new ArrayList<>(base); joined.addAll(extra); return joined;
@@ -105,7 +108,17 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
         final Map<String,BakedModel> models;
         final TextureAtlasSprite numbers;
         final Map<BlockState,SurfaceStore.Tray> defaults=new java.util.concurrent.ConcurrentHashMap<>();
-        final Cache<SurfaceStore.Geometry,Layers> cache=CacheBuilder.newBuilder().weakKeys().maximumWeight(com.l1ght.samidare.client.sra.RenderBudget.TABLETOP_FACES)
+        // Split the existing budget, never increase it. Snapshot the list because a renderer
+        // can reuse a mutable output buffer; baked quads themselves are immutable.
+        private record Shift(List<BakedQuad> faces,float dy) {}
+        private static final int BUDGET = com.l1ght.samidare.client.sra.RenderBudget.TABLETOP_FACES;
+        private final Cache<Shift,List<BakedQuad>> shifted=CacheBuilder.newBuilder().maximumWeight(BUDGET/4)
+                .weigher((Shift k,List<BakedQuad> v)->v.size()).build();
+        List<BakedQuad> shift(List<BakedQuad> base,float dy){
+            var key=new Shift(List.copyOf(base),dy);
+            return shifted.asMap().computeIfAbsent(key,k -> k.faces.stream().map(q->transform(q,0,0,k.dy,0,null,null)).toList());
+        }
+        final Cache<SurfaceStore.Geometry,Layers> cache=CacheBuilder.newBuilder().weakKeys().maximumWeight(BUDGET-BUDGET/4)
                 .weigher((SurfaceStore.Geometry k,Layers v)->Math.max(1,v.all.size())).build();
         Library(Map<String,BakedModel> models,TextureAtlasSprite numbers) { this.models=models; this.numbers=numbers; }
         Layers bake(SurfaceStore.Geometry geometry) {
@@ -128,6 +141,7 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
             return new Layers(Map.copyOf(out),ChunkRenderTypeSet.of(out.keySet()),out.values().stream().flatMap(List::stream).toList());
         }
     }
+    static BakedQuad rotatePreview(BakedQuad q,int turns) { return transform(q,turns,0,0,0,null,null); }
     private static BakedQuad transform(BakedQuad q,int turns,float dx,float dy,float dz,String number,TextureAtlasSprite atlas) {
         int[] v=q.getVertices().clone();
         var side=q.getDirection(); var sprite=q.getSprite();
@@ -149,14 +163,24 @@ final class TabletopModel extends BakedModelWrapper<BakedModel> {
                 v[j+UV0]=Float.floatToRawIntBits(atlas.getU(((idx%16)*32+(right?28:4))/512f));
                 v[j+UV0+1]=Float.floatToRawIntBits(atlas.getV(((idx/16)*32+(y>.12f?7:25))/256f));
             }
-            for (int t=0;t<turns;t++) {
+            for (int t=0;t<(turns&3);t++) {
                 float old=x; x=1-z; z=old;
                 int n=v[j+NORMAL];
                 v[j+NORMAL]=(n&0xff00ff00) | ((-(byte)(n>>16))&255) | ((n&255)<<16);
             }
+            if ((turns&4)!=0) {
+                final float diagonal=.70710677f;
+                float old=x;
+                x=.5f+(x-z)*diagonal;
+                z=.5f+(old+z-1)*diagonal;
+                int n=v[j+NORMAL], nx=(byte)n, nz=(byte)(n>>16);
+                int rx=net.minecraft.util.Mth.clamp(Math.round((nx-nz)*diagonal),-127,127);
+                int rz=net.minecraft.util.Mth.clamp(Math.round((nx+nz)*diagonal),-127,127);
+                v[j+NORMAL]=(n&0xff00ff00) | (rx&255) | ((rz&255)<<16);
+            }
             v[k]=Float.floatToRawIntBits(x+dx); v[k+1]=Float.floatToRawIntBits(y+dy); v[k+2]=Float.floatToRawIntBits(z+dz);
         }
-        if (side.getAxis().isHorizontal()) for(int t=0;t<turns;t++) side=side.getClockWise();
+        if (side.getAxis().isHorizontal()) for(int t=0;t<(turns&3);t++) side=side.getClockWise();
         return new BakedQuad(v,q.getTintIndex(),side,sprite,q.isShade(),q.hasAmbientOcclusion());
     }
 }

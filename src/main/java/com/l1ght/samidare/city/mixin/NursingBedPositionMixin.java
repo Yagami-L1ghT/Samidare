@@ -14,7 +14,9 @@ abstract class NursingBedPositionMixin {
     @Inject(method = "setPosToBed", at = @At("HEAD"), cancellable = true)
     private void samidare$placeOnMattress(BlockPos head, CallbackInfo callback) {
         if (!((Object) this instanceof Player player)) return;
-        var position = CityFixtureSeats.sleepingPosition(player.level(), head, player);
+        var state = player.level().getBlockState(head);
+        var position = state.getBlock() instanceof com.l1ght.samidare.home.HomeBlock home && home.isBed(state,player.level(),head,player)
+                ? home.sleeper(state,head) : CityFixtureSeats.sleepingPosition(player.level(), head, player);
         if (position == null) return;
         player.setPos(position);
         callback.cancel();

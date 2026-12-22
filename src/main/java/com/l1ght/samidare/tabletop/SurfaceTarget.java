@@ -23,7 +23,8 @@ public final class SurfaceTarget extends BlockHitResult {
         return trace(player.level(),start,end,original);
     }
     /** Re-clip the requested contact, not the last movement packet's possibly stale camera angles. */
-    static boolean visibleTop(Player player, BlockHitResult requested) {
+    static boolean visibleTop(Player player,BlockHitResult requested){return visibleTop(player,requested,false);}
+    static boolean visibleTop(Player player, BlockHitResult requested,boolean mount) {
         Vec3 start = player.getEyePosition(), point = requested.getLocation();
         if (!(start.distanceToSqr(point) <= Math.pow(player.getBlockReach() + .125, 2))) return false;
         var end = point.add(point.subtract(start).normalize().scale(.01));
@@ -32,7 +33,7 @@ public final class SurfaceTarget extends BlockHitResult {
                 net.minecraft.world.level.ClipContext.Block.OUTLINE,net.minecraft.world.level.ClipContext.Fluid.NONE,player));
         var hit = trace(level,start,end,vanilla);
         return hit instanceof BlockHitResult target && !(hit instanceof SurfaceTarget) && hit.getType()==Type.BLOCK
-                && target.getBlockPos().equals(requested.getBlockPos()) && target.getDirection()==net.minecraft.core.Direction.UP
+                && target.getBlockPos().equals(requested.getBlockPos()) && (mount || target.getDirection()==net.minecraft.core.Direction.UP)
                 && target.getLocation().distanceToSqr(point) < .0001;
     }
     private static HitResult trace(Level level, Vec3 start, Vec3 end, HitResult original) {
@@ -41,14 +42,16 @@ public final class SurfaceTarget extends BlockHitResult {
             var chunk = SurfaceStore.chunk(world,cell);
             if (chunk == null) return null;
             var store=SurfaceStore.find(chunk);
+            boolean support=chunk.getBlockState(cell).is(Tabletop.SUPPORTS);
             BlockHitResult best=null;
             if (store!=null) {
                 best=at(chunk,cell,start,end,null);
                 best=at(chunk,cell.below(),start,end,best);
+                if (support)best=at(chunk,cell.above(),start,end,best);
             }
             // An appliance may project downwards into the table's cell.
-            if (chunk.getBlockState(cell).is(Tabletop.SUPPORTS)) {
-                var above=cell.above(); var state=world.getBlockState(above);
+            if (support) {
+                var above=cell.above(); var state=chunk.getBlockState(above);
                 if (Tabletop.isDevice(state)) {
                     var hit=state.getShape(world,above).clip(start,end,above);
                     if (hit!=null && nearer(hit,best,start)) best=hit;
@@ -63,10 +66,10 @@ public final class SurfaceTarget extends BlockHitResult {
     }
     private static BlockHitResult at(net.minecraft.world.level.chunk.LevelChunk level,BlockPos pos,Vec3 from,Vec3 to,BlockHitResult best) {
         var state=level.getBlockState(pos);
-        if (!Tabletop.isTable(state)) return best;
+        if (!Tabletop.isTable(state) || HomeSurfaces.sealed(state)) return best;
         var tray=SurfaceStore.read(level,pos,state);
         if (tray==null) return best;
-        for (var part:tray.geometry(state).parts()) {
+        for (var part:tray.geometry(state,level,pos).parts()) {
             var hit=part.outline().clip(from,to,pos);
             if (hit!=null && nearer(hit,best,from)) best=new SurfaceTarget(hit,pos,part,tray.revision);
         }

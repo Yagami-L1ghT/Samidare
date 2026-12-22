@@ -24,7 +24,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
     record Rotor(net.minecraft.resources.ResourceLocation model, net.minecraft.resources.ResourceLocation compact, double x, double y, int degreesPerTick) {}
     static final Map<String, Rotor> ROTORS = Map.of(
-            "fan_desk", rotor("fan_desk", 8, 10.4, 24),
+            "fan_desk", rotor("fan_desk", 8, 7.4, 24),
             "fan_floor", rotor("fan_floor", 8, 11.13, 24),
             "fan_wall", rotor("fan_wall", 8, 9.55, 24),
             "air_conditioner_outdoor", rotor("air_conditioner_outdoor", 6.2, 7.3, 30),

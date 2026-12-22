@@ -1,0 +1,456 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/door",
+  "door": "samidare:block/homecoming/door",
+  "edge": "samidare:block/school/edge",
+  "ivory": "samidare:block/homecoming/ivory",
+  "opal_idle": "samidare:block/homecoming/opal_idle",
+  "steel": "samidare:block/school/steel",
+  "warm": "samidare:block/homecoming/warm",
+  "sumi_home_housing_room": "samidare:block/home/housing_room"
+ },
+ "elements": [
+  {
+   "name": "mount",
+   "from": [
+    4.5,
+    1.0,
+    0.0
+   ],
+   "to": [
+    12.0,
+    4.0,
+    0.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    4.5,
+    1.0,
+    0.5
+   ],
+   "to": [
+    5.0,
+    4.0,
+    1.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    11.5,
+    1.0,
+    0.5
+   ],
+   "to": [
+    12.0,
+    4.0,
+    1.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    5.0,
+    1.0,
+    0.5
+   ],
+   "to": [
+    11.5,
+    1.5,
+    1.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      3.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      3.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    5.0,
+    3.5,
+    0.5
+   ],
+   "to": [
+    11.5,
+    4.0,
+    1.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      3.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    5.0,
+    1.5,
+    0.5
+   ],
+   "to": [
+    11.5,
+    3.5,
+    1.0
+   ],
+   "faces": {
+    "south": {
+     "texture": "#opal_idle",
+     "uv": [
+      1.0,
+      6.0,
+      14.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "hood",
+   "from": [
+    4.5,
+    2.5,
+    1.0
+   ],
+   "to": [
+    12.0,
+    4.0,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.75
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      3.75,
+      0.25
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      15.4375,
+      11.1875,
+      15.90625,
+      11.28125
+     ]
+    },
+    "south": {
+     "texture": "#door",
+     "uv": [
+      8.5,
+      14.5,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "cheek",
+   "from": [
+    4.5,
+    1.5,
+    1.0
+   ],
+   "to": [
+    5.0,
+    2.5,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "cheek",
+   "from": [
+    11.5,
+    1.5,
+    1.0
+   ],
+   "to": [
+    12.0,
+    2.5,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

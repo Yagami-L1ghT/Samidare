@@ -14,7 +14,7 @@ public final class Samidare {
         var modBus = net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
         var container = net.neoforged.fml.ModLoadingContext.get();
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlerEvent event) -> {
-            var bus = new com.l1ght.samidare.platform.Messages(event.registrar(MOD_ID).versioned("017.1"));
+            var bus = new com.l1ght.samidare.platform.Messages(event.registrar(MOD_ID).versioned("018.1"));
             com.l1ght.samidare.board.BoardPackets.register(bus);
             com.l1ght.samidare.board.SignTextPackets.register(bus);
             com.l1ght.samidare.board.DirectionBoardPackets.register(bus);
