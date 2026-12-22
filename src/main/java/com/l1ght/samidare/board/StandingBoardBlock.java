@@ -28,7 +28,7 @@ public final class StandingBoardBlock extends MultiBlock implements EntityBlock 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer serverPlayer) BoardPackets.open(serverPlayer, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override

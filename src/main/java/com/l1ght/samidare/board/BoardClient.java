@@ -2,7 +2,7 @@ package com.l1ght.samidare.board;
 
 import com.l1ght.samidare.client.BoardEditor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -58,13 +58,13 @@ public final class BoardClient {
         private int top() { return Math.max(18, (height - 190) / 2); }
         private Component stationLabel(int index) { return Component.translatable("screen.samidare.station." + StationNames.LABELS[index]); }
         @Override public boolean isPauseScreen() { return false; }
-        @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-            super.render(graphics, mouseX, mouseY, partialTick);
+        @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+            super.extractRenderState(graphics, mouseX, mouseY, partialTick);
             int top = top(), panel = Math.min(312, width - 24), left = (width - panel) / 2;
-            graphics.drawCenteredString(font, title, width / 2, top - 14, 0xFFFFFF);
+            graphics.centeredText(font, title, width / 2, top - 14, 0xFFFFFFFF);
             for (int index = 0; index < stationNames.length; index++) {
-                graphics.drawString(font, stationLabel(index), left + (index == 4 ? panel / 2 + 4 : 0),
-                        top + Math.min(index, 3) * 30, 0xE0E0E0);
+                graphics.text(font, stationLabel(index), left + (index == 4 ? panel / 2 + 4 : 0),
+                        top + Math.min(index, 3) * 30, 0xFFE0E0E0);
             }
         }
     }

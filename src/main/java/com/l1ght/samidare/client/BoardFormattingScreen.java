@@ -2,7 +2,7 @@ package com.l1ght.samidare.client;
 
 import com.l1ght.samidare.board.BoardStyle;
 import com.l1ght.samidare.client.BoardPaper.Key;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -41,12 +41,12 @@ abstract class BoardFormattingScreen extends Screen {
         top = (height - h + 14) / 2;
         bottom = top + h;
     }
-    @Override public void renderBackground(GuiGraphics g, int x, int y, float tick) {
-        super.renderBackground(g, x, y, tick);
+    @Override public void extractBackground(GuiGraphicsExtractor g, int x, int y, float tick) {
+        super.extractBackground(g, x, y, tick);
         BoardPaper.clipboard(g, left - 8, top - 21, left + panel + 8, bottom + 7);
         BoardPaper.heading(g, font, title, left, top - 14, false);
     }
-    @Override protected void renderMenuBackground(GuiGraphics g) {
+    @Override protected void extractMenuBackground(GuiGraphicsExtractor g) {
         // Keep the world's blur and NeoForge background event, but no dark menu wash.
     }
     protected void controls(int y, int defaultAlign, boolean rich, Runnable save) {
@@ -82,7 +82,7 @@ abstract class BoardFormattingScreen extends Screen {
         int half = (panel - 4 - (rich ? fontWidth + 4 : 0)) / 2;
         if (rich) {
             typeface = addRenderableWidget(new Key(left + half + 4, bottom - 20, fontWidth, 20, Component.empty(), b -> {
-                int next = Math.floorMod(style.typeface() + (hasShiftDown() ? -1 : 1), FONTS.length);
+                int next = Math.floorMod(style.typeface() + (net.minecraft.client.Minecraft.getInstance().hasShiftDown() ? -1 : 1), FONTS.length);
                 style = style.typeface(next);
                 refresh();
             }));
@@ -113,13 +113,13 @@ abstract class BoardFormattingScreen extends Screen {
             value = (setting() - min) / (double)(max - min);
             updateMessage();
         }
-        @Override public void renderWidget(GuiGraphics g, int mx, int my, float tick) {
+        @Override public void extractWidgetRenderState(GuiGraphicsExtractor g, int mx, int my, float tick) {
             int x = getX(), y = getY(), thumb = x + 4 + (int)(value * (width - 8));
             boolean hot = isHoveredOrFocused();
             int ink = hot ? BoardPaper.SEAL : BoardPaper.INK;
             if (font.width(getMessage()) <= width) {
-                g.drawString(font, getMessage(), x + (width - font.width(getMessage())) / 2, y, ink, false);
-            } else renderScrollingString(g, font, getMessage(), x, y, x + width, y + 9, ink);
+                g.text(font, getMessage(), x + (width - font.width(getMessage())) / 2, y, ink, false);
+            } else BoardPaper.scrolling(g, font, getMessage(), x, y, x + width, y + 9, ink);
             g.fill(x + 4, y + 13, x + width - 4, y + 15, hot ? BoardPaper.PENCIL : 0xFFAB9E82);
             g.fill(thumb - 4, y + 10, thumb + 4, y + 18, 0xFF803125);
             g.fill(thumb - 3, y + 11, thumb + 3, y + 17, hot ? 0xFFEB6844 : 0xFFC74B33);
@@ -139,23 +139,23 @@ abstract class BoardFormattingScreen extends Screen {
             }
         }
     }
-    protected void preview(GuiGraphics g, int x, int y, int w, int h, float fw, float fh, int background, Runnable render) {
+    protected void preview(GuiGraphicsExtractor g, int x, int y, int w, int h, float fw, float fh, int background, Runnable render) {
         float scale = Math.min((w - 6) / fw, (h - 6) / fh);
         float startX = x + (w - fw * scale) / 2, startY = y + (h - fh * scale) / 2;
         BoardPaper.proof(g, x, y, w, h);
         int l = (int)startX, t = (int)startY, r = Math.round(startX + fw * scale), b = Math.round(startY + fh * scale);
         g.fill(l - 1, t - 1, r + 1, b + 1, 0xFFB0A78E);
         g.fill(l, t, r, b, background);
-        g.flush();
+        g.nextStratum();
         g.enableScissor(x, y, x + w, y + h);
-        g.pose().pushPose();
-        g.pose().translate(startX, startY, 30);
-        g.pose().scale(scale, scale, scale);
+        g.pose().pushMatrix();
+        g.pose().translate(startX, startY);
+        g.pose().scale(scale, scale);
         try {
             render.run();
-            g.flush();
+            g.nextStratum();
         } finally {
-            g.pose().popPose();
+            g.pose().popMatrix();
             g.disableScissor();
         }
     }

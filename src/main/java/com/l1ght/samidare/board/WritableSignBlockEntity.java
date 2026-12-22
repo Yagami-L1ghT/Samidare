@@ -42,27 +42,31 @@ public class WritableSignBlockEntity extends BlockEntity implements com.l1ght.sa
 
     @Override
     public void onLoad() {
-        if (level != null && !level.isClientSide && !text.isEmpty()
+        if (level != null && !level.isClientSide() && !text.isEmpty()
                 && getBlockState().getBlock() instanceof WritableSignBlock sign && sign.run != WritableSignBlock.Run.NONE) {
             level.scheduleTick(worldPosition, sign, 1);
         }
     }
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
         tag.putString("text", text);
         tag.putInt("color", color);
         tag.putBoolean("glowing", glowing);
         tag.putFloat("size", size);
         style.save(tag);
+    } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        text = SignTextPackets.clip(tag.getString("text"));
-        color = tag.contains("color") ? tag.getInt("color") : Board.PALETTE[10];
-        glowing = tag.getBoolean("glowing");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
+        text = SignTextPackets.clip(tag.getStringOr("text", ""));
+        color = tag.contains("color") ? tag.getIntOr("color", 0) : Board.PALETTE[10];
+        glowing = tag.getBooleanOr("glowing", false);
         size = BoardStyle.size(tag, .8f);
         style = BoardStyle.load(tag);
         if (getBlockState().getBlock() instanceof MenuNorenBlock curtain) {

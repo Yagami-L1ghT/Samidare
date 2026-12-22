@@ -11,9 +11,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -61,7 +60,7 @@ public final class TerminalClient {
     private static int earliestChanged = Integer.MAX_VALUE;
     private static BlockPos candidate;
     private static boolean candidateValid;
-    private static final KeyMapping ROTATE_SITE = new KeyMapping("key.samidare.rotate_site", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.samidare");
+    private static final KeyMapping ROTATE_SITE = new KeyMapping("key.samidare.rotate_site", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, com.l1ght.samidare.client.SamidareClient.KEYS);
 
     private TerminalClient() {}
 
@@ -119,14 +118,14 @@ public final class TerminalClient {
         if (site != null && site.session == reply.session()) {
             sendingOrigin = false;
             if (reply.status() == TerminalNetwork.GuideStatus.BAD_ORIGIN) {
-                mc.player.displayClientMessage(t("invalid_origin"), true);
+                mc.player.sendOverlayMessage(t("invalid_origin"));
                 return;
             }
             site = null;
             if (reply.status() == TerminalNetwork.GuideStatus.STARTED) {
                 restoreGuide(mc.level, reply.guide());
-                if (currentStep == guide.example.steps().size()) mc.player.displayClientMessage(t("built"), true);
-            } else mc.player.displayClientMessage(t("receipt.closed"), true);
+                if (currentStep == guide.example.steps().size()) mc.player.sendOverlayMessage(t("built"));
+            } else mc.player.sendOverlayMessage(t("receipt.closed"));
         } else if (mc.screen instanceof TerminalScreen screen && screen.session() == reply.session()) {
             if (reply.status() == TerminalNetwork.GuideStatus.STOPPED) restoreGuide(mc.level, null);
             screen.guideReply(reply.status());
@@ -144,12 +143,12 @@ public final class TerminalClient {
         if (sendingOrigin) return true;
         if (mc.player.isShiftKeyDown()) {
             site = null;
-            mc.player.displayClientMessage(t("pick_cancelled"), true);
+            mc.player.sendOverlayMessage(t("pick_cancelled"));
             return true;
         }
         var support = aimedSupport(mc);
         if (support == null || !site.example.validOrigin(mc.level, support, site.direction)) {
-            mc.player.displayClientMessage(t(support == null ? "pick_origin" : "invalid_origin"), true);
+            mc.player.sendOverlayMessage(t(support == null ? "pick_origin" : "invalid_origin"));
             return true;
         }
         sendingOrigin = true;
@@ -166,7 +165,7 @@ public final class TerminalClient {
     }
 
     public static void register() {
-        net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(ROTATE_SITE);
+        net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(ROTATE_SITE);
         net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
                 .registerReloadListener(new TerminalCatalog.Languages());
     }
@@ -185,10 +184,17 @@ public final class TerminalClient {
         LaptopModel.wrap(event);
     }
 
+    public record GuideStep() implements net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty {
+        public static final com.mojang.serialization.MapCodec<GuideStep> CODEC = com.mojang.serialization.MapCodec.unit(new GuideStep());
+        @Override public com.mojang.serialization.MapCodec<GuideStep> type() { return CODEC; }
+        @Override public float get(net.minecraft.world.item.ItemStack stack, net.minecraft.client.multiplayer.ClientLevel level,
+                net.minecraft.world.entity.ItemOwner player, int seed) {
+            return player == Minecraft.getInstance().player
+                        && guide != null && guide.example.id().equals("ramp") ? currentStep + 1 : 0;
+        }
+    }
     public static void property() {
-        ItemProperties.register(Terminals.tablet.get(), Terminals.id("guide_step"),
-                (stack, world, player, seed) -> player == Minecraft.getInstance().player
-                        && guide != null && guide.example.id().equals("ramp") ? currentStep + 1 : 0);
+        net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties.ID_MAPPER.put(Terminals.id("guide_step"), GuideStep.CODEC);
     }
 
     public static boolean inTerminal() { return Minecraft.getInstance().screen instanceof TerminalScreen; }
@@ -214,7 +220,7 @@ public final class TerminalClient {
         return new DeskView(eye, look);
     }
 
-    public static void worldScreen(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event) {
+    public static void worldScreen(net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext event) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
         if (mc.screen instanceof TerminalScreen screen && screen.device() == Terminals.Device.LAPTOP) {
@@ -236,22 +242,22 @@ public final class TerminalClient {
     private record MountMarker(BuildExamples.Attachment attachment, VoxelShape shape, GuideFace face) {}
     private static MountMarker mountMarker;
 
-    private static void marker(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event, BlockPos target, Direction direction, boolean valid, AABB bounds,
+    private static void marker(net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext event, BlockPos target, Direction direction, boolean valid, AABB bounds,
                                BuildExamples.Attachment mount) {
         var mc = Minecraft.getInstance();
-        var camera = event.camera().getPosition();
+        var camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().position();
         var pose = new PoseStack();
-        pose.mulPose(event.positionMatrix());
+        pose.mulPose(event.poseStack().last().pose());
         // Keep line vertices camera-relative before narrowing to floats.
         var offset = camera.scale(-1);
         var buffers = mc.renderBuffers().bufferSource();
-        var line = buffers.getBuffer(RenderType.lines());
+        var line = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.lines());
         var box = new AABB(target).inflate(.01).move(offset);
-        LevelRenderer.renderLineBox(pose, line, box, .98f, valid ? .69f : .22f, .18f, .95f);
+        com.l1ght.samidare.client.Lines261.box(pose, line, box, .98f, valid ? .69f : .22f, .18f, .95f);
         if (mount == null) {
             double x = target.getX() + .5 + .47 * direction.getStepX() - camera.x;
             double z = target.getZ() + .5 + .47 * direction.getStepZ() - camera.z;
-            LevelRenderer.renderLineBox(pose, line, new AABB(x - .13, box.minY + .03, z - .13,
+            com.l1ght.samidare.client.Lines261.box(pose, line, new AABB(x - .13, box.minY + .03, z - .13,
                     x + .13, box.minY + .09, z + .13), 1, valid ? .81f : .44f, .31f, 1);
         } else if (mc.level.hasChunkAt(mount.support())) {
             var shape = GuideFace.shape(mc.level, mount);
@@ -265,24 +271,24 @@ public final class TerminalClient {
                     var a = edge.a().add(offset);
                     var b = edge.b().add(offset);
                     line.addVertex(frame, (float)a.x, (float)a.y, (float)a.z)
-                            .setColor(GuideFace.WORLD_INK).setNormal(frame, (float)tangent.x, (float)tangent.y, (float)tangent.z);
+                            .setColor(GuideFace.WORLD_INK).setNormal(frame, (float)tangent.x, (float)tangent.y, (float)tangent.z).setLineWidth(2f);
                     line.addVertex(frame, (float)b.x, (float)b.y, (float)b.z)
-                            .setColor(GuideFace.WORLD_INK).setNormal(frame, (float)tangent.x, (float)tangent.y, (float)tangent.z);
+                            .setColor(GuideFace.WORLD_INK).setNormal(frame, (float)tangent.x, (float)tangent.y, (float)tangent.z).setLineWidth(2f);
                 }
             }
         }
         if (bounds != null) {
             var footprint = new AABB(bounds.minX, .025, bounds.minZ, bounds.maxX, .075, bounds.maxZ).move(target).move(offset);
-            LevelRenderer.renderLineBox(pose, line, footprint, .98f, valid ? .69f : .22f, .18f, .72f);
+            com.l1ght.samidare.client.Lines261.box(pose, line, footprint, .98f, valid ? .69f : .22f, .18f, .72f);
         }
-        buffers.endBatch(RenderType.lines());
+        buffers.endBatch(net.minecraft.client.renderer.rendertype.RenderTypes.lines());
     }
 
     private static boolean near(Minecraft mc, BlockPos target) {
         return mc.level.hasChunkAt(target) && mc.player.distanceToSqr(Vec3.atCenterOf(target)) <= 24 * 24;
     }
 
-    public static void guideHint(net.minecraft.client.gui.GuiGraphics gui) {
+    public static void guideHint(net.minecraft.client.gui.GuiGraphicsExtractor gui) {
         var mc = Minecraft.getInstance();
         if (mc.screen != null || mc.player == null) return;
         if (site != null) {
@@ -312,14 +318,14 @@ public final class TerminalClient {
             var line = lines.get(i);
             int width = mc.font.width(line);
             gui.fill(center - width / 2 - 3, y + 10 + i * 11, center + (width + 1) / 2 + 3, y + 20 + i * 11, 0x960e0c09);
-            gui.drawString(mc.font, line, center - width / 2, y + 11 + i * 11, 0xfff2e9d8);
+            gui.text(mc.font, line, center - width / 2, y + 11 + i * 11, 0xfff2e9d8);
         }
     }
 
-    private static void drawHint(net.minecraft.client.gui.GuiGraphics gui, Component text, int y, int color) {
+    private static void drawHint(net.minecraft.client.gui.GuiGraphicsExtractor gui, Component text, int y, int color) {
         var font = Minecraft.getInstance().font;
         int width = font.width(text);
-        gui.drawStringWithBackdrop(font, text, (gui.guiWidth() - width) / 2, y, width, color);
+        gui.textWithBackdrop(font, text, (gui.guiWidth() - width) / 2, y, width, color);
     }
 
     public static void tick() {
@@ -338,7 +344,7 @@ public final class TerminalClient {
             earliestChanged = Integer.MAX_VALUE;
             if (mc.screen == null && site == null) {
                 if (currentStep != previous && currentStep == guide.example.steps().size()) {
-                    mc.player.displayClientMessage(t("built"), true);
+                    mc.player.sendOverlayMessage(t("built"));
                 }
             }
         }

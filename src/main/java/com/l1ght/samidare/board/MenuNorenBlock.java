@@ -18,7 +18,7 @@ public final class MenuNorenBlock extends WritableSignBlock {
     public static final int NAME = 16, PRICE = 12;
     public final boolean indigo;
     public MenuNorenBlock(Properties properties, double[] box, boolean indigo) {
-        super(properties.noCollission(), Run.NONE, false, box);
+        super(properties.noCollision(), Run.NONE, false, box);
         this.indigo = indigo;
         ink = Board.PALETTE[indigo ? 13 : 10];
         registerDefaultState(defaultBlockState().setValue(Props.HANG, Props.Hang.CENTER));

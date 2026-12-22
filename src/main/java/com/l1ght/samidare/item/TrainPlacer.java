@@ -11,11 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
@@ -47,21 +47,21 @@ public final class TrainPlacer extends Item {
     public static void register() {
         for (String key : List.of("enoden2000", "toden", "hiroden", "hankai", "s0", "n700s")) {
             String id = "train_placer_" + key;
-            var item = SamidareContent.ITEMS.register(id, () -> new TrainPlacer(new Properties(), key));
+            var item = SamidareContent.ITEMS.register(id, () -> new TrainPlacer(com.l1ght.samidare.platform.Entries.item(), key));
             SamidareContent.ITEMS_BY_ID.put(id, item);
             SamidareContent.TAB_ITEMS.get("rail_trams").add(item);
         }
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
-        lines.add(Component.translatable(MESSAGE + "instructions"));
+    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> lines, TooltipFlag flags) {
+        lines.accept(Component.translatable(MESSAGE + "instructions"));
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (!level.isClientSide) player.displayClientMessage(Component.translatable(MESSAGE + "instructions"), true);
-        return InteractionResultHolder.fail(player.getItemInHand(hand));
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(MESSAGE + "instructions"));
+        return InteractionResult.FAIL;
     }
 
     @Override
@@ -94,7 +94,7 @@ public final class TrainPlacer extends Item {
             default -> Rotation.NONE;
         };
         String templateId = "static_train_" + key;
-        var template = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, templateId)).orElse(null);
+        var template = level.getStructureManager().get(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, templateId)).orElse(null);
         if (template == null) return fail(context, "missing");
         var settings = new StructurePlaceSettings().setRotation(rotation).setRotationPivot(PIVOT).setIgnoreEntities(true)
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);
@@ -120,7 +120,7 @@ public final class TrainPlacer extends Item {
                 }
             }
         }
-        if (!template.placeInWorld(level, origin, origin, settings, level.random, Block.UPDATE_ALL)) return fail(context, "missing");
+        if (!template.placeInWorld(level, origin, origin, settings, level.getRandom(), Block.UPDATE_ALL)) return fail(context, "missing");
         int mount = RailBogeyBlock.mountOn(state);
         for (BlockPos cell : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
                 bounds.maxX(), bounds.minY(), bounds.maxZ())) {
@@ -134,13 +134,13 @@ public final class TrainPlacer extends Item {
         }
         if (player != null) {
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
-            player.displayClientMessage(Component.translatable(MESSAGE + "placed"), true);
+            player.sendOverlayMessage(Component.translatable(MESSAGE + "placed"));
         }
         return InteractionResult.CONSUME;
     }
 
     private static InteractionResult fail(UseOnContext context, String reason, Object... args) {
-        if (context.getPlayer() != null) context.getPlayer().displayClientMessage(Component.translatable(MESSAGE + reason, args), true);
+        if (context.getPlayer() != null) context.getPlayer().sendOverlayMessage(Component.translatable(MESSAGE + reason, args));
         return InteractionResult.FAIL;
     }
 }

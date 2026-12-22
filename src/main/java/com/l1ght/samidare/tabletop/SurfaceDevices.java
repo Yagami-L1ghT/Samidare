@@ -53,7 +53,7 @@ public final class SurfaceDevices {
         return SurfaceGeometry.height(below, FEET.computeIfAbsent(state,SurfaceDevices::feet));
     }
     public static double offset(BlockState state,BlockGetter level,BlockPos pos) {
-        if (!Tabletop.isDevice(state)) return 0;
+        if (level == net.minecraft.world.level.EmptyBlockGetter.INSTANCE || !Tabletop.isDevice(state)) return 0;
         // Never request a live chunk from a server lighting worker. A surface appliance
         // is non-occluding at both heights. Chunk views still supply their own geometry.
         if (level instanceof net.minecraft.server.level.ServerLevel server && !server.getServer().isSameThread()) return 0;

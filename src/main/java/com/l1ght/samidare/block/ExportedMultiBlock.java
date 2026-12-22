@@ -76,22 +76,22 @@ public class ExportedMultiBlock extends MultiBlock {
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             boolean open = state.getValue(BlockStateProperties.OPEN);
             if (player.isShiftKeyDown() && !open) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     boolean locked = !state.getValue(LOCKED);
                     setAll(level, state, pos, member -> member.setValue(LOCKED, locked));
                     level.playSound(null, pos, locked ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.IRON_TRAPDOOR_OPEN,
                             SoundSource.BLOCKS, .5f, 1.6f);
-                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                            locked ? "message.samidare.door_locked" : "message.samidare.door_unlocked"), true);
+                    player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
+                            locked ? "message.samidare.door_locked" : "message.samidare.door_unlocked"));
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.SUCCESS;
             }
             if (state.getValue(LOCKED) && !open) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     level.playSound(null, pos, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, .3f, 1.8f);
-                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.samidare.door_is_locked"), true);
+                    player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.samidare.door_is_locked"));
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.SUCCESS;
             }
             return super.useWithoutItem(state, level, pos, player, hit);
         }
@@ -112,12 +112,12 @@ public class ExportedMultiBlock extends MultiBlock {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 boolean lit = !state.getValue(BlockStateProperties.LIT);
                 setAll(level, state, pos, member -> member.setValue(BlockStateProperties.LIT, lit));
                 level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, .4f, lit ? 1.2f : .9f);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
     }
 
@@ -139,7 +139,7 @@ public class ExportedMultiBlock extends MultiBlock {
         @Override
         protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
             super.onPlace(state, level, pos, previous, moving);
-            if (!serviceDoor && !level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
+            if (!serviceDoor && !level.isClientSide() && !previous.is(this)) level.scheduleTick(pos, this, 1);
         }
 
         @Override
@@ -181,7 +181,7 @@ public class ExportedMultiBlock extends MultiBlock {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 boolean open = !state.getValue(BlockStateProperties.OPEN);
                 setAll(level, state, pos, member -> member.setValue(BlockStateProperties.OPEN, open));
                 level.playSound(null, pos, woodenSound
@@ -189,7 +189,7 @@ public class ExportedMultiBlock extends MultiBlock {
                                 : (open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE),
                         SoundSource.BLOCKS, .6f, 1);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
 
         @Override

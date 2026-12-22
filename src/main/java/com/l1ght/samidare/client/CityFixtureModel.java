@@ -12,31 +12,31 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.ItemOverrides;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.client.resources.model.ModelState;
+import com.l1ght.samidare.client.model.ModelIdentifier;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 final class CityFixtureModel implements LayeredModel {
     private static final Gson JSON = new Gson();
     private static final ModelProperty<CityFixtureBlock.Visual> VISUAL = new ModelProperty<>();
-    private static final List<RenderType> BLOCK_LAYERS = List.of(RenderType.solid(), RenderType.cutout(), RenderType.translucent());
-    static final List<RenderType> ENTITY_LAYERS = List.of(Sheets.solidBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
+    private static final List<RenderType> BLOCK_LAYERS = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock());
+    static final List<RenderType> ENTITY_LAYERS = List.of(Sheets.cutoutBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     static final Set<String> ARTICULATED = Set.of("station_clock_double", "park_swing", "park_seesaw",
             "park_spring_pony", "coin_laundry_stack", "arcade_claw_machine");
@@ -50,9 +50,9 @@ final class CityFixtureModel implements LayeredModel {
 
     static void completeReload(net.minecraft.client.resources.model.ModelManager manager) {
         var next = new HashMap<String,CityFixtureModel>();
-        var atlas = manager.getAtlas(TextureAtlas.LOCATION_BLOCKS);
+        var atlas = net.minecraft.client.Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS);
         for (String id : ARTICULATED) {
-            var outer = manager.getModel(resource(id));
+            var outer = com.l1ght.samidare.client.model.SceneBake261.get(resource(id));
             var model = outer instanceof CityFixtureModel direct ? direct : pending.get(id);
             if (model != null && model.source.id.equals(id) && !model.source.singleCell
                     && atlas.getSprite(model.particle.contents().name()) == model.particle) {
@@ -75,10 +75,10 @@ final class CityFixtureModel implements LayeredModel {
     }
 
     record Source(String id, int[] layers, float[][] quads, Map<String,Pose> poses, int[] item, boolean singleCell, int[] cull) {
-        public BakedModel bake(net.minecraft.client.renderer.block.model.BlockModel context, ModelBaker baker,
+        public SceneModel bake(net.minecraft.client.resources.model.ResolvedModel context, ModelBaker baker,
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var atlases = new TextureAtlasSprite[layers.length];
-            for (int i = 0; i < atlases.length; i++) atlases[i] = sprites.apply(context.getMaterial("atlas" + i));
+            for (int i = 0; i < atlases.length; i++) atlases[i] = sprites.apply(context.getTopTextureSlots().getMaterial("atlas" + i));
             // Single-cell static parts use the same blockstate Y rotation as elements.
             // The original fixture and tabletop renderers already supply their own orientation.
             Direction turn = Direction.NORTH;
@@ -86,11 +86,11 @@ final class CityFixtureModel implements LayeredModel {
                     || id.startsWith("light/") || id.startsWith("district/")
                     || id.startsWith("structure/") || id.startsWith("restaurant/") || id.startsWith("road/")
                     || id.equals("tram/tram_kit_enoden2000_jacobs_bogie"))) {
-                var axis = state.getRotation().getMatrix().transformDirection(new Vector3f(0, 0, -1));
-                turn = Direction.getNearest(axis.x, axis.y, axis.z);
+                var axis = state.transformation().getMatrix().transformDirection(new Vector3f(0, 0, -1));
+                turn = Direction.getApproximateNearest(axis.x, axis.y, axis.z);
             }
-            var model = new CityFixtureModel(this, atlases, sprites.apply(context.getMaterial("particle")),
-                    context.getTransforms(), overrides, turn);
+            var model = new CityFixtureModel(this, atlases, sprites.apply(context.getTopTextureSlots().getMaterial("particle")),
+                    context.getTopTransforms(), overrides, turn);
             if (!singleCell && ARTICULATED.contains(id)) pending.put(id, model);
             return model;
         }
@@ -98,8 +98,8 @@ final class CityFixtureModel implements LayeredModel {
 
     private record Key(CityFixtureBlock.Visual appearance, int cell) {}
     private record MovingKey(String pose, String name) {}
-    record Rendered(List<BakedQuad> solid, List<BakedQuad> cutout, List<BakedQuad> translucent, List<BakedQuad> all) {
-        List<BakedQuad> layer(int i) {
+    record Rendered(List<SceneQuad> solid, List<SceneQuad> cutout, List<SceneQuad> translucent, List<SceneQuad> all) {
+        List<SceneQuad> layer(int i) {
             return switch (i) {
                 case 0 -> solid;
                 case 1 -> cutout;
@@ -130,9 +130,9 @@ final class CityFixtureModel implements LayeredModel {
     private final ChunkRenderTypeSet worldLayers;
     private final List<RenderType> itemLayers;
     private volatile Rendered inventory;
-    private volatile List<List<BakedQuad>> cellSides;
+    private volatile List<List<SceneQuad>> cellSides;
     private final boolean lamp;
-    private final List<BakedModel> itemPasses;
+    private final List<SceneModel> itemPasses;
     private final Map<Key,Rendered> baked = new ConcurrentHashMap<>();
     private final Map<MovingKey,Rendered> moving = new ConcurrentHashMap<>();
 
@@ -152,7 +152,7 @@ final class CityFixtureModel implements LayeredModel {
         // ItemRenderer requests quads without a layer. Drawing the whole glass in both
         // passes would first paint its transparent walls as solid over the drink.
         itemPasses = layers.length > 1
-                ? java.util.Arrays.stream(layers).<BakedModel>mapToObj(i -> new ItemLayer(this,i)).toList()
+                ? java.util.Arrays.stream(layers).<SceneModel>mapToObj(i -> new ItemLayer(this,i)).toList()
                 : List.of(this);
     }
 
@@ -168,12 +168,12 @@ final class CityFixtureModel implements LayeredModel {
 
     // Optional cull indices belong only to solid, single-cell meshes. Partition
     // the already baked faces once, after rotation. Items still use all faces.
-    private List<List<BakedQuad>> cellSides() {
+    private List<List<SceneQuad>> cellSides() {
         var result = cellSides;
         if (result != null) return result;
         synchronized (this) {
             if (cellSides == null) {
-                var buckets = new ArrayList<List<BakedQuad>>(7);
+                var buckets = new ArrayList<List<SceneQuad>>(7);
                 for (int i = 0; i < 7; i++) buckets.add(new ArrayList<>());
                 var faces = held().all();
                 var boundary = new java.util.BitSet(faces.size());
@@ -199,18 +199,18 @@ final class CityFixtureModel implements LayeredModel {
         }
 
         @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) { return type; }
-        @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+        @Override public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random) {
             return side == null ? originalModel.held().layer(layer) : List.of();
         }
-        @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random,
+        @Override public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random,
                                                   ModelData data, RenderType layer) {
             return layer == null || type.contains(layer) ? getQuads(state,side,random) : List.of();
         }
     }
 
-    @Override public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) { return itemPasses; }
+    @Override public List<SceneModel> getRenderPasses(ItemStack stack, boolean fabulous) { return itemPasses; }
 
-    static ModelResourceLocation resource(String id) {
+    static ModelIdentifier resource(String id) {
         return ModelEvent.standalone(CityFixtures.id("block/city_015/" + id));
     }
 
@@ -221,9 +221,9 @@ final class CityFixtureModel implements LayeredModel {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         if (state != null && source.singleCell && source.cull != null) {
-            if (layer != null && layer != RenderType.solid() && layer != ENTITY_LAYERS.get(0)) return List.of();
+            if (layer != null && layer != net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock() && layer != ENTITY_LAYERS.get(0)) return List.of();
             return cellSides().get(side == null ? 6 : side.ordinal());
         }
         if (side != null) return List.of();
@@ -251,7 +251,7 @@ final class CityFixtureModel implements LayeredModel {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random) {
         return getQuads(state, side, random, ModelData.EMPTY, null);
     }
 
@@ -323,7 +323,7 @@ final class CityFixtureModel implements LayeredModel {
         }
     }
 
-    private BakedQuad quad(Layers out, float[] face, int turns, boolean item, float[] from, float progress) {
+    private SceneQuad quad(Layers out, float[] face, int turns, boolean item, float[] from, float progress) {
         var sprite = atlases[(int)face[0]];
         var positions = out.positions;
         for (int i = 0; i < positions.length; i++) {
@@ -348,7 +348,7 @@ final class CityFixtureModel implements LayeredModel {
         else normal.normalize();
         var baker = out.baker;
         baker.setSprite(sprite);
-        baker.setDirection(Direction.getNearest(normal.x,normal.y,normal.z));
+        baker.setDirection(Direction.getApproximateNearest(normal.x,normal.y,normal.z));
         baker.setTintIndex(-1);
         baker.setShade(face[2] != 0);
         baker.setHasAmbientOcclusion(false);
@@ -371,8 +371,8 @@ final class CityFixtureModel implements LayeredModel {
         final Vector3f[] positions = {new Vector3f(), new Vector3f(), new Vector3f(), new Vector3f()};
         final Vector3f normal = new Vector3f(), edge = new Vector3f();
         final MeshBuilder4 baker = new MeshBuilder4();
-        private final List<List<BakedQuad>> groups = List.of(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
-        void add(int layer, BakedQuad quad) { groups.get(layer).add(quad); }
+        private final List<List<SceneQuad>> groups = List.of(new ArrayList<>(),new ArrayList<>(),new ArrayList<>());
+        void add(int layer, SceneQuad quad) { groups.get(layer).add(quad); }
         Rendered freeze() {
             var solid = List.copyOf(groups.get(0));
             var cutout = List.copyOf(groups.get(1));

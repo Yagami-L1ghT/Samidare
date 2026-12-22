@@ -12,8 +12,8 @@ import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -46,7 +46,7 @@ public final class RollerMotion {
         if (index.sections.isEmpty()) return;
         var chunk = removed.getPos();
         index.sections.drop(level,chunk);
-        index.active.keySet().removeIf(p -> chunk.x == p.getX() >> 4 && chunk.z == p.getZ() >> 4);
+        index.active.keySet().removeIf(p -> chunk.x() == p.getX() >> 4 && chunk.z() == p.getZ() >> 4);
     }
 
     private record Shape(BlockState state, int ports, int ends) {}
@@ -60,7 +60,7 @@ public final class RollerMotion {
     public static void tick() {
         var mc = Minecraft.getInstance();
         if (RollerCargo.drive == null || mc.level == null || mc.isPaused() || current.sections.isEmpty()) return;
-        current.update(mc, mc.level, mc.gameRenderer.getMainCamera().getPosition());
+        current.update(mc, mc.level, mc.gameRenderer.getMainCamera().position());
     }
     private void update(Minecraft mc, ClientLevel world, Vec3 eye) {
         for (var run : active.values()) run.phase = (run.phase + run.rate) % 1f;
@@ -84,7 +84,7 @@ public final class RollerMotion {
             if (drums.isEmpty()) continue;
             var run = active.computeIfAbsent(p, Run::new);
             run.drums = drums;
-            run.light = LevelRenderer.getLightColor(world,p.above());
+            run.light = LevelRenderer.getLightCoords(world,p.above());
             run.updated = tick;
             // Canonical orientation keeps accumulated displacement continuous on reversal.
             run.rate = (a < b ? 1 : -1) * step.speed() * 16f / (1.5f * (float)Math.PI);
@@ -94,12 +94,12 @@ public final class RollerMotion {
 
     // Reuse the assembled model itself so corners, ramps and all four rotations match exactly.
     private static List<Drum> readDrums(Minecraft mc, ClientLevel level, BlockPos p, Shape shape) {
-        var model = mc.getBlockRenderer().getBlockModel(shape.state);
+        var model = com.l1ght.samidare.client.model.SceneBake261.block(shape.state);
         var data = LayeredModel.data(model, level,p,shape.state,ModelData.EMPTY);
         Direction from = LinePorts.first(shape.ports), to = LinePorts.first(shape.ports ^ LinePorts.bit(from));
-        var travel = Vec3.atLowerCornerOf(to.getNormal()).subtract(Vec3.atLowerCornerOf(from.getNormal()));
+        var travel = Vec3.atLowerCornerOf(to.getUnitVec3i()).subtract(Vec3.atLowerCornerOf(from.getUnitVec3i()));
         var result = new ArrayList<Drum>();
-        for (var q : LayeredModel.quads(model, shape.state,null,RandomSource.create(0),data,RenderType.solid())) {
+        for (var q : LayeredModel.quads(model, shape.state,null,RandomSource.create(0),data,net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())) {
             if (q.getDirection() != Direction.UP) continue;
             var id = q.getSprite().contents().name();
             if (!id.getNamespace().equals(Samidare.MOD_ID) || !(id.getPath().equals("block/district/roller")
@@ -116,7 +116,7 @@ public final class RollerMotion {
         }
         return List.copyOf(result);
     }
-    private static Vec3 point(BakedQuad quad, int n) {
+    private static Vec3 point(SceneQuad quad, int n) {
         int[] v=quad.getVertices(); int i=n*STRIDE+POSITION;
         return new Vec3(Float.intBitsToFloat(v[i]),Float.intBitsToFloat(v[i+1]),Float.intBitsToFloat(v[i+2]));
     }
@@ -131,26 +131,26 @@ public final class RollerMotion {
             vertex(out,pose,light,r,.94,.03,.56); vertex(out,pose,light,l,.94,0,.56);
         }
         void vertex(VertexConsumer out, PoseStack.Pose pose, int light, double t, double v, double u, double row) {
-            float x=(float)(origin.x+t*along.x+v*axle.x), y=(float)(origin.y+t*along.y+v*axle.y);
-            float z=(float)(origin.z+t*along.z+v*axle.z);
+            float x=(float)(origin.x()+t*along.x()+v*axle.x()), y=(float)(origin.y+t*along.y+v*axle.y);
+            float z=(float)(origin.z()+t*along.z()+v*axle.z());
             out.addVertex(pose,x,y,z).setColor(192,192,192,255).setUv(steel.getU((float)u),steel.getV((float)row))
                     .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
-                    .setNormal(pose,(float)normal.x,(float)normal.y,(float)normal.z);
+                    .setNormal(pose,(float)normal.x(),(float)normal.y,(float)normal.z());
         }
     }
-    public static void draw(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event) {
+    public static void draw(net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext event) {
         if (current.active.isEmpty()) return;
-        var camera=event.camera().getPosition();
-        var pose=event.matrixStack();
+        var camera=net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().position();
+        var pose=event.poseStack();
         var buffers=Minecraft.getInstance().renderBuffers().bufferSource();
-        var layer=RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS);
-        float delta=event.tickCounter().getGameTimeDeltaPartialTick(false);
+        var layer=net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS);
+        float delta=net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         VertexConsumer out=null;
         for (var e:current.active.entrySet()) {
             var p=e.getKey(); var run=e.getValue();
-            if (!event.frustum().isVisible(run.bounds)) continue;
+            if (!event.levelState().cameraRenderState.cullFrustum.isVisible(run.bounds)) continue;
             if (out==null) out=buffers.getBuffer(layer);
-            pose.pushPose(); pose.translate(p.getX()-camera.x,p.getY()-camera.y,p.getZ()-camera.z);
+            pose.pushPose(); pose.translate(p.getX()-camera.x(),p.getY()-camera.y,p.getZ()-camera.z());
             float phase=run.phase+delta*run.rate;
             for (var drum:run.drums) { drum.draw(out,pose.last(),run.light,phase); phase+=.379f; }
             pose.popPose();

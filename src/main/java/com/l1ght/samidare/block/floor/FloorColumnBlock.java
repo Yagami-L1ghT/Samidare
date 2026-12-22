@@ -43,7 +43,7 @@ public class FloorColumnBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos p, net.minecraft.core.Direction d, BlockPos np, BlockState n, net.minecraft.util.RandomSource random261) {
         if (d == Direction.UP) return s.setValue(Props.UP, same(n));
         if (d == Direction.DOWN) return s.setValue(Props.DOWN, same(n));
         return s;

@@ -6,36 +6,35 @@ import com.l1ght.samidare.block.Shape;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
+import com.l1ght.samidare.client.model.SceneModel;
+import com.l1ght.samidare.client.model.ModelIdentifier;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
-final class RoadSignalRenderer implements BlockEntityRenderer<RoadSignalBlock.Entity> {
-    static final List<ModelResourceLocation> MODELS = List.of(
+final class RoadSignalRenderer implements com.l1ght.samidare.client.Renderer261<RoadSignalBlock.Entity> {
+    static final List<ModelIdentifier> MODELS = List.of(
             model("road_signal_vehicle"), model("road_signal_vehicle_green"), model("road_signal_vehicle_yellow"), model("road_signal_vehicle_red"),
             model("road_signal_pedestrian"), model("road_signal_pedestrian_green"), model("road_signal_pedestrian_red"),
             model("road_signal_pole"), model("road_signal_arm"), model("road_signal_controller"), model("road_signal_button"));
-    private static final ModelResourceLocation VEHICLE_GREEN = model("road_signal_vehicle_green"),
+    private static final ModelIdentifier VEHICLE_GREEN = model("road_signal_vehicle_green"),
             VEHICLE_YELLOW = model("road_signal_vehicle_yellow"), VEHICLE_RED = model("road_signal_vehicle_red"),
             PED_GREEN = model("road_signal_pedestrian_green"), PED_RED = model("road_signal_pedestrian_red");
-    private final net.minecraft.client.renderer.block.BlockRenderDispatcher blocks;
     private final RandomSource random = RandomSource.create();
 
     RoadSignalRenderer(BlockEntityRendererProvider.Context context) {
-        blocks = context.getBlockRenderDispatcher();
+
     }
 
-    private static ModelResourceLocation model(String id) {
-        return ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/road/" + id));
+    private static ModelIdentifier model(String id) {
+        return ModelEvent.standalone(Identifier.fromNamespaceAndPath("samidare", "block/road/" + id));
     }
 
     @Override
@@ -45,28 +44,28 @@ final class RoadSignalRenderer implements BlockEntityRenderer<RoadSignalBlock.En
         var block = (RoadSignalBlock) state.getBlock();
         int lamp = block.currentLamp(state, time);
         if (lamp < 0) return;
-        ModelResourceLocation location = block.pedestrian ? (lamp == 0 ? PED_GREEN : PED_RED)
+        ModelIdentifier location = block.pedestrian ? (lamp == 0 ? PED_GREEN : PED_RED)
                 : (lamp == 0 ? VEHICLE_GREEN : lamp == 1 ? VEHICLE_YELLOW : VEHICLE_RED);
         pose.pushPose();
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(RoadSignalBlock.FACING))));
         pose.translate(-.5, 0, -.5);
-        draw(get(location), state, pose, buffers, LightTexture.FULL_BRIGHT, overlay);
+        draw(get(location), state, pose, buffers, LightCoordsUtil.FULL_BRIGHT, overlay);
         pose.popPose();
     }
 
-    private static BakedModel get(ModelResourceLocation location) {
-        return Minecraft.getInstance().getModelManager().getModel(location);
+    private static SceneModel get(ModelIdentifier location) {
+        return com.l1ght.samidare.client.model.SceneBake261.get(location);
     }
 
-    private void draw(BakedModel model, BlockState state, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    private void draw(SceneModel model, BlockState state, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         random.setSeed(42);
         for (var layer : LayeredModel.layers(model, state, random, ModelData.EMPTY)) {
             var consumers = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
+            com.l1ght.samidare.client.model.Mesh261.render(pose.last(), consumers, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
         }
     }
 
     @Override
-    public boolean shouldRenderOffScreen(RoadSignalBlock.Entity entity) { return true; }
+    public boolean shouldRenderOffScreen() { return true; }
 }

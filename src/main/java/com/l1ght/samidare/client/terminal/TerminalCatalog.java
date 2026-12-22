@@ -16,7 +16,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
@@ -29,9 +29,9 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 
 final class TerminalCatalog {
     record Category(Component title, int icon) {}
-    record Entry(int category, String id, ResourceLocation itemId, ResourceLocation blockId,
+    record Entry(int category, String id, Identifier itemId, Identifier blockId,
                  ItemStack stack, Props.Goods goods, Component title, String index) {
-        ResourceLocation displayId() {
+        Identifier displayId() {
             return blockId == null ? itemId : blockId;
         }
     }
@@ -81,7 +81,7 @@ final class TerminalCatalog {
                         .append(Component.translatable("terminal.samidare.stock." + goods.getSerializedName()));
                 String all = String.join(" ", itemId.toString(), blockId == null ? "" : blockId.toString(),
                         id.replace('_', ' '), title.getString(), goods == null ? "" : goods.getSerializedName(),
-                        names.getOrDefault(stack.getDescriptionId(), ""), tab.getDisplayName().getString());
+                        names.getOrDefault(stack.getItem().getDescriptionId(), ""), tab.getDisplayName().getString());
                 if (id.startsWith("park_access_ramp") || id.equals("park_entrance_steps")) all += " 缓坡 坡道 斜坡 扶手 手すり slope ramp railing";
                 items.add(new Entry(category, id, itemId, blockId, stack.copy(), goods, title, normalize(all)));
             }
@@ -89,7 +89,7 @@ final class TerminalCatalog {
     }
 
     static final class Languages extends SimplePreparableReloadListener<Map<String, String>> implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener {
-        @Override public net.minecraft.resources.ResourceLocation getFabricId() { return Terminals.id("terminal_index"); }
+        @Override public net.minecraft.resources.Identifier getFabricId() { return Terminals.id("terminal_index"); }
         @Override protected Map<String, String> prepare(ResourceManager resources, ProfilerFiller profiler) {
             return translations(resources);
         }

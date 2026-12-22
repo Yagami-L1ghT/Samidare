@@ -4,7 +4,7 @@ import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.client.sra.MultipartRule;
 import java.util.Map;
 import java.util.function.Predicate;
-import net.minecraft.client.renderer.block.model.multipart.Selector;
+import net.minecraft.client.renderer.block.dispatch.multipart.Selector;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,14 +22,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class MultipartRuleMixin {
     @Unique private volatile Map.Entry<StateDefinition<Block, BlockState>, Predicate<BlockState>> samidare$compiledRule;
 
-    @Inject(method = "getPredicate", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "instantiate", at = @At("HEAD"), cancellable = true, require = 0)
     private void samidare$reuseRule(StateDefinition<Block, BlockState> definition,
                                      CallbackInfoReturnable<Predicate<BlockState>> result) {
         var entry = samidare$compiledRule;
         if (entry != null && entry.getKey() == definition) result.setReturnValue(entry.getValue());
     }
 
-    @Inject(method = "getPredicate", at = @At("RETURN"), cancellable = true, require = 0)
+    @Inject(method = "instantiate", at = @At("RETURN"), cancellable = true, require = 0)
     private void samidare$rememberRule(StateDefinition<Block, BlockState> definition,
                                         CallbackInfoReturnable<Predicate<BlockState>> result) {
         if (samidare$compiledRule != null || result.getReturnValue() == null) return;

@@ -113,7 +113,7 @@ public final class CityFixturePackets {
         if (data == null) return;
         var block = (CityFixtureBlock) data.getBlockState().getBlock();
         if (!block.spec().id().equals(request.blockId) || !data.instance().equals(request.instance) || data.revision() != request.revision) {
-            player.displayClientMessage(Component.translatable("samidare.city.edit.changed"), true);
+            player.sendOverlayMessage(Component.translatable("samidare.city.edit.changed"));
             return;
         }
         var fields = fields(request.blockId);
@@ -130,7 +130,7 @@ public final class CityFixturePackets {
                     || (field.numeric && !value.chars().allMatch(c -> c >= '0' && c <= '9'))
                     || value.codePoints().anyMatch(c -> c == '§' || Character.isISOControl(c)
                             || Character.getType(c) == Character.FORMAT || Character.getType(c) == Character.SURROGATE)) {
-                player.displayClientMessage(Component.translatable("samidare.city.edit.invalid"), true);
+                player.sendOverlayMessage(Component.translatable("samidare.city.edit.invalid"));
                 return;
             }
             values.add(value);
@@ -139,7 +139,7 @@ public final class CityFixturePackets {
     }
 
     private static CityFixtureEntity target(ServerPlayer player, BlockPos pos) {
-        var level = player.serverLevel();
+        var level = player.level();
         if (!player.mayBuild() || player.isSpectator() || !level.hasChunkAt(pos) || !level.mayInteract(player, pos)
                 || player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) > 64) return null;
         var state = level.getBlockState(pos);

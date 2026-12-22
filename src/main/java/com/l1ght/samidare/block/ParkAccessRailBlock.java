@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class ParkAccessRailBlock extends FacingBlock {
+public final class ParkAccessRailBlock extends FacingBlock implements com.l1ght.samidare.platform.Removal261 {
     public static final BooleanProperty EAST_LANE = BooleanProperty.create("east_lane");
     public static final BooleanProperty SOUTH_LANE = BooleanProperty.create("south_lane");
     public static final double INSET = 1.8;
@@ -142,8 +142,7 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos,
-            BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         return side == Direction.DOWN && !canSurvive(state, level, pos)
                 ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : state;
     }
@@ -356,7 +355,7 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    protected boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
@@ -367,13 +366,12 @@ public final class ParkAccessRailBlock extends FacingBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        super.onRemove(state, level, pos, replacement, moving);
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!replacement.is(this)) refresh(level, pos);
     }
 
     static void refresh(Level level, BlockPos center) {
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         CONNECTION_REVISION.incrementAndGet();
         // A corner's choice can change the other end of its neighbor, even across a vertical step.
         for (BlockPos point : BlockPos.betweenClosed(center.offset(-3, -1, -3), center.offset(3, 1, 3))) {
@@ -390,7 +388,7 @@ public final class ParkAccessRailBlock extends FacingBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
         if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty() || !player.mayBuild()) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Direction run = flat(level, pos, state).front();
             for (var side : HORIZONTAL) {
                 if (rampAt(level, pos, new Port(side, flatLane(state, side), pos.getY() * 3)) != null) {
@@ -401,12 +399,12 @@ public final class ParkAccessRailBlock extends FacingBlock {
             var lane = run.getAxis() == Direction.Axis.Z ? EAST_LANE : SOUTH_LANE;
             if (level.mayInteract(player, pos) && level.setBlock(pos, state.cycle(lane), UPDATE_ALL)) refresh(level, pos);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     public static final class RailItem extends BlockItem {
         public RailItem(ParkAccessRailBlock block) {
-            super(block, new Properties());
+            super(block, com.l1ght.samidare.platform.Entries.item().useBlockDescriptionPrefix());
         }
 
         @Override
@@ -420,13 +418,13 @@ public final class ParkAccessRailBlock extends FacingBlock {
             var side = ParkRampBlock.railSide(state, pos, context.getClickLocation());
             if (state.getValue(side)) return InteractionResult.FAIL;
             BlockState fitted = state.setValue(side, true);
-            if (!level.isClientSide && level.setBlock(pos, fitted, UPDATE_ALL)) {
+            if (!level.isClientSide() && level.setBlock(pos, fitted, UPDATE_ALL)) {
                 refresh(level, pos);
                 level.playSound(null, pos, getBlock().defaultBlockState().getSoundType().getPlaceSound(),
                         SoundSource.BLOCKS, 1, 1);
                 if (player == null || !player.isCreative()) context.getItemInHand().shrink(1);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
     }
 }

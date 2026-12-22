@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class ScreenBlock extends FacingBlock implements EntityBlock {
+public class ScreenBlock extends FacingBlock implements EntityBlock, com.l1ght.samidare.platform.Removal261 {
     public static final BooleanProperty UP = BlockStateProperties.UP, DOWN = BlockStateProperties.DOWN, LIT = BlockStateProperties.LIT;
     public static final BooleanProperty CW = BooleanProperty.create("cw"), CCW = BooleanProperty.create("ccw");
     public static final int MAX_CELLS = 4096;
@@ -123,7 +123,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         return connect(state, level, pos);
     }
 
@@ -148,8 +148,7 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
-        super.onRemove(state, level, pos, next, moving);
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!(level instanceof ServerLevel server) || next.is(this)) return;
         refreshCorners(level, pos, state.getValue(FACING));
         Direction front = state.getValue(FACING);
@@ -229,6 +228,6 @@ public class ScreenBlock extends FacingBlock implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown()) return InteractionResult.PASS;
         if (player instanceof ServerPlayer serverPlayer) ScreenPackets.open(serverPlayer, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 }

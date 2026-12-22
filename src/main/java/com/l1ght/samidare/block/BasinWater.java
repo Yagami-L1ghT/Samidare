@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class BasinWater extends Fluid {
     private static final Entries<Fluid> FLUIDS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.FLUID);
     public static final Ref<BasinWater> WATER = FLUIDS.register("basin_water", BasinWater::new);
-    private static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    private static final EnumProperty<net.minecraft.core.Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final EnumProperty<Basin> BASIN = EnumProperty.create("basin", Basin.class);
 
     public interface Fixture {}

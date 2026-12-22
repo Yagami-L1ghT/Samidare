@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Common-side metadata SPI. No account, HTTP request, or client classes belong here. */
@@ -27,18 +27,18 @@ public final class MusicSources {
         Optional<Recording> read(ItemStack disc);
     }
 
-    private static final ConcurrentHashMap<ResourceLocation, DiscReader> DISC_READERS = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<Identifier, DiscReader> DISC_READERS = new ConcurrentHashMap<>();
 
     private MusicSources() {}
 
     /** Register your own item's reader on both sides during mod setup. Standard jukebox songs take precedence. */
-    public static void registerDiscReader(ResourceLocation item, DiscReader reader) {
+    public static void registerDiscReader(Identifier item, DiscReader reader) {
         if (DISC_READERS.putIfAbsent(Objects.requireNonNull(item), Objects.requireNonNull(reader)) != null) {
             throw new IllegalStateException("A music disc reader is already registered for " + item);
         }
     }
 
-    static Optional<Recording> read(ResourceLocation item, ItemStack disc) {
+    static Optional<Recording> read(Identifier item, ItemStack disc) {
         var reader = DISC_READERS.get(item);
         if (reader == null) return Optional.empty();
         try {

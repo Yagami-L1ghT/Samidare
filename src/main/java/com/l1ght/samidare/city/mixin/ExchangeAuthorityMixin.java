@@ -8,10 +8,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(net.minecraft.server.players.PlayerList.class)
 abstract class ExchangeAuthorityMixin {
-    @Inject(method={"op","deop"},at=@At("RETURN"))
-    private void samidare$policy(com.mojang.authlib.GameProfile profile,CallbackInfo ci) {
+    @Inject(method={"op(Lnet/minecraft/server/players/NameAndId;)V","deop"},at=@At("RETURN"))
+    private void samidare$policy(net.minecraft.server.players.NameAndId profile,CallbackInfo ci) {
         var list=(net.minecraft.server.players.PlayerList)(Object)this;
-        var online=list.getPlayer(profile.getId());
+        var online=list.getPlayer(profile.id());
         if (online!=null) com.l1ght.samidare.terminal.TerminalPolicy.send(online,false);
     }
 }

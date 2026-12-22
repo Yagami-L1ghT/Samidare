@@ -13,13 +13,13 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -29,7 +29,7 @@ import static com.l1ght.samidare.court.CourtGeometry.*;
 
 public final class CourtClient {
     private CourtClient() {}
-    private static final ResourceLocation WHITE=ResourceLocation.withDefaultNamespace("textures/misc/white.png");
+    private static final Identifier WHITE=Identifier.withDefaultNamespace("textures/misc/white.png");
     static Mode mode=Mode.LINE;
     static int width=2,snap=16,gap=32,copies=1;
     private static ClientLevel world;
@@ -61,7 +61,7 @@ public final class CourtClient {
         if(!mc.options.keyUse.isDown()) pressing=false;
         if(!mc.options.keyAttack.isDown()) attacking=false;
         if(!holding()) { if(world!=null) { clear(); world=null; } return; }
-        if(world!=mc.level || slot!=mc.player.getInventory().selected) { world=mc.level; slot=mc.player.getInventory().selected; clear(); }
+        if(world!=mc.level || slot!=mc.player.getInventory().getSelectedSlot()) { world=mc.level; slot=mc.player.getInventory().getSelectedSlot(); clear(); }
         if(active()) cursor=aim(mc);
     }
     static void undo() {
@@ -69,10 +69,10 @@ public final class CourtClient {
         Messages.sendToServer(Click.undo());
     }
     public static void key(int key,int action) {
-        if(action==GLFW.GLFW_PRESS && key==GLFW.GLFW_KEY_Z && Screen.hasControlDown() && active()) undo();
+        if(action==GLFW.GLFW_PRESS && key==GLFW.GLFW_KEY_Z && net.minecraft.client.Minecraft.getInstance().hasControlDown() && active()) undo();
     }
     public static boolean scroll(double delta) {
-        if(!holding() || !Screen.hasShiftDown() || delta==0 || Minecraft.getInstance().screen!=null) return false;
+        if(!holding() || !net.minecraft.client.Minecraft.getInstance().hasShiftDown() || delta==0 || Minecraft.getInstance().screen!=null) return false;
         choose(Mode.values()[Math.floorMod(mode.ordinal()+(delta>0 ? -1 : 1),Mode.values().length)]);
         return true;
     }
@@ -120,8 +120,8 @@ public final class CourtClient {
         if(pressing) return;
         pressing=true;
         var mc=Minecraft.getInstance(); cursor=null;
-        if(world!=mc.level || slot!=mc.player.getInventory().selected) {
-            world=mc.level; slot=mc.player.getInventory().selected; clear();
+        if(world!=mc.level || slot!=mc.player.getInventory().getSelectedSlot()) {
+            world=mc.level; slot=mc.player.getInventory().getSelectedSlot(); clear();
         }
         var target=aim(mc);
         if(target==null || !target.plan.valid()) {
@@ -140,7 +140,7 @@ public final class CourtClient {
         if(id==draft && !key.equals("painted")) clear();
         cursor=null; show(key);
     }
-    public static void hud(net.minecraft.client.gui.GuiGraphics g) {
+    public static void hud(net.minecraft.client.gui.GuiGraphicsExtractor g) {
         var mc=Minecraft.getInstance();
         if(mc.options.hideGui || mc.screen!=null || !holding()) return;
         int x=g.guiWidth()/2, y=g.guiHeight()-91;
@@ -159,19 +159,19 @@ public final class CourtClient {
         boolean invalid=cursor!=null && !cursor.plan.valid();
         if(invalid) hint=text(cursor.plan.error());
         if(message!=null && until>mc.player.tickCount) hint=message;
-        g.drawCenteredString(mc.font,title,x,y,0xfff8e6);
-        g.drawCenteredString(mc.font,hint,x,y+11,invalid ? 0xff8880 : 0x97fce4);
-        if(ClientSettings.showHints()) g.drawCenteredString(mc.font,text("hint",PlacementPreview.keyName()),x,y+22,0xf6edbd);
+        g.centeredText(mc.font,title,x,y,0xfff8e6);
+        g.centeredText(mc.font,hint,x,y+11,invalid ? 0xff8880 : 0x97fce4);
+        if(ClientSettings.showHints()) g.centeredText(mc.font,text("hint",PlacementPreview.keyName()),x,y+22,0xf6edbd);
     }
     static String grid() { return snap==32 ? "1" : "1/"+(32/snap); }
     private static List<Point> marker(Point p) {
         return List.of(new Point(p.x()-.10,p.z()),new Point(p.x(),p.z()+.10),new Point(p.x()+.10,p.z()),new Point(p.x(),p.z()-.10));
     }
-    public static void render(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event) {
+    public static void render(net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext event) {
         if(!active() || !ClientSettings.preview() || cursor==null) return;
-        var camera=event.camera().getPosition(); var pose=new PoseStack(); pose.mulPose(event.positionMatrix());
+        var camera=net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().position(); var pose=new PoseStack(); pose.mulPose(event.poseStack().last().pose());
         var source=Minecraft.getInstance().renderBuffers().bufferSource();
-        var type=RenderType.entityTranslucent(WHITE); var v=source.getBuffer(type);
+        var type=net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(WHITE); var v=source.getBuffer(type);
         var color=!cursor.plan.valid() ? 0xccff3640 : mode==Mode.ERASE ? 0xe6ff932c : 0xc035ffe4;
         double y=cursor.plane*.5+.009-camera.y;
         for(var d:cursor.plan.strokes()) for(var entry:d.tiles().entrySet()) {
@@ -186,7 +186,7 @@ public final class CourtClient {
         for(int i=1;i+1<points.size();i+=2) for(int j=0;j<4;j++) {
             var p=points.get(j==0 ? 0 : Math.min(i+j-1,points.size()-1));
             v.addVertex(pose.last(),(float)(dx+p.x()),(float)y,(float)(dz+p.z())).setColor(color)
-                    .setUv(.5f,.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0,1,0);
+                    .setUv(.5f,.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(0,1,0);
         }
     }
 }

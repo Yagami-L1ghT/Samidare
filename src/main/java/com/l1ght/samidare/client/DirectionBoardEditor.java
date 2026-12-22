@@ -6,7 +6,7 @@ import com.l1ght.samidare.board.DirectionBoardBlock.Text;
 import com.l1ght.samidare.board.DirectionBoardPackets;
 import com.l1ght.samidare.client.BoardPaper.Key;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import com.l1ght.samidare.platform.Messages;
@@ -69,13 +69,13 @@ public final class DirectionBoardEditor extends BoardFormattingScreen {
         arrow = choice;
         for (int i = 0; i < PAD.length; i++) directions[i].selected(PAD[i] == arrow);
     }
-    @Override public void render(GuiGraphics g, int mouseX, int mouseY, float tick) {
-        super.render(g, mouseX, mouseY, tick);
-        g.drawString(font, fieldName(0), left, top, BoardPaper.INK, false);
-        if (large) g.drawString(font, fieldName(1), left, top + 31, BoardPaper.INK, false);
-        g.drawString(font, fieldName(2), left, top + (large ? 62 : 35), BoardPaper.INK, false);
+    @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float tick) {
+        super.extractRenderState(g, mouseX, mouseY, tick);
+        g.text(font, fieldName(0), left, top, BoardPaper.INK, false);
+        if (large) g.text(font, fieldName(1), left, top + 31, BoardPaper.INK, false);
+        g.text(font, fieldName(2), left, top + (large ? 62 : 35), BoardPaper.INK, false);
         var arrows = Component.translatable(KEY + ".arrow");
-        g.drawString(font, arrows, pad + 31 - font.width(arrows) / 2, top, BoardPaper.INK, false);
+        g.text(font, arrows, pad + 31 - font.width(arrows) / 2, top, BoardPaper.INK, false);
         BoardPaper.heading(g, font, label("preview"), previewX, top, true);
         preview(g, previewX, top + 11, left + panel - previewX, fieldHeight - 11, payload.width(), payload.height(), 0xFF214D86,
                 () -> DirectionBoardRenderer.drawPreview(font, text(), payload.width(), payload.height(), g));

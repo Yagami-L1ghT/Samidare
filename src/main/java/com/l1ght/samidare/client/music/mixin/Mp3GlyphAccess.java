@@ -1,11 +1,12 @@
 package com.l1ght.samidare.client.music.mixin;
 
-import net.minecraft.client.gui.font.glyphs.BakedGlyph;
+import net.minecraft.client.gui.font.glyphs.BakedSheetGlyph;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(BakedGlyph.class)
+@Mixin(BakedSheetGlyph.class)
 public interface Mp3GlyphAccess {
+    @Accessor("renderTypes") net.minecraft.client.gui.font.GlyphRenderTypes samidare$types();
     @Accessor("left") float samidare$left();
     @Accessor("right") float samidare$right();
     @Accessor("up") float samidare$up();

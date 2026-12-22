@@ -1,17 +1,17 @@
 package com.l1ght.samidare.client.model;
 
 import java.util.List;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.*;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BakedModelWrapper<T extends BakedModel> implements LayeredModel {
+public class BakedModelWrapper<T extends SceneModel> implements LayeredModel {
     protected final T originalModel;
     public BakedModelWrapper(T original) { this.originalModel = original; }
     @Override public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
@@ -20,10 +20,10 @@ public class BakedModelWrapper<T extends BakedModel> implements LayeredModel {
     @Override public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         return LayeredModel.layers(originalModel, state, random, data);
     }
-    @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
+    @Override public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         return LayeredModel.quads(originalModel, state, side, random, data, layer);
     }
-    @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+    @Override public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random) {
         return getQuads(state, side, random, ModelData.EMPTY, null);
     }
     @Override public boolean useAmbientOcclusion() { return originalModel.useAmbientOcclusion(); }

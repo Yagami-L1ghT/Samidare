@@ -68,9 +68,9 @@ public final class ApartmentFinish {
     private void update(ClientLevel level) {
         if (!boundaries.isEmpty()) {
             for (var pos : published.keySet()) {
-                if (boundaries.contains(new ChunkPos(pos))) requests.add(pos);
+                if (boundaries.contains(ChunkPos.containing(pos))) requests.add(pos);
                 else for (var d : Direction.Plane.HORIZONTAL) {
-                    if (boundaries.contains(new ChunkPos(pos.relative(d)))) { requests.add(pos); break; }
+                    if (boundaries.contains(ChunkPos.containing(pos.relative(d)))) { requests.add(pos); break; }
                 }
             }
             boundaries.clear();

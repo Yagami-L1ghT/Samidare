@@ -10,9 +10,9 @@ import com.l1ght.samidare.music.MusicPlayers;
 import com.l1ght.samidare.music.MusicSettings;
 import com.l1ght.samidare.terminal.TerminalPolicy;
 import com.l1ght.samidare.terminal.Terminals;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.commands.Commands;
@@ -47,9 +47,9 @@ public final class SamidareConfigScreen extends Screen {
     public static void register() {
         ClientSettings.register();
         net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback.EVENT.register((dispatcher,access)->
-            dispatcher.register(net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal("samidareconfig").executes(ctx -> {
+            dispatcher.register(net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal("samidareconfig").executes(ctx -> {
             var mc = Minecraft.getInstance();
-            mc.tell(() -> { if (mc.player != null) mc.setScreen(new SamidareConfigScreen(null)); });
+            mc.execute(() -> { if (mc.player != null) mc.setScreen(new SamidareConfigScreen(null)); });
             return 1;
         })));
     }
@@ -97,7 +97,7 @@ public final class SamidareConfigScreen extends Screen {
         lod = row(start, "lod", Items.OAK_SAPLING.getDefaultInstance(), ClientSettings::toggleLod);
         range = row(start + rowHeight, "range", Items.SPYGLASS.getDefaultInstance(), ClientSettings::cycleRadius);
         dynamic = row(start + 2 * rowHeight, "dynamic", Items.CLOCK.getDefaultInstance(), ClientSettings::toggleDynamic);
-        preview = row(start + 3 * rowHeight, "preview", new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+        preview = row(start + 3 * rowHeight, "preview", new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
                 com.l1ght.samidare.tabletop.Tabletop.key("tabletop_coffee_white"))), ClientSettings::togglePreview);
         tips = row(start + 4 * rowHeight, "hints", Items.BOOK.getDefaultInstance(), ClientSettings::toggleHints);
         music = row(start + 5 * rowHeight, "music", MusicPlayers.mp3.get().getDefaultInstance(),
@@ -110,10 +110,10 @@ public final class SamidareConfigScreen extends Screen {
         int buttonWidth = Math.round(76 * scale), buttonHeight = Math.round(21 * scale);
         addRenderableWidget(new Button(width - x - buttonWidth, height - top - buttonHeight, buttonWidth, buttonHeight,
                 CommonComponents.GUI_DONE, b -> onClose(), narration -> narration.get()) {
-            @Override protected void renderWidget(GuiGraphics g, int mx, int my, float tick) {
+            @Override protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float tick) {
                 boolean hot = isHoveredOrFocused();
                 band(g, getX(), getY(), getWidth(), getHeight(), hot ? BLUE : WHITE);
-                g.flush();
+                g.nextStratum();
                 text(g, getMessage(), getX()+getWidth()/2f, getY()+getHeight()/2f, getWidth()*.76f,
                         scale*1.14f, hot ? WHITE : NAVY, true);
             }
@@ -203,7 +203,9 @@ public final class SamidareConfigScreen extends Screen {
         return super.mouseScrolled(mouseX, mouseY, deltaX, deltaY);
     }
 
-    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent mouse261, boolean doubleClick261) {
+        double mouseX = mouse261.x(), mouseY = mouse261.y();
+        int button = mouse261.button();
         if (button == 0 && maxScroll > 0 && overRail(mouseX, mouseY)) {
             int thumb = scrollbarThumbHeight(), top = scrollbarThumbTop();
             if (mouseY >= top && mouseY <= top + thumb) {
@@ -216,10 +218,12 @@ public final class SamidareConfigScreen extends Screen {
             }
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(mouse261, doubleClick261);
     }
 
-    @Override public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+    @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent mouse261, double dragX, double dragY) {
+        double mouseX = mouse261.x(), mouseY = mouse261.y();
+        int button = mouse261.button();
         if (draggingScroll && button == 0) {
             int thumb = scrollbarThumbHeight();
             float ratio = (float) ((railPosition(mouseX, mouseY) - viewportTop - scrollGrab)
@@ -227,16 +231,18 @@ public final class SamidareConfigScreen extends Screen {
             scrollTo(ratio * maxScroll, false);
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return super.mouseDragged(mouse261, dragX, dragY);
     }
 
-    @Override public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent mouse261) {
+        double mouseX = mouse261.x(), mouseY = mouse261.y();
+        int button = mouse261.button();
         if (button == 0 && draggingScroll) {
             draggingScroll = false;
             snap(scroll);
             return true;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(mouse261);
     }
 
     private void refresh() {
@@ -258,7 +264,7 @@ public final class SamidareConfigScreen extends Screen {
         clientEdited = musicEdited = false;
     }
 
-    @Override public void renderBackground(GuiGraphics g, int mx, int my, float tick) {
+    @Override public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float tick) {
         long now = frameAt = Util.getMillis();
         shownScroll = scrollPosition(now);
         int next = selected;
@@ -294,19 +300,19 @@ public final class SamidareConfigScreen extends Screen {
         float noteWidth = Math.min(width * .30f, (font.width(status)+23)*scale);
         float mid = height-top-32*scale;
         band(g, width-x-noteWidth, mid-8*scale, noteWidth, 16*scale, note.equals("failed") ? RED : 0xec0b1a4f);
-        g.flush();
+        g.nextStratum();
         text(g, status, width-x-noteWidth/2, mid, noteWidth-17*scale, scale, WHITE, true);
     }
 
     /** Keep the localized text live (including resource-pack fonts), even at the smallest GUI size. */
-    private void text(GuiGraphics g, Component value, float left, float mid, float limit, float size, int color, boolean center) {
+    private void text(GuiGraphicsExtractor g, Component value, float left, float mid, float limit, float size, int color, boolean center) {
         int length = Math.max(1, font.width(value));
         float zoom = Math.min(size, limit / length);
-        g.pose().pushPose();
-        g.pose().translate(center ? left-length*zoom/2 : left, mid-4*zoom, 0);
-        g.pose().scale(zoom, zoom, 1);
-        g.drawString(font, value, 0, 0, color, false);
-        g.pose().popPose();
+        g.pose().pushMatrix();
+        g.pose().translate(center ? left-length*zoom/2 : left, mid-4*zoom);
+        g.pose().scale(zoom, zoom);
+        g.text(font, value, 0, 0, color, false);
+        g.pose().popMatrix();
     }
 
     private final class Setting extends Button {
@@ -366,7 +372,6 @@ public final class SamidareConfigScreen extends Screen {
         }
 
         @Override public boolean isMouseOver(double mx, double my) { return pointerInside(mx, my); }
-        @Override protected boolean clicked(double mx, double my) { return pointerInside(mx, my); }
 
         @Override public void setFocused(boolean focused) {
             super.setFocused(focused);
@@ -376,7 +381,7 @@ public final class SamidareConfigScreen extends Screen {
             else if (getBottom() > viewportBottom) snap(scroll + getBottom() - viewportBottom);
         }
 
-        @Override protected void renderWidget(GuiGraphics g, int mx, int my, float tick) {
+        @Override protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float tick) {
             // AbstractWidget only knows our bounding rectangle, not the slanted clip or the motion.
             isHovered = pointerInside(mx, my);
             float y = drawY();
@@ -396,7 +401,7 @@ public final class SamidareConfigScreen extends Screen {
                 int base = !active ? 0xe5d0d6e0 : hot ? BLUE : 0xeef4f7fb;
                 float trim = Math.max(0, -offset - 5*scale);
                 strip(g, listLeft(y) + offset + trim, y, getWidth() - trim, getHeight(), listSlope, base);
-                g.flush();
+                g.nextStratum();
                 if (trim > 0) g.enableScissor((int)Math.ceil(scrollbarX(Math.max(viewportTop, y)) + 3*scale), viewportTop,
                         SamidareConfigScreen.this.width, viewportBottom);
                 try {
@@ -409,12 +414,12 @@ public final class SamidareConfigScreen extends Screen {
             }
         }
 
-        private void drawRow(GuiGraphics g, boolean hot, float left, float right, float mid, float scale) {
-            g.pose().pushPose();
-            g.pose().translate(left + 14*scale, mid, 0);
-            g.pose().scale(scale, scale, 1);
-            g.renderItem(icon, -8, -8);
-            g.pose().popPose();
+        private void drawRow(GuiGraphicsExtractor g, boolean hot, float left, float right, float mid, float scale) {
+            g.pose().pushMatrix();
+            g.pose().translate(left + 14*scale, mid);
+            g.pose().scale(scale, scale);
+            g.item(icon, -8, -8);
+            g.pose().popMatrix();
             float labelLeft = left + 27*scale, labelWidth = getWidth() - 91*scale;
             text(g, label, labelLeft, mid - getHeight()*.22f, labelWidth,
                     scale*1.1f, !active ? MUTED : hot ? WHITE : INK, false);
@@ -429,7 +434,7 @@ public final class SamidareConfigScreen extends Screen {
                 float track = right - 29*scale;
                 band(g, track, mid-5*scale, 24*scale, 10*scale, !active ? 0xff8691a6 : hot ? NAVY : on ? BLUE : 0xff5b6684);
                 band(g, track+(on?11:3)*scale, mid-3*scale, 10*scale, 6*scale, WHITE);
-                g.flush();
+                g.nextStratum();
             }
         }
     }

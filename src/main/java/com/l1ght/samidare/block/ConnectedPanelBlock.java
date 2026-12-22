@@ -106,7 +106,7 @@ public class ConnectedPanelBlock extends MultiBlock {
     @Override
     protected void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState previous, boolean moving) {
         super.onPlace(state, level, pos, previous, moving);
-        if (!level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
+        if (!level.isClientSide() && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
@@ -116,9 +116,8 @@ public class ConnectedPanelBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
-        var next = super.updateShape(state, side, neighbor, level, pos, neighborPos);
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
+        var next = super.updateShape(state, level, ticks261, pos, side, neighborPos, neighbor, random261);
         return next.is(this) ? connect(next, level, pos, side, neighbor) : next;
     }
 

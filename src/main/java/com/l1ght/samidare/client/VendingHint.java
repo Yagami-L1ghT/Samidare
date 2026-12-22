@@ -9,7 +9,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 public final class VendingHint {
-    public static void price(net.minecraft.client.gui.GuiGraphics g) {
+    public static void price(net.minecraft.client.gui.GuiGraphicsExtractor g) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.screen != null || mc.options.hideGui || mc.player.isSpectator()
                 || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
@@ -18,6 +18,6 @@ public final class VendingHint {
         if (!(state.getBlock() instanceof DrinkVendingBlock machine)) return;
         var drink = machine.button(state, hit);
         if (drink == null) return;
-        g.drawCenteredString(mc.font, DrinkVendingBlock.price(drink), g.guiWidth() / 2, g.guiHeight() / 2 + 15, 0xfff4db);
+        g.centeredText(mc.font, DrinkVendingBlock.price(drink), g.guiWidth() / 2, g.guiHeight() / 2 + 15, 0xfff4db);
     }
 }

@@ -11,7 +11,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.LevelResource;
 /** World policy is sent to the client. Local playback permission is a separate opt-out. */
 public final class MusicSettings {
     private record Policy(boolean netMusic, boolean external) implements CustomPacketPayload {
-        static final Type<Policy> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("samidare", "music_policy"));
+        static final Type<Policy> TYPE = new Type<>(Identifier.fromNamespaceAndPath("samidare", "music_policy"));
         static final StreamCodec<FriendlyByteBuf, Policy> CODEC = StreamCodec.of((buf, p) -> {
             buf.writeBoolean(p.netMusic); buf.writeBoolean(p.external);
         }, buf -> new Policy(buf.readBoolean(), buf.readBoolean()));
@@ -57,8 +57,8 @@ public final class MusicSettings {
     private static boolean flag(Properties p, String key) {
         return Boolean.parseBoolean(p.getProperty(key, "true").split("#", 2)[0].trim());
     }
-    static boolean netMusic(Level level) { return (level.isClientSide ? client : server).netMusic; }
-    public static boolean external(Level level) { return (level.isClientSide ? client : server).external; }
+    static boolean netMusic(Level level) { return (level.isClientSide() ? client : server).netMusic; }
+    public static boolean external(Level level) { return (level.isClientSide() ? client : server).external; }
     public static void setClientExternal(boolean enabled) { listen=enabled; }
     public static void saveClient() {
         try { com.l1ght.samidare.platform.LocalSettings.update(FabricLoader.getInstance().getConfigDir().resolve("samidare-music-client.toml"),java.util.Map.of("externalUrls",String.valueOf(listen))); }

@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.l1ght.samidare.city.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "NursingBedPositionMixin",
     "AccessSupportRefreshMixin",
@@ -15,7 +15,8 @@
     "SurfaceStorageMixin",
     "SurfaceSyncMixin",
     "DecorClearanceMixin",
-    "ExchangeAuthorityMixin"
+    "ExchangeAuthorityMixin",
+    "Removal261Mixin"
   ],
   "client": [
     "NursingBedRendererMixin",
@@ -27,7 +28,10 @@
     "CourtScrollMixin",
     "CourtKeyMixin",
     "CityClientLevelMixin",
-    "EscalatorRideMixin"
+    "EscalatorRideMixin",
+    "BoardGuiAccess",
+    "NursingStateMixin",
+    "NursingPillowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

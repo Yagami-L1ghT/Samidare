@@ -6,7 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-final class ShinkansenLighting {
+public final class ShinkansenLighting {
     private ShinkansenLighting() {}
 
     static void register() {
@@ -15,7 +15,12 @@ final class ShinkansenLighting {
                 .map(entry -> entry.getValue().get())
                 .toArray(Block[]::new);
 
-        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register((state, level, pos, index) -> {
+        lit = java.util.Set.copyOf(java.util.Arrays.asList(blocks));
+    }
+    private static volatile java.util.Set<Block> lit=java.util.Set.of();
+    public static boolean enabled(Block block){return lit.contains(block);}
+    public static int shade(net.minecraft.world.level.block.state.BlockState state,
+                            net.minecraft.client.renderer.block.BlockAndTintGetter level,int index){
             if (level == null || index < 0) return -1;
             int x = index & 255;
             int y = (index >> 8) & 255;
@@ -26,10 +31,10 @@ final class ShinkansenLighting {
                 x = z;
                 z = originalX;
             }
-            int shade = Math.round(x * level.getShade(Direction.WEST, true)
-                    + y * level.getShade(vertical, true) + z * level.getShade(Direction.NORTH, true));
+            int shade = Math.round(x * level.cardinalLighting().byFace(Direction.WEST)
+                    + y * level.cardinalLighting().byFace(vertical) + z * level.cardinalLighting().byFace(Direction.NORTH));
             return 0xff000000 | shade * 0x010101;
-        }, blocks);
+
     }
 
     // Formed shell and flat passenger panels share the same direction weights. In Create's

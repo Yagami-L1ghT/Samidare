@@ -26,7 +26,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Local, read-only construction cursor. Ordinary building blocks do not enter this path. */
 public final class PlacementPreview {
-    private static final KeyMapping ROTATE = new KeyMapping("settings.samidare.rotate", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.samidare");
+    private static final KeyMapping ROTATE = new KeyMapping("settings.samidare.rotate", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, com.l1ght.samidare.client.SamidareClient.KEYS);
     private static ClientLevel world;
     private static BuildItem selected;
     private static int slot;
@@ -46,7 +46,7 @@ public final class PlacementPreview {
                        int x, int y, int z, int yaw) {}
 
     public static Component keyName() { return ROTATE.getTranslatedKeyMessage(); }
-    public static void keys() { net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(ROTATE); }
+    public static void keys() { net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(ROTATE); }
     static void clear() {
         previous = null;
         moving=null;carryMesh=null;carryAim=null;carryPlan=null;
@@ -68,10 +68,10 @@ public final class PlacementPreview {
     private static BuildItem select(Minecraft mc) {
         var item = held(mc);
         if (item == null) { if (selected != null) clear(); return null; }
-        if (selected != item || slot != mc.player.getInventory().selected || world != mc.level) {
+        if (selected != item || slot != mc.player.getInventory().getSelectedSlot() || world != mc.level) {
             clear();
             selected = item;
-            slot = mc.player.getInventory().selected;
+            slot = mc.player.getInventory().getSelectedSlot();
             world = mc.level;
         }
         return item;
@@ -96,7 +96,7 @@ public final class PlacementPreview {
         }
     }
     public static void beforeUse(com.l1ght.samidare.placement.SurfaceUse e) {
-        if (!e.getLevel().isClientSide) return;
+        if (!e.getLevel().isClientSide()) return;
         PlacementTurn.bind(e, null);
         if(e.getHand()==InteractionHand.MAIN_HAND && moving!=null){
             moving=null;carryMesh=null;
@@ -126,7 +126,7 @@ public final class PlacementPreview {
                 || block instanceof com.l1ght.samidare.block.konbini.DoorBlock door
                 && door.kind != com.l1ght.samidare.block.konbini.DoorBlock.Kind.AUTO;
     }
-    public static void render(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext e) {
+    public static void render(net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext e) {
 
         var mc = Minecraft.getInstance();
         if(moving!=null&&mc.player!=null&&mc.level!=null){

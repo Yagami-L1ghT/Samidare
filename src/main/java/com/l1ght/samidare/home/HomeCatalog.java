@@ -50,7 +50,7 @@ public final class HomeCatalog {
                         default -> SoundType.METAL;
                     };
             var p =
-                    BlockBehaviour.Properties.of()
+                    com.l1ght.samidare.platform.Entries.block()
                             .strength(sound == SoundType.WOOL ? .4f : 1.35f, 4)
                             .sound(sound);
             if (!mount.equals("solid") && !HomeBlock.floor(id)) p.noOcclusion().isViewBlocking((s, l, q) -> false);

@@ -66,9 +66,8 @@ public final class StationSignBlock extends ExportedMultiBlock implements Entity
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor,
-            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (!hanging) return super.updateShape(state, direction, neighbor, level, pos, neighborPos);
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction direction, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
+        if (!hanging) return super.updateShape(state, level, ticks261, pos, direction, neighborPos, neighbor, random261);
         if (direction == Direction.UP && com.l1ght.samidare.block.MultiBlock.rowOf(state) == h - 1
                 && !neighbor.isFaceSturdy(level, neighborPos, Direction.DOWN, SupportType.CENTER)) {
             return Blocks.AIR.defaultBlockState();
@@ -88,7 +87,7 @@ public final class StationSignBlock extends ExportedMultiBlock implements Entity
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state,
             net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BoardBlockEntity board) board.update();
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BoardBlockEntity board) board.update();
     }
 
     @Override
@@ -110,6 +109,6 @@ public final class StationSignBlock extends ExportedMultiBlock implements Entity
             }
             BoardPackets.open(server, pos);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 }

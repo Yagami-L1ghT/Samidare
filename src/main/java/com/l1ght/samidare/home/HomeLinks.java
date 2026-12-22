@@ -45,7 +45,7 @@ public final class HomeLinks {
                         p.immutable(),
                         l.getGameTime() + 400,
                         new java.lang.ref.WeakReference<>(m)));
-        user.displayClientMessage(Component.translatable("home.samidare.link." + b.id), true);
+        user.sendOverlayMessage(Component.translatable("home.samidare.link." + b.id));
     }
 
     public static InteractionResult pair(
@@ -56,7 +56,7 @@ public final class HomeLinks {
                 || user.isSpectator() || user.level() != level) return InteractionResult.PASS;
         var link = PAIRING.remove(user);
         if (link == null) return InteractionResult.PASS;
-        var l = user.serverLevel();
+        var l = user.level();
         var p = link.pos;
         var q = hit.getBlockPos();
         var m = at(l, p);
@@ -68,7 +68,7 @@ public final class HomeLinks {
                 || !l.mayInteract(user, p)
                 || !l.mayInteract(user, q)
                 || p.distSqr(q) > 32 * 32
-                || !user.canInteractWithBlock(q, .25)
+                || !user.isWithinBlockInteractionRange(q, .25)
                 || !l.hasChunkAt(q)) return InteractionResult.PASS;
         var s = l.getBlockState(p);
         var other = l.getBlockState(q);
@@ -96,8 +96,8 @@ public final class HomeLinks {
         }
         m.target = q.immutable();
         m.sync();
-        user.displayClientMessage(
-                Component.translatable("home.samidare.paired", other.getBlock().getName()), true);
+        user.sendOverlayMessage(
+                Component.translatable("home.samidare.paired", other.getBlock().getName()));
         return InteractionResult.SUCCESS;
     }
 
@@ -186,7 +186,7 @@ public final class HomeLinks {
                 || !p.equals(heater.source)
                 || !l.mayInteract(user, m.target)) {
             if (HomePower.active(s)) set(l, m, 2);
-            user.displayClientMessage(Component.translatable("home.samidare.not_ready"), true);
+            user.sendOverlayMessage(Component.translatable("home.samidare.not_ready"));
             return;
         }
         if (HomePower.active(s) || HomePower.active(heater.getBlockState())) {
@@ -195,7 +195,7 @@ public final class HomeLinks {
             return;
         }
         if (!permittedBath(l, heater.target, user)) {
-            user.displayClientMessage(Component.translatable("home.samidare.not_ready"), true);
+            user.sendOverlayMessage(Component.translatable("home.samidare.not_ready"));
             return;
         }
         var tub = l.getBlockState(heater.target);

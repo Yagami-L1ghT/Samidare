@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class StreetLampBlock extends FacingBlock {
+public final class StreetLampBlock extends FacingBlock implements com.l1ght.samidare.platform.Removal261 {
     public StreetLampBlock(Properties properties) {
         super(properties, Shape.b(6.5, 0, 6.5, 9.5, 14.2, 9.5), Shape.b(7.5, 12.6, 0, 8.5, 16, 8));
     }
@@ -18,14 +18,14 @@ public final class StreetLampBlock extends FacingBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state, level, pos, previous, moved);
-        if (level.isClientSide || previous == state) return;
+        if (level.isClientSide() || previous == state) return;
         if (previous.is(this)) clearLight(level, pos, previous.getValue(FACING));
         level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos from, boolean moved) {
-        if (!level.isClientSide && from.equals(pos.relative(state.getValue(FACING)))) {
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, net.minecraft.world.level.redstone.Orientation orientation261, boolean moved) {
+        if (!level.isClientSide()) {
             level.scheduleTick(pos, this, 1);
         }
     }
@@ -40,9 +40,8 @@ public final class StreetLampBlock extends FacingBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
-        super.onRemove(state, level, pos, replacement, moved);
-        if (!level.isClientSide && !replacement.is(this)) clearLight(level, pos, state.getValue(FACING));
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (!level.isClientSide() && !replacement.is(this)) clearLight(level, pos, state.getValue(FACING));
     }
 
     private static void clearLight(Level level, BlockPos pos, Direction facing) {

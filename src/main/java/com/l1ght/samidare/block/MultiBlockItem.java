@@ -84,7 +84,7 @@ public class MultiBlockItem extends BuildItem {
                 return false;
             }
         }
-        if (!level.isClientSide && level instanceof net.minecraft.server.level.ServerLevel server
+        if (!level.isClientSide() && level instanceof net.minecraft.server.level.ServerLevel server
                 && (multi instanceof ConnectedPanelBlock || multi instanceof MeshTransitionPostBlock || multi instanceof ExportedMultiBlock.Gate
                     || multi instanceof com.l1ght.samidare.urban.StreetBlock street && street.connectsTallWindow())) {
             PanelChunkRefresh.refreshPlacement(server, plan.cells().stream().map(Cell::pos).toList());

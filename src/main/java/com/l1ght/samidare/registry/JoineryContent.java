@@ -21,7 +21,7 @@ public final class JoineryContent {
 
     public static void register() {
         for (var spec : ALL) {
-            SamidareContent.registerBlock(spec.id(), () -> new JoineryDoorBlock(BlockBehaviour.Properties.of()
+            SamidareContent.registerBlock(spec.id(), () -> new JoineryDoorBlock(com.l1ght.samidare.platform.Entries.block()
                     .mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(1.5f, 6)
                     .noOcclusion().isViewBlocking((state, level, pos) -> false), spec), spec.tab());
         }

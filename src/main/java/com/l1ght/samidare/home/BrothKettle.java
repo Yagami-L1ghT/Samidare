@@ -9,7 +9,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -41,17 +41,16 @@ public final class BrothKettle extends Block {
 
     static void register() {
         SamidareContent.registerBlock("broth_kettle", BrothKettle::new, "commerce");
-        var stock = SamidareContent.ITEMS.register("ramen_stock", () -> new Item(new Item.Properties()
-                .stacksTo(1).food(new FoodProperties(4, 3f, true, 1.6f,
-                        Optional.of(new ItemStack(Items.BOWL)), List.of()))) {
-            @Override public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.DRINK; }
+        var stock = SamidareContent.ITEMS.register("ramen_stock", () -> new Item(com.l1ght.samidare.platform.Entries.item()
+                .stacksTo(1).food(new FoodProperties(4, 3f, true), net.minecraft.world.item.component.Consumables.defaultDrink().consumeSeconds(1.6f).build()).usingConvertsTo(Items.BOWL)) {
+            @Override public ItemUseAnimation getUseAnimation(ItemStack stack) { return ItemUseAnimation.DRINK; }
         });
         SamidareContent.ITEMS_BY_ID.put("ramen_stock", stock);
         SamidareContent.TAB_ITEMS.get("commerce").add(stock);
     }
 
     private BrothKettle() {
-        super(Properties.of().strength(2).sound(SoundType.METAL).noOcclusion());
+        super(com.l1ght.samidare.platform.Entries.block().strength(2).sound(SoundType.METAL).noOcclusion());
         registerDefaultState(defaultBlockState().setValue(FILL, 0));
     }
 
@@ -74,7 +73,7 @@ public final class BrothKettle extends Block {
         return true;
     }
 
-    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
+    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
             BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         int fill = state.getValue(FILL), next;
         Item result;
@@ -91,17 +90,17 @@ public final class BrothKettle extends Block {
             next = fill == 2 ? 0 : fill - 1;
             result = SamidareContent.ITEMS_BY_ID.get("ramen_stock").get();
         } else return super.useItemOn(stack, state, level, pos, player, hand, hit);
-        if (!player.mayBuild() || player.isSpectator() || !level.mayInteract(player, pos)) return ItemInteractionResult.FAIL;
-        if (!level.isClientSide) {
-            if (!change(level, pos, state, next)) return ItemInteractionResult.FAIL;
+        if (!player.mayBuild() || player.isSpectator() || !level.mayInteract(player, pos)) return InteractionResult.FAIL;
+        if (!level.isClientSide()) {
+            if (!change(level, pos, state, next)) return InteractionResult.FAIL;
             if (result != null) player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(result)));
             else if (!player.hasInfiniteMaterials()) stack.shrink(1);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
-    @Override protected void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
-        if (world.isClientSide || state.getValue(FILL) != 1 || !(entity instanceof ItemEntity item)
+    @Override protected void entityInside(BlockState state, Level world, BlockPos pos, Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effects, boolean moving) {
+        if (world.isClientSide() || state.getValue(FILL) != 1 || !(entity instanceof ItemEntity item)
                 || !item.isAlive() || !meat(item.getItem())) return;
         double x = item.getX() - pos.getX(), z = item.getZ() - pos.getZ();
         if (x < 3/16d || x > 13/16d || z < 3/16d || z > 13/16d || item.getY() > pos.getY() + 13/16d) return;

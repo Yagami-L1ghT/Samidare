@@ -41,13 +41,13 @@ public final class PanelChunkRefresh {
         // Even getChunkNow may expose NeoForge's currentlyLoading chunk inside Load.
         // Publish only at the end of a level tick, after the callback has unwound.
         var panels = of(level);
-        long key = chunk.getPos().toLong();
+        long key = chunk.getPos().pack();
         panels.forget(key);
         panels.pending.put(key, new WeakReference<>(chunk));
     }
 
     public static void unload(ServerLevel level, LevelChunk chunk) {
-        of(level).forget(chunk.getPos().toLong());
+        of(level).forget(chunk.getPos().pack());
     }
 
     private void forget(long key) {
@@ -65,7 +65,7 @@ public final class PanelChunkRefresh {
             var ref = queue.removeFirst();
             var chunk = ref.get();
             if (chunk == null) continue;
-            var published = level.getChunkSource().getChunkNow(chunk.getPos().x, chunk.getPos().z);
+            var published = level.getChunkSource().getChunkNow(chunk.getPos().x(), chunk.getPos().z());
             if (published == null) queue.put(key, ref);
             else if (published == chunk) {
                 panels.ready.put(key, LongSets.EMPTY_SET);
@@ -76,11 +76,11 @@ public final class PanelChunkRefresh {
 
     public LevelChunk readyChunk(ServerLevel level, BlockPos pos) {
         int x = pos.getX() >> 4, z = pos.getZ() >> 4;
-        return ready.containsKey(ChunkPos.asLong(x, z)) ? level.getChunkSource().getChunkNow(x, z) : null;
+        return ready.containsKey(ChunkPos.pack(x, z)) ? level.getChunkSource().getChunkNow(x, z) : null;
     }
 
     public void landing(BlockPos pos, boolean present) {
-        long key = ChunkPos.asLong(pos);
+        long key = ChunkPos.pack(pos);
         var set = ready.get(key);
         if (set == null) return; // The load pass will see the final state.
         if (present) {
@@ -97,12 +97,12 @@ public final class PanelChunkRefresh {
     public boolean nearLanding(BlockPos pos) {
         if (landingCount == 0) return false;
         int x = pos.getX(), y = pos.getY(), z = pos.getZ();
-        var local = ready.get(ChunkPos.asLong(pos));
+        var local = ready.get(ChunkPos.pack(pos));
         if (local == null) return false;
         if (local.isEmpty() && (x & 15) != 0 && (x & 15) != 15 && (z & 15) != 0 && (z & 15) != 15) return false;
         for (Direction side : Direction.Plane.HORIZONTAL) {
             int nx = x + side.getStepX(), nz = z + side.getStepZ();
-            var set = (x >> 4) == (nx >> 4) && (z >> 4) == (nz >> 4) ? local : ready.get(ChunkPos.asLong(nx >> 4, nz >> 4));
+            var set = (x >> 4) == (nx >> 4) && (z >> 4) == (nz >> 4) ? local : ready.get(ChunkPos.pack(nx >> 4, nz >> 4));
             if (set == null || set.isEmpty()) continue;
             for (int dy = -1; dy <= 1; dy++) if (set.contains(BlockPos.asLong(nx, y + dy, nz))) return true;
         }
@@ -167,11 +167,11 @@ public final class PanelChunkRefresh {
         var light = level.getChunkSource().getLightEngine();
         for (int column = columns.nextSetBit(0); column >= 0; column = columns.nextSetBit(column + 1)) {
             int x = column & 15, z = column >> 4;
-            int y = Math.max(level.getMinBuildHeight(), sources.getLowestSourceY(x, z));
-            if (y >= level.getMaxBuildHeight()) continue;
+            int y = Math.max(level.getMinY(), sources.getLowestSourceY(x, z));
+            if (y >= (level.getMaxY() + 1)) continue;
             var pos = new BlockPos(x0 + x, y, z0 + z);
             if (level.getBrightness(LightLayer.SKY, pos) < 15
-                    || (y > level.getMinBuildHeight() && level.getBrightness(LightLayer.SKY, pos.below()) == 15)) {
+                    || (y > level.getMinY() && level.getBrightness(LightLayer.SKY, pos.below()) == 15)) {
                 light.checkBlock(pos);
             }
         }

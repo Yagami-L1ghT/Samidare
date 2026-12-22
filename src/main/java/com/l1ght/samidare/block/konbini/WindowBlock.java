@@ -104,7 +104,7 @@ public class WindowBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos p, net.minecraft.core.Direction d, BlockPos np, BlockState n, net.minecraft.util.RandomSource random261) {
         return connect(s, l, p);
     }
 }

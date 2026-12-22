@@ -3,7 +3,7 @@ package com.l1ght.samidare.block;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -11,9 +11,9 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public final class TramDoorBlock extends DoorBlock {
-    private final Set<ResourceLocation> sills;
+    private final Set<Identifier> sills;
 
-    public TramDoorBlock(Properties properties, ResourceLocation... sills) {
+    public TramDoorBlock(Properties properties, Identifier... sills) {
         super(BlockSetType.COPPER, properties);
         this.sills = Set.of(sills);
     }

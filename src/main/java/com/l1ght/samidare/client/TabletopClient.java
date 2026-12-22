@@ -8,12 +8,12 @@ import com.l1ght.samidare.tabletop.SurfacePiece;
 import com.l1ght.samidare.tabletop.SurfaceTarget;
 import com.l1ght.samidare.tabletop.Tabletop;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import com.l1ght.samidare.platform.Messages;
@@ -29,8 +29,8 @@ public final class TabletopClient {
         if (!(mc.hitResult instanceof SurfaceTarget hit) || mc.player==null || mc.player.isSpectator()) return false;
         if (pick) {
             if (mc.player.isCreative()) {
-                var inventory=mc.player.getInventory(); inventory.setPickedItem(SurfaceActions.item(hit.part.piece()));
-                mc.gameMode.handleCreativeModeItemAdd(inventory.getSelected(),36+inventory.selected);
+                var inventory=mc.player.getInventory(); inventory.addAndPickItem(SurfaceActions.item(hit.part.piece()));
+                mc.gameMode.handleCreativeModeItemAdd(inventory.getSelectedItem(),36+inventory.getSelectedSlot());
             }
             return true;
         }
@@ -41,11 +41,11 @@ public final class TabletopClient {
         mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         return true;
     }
-    public static boolean outline(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event,net.minecraft.world.phys.HitResult target) {
-        if (!(target instanceof SurfaceTarget hit) || event.consumers()==null || event.matrixStack()==null) return true;
-        Vec3 shift=Vec3.atLowerCornerOf(hit.getBlockPos()).subtract(event.camera().getPosition());
-        var lines=event.consumers().getBuffer(RenderType.lines());
-        for (var box:hit.part.outline().toAabbs()) LevelRenderer.renderLineBox(event.matrixStack(),lines,
+    public static boolean outline(net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext event,net.minecraft.world.phys.HitResult target) {
+        if (!(target instanceof SurfaceTarget hit) || event.bufferSource()==null || event.poseStack()==null) return true;
+        Vec3 shift=Vec3.atLowerCornerOf(hit.getBlockPos()).subtract(net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().position());
+        var lines=event.bufferSource().getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.lines());
+        for (var box:hit.part.outline().toAabbs()) com.l1ght.samidare.client.Lines261.box(event.poseStack(),lines,
                 box.move(shift).inflate(.001),.04f,.04f,.04f,.55f);
         return false;
     }
@@ -61,11 +61,11 @@ public final class TabletopClient {
             var done=Button.builder(Component.translatable("gui.done"),b->save()).bounds(cx-90,cy+40,86,20).build();
             var input=new EditBox(font,cx-35,cy+10,70,20,title) {
                 @Override public void insertText(String text) {
-                    if (text.isEmpty() || SurfacePiece.validNumber(text)) super.insertText(text);
+                    if (getValue().length()-getHighlighted().length()+text.length()<=2
+                            && (text.isEmpty() || SurfacePiece.validNumber(text))) super.insertText(text);
                 }
             };
             // Filter the whole proposed value; a pasted third digit is not silently truncated.
-            input.setFilter(s->s.isEmpty() || SurfacePiece.validNumber(s));
             input.setResponder(s->{ value=s; done.active=SurfacePiece.validNumber(s); });
             input.setValue(value); input.setHighlightPos(0);
             addRenderableWidget(input); setInitialFocus(input);
@@ -76,16 +76,17 @@ public final class TabletopClient {
             if (!SurfacePiece.validNumber(value)) return;
             Messages.sendToServer(new Click(msg.pos(),msg.revision(),msg.index(),Action.EDIT,value)); onClose();
         }
-        @Override public boolean keyPressed(int key,int scan,int mods) {
+        @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent key261) {
+        int key = key261.key(), scan = key261.scancode(), mods = key261.modifiers();
             if (key==257 || key==335) { save(); return true; }
-            return super.keyPressed(key,scan,mods);
+            return super.keyPressed(key261);
         }
-        @Override public void render(GuiGraphics g,int x,int y,float partial) {
-            super.render(g,x,y,partial);
-            g.drawCenteredString(font,title,width/2,height/2-73,0xfff5efd9);
+        @Override public void extractRenderState(GuiGraphicsExtractor g,int x,int y,float partial) {
+            super.extractRenderState(g,x,y,partial);
+            g.centeredText(font,title,width/2,height/2-73,0xfff5efd9);
             if (SurfacePiece.validNumber(value)) {
                 int i=value.length()==1?Integer.parseInt(value):10+Integer.parseInt(value);
-                g.blit(Tabletop.key("textures/block/tabletop/number_faces.png"),width/2-36,height/2-51,72,54,
+                g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, Tabletop.key("textures/block/tabletop/number_faces.png"),width/2-36,height/2-51,72,54,
                         (i%16)*32+4,(i/16)*32+7,24,18,512,256);
             }
         }

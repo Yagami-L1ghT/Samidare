@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class BoardBlock extends FacingBlock implements EntityBlock {
+public class BoardBlock extends FacingBlock implements EntityBlock, com.l1ght.samidare.platform.Removal261 {
     public static final BooleanProperty BACKGROUND = BooleanProperty.create("background");
     public static final BooleanProperty GLOWING = BooleanProperty.create("glowing");
     public final Board.Kind kind;
@@ -60,12 +60,12 @@ public class BoardBlock extends FacingBlock implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player pl, BlockHitResult hit) {
         if (pl instanceof ServerPlayer serverPlayer) BoardPackets.open(serverPlayer, p);
-        return InteractionResult.sidedSuccess(l.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
     protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) {
-        if (!l.isClientSide && !old.is(this)) l.scheduleTick(p, this, 1);
+        if (!l.isClientSide() && !old.is(this)) l.scheduleTick(p, this, 1);
     }
 
     @Override
@@ -78,12 +78,11 @@ public class BoardBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState s, Level l, BlockPos p, BlockState ns, boolean moved) {
-        if (!l.isClientSide && !ns.is(this) && l.getBlockEntity(p) instanceof BoardBlockEntity lead) {
+    public void samidare$removed(BlockState s, Level l, BlockPos p, BlockState ns, boolean moved) {
+        if (!l.isClientSide() && !ns.is(this) && l.getBlockEntity(p) instanceof BoardBlockEntity lead) {
             Board.migrateArtwork(l, s, lead);
         }
-        super.onRemove(s, l, p, ns, moved);
-        if (l.isClientSide || ns.is(this)) return;
+        if (l.isClientSide() || ns.is(this)) return;
         Direction r = Board.right(s.getValue(FACING));
         for (BlockPos n : new BlockPos[]{p.relative(r), p.relative(r.getOpposite()), p.above(), p.below()}) {
             if (!l.hasChunkAt(n)) continue;

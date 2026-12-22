@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(net.minecraft.client.gui.Gui.class)
 abstract class TerminalHudMixin {
-    @Inject(method = "renderCrosshair", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
     private void samidare$hideCrosshair(CallbackInfo ci) {
         if (TerminalClient.inTerminal()) ci.cancel();
     }

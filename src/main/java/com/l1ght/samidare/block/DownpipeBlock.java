@@ -156,12 +156,12 @@ public class DownpipeBlock extends FacingBlock {
     }
 
     private static InteractionResult adjust(Level level, BlockPos pos, BlockState state) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlockAndUpdate(pos, state);
             var sound = state.getSoundType();
             level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     public static final class Elbow extends DownpipeBlock {

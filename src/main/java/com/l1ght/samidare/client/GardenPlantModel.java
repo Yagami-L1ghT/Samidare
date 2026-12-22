@@ -10,31 +10,31 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
-final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
+final class GardenPlantModel extends BakedModelWrapper<SceneModel> {
     private static final Set<String> ROOTED = GardenPlants.ALL.stream().filter(spec -> switch (spec.kind()) {
         case CLUMP, GROUNDCOVER, HEDGE -> true;
         default -> false;
     }).map(GardenPlants.Spec::id).collect(Collectors.toUnmodifiableSet());
     private static final ModelProperty<Placement> PLACEMENT = new ModelProperty<>();
-    private final Map<ShiftedQuad, BakedQuad> shifted;
+    private final Map<ShiftedQuad, SceneQuad> shifted;
 
-    private GardenPlantModel(BakedModel original, Map<ShiftedQuad, BakedQuad> shifted) {
+    private GardenPlantModel(SceneModel original, Map<ShiftedQuad, SceneQuad> shifted) {
         super(original);
         this.shifted = shifted;
     }
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
-        Map<ShiftedQuad, BakedQuad> shifted = new ConcurrentHashMap<>();
+        Map<ShiftedQuad, SceneQuad> shifted = new ConcurrentHashMap<>();
         event.getModels().replaceAll((id, model) -> id.id().getNamespace().equals(Samidare.MOD_ID)
                 && ROOTED.contains(id.id().getPath()) && !id.variant().equals("inventory")
                 ? new GardenPlantModel(model, shifted) : model);
@@ -53,10 +53,10 @@ final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType renderType) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType renderType) {
         Placement placement = data.get(PLACEMENT);
         if (placement == null) return super.getQuads(state, side, random, data, renderType);
-        List<BakedQuad> source = super.getQuads(placement.state(), side, random, data, renderType);
+        List<SceneQuad> source = super.getQuads(placement.state(), side, random, data, renderType);
         if (source.isEmpty() || placement.offset() == 0) return source;
         return source.stream().map(quad -> shifted.computeIfAbsent(new ShiftedQuad(quad, placement.offset()), key ->
                 QuadTransformers.applying(new Transformation(new Vector3f(0, (float) key.offset(), 0), null, null, null))
@@ -64,5 +64,5 @@ final class GardenPlantModel extends BakedModelWrapper<BakedModel> {
     }
 
     private record Placement(BlockState state, double offset) {}
-    private record ShiftedQuad(BakedQuad quad, double offset) {}
+    private record ShiftedQuad(SceneQuad quad, double offset) {}
 }

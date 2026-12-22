@@ -9,7 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +25,7 @@ public final class PlacementTurn {
         public Turn(InteractionHand hand, BlockPos support, Direction face, Direction look) {
             this(hand,support,face,look,false);
         }
-        static final Type<Turn> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "placement_turn"));
+        static final Type<Turn> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "placement_turn"));
         static final StreamCodec<FriendlyByteBuf, Turn> CODEC = StreamCodec.of(
                 (b, t) -> b.writeEnum(t.hand).writeBlockPos(t.support).writeEnum(t.face).writeEnum(t.look).writeBoolean(t.diagonal),
                 b -> new Turn(b.readEnum(InteractionHand.class), b.readBlockPos(), b.readEnum(Direction.class), b.readEnum(Direction.class), b.readBoolean()));
@@ -46,7 +46,7 @@ public final class PlacementTurn {
         PENDING.remove(player);
         Item held = player.getItemInHand(turn.hand).getItem();
         if (!turn.look.getAxis().isHorizontal() || player.isSpectator() || !(held instanceof BuildItem item) || !item.supportsPreview()
-                || !player.canInteractWithBlock(turn.support, 1)) return;
+                || !player.isWithinBlockInteractionRange(turn.support, 1)) return;
         PENDING.put(player, new Pending(turn, held, player.level().getGameTime()));
     }
     public static void bind(SurfaceUse event) {

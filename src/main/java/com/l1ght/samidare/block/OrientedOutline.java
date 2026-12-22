@@ -64,8 +64,8 @@ public final class OrientedOutline extends ArrayVoxelShape {
             var at = world(piece, hit.getLocation()).add(offset);
             double depth = at.distanceToSqr(start);
             if (depth >= distance) continue;
-            var normal = piece.rotate(Vec3.atLowerCornerOf(hit.getDirection().getNormal()), piece.angle()).yRot(yaw);
-            nearest = new BlockHitResult(at, Direction.getNearest(normal.x, normal.y, normal.z), pos, false);
+            var normal = piece.rotate(Vec3.atLowerCornerOf(hit.getDirection().getUnitVec3i()), piece.angle()).yRot(yaw);
+            nearest = new BlockHitResult(at, Direction.getApproximateNearest(normal.x, normal.y, normal.z), pos, false);
             distance = depth;
         }
         return nearest;

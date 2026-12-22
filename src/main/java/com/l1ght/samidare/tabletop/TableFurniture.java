@@ -23,7 +23,7 @@ import static com.l1ght.samidare.block.Shape.b;
 
 final class TableFurniture {
     static Block make(Tabletop.Family f) {
-        var p = Properties.of().noOcclusion().dynamicShape().strength(f.furniture() ? 1.5f : .2f)
+        var p = com.l1ght.samidare.platform.Entries.block().noOcclusion().dynamicShape().strength(f.furniture() ? 1.5f : .2f)
                 .sound(f.furniture() ? SoundType.WOOD : SoundType.DECORATED_POT);
         return switch (f.kind()) {
             case "counter" -> new ConnBlock(p, b(0,13,5,16,14,16), b(1.5,0,10.5,4,13,15.5), b(12,0,10.5,14.5,13,15.5));
@@ -39,7 +39,7 @@ final class TableFurniture {
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
             if (player instanceof net.minecraft.server.level.ServerPlayer server) SurfaceActions.standalone(server,pos,state,hit);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
     }
     /** The east half is the multi-block origin. Never seal off the shared paper shelf. */
@@ -76,8 +76,8 @@ final class TableFurniture {
             if (shelf ? local.y >= 11 || local.z > 1 : local.x < drawer || local.x > drawer+5.5 || local.y > 6.01 || local.y < 3.5 || local.z>3.6)
                 return InteractionResult.PASS;
             if (!shelf && !state.getValue(BlockStateProperties.OPEN) && !level.isEmptyBlock(pos.relative(face))) return InteractionResult.FAIL;
-            if (!level.isClientSide) level.setBlockAndUpdate(pos, state.cycle(BlockStateProperties.OPEN));
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            if (!level.isClientSide()) level.setBlockAndUpdate(pos, state.cycle(BlockStateProperties.OPEN));
+            return InteractionResult.SUCCESS;
         }
     }
     private TableFurniture() {}

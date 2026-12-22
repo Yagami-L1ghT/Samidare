@@ -15,7 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -213,8 +213,7 @@ public final class SchoolBlock extends MultiBlock {
         }
         return true;
     }
-    @Override protected BlockState updateShape(BlockState s, Direction dir, BlockState neighbor,
-            LevelAccessor level, BlockPos pos, BlockPos near) {
+    @Override protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction dir, BlockPos near, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         if (spec.action()==Action.SATCHEL && mode(s)!=0) return SchoolSatchel.check(this,s,dir,neighbor);
         if (spec.mount()==Mount.FLOOR && dir==Direction.DOWN && spec.cells()[part(s)][1]==0
                 && !neighbor.isFaceSturdy(level,near,Direction.UP,SupportType.CENTER)) return Blocks.AIR.defaultBlockState();
@@ -230,7 +229,7 @@ public final class SchoolBlock extends MultiBlock {
         if (spec.action().connected() && dir.getAxis().isHorizontal()) return SchoolConnections.resolve(this,s,level,pos);
         return s;
     }
-    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState s, Level level, BlockPos pos,
+    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         return SchoolActions.useItem(this,stack,s,level,pos,player,hand,hit);
     }
@@ -239,10 +238,10 @@ public final class SchoolBlock extends MultiBlock {
     }
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state,level,pos,previous,moved);
-        if (!level.isClientSide && !previous.is(this) && part(state)==0 && spec.action().powered()) level.scheduleTick(pos,this,1);
+        if (!level.isClientSide() && !previous.is(this) && part(state)==0 && spec.action().powered()) level.scheduleTick(pos,this,1);
     }
-    @Override protected void neighborChanged(BlockState s, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
-        if (!level.isClientSide && spec.action().powered() && !block.equals(this)) {
+    @Override protected void neighborChanged(BlockState s, Level level, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation261, boolean moved) {
+        if (!level.isClientSide() && spec.action().powered() && !block.equals(this)) {
             var anchor = anchorPos(s,pos);
             if (level.hasChunkAt(anchor)) level.scheduleTick(anchor,this,1);
         }

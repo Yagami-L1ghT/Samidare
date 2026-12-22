@@ -10,7 +10,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import com.l1ght.samidare.platform.Messages;
@@ -58,7 +58,7 @@ public final class DirectionBoardPackets {
         var sign = target(player, edit.clicked);
         if (sign == null) return;
         if (!sign.revision().equals(edit.revision)) {
-            player.displayClientMessage(Component.translatable("screen.samidare.direction_board.changed"), true);
+            player.sendOverlayMessage(Component.translatable("screen.samidare.direction_board.changed"));
             return;
         }
         if (!(sign.getBlockState().getBlock() instanceof DirectionBoardBlock board)) return;
@@ -68,7 +68,7 @@ public final class DirectionBoardPackets {
                 || !text.secondary().equals(clean(text.secondary(), Text.PRIMARY_LIMIT))
                 || (!board.supportsSecondLine() && !text.secondary().isEmpty())
                 || !text.english().equals(clean(text.english(), Text.ENGLISH_LIMIT))) {
-            player.displayClientMessage(Component.translatable("samidare.board.invalid"), true);
+            player.sendOverlayMessage(Component.translatable("samidare.board.invalid"));
             return;
         }
         var changed = new Text(text.primary().strip(), text.secondary().strip(), text.english().strip(), text.arrow(), text.size(), text.style());
@@ -76,7 +76,7 @@ public final class DirectionBoardPackets {
     }
 
     private static DirectionBoardBlock.Entity target(ServerPlayer player, BlockPos pos) {
-        var level = player.serverLevel();
+        var level = player.level();
         if (!player.mayBuild() || player.isSpectator() || !level.hasChunkAt(pos)
                 || player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) > 64) return null;
         var state = level.getBlockState(pos);
@@ -101,8 +101,8 @@ public final class DirectionBoardPackets {
                 .writeUtf(text.english(), Text.ENGLISH_LIMIT).writeEnum(text.arrow()).writeFloat(text.size()).writeInt(text.style().bits());
     }
 
-    private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path);
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(Samidare.MOD_ID, path);
     }
 
     private DirectionBoardPackets() {}

@@ -15,11 +15,11 @@ abstract class PlayerGuideMixin implements PlayerGuide {
     @Override public CompoundTag samidare$guideData() { return samidare$guide; }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void samidare$read(CompoundTag nbt, CallbackInfo ci) {
-        samidare$guide = nbt.getCompound("samidare:guide").copy();
+    private void samidare$read(net.minecraft.world.level.storage.ValueInput nbt, CallbackInfo ci) {
+        samidare$guide = nbt.read("samidare:guide", CompoundTag.CODEC).orElseGet(CompoundTag::new);
     }
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void samidare$write(CompoundTag nbt, CallbackInfo ci) {
-        if (!samidare$guide.isEmpty()) nbt.put("samidare:guide", samidare$guide.copy());
+    private void samidare$write(net.minecraft.world.level.storage.ValueOutput nbt, CallbackInfo ci) {
+        if (!samidare$guide.isEmpty()) nbt.store("samidare:guide", CompoundTag.CODEC, samidare$guide.copy());
     }
 }

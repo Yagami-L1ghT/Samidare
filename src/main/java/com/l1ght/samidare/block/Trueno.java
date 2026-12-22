@@ -52,8 +52,7 @@ public final class Trueno extends MultiBlock implements EntityBlock {
         return pos.relative(facing.getCounterClockWise(), i % 2).relative(facing, z(i)).below(i / 10);
     }
     @Override public boolean hasSupport(Level level, BlockPos anchor, Direction facing) { return true; }
-    @Override protected BlockState updateShape(BlockState state, Direction side, BlockState next, LevelAccessor level,
-            BlockPos pos, BlockPos other) { return state; }
+    @Override protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos other, BlockState next, net.minecraft.util.RandomSource random261) { return state; }
     @Override protected BlockState mirror(BlockState state, Mirror mirror) {
         return mirror == Mirror.NONE ? state : super.mirror(state, mirror).setValue(CELL, state.getValue(CELL) ^ 1);
     }
@@ -82,8 +81,8 @@ public final class Trueno extends MultiBlock implements EntityBlock {
         }
         if (!player.mayBuild() || !level.mayInteract(player, root)) return InteractionResult.FAIL;
         int part = depth < 13 ? 4 : depth < 27 ? 2 : depth >= 59 ? 3 : side;
-        if (!level.isClientSide) hinges.toggle(part);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (!level.isClientSide()) hinges.toggle(part);
+        return InteractionResult.SUCCESS;
     }
     static boolean clearSeat(Level level, BlockPos support, net.minecraft.world.phys.AABB body) {
         var state = level.getBlockState(support);
@@ -114,13 +113,17 @@ public final class Trueno extends MultiBlock implements EntityBlock {
             level.playSound(null, worldPosition, open(i) ? net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN :
                     net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, .35f, .85f);
         }
-        @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        @Override protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
             tag.putByte("hinges", (byte)mask);
-        }
-        @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
-            int next = tag.getByte("hinges") & 31;
+        } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
+    }
+        @Override protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
+            int next = tag.getByteOr("hinges", (byte)0) & 31;
             long now = level == null ? 0 : level.getGameTime();
             for (int i = 0; i < 5; i++) {
                 if (!initialized) from[i] = (next >> i) & 1;

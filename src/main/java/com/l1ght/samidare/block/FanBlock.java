@@ -37,7 +37,7 @@ public class FanBlock extends UsableFurnitureBlock.Appliance implements EntityBl
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (outdoor && !player.isShiftKeyDown()) return InteractionResult.PASS;
-        if (!level.isClientSide && level.getBlockEntity(pos) == null) level.setBlockEntity(newBlockEntity(pos, state));
+        if (!level.isClientSide() && level.getBlockEntity(pos) == null) level.setBlockEntity(newBlockEntity(pos, state));
         if (outdoor) return UsableFurnitureBlock.toggle(level, pos, "fan",
                 () -> level.setBlock(pos, state.cycle(BlockStateProperties.LIT), UPDATE_ALL));
         return super.useWithoutItem(state, level, pos, player, hit);
@@ -81,8 +81,8 @@ public class FanBlock extends UsableFurnitureBlock.Appliance implements EntityBl
         }
 
         @Override
-        protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            return side == Direction.DOWN ? aligned(state, neighbor) : super.updateShape(state, side, neighbor, level, pos, neighborPos);
+        protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
+            return side == Direction.DOWN ? aligned(state, neighbor) : super.updateShape(state, level, ticks261, pos, side, neighborPos, neighbor, random261);
         }
 
         @Override

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/shikkui_wall_namako_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shikkui_wall_namako_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/shikkui_wall_namako_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

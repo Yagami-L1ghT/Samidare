@@ -1,30 +1,22 @@
 package com.l1ght.samidare.client.mixin;
 
-import com.google.gson.JsonObject;
 import com.l1ght.samidare.client.SceneModels;
-import com.l1ght.samidare.client.model.ModelSource;
-import java.util.function.Function;
-import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import com.l1ght.samidare.client.model.*;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.minecraft.client.renderer.block.dispatch.*;
 import net.minecraft.client.resources.model.*;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(BlockModel.class)
-abstract class BlockModelMixin implements ModelSource {
-    @Shadow protected BlockModel parent;
-    @Unique private JsonObject samidare$source;
-    @Override public JsonObject samidare$json() { return samidare$source; }
-    @Override public void samidare$setJson(JsonObject json) { samidare$source = json; }
-    @Override public BlockModel samidare$parent() { return parent; }
-
-    @Inject(method = "bake(Lnet/minecraft/client/resources/model/ModelBaker;Lnet/minecraft/client/renderer/block/model/BlockModel;Ljava/util/function/Function;Lnet/minecraft/client/resources/model/ModelState;Z)Lnet/minecraft/client/resources/model/BakedModel;", at = @At("RETURN"), cancellable = true)
-    private void samidare$bake(ModelBaker baker, BlockModel owner, Function<Material, TextureAtlasSprite> sprites,
-                               ModelState state, boolean depth, CallbackInfoReturnable<BakedModel> result) {
-        var model = (BlockModel)(Object)this;
-        if (model.name == null || !model.name.startsWith("samidare:")) return;
-        var baked = SceneModels.bake(model, baker, sprites, state, result.getReturnValue());
-        if (baked != null) result.setReturnValue(baked);
+@Mixin(SimpleModelWrapper.class)
+abstract class BlockModelMixin {
+    @ModifyReturnValue(method="bake",at=@At("RETURN"))
+    private static BlockStateModelPart samidare$bake(BlockStateModelPart part,ModelBaker baker,Identifier id,ModelState state){
+        if(!id.getNamespace().equals("samidare"))return part;
+        var source=baker.getModel(id);
+        var base=new Vanilla261(new SingleVariant(part),source.getTopTransforms(),source.getTopGuiLight().lightLikeBlock());
+        var model=SceneModels.bake(source,baker,m->baker.materials().get(m,source).sprite(),state,base);
+        return model==null?part:new Terrain261.Part(model,null,42L,part.materialFlags() | net.minecraft.client.resources.model.geometry.BakedQuad.FLAG_TRANSLUCENT);
     }
 }

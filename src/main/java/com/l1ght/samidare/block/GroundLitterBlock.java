@@ -172,13 +172,12 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state, level, pos, previous, moved);
-        if (!level.isClientSide && !previous.is(this)) level.scheduleTick(pos, this, 1);
+        if (!level.isClientSide() && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
-        if (side == Direction.DOWN && !level.isClientSide()) level.scheduleTick(pos, this, 1);
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
+        if (side == Direction.DOWN && !level.isClientSide()) ticks261.scheduleTick(pos, this, 1);
         return state;
     }
 
@@ -196,7 +195,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()
                 || !(level.getBlockEntity(pos) instanceof Entity entity)) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Mound mound = entity.mound();
             if (mound.size() == 1) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), UPDATE_ALL | UPDATE_SUPPRESS_DROPS);
@@ -206,7 +205,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
             }
             if (!player.isCreative()) popResource(level, pos, stack(mound.top()));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -226,7 +225,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
         private final Material material;
 
         public LitterItem(GroundLitterBlock block) {
-            super(block, new Properties());
+            super(block, com.l1ght.samidare.platform.Entries.item().useBlockDescriptionPrefix());
             material = block.initial;
         }
 
@@ -242,11 +241,11 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
             Mound mound = entity.mound();
             if (player == null || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())
                     || mound.size() >= MAX_LAYERS) return InteractionResult.FAIL;
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 entity.setMound(mound.add(material));
                 context.getItemInHand().consume(1, player);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
 
         @Override
@@ -254,7 +253,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
             if (!super.placeBlock(context, state)) return false;
             Level level = context.getLevel();
             BlockPos pos = context.getClickedPos();
-            if (!level.isClientSide && level.getBlockEntity(pos) instanceof Entity entity) {
+            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Entity entity) {
                 entity.setMound(new Mound(material.ordinal() + 1, supportBelow(level, pos)));
             }
             return true;
@@ -287,22 +286,26 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
         }
 
         @Override
-        protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.saveAdditional(tag, registries);
+        protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
             Mound saved = mound;
             tag.putInt("layers", saved.stack());
             tag.putLong("surface", saved.surface());
-        }
+        } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
+    }
 
         @Override
-        protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-            super.loadAdditional(tag, registries);
-            int stack = tag.getInt("layers");
+        protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
+            int stack = tag.getIntOr("layers", 0);
             if (!validStack(stack)) stack = ((GroundLitterBlock) getBlockState().getBlock()).initial.ordinal() + 1;
-            long surface = tag.contains("surface") ? tag.getLong("surface") : FULL_SURFACE;
+            long surface = tag.contains("surface") ? tag.getLongOr("surface", 0L) : FULL_SURFACE;
             mound = new Mound(stack, validSurface(surface) ? surface : FULL_SURFACE);
             Level level = getLevel();
-            if (level == null || !level.isClientSide) return;
+            if (level == null || !level.isClientSide()) return;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), UPDATE_CLIENTS);
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos pos = worldPosition.relative(side);

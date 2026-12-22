@@ -43,8 +43,7 @@ public final class CabConsoleBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
-            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         // Create updates neighbour shapes when restoring a carriage to world blocks.
         return level instanceof ServerLevel ? state.setValue(ASSEMBLED, false) : state;
     }

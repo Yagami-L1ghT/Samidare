@@ -52,11 +52,11 @@ public class ConnBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+    protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos p, net.minecraft.core.Direction d, BlockPos np, BlockState n, net.minecraft.util.RandomSource random261) {
         return d.getAxis().isHorizontal() ? connect(s, l, p) : s;
     }
 
-    public static class Fixed extends ConnBlock {
+    public static class Fixed extends ConnBlock implements com.l1ght.samidare.platform.Removal261 {
         private final boolean unclipped;
 
         public Fixed(Properties p, double[]... boxes) {
@@ -74,14 +74,13 @@ public class ConnBlock extends FacingBlock {
         }
 
         @Override
-        protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+        protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos p, net.minecraft.core.Direction d, BlockPos np, BlockState n, net.minecraft.util.RandomSource random261) {
             return d.getAxis().isHorizontal() && n.is(this) ? connect(s, l, p) : s;
         }
 
         @Override
-        protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
+        public void samidare$removed(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
                 BlockState replacement, boolean moving) {
-            super.onRemove(state, level, pos, replacement, moving);
             if (moving || !(level instanceof net.minecraft.server.level.ServerLevel server) || replacement.is(this)) return;
             var axis = state.getValue(FACING).getClockWise();
             for (var direction : new Direction[]{axis, axis.getOpposite()}) {

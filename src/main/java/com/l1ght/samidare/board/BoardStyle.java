@@ -42,12 +42,12 @@ public record BoardStyle(int bits) {
         else tag.remove(KEY);
     }
     public static BoardStyle load(CompoundTag tag) {
-        var layout = new BoardStyle(tag.getInt(KEY));
+        var layout = new BoardStyle(tag.getIntOr(KEY, 0));
         return layout.valid() && layout.bits != 0 ? layout : DEFAULT;
     }
     public static boolean validSize(float size) { return Float.isFinite(size) && size >= .1f && size <= 1; }
     public static float size(CompoundTag tag, float fallback) {
-        float size = tag.getFloat("size");
+        float size = tag.getFloatOr("size", 0F);
         return validSize(size) ? size : fallback;
     }
     public static boolean plain(int code) {

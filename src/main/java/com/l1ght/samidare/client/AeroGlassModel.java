@@ -10,33 +10,33 @@ import com.l1ght.samidare.block.AuroraPaneBlock;
 import com.l1ght.samidare.registry.SamidareContent;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.SceneModel;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
+final class AeroGlassModel extends BakedModelWrapper<SceneModel> {
     private static final ModelProperty<GlassSurface> SURFACE = new ModelProperty<>();
-    private static final ModelResourceLocation JOINED_BRICK = ModelEvent.standalone(
-            ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+    private static final ModelIdentifier JOINED_BRICK = ModelEvent.standalone(
+            Identifier.fromNamespaceAndPath(Samidare.MOD_ID,
                     "block/heisei_futurism/cube/aero_jelly_glass_brick_joined"));
 
-    private final BakedModel joinedBrick;
+    private final SceneModel joinedBrick;
     private final float brickUpperV;
     private final float brickLowerV;
 
     private record GlassSurface(float[] gradient, BlockState above, BlockState below) {}
 
-    private AeroGlassModel(BakedModel original, BakedModel joinedBrick, BakedQuad sample) {
+    private AeroGlassModel(SceneModel original, SceneModel joinedBrick, SceneQuad sample) {
         super(original);
         this.joinedBrick = joinedBrick;
         brickUpperV = sample == null ? 0 : uvBound(sample.getVertices(), true);
@@ -48,8 +48,8 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
     }
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
-        BakedModel joinedBrick = event.getModels().get(JOINED_BRICK);
-        List<BakedQuad> north = joinedBrick == null ? List.of()
+        SceneModel joinedBrick = event.getModels().get(JOINED_BRICK);
+        List<SceneQuad> north = joinedBrick == null ? List.of()
                 : LayeredModel.quads(joinedBrick, null, Direction.NORTH, RandomSource.create(0), ModelData.EMPTY, null);
         event.getModels().replaceAll((id, model) -> {
             if (!id.id().getNamespace().equals(Samidare.MOD_ID) || id.variant().equals("inventory")) return model;
@@ -133,15 +133,15 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
         GlassSurface surface = data.get(SURFACE);
         if (surface == null) return super.getQuads(state, side, random, data, type);
-        BakedModel model = joinedBrick == null ? originalModel : joinedBrick;
-        List<BakedQuad> quads = LayeredModel.quads(model, state, side, random, data, type);
+        SceneModel model = joinedBrick == null ? originalModel : joinedBrick;
+        List<SceneQuad> quads = LayeredModel.quads(model, state, side, random, data, type);
         if (quads.isEmpty()) return quads;
         BlockState stacked = side == Direction.UP ? surface.above() : side == Direction.DOWN ? surface.below() : null;
-        var result = new ArrayList<BakedQuad>(quads.size());
-        for (BakedQuad quad : quads) {
+        var result = new ArrayList<SceneQuad>(quads.size());
+        for (SceneQuad quad : quads) {
             if (stacked == null || !(stacked.getBlock() instanceof AuroraPaneBlock) || !coversCap(quad, stacked)) {
                 result.add(withGradient(quad, surface.gradient()));
             }
@@ -149,7 +149,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
         return result;
     }
 
-    private static boolean coversCap(BakedQuad quad, BlockState neighbor) {
+    private static boolean coversCap(SceneQuad quad, BlockState neighbor) {
         float x = 0, z = 0;
         int[] vertices = quad.getVertices();
         for (int i = 0; i < vertices.length; i += STRIDE) {
@@ -177,7 +177,7 @@ final class AeroGlassModel extends BakedModelWrapper<BakedModel> {
         return bound;
     }
 
-    private BakedQuad withGradient(BakedQuad quad, float[] gradient) {
+    private SceneQuad withGradient(SceneQuad quad, float[] gradient) {
         int[] vertices = quad.getVertices().clone();
         float faceTop = uvBound(vertices, true), faceBottom = uvBound(vertices, false);
         float upper = joinedBrick == null ? faceTop : brickUpperV;

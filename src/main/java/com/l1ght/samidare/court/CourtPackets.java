@@ -9,7 +9,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
 import com.l1ght.samidare.platform.Messages;
@@ -18,7 +18,7 @@ import static com.l1ght.samidare.court.CourtGeometry.*;
 public final class CourtPackets {
     private CourtPackets() {}
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> packet(String id) {
-        return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,"court_"+id));
+        return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID,"court_"+id));
     }
     /** One aim per click. The server binds earlier clicks to the player, dimension and draft. */
     public record Click(long draft,int step,Mode mode,BlockPos floor,int x,int z,int width,int snap,int gap,int copies,long target) implements CustomPacketPayload {
@@ -62,12 +62,12 @@ public final class CourtPackets {
     }
     static void changed(ServerLevel l,LevelChunk chunk,List<CourtStore.Part> changes) {
         var t=new CompoundTag(); t.put("lines",CourtStore.rows(changes)); var p=chunk.getPos();
-        var update=new Update(p.x,p.z,false,t);
+        var update=new Update(p.x(),p.z(),false,t);
         for (var player : net.fabricmc.fabric.api.networking.v1.PlayerLookup.tracking(l,p)) Messages.sendToPlayer(player,update);
     }
     public static void snapshot(net.minecraft.server.level.ServerPlayer player,LevelChunk chunk) {
         var store=CourtStore.find(chunk); if(store==null) return;
         var t=new CompoundTag(); t.put("lines",store.all()); var p=chunk.getPos();
-        Messages.sendToPlayer(player,new Update(p.x,p.z,true,t));
+        Messages.sendToPlayer(player,new Update(p.x(),p.z(),true,t));
     }
 }

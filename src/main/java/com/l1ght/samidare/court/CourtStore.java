@@ -22,10 +22,10 @@ public final class CourtStore {
             new com.google.common.collect.MapMaker().weakKeys().makeMap();
     private static final String KEY="samidare:court_lines";
     public static void loadChunk(net.minecraft.world.level.chunk.ChunkAccess chunk, CompoundTag root) {
-        if (!root.contains(KEY,Tag.TAG_COMPOUND)) return;
+        if (!com.l1ght.samidare.platform.Storage261.has(root, KEY, Tag.TAG_COMPOUND)) return;
         if (chunk instanceof net.minecraft.world.level.chunk.ImposterProtoChunk imp) chunk=imp.getWrapped();
         if (!(chunk instanceof LevelChunk full)) return;
-        var saved=new CourtStore(); saved.deserializeNBT(root.getCompound(KEY));
+        var saved=new CourtStore(); saved.deserializeNBT(root.getCompoundOrEmpty(KEY));
         if (saved.unknown!=null || !saved.data.parts.isEmpty()) STORES.put(full,saved);
     }
     public static void saveChunk(net.minecraft.world.level.chunk.ChunkAccess chunk, CompoundTag root) {
@@ -63,13 +63,13 @@ public final class CourtStore {
         static Part load(CompoundTag t) {
             // The NBT getters silently coerce missing fields to zero. Never interpret
             // a malformed coordinate as a valid line through the origin.
-            if(!t.contains("id",Tag.TAG_LONG) || !t.contains("plane",Tag.TAG_INT) || !t.contains("w",Tag.TAG_BYTE)
-                    || !t.contains("x",Tag.TAG_DOUBLE) || !t.contains("z",Tag.TAG_DOUBLE)
-                    || !t.contains("u",Tag.TAG_DOUBLE) || !t.contains("v",Tag.TAG_DOUBLE)
-                    || !t.contains("a",Tag.TAG_DOUBLE) || !t.contains("cells",Tag.TAG_LONG_ARRAY)) return null;
-            var path=new Path(new Point(t.getDouble("x"),t.getDouble("z")),new Point(t.getDouble("u"),t.getDouble("v")),t.getDouble("a"));
-            var stroke=new Stroke(t.getLong("id"),t.getInt("plane"),t.getByte("w"),path);
-            var mask=t.getLongArray("cells");
+            if(!com.l1ght.samidare.platform.Storage261.has(t, "id", Tag.TAG_LONG) || !com.l1ght.samidare.platform.Storage261.has(t, "plane", Tag.TAG_INT) || !com.l1ght.samidare.platform.Storage261.has(t, "w", Tag.TAG_BYTE)
+                    || !com.l1ght.samidare.platform.Storage261.has(t, "x", Tag.TAG_DOUBLE) || !com.l1ght.samidare.platform.Storage261.has(t, "z", Tag.TAG_DOUBLE)
+                    || !com.l1ght.samidare.platform.Storage261.has(t, "u", Tag.TAG_DOUBLE) || !com.l1ght.samidare.platform.Storage261.has(t, "v", Tag.TAG_DOUBLE)
+                    || !com.l1ght.samidare.platform.Storage261.has(t, "a", Tag.TAG_DOUBLE) || !com.l1ght.samidare.platform.Storage261.has(t, "cells", Tag.TAG_LONG_ARRAY)) return null;
+            var path=new Path(new Point(t.getDoubleOr("x", 0D),t.getDoubleOr("z", 0D)),new Point(t.getDoubleOr("u", 0D),t.getDoubleOr("v", 0D)),t.getDoubleOr("a", 0D));
+            var stroke=new Stroke(t.getLongOr("id", 0L),t.getIntOr("plane", 0),t.getByteOr("w", (byte)0),path);
+            var mask=t.getLongArray("cells").orElseGet(() -> new long[0]);
             if(stroke.id==0 || stroke.plane < -8192 || stroke.plane>8192 || !path.valid(stroke.width) || mask.length>4) return null;
             return new Part(stroke,BitSet.valueOf(mask));
         }
@@ -106,13 +106,13 @@ public final class CourtStore {
         var updates=new LinkedHashMap<LevelChunk,Snapshot>();
         for(var e:edits.entrySet()) {
             var c=e.getKey(); var store=find(c);
-            if(level.getChunkSource().getChunkNow(c.getPos().x,c.getPos().z)!=c || store!=null && store.unknown!=null) return false;
+            if(level.getChunkSource().getChunkNow(c.getPos().x(),c.getPos().z())!=c || store!=null && store.unknown!=null) return false;
             var next=replace(store,e.getValue());
             if(next==null) return false;
             updates.put(c,next);
         }
         for(var e:updates.entrySet()) {
-            install(e.getKey(),e.getValue()); e.getKey().setUnsaved(true);
+            install(e.getKey(),e.getValue()); e.getKey().markUnsaved();
         }
         edits.forEach((c,parts)->CourtPackets.changed(level,c,parts));
         return !updates.isEmpty();
@@ -134,9 +134,9 @@ public final class CourtStore {
     }
     ListTag all() { return rows(data.parts.values()); }
     static void sync(Level level,LevelChunk c,boolean full,ListTag rows) {
-        if(rows.size()>MAX_STROKES || !rows.isEmpty() && rows.getElementType()!=Tag.TAG_COMPOUND) return;
+        if(rows.size()>MAX_STROKES || !rows.isEmpty() && rows.stream().anyMatch(row->!(row instanceof CompoundTag))) return;
         var changes=new ArrayList<Part>();
-        for(int i=0;i<rows.size();i++) { var p=Part.load(rows.getCompound(i)); if(p==null) return; changes.add(p); }
+        for(int i=0;i<rows.size();i++) { var p=Part.load(rows.getCompoundOrEmpty(i)); if(p==null) return; changes.add(p); }
         var old=find(c); var next=replace(full?null:old,changes);
         if(next==null) return;
         var dirty=new HashSet<Integer>();
@@ -177,7 +177,7 @@ public final class CourtStore {
         var tiles=new HashMap<>(current.tiles);
         tiles.remove(tile);
         install(c,parts.isEmpty() ? EMPTY : new Snapshot(parts,tiles));
-        c.setUnsaved(true);
+        c.markUnsaved();
         CourtPackets.changed(l,c,changes);
     }
     public CompoundTag serializeNBT( ) {
@@ -186,11 +186,11 @@ public final class CourtStore {
     }
     public void deserializeNBT(CompoundTag t) {
         data=EMPTY; unknown=t.copy();
-        if(!t.contains("version",Tag.TAG_INT) || t.getInt("version")!=1 || !(t.get("lines") instanceof ListTag rows)
-                || rows.size()>MAX_STROKES || !rows.isEmpty() && rows.getElementType()!=Tag.TAG_COMPOUND) return;
+        if(!com.l1ght.samidare.platform.Storage261.has(t, "version", Tag.TAG_INT) || t.getIntOr("version", 0)!=1 || !(t.get("lines") instanceof ListTag rows)
+                || rows.size()>MAX_STROKES || !rows.isEmpty() && rows.stream().anyMatch(row->!(row instanceof CompoundTag))) return;
         var stored=new LinkedHashMap<Long,Part>();
         for(int i=0;i<rows.size();i++) {
-            var p=Part.load(rows.getCompound(i));
+            var p=Part.load(rows.getCompoundOrEmpty(i));
             if(p==null || p.cells.isEmpty() || stored.put(p.stroke.id,p)!=null) return;
         }
         var loaded=snapshot(stored);

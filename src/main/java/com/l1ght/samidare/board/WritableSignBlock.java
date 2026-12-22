@@ -24,7 +24,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class WritableSignBlock extends FacingBlock implements EntityBlock {
+public class WritableSignBlock extends FacingBlock implements EntityBlock, com.l1ght.samidare.platform.Removal261 {
     public static final String TOFU = "fujiwara_tofu_fascia";
     public static final String HOUSE_CAPTION = "手づくりの店";
     public static final String HOUSE_NAME = "藤原豆腐店";
@@ -199,19 +199,19 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         return connect(state, level, pos);
     }
 
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state, level, pos, previous, moved);
-        if (!level.isClientSide && run != Run.NONE && !previous.is(this)) level.scheduleTick(pos, this, 1);
+        if (!level.isClientSide() && run != Run.NONE && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
-        if (!level.isClientSide && run != Run.NONE && !replacement.is(this) && !moved) {
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (!level.isClientSide() && run != Run.NONE && !replacement.is(this) && !moved) {
             var artwork = content(level, pos);
             var along = forward(state);
             for (var side : new Direction[]{along, along.getOpposite()}) {
@@ -228,7 +228,6 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
                 if (level.hasChunkAt(at) && level.getBlockState(at).is(this)) level.scheduleTick(at, this, 1);
             }
         }
-        super.onRemove(state, level, pos, replacement, moved);
     }
 
     @Override
@@ -280,7 +279,7 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (powered && !player.isShiftKeyDown()) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 boolean lit = !state.getValue(BlockStateProperties.LIT);
                 if (tofu) {
                     var root = anchor(level, pos, state);
@@ -293,9 +292,9 @@ public class WritableSignBlock extends FacingBlock implements EntityBlock {
                 } else level.setBlock(pos, state.setValue(BlockStateProperties.LIT, lit), UPDATE_ALL);
                 level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, .4f, lit ? 1.2f : .9f);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
         if (player instanceof ServerPlayer serverPlayer) SignTextPackets.open(serverPlayer, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 }

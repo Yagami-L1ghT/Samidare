@@ -3,30 +3,30 @@ package com.l1ght.samidare.client;
 import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.Samidare;
 import java.util.List;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.SceneModel;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A bordered mat spans two cells. An unmatched end keeps its complete binding. */
-final class TatamiModel extends BakedModelWrapper<BakedModel> {
+final class TatamiModel extends BakedModelWrapper<SceneModel> {
     private static final ModelProperty<Integer> HALF = new ModelProperty<>();
     private static final Direction[] PARTNER = {Direction.EAST, Direction.WEST, Direction.NORTH, Direction.SOUTH};
-    private final BakedModel[] halves;
+    private final SceneModel[] halves;
 
-    private TatamiModel(BakedModel original, BakedModel[] halves) {
+    private TatamiModel(SceneModel original, SceneModel[] halves) {
         super(original);
         this.halves = halves;
     }
 
-    private static ModelResourceLocation half(Direction openEdge) {
-        return ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+    private static ModelIdentifier half(Direction openEdge) {
+        return ModelEvent.standalone(Identifier.fromNamespaceAndPath(Samidare.MOD_ID,
                 "block/home/tatami_join_" + openEdge.getName()));
     }
 
@@ -35,7 +35,7 @@ final class TatamiModel extends BakedModelWrapper<BakedModel> {
     }
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
-        BakedModel[] halves = new BakedModel[4];
+        SceneModel[] halves = new SceneModel[4];
         for (int i = 0; i < 4; ++i) {
             halves[i] = event.getModels().get(half(PARTNER[i]));
             if (halves[i] == null) return;
@@ -55,7 +55,7 @@ final class TatamiModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         Integer index = data.get(HALF);
         return index == null ? super.getQuads(state, side, random, data, layer)
                 : LayeredModel.quads(halves[index], state, side, random, data, layer);

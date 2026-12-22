@@ -10,25 +10,25 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.AABB;
 import static com.l1ght.samidare.client.model.IQuadTransformer.*;
 
 /** A single reusable model, translated at draw time as the cursor slides over a tabletop. */
 record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
-    private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
+    private static final Identifier WHITE = Identifier.withDefaultNamespace("textures/misc/white.png");
     private static final float[] LIGHT = {1, 1, 1, 1};
-    private static final int[] FULL = {LightTexture.FULL_BRIGHT, LightTexture.FULL_BRIGHT,
-            LightTexture.FULL_BRIGHT, LightTexture.FULL_BRIGHT};
-    private record Part(BlockPos relative, List<BakedQuad> quads) {}
+    private static final int[] FULL = {LightCoordsUtil.FULL_BRIGHT, LightCoordsUtil.FULL_BRIGHT,
+            LightCoordsUtil.FULL_BRIGHT, LightCoordsUtil.FULL_BRIGHT};
+    private record Part(BlockPos relative, List<SceneQuad> quads) {}
 
     static PreviewMesh bake(Minecraft mc, BuildItem.Plan plan) {
         var origin = plan.cells().getFirst().pos();
@@ -40,15 +40,15 @@ record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
             var pos = cell.pos();
             var delta = pos.subtract(origin);
             watch = watch.minmax(new AABB(pos));
-            var model = mc.getBlockRenderer().getBlockModel(state);
-            if (cell.insert() != null) model = mc.getModelManager().getModel(TabletopModel.model(
+            var model = com.l1ght.samidare.client.model.SceneBake261.block(state);
+            if (cell.insert() != null) model = com.l1ght.samidare.client.model.SceneBake261.get(TabletopModel.model(
                     cell.insert().family().view(cell.insert().view()).modelPath()));
             // Do not reuse an existing item's edited number/view or register a projected tree in SRA.
             ModelData data = cell.insert() != null ? ModelData.EMPTY : SurfaceStore.small(state) && model instanceof TabletopModel table
                     ? table.previewData(state) : LayeredModel.data(model, mc.level, pos, state,
                     state.getBlock() instanceof com.l1ght.samidare.urban.StreetBlock
                             ? com.l1ght.samidare.client.sra.StreetDetail.PREVIEW : ModelData.EMPTY);
-            var faces = new ArrayList<BakedQuad>();
+            var faces = new ArrayList<SceneQuad>();
             long seed = state.getSeed(pos);
             for (var layer : LayeredModel.layers(model, state, random, data)) {
                 for (int d = -1; d < 6; d++) {
@@ -60,7 +60,7 @@ record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
                 // The bare shelf is a shared, uncullable multipart component. Strip it
                 // once when the aim changes; don't draw the whole shelf over the real one.
                 var bare = b.with(state, 0);
-                var shelf = mc.getBlockRenderer().getBlockModel(bare);
+                var shelf = com.l1ght.samidare.client.model.SceneBake261.block(bare);
                 var shared = new java.util.HashSet<>(LayeredModel.quads(shelf, bare, null, RandomSource.create(seed), ModelData.EMPTY, null));
                 faces.removeIf(shared::contains);
             }
@@ -85,31 +85,31 @@ record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
     }
     boolean near(BlockPos pos) { return watch.contains(pos.getX()+.5, pos.getY()+.5, pos.getZ()+.5); }
 
-    void draw(Minecraft mc, net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext event, BuildItem.Plan plan) {
+    void draw(Minecraft mc, net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext event, BuildItem.Plan plan) {
         boolean ok = plan.valid();
-        var camera = event.camera().getPosition();
+        var camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().position();
         var pose = new PoseStack();
-        pose.mulPose(event.positionMatrix());
+        pose.mulPose(event.poseStack().last().pose());
         pose.translate(origin.getX()-camera.x+plan.offset().x, origin.getY()-camera.y+plan.offset().y+.001,
                 origin.getZ()-camera.z+plan.offset().z);
         var source = mc.renderBuffers().bufferSource();
-        var type = RenderType.entityTranslucentCull(ok ? TextureAtlas.LOCATION_BLOCKS : WHITE);
+        var type = net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(ok ? TextureAtlas.LOCATION_BLOCKS : WHITE);
         var vertices = source.getBuffer(type);
         for (var part : parts) {
             pose.pushPose();
             pose.translate(part.relative.getX(), part.relative.getY(), part.relative.getZ());
             for (var face : part.quads) {
-                vertices.putBulkData(pose.last(), face, LIGHT, ok ? .48f : 1, ok ? .91f : .095f, ok ? 1 : .15f,
-                        ok ? .56f : .46f, FULL, OverlayTexture.NO_OVERLAY, false);
+                com.l1ght.samidare.client.model.Mesh261.quad(pose.last(), vertices, face, ok ? .48f : 1, ok ? .91f : .095f, ok ? 1 : .15f,
+                        ok ? .56f : .46f, FULL[0], OverlayTexture.NO_OVERLAY);
             }
             pose.popPose();
         }
         source.endBatch(type);
         // A thin footprint stays legible even on black furniture. Invalid objects use a full warning frame.
-        var lines = source.getBuffer(RenderType.lines());
+        var lines = source.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.lines());
         var b = bounds.inflate(.006);
         if (ok && !parts.isEmpty()) b = new AABB(b.minX, b.minY+.01, b.minZ, b.maxX, b.minY+.011, b.maxZ);
-        LevelRenderer.renderLineBox(pose, lines, b, ok ? .14f : 1, ok ? .9f : .11f, ok ? 1 : .16f, .94f);
-        source.endBatch(RenderType.lines());
+        com.l1ght.samidare.client.Lines261.box(pose, lines, b, ok ? .14f : 1, ok ? .9f : .11f, ok ? 1 : .16f, .94f);
+        source.endBatch(net.minecraft.client.renderer.rendertype.RenderTypes.lines());
     }
 }

@@ -7,23 +7,23 @@ import com.mojang.math.Transformation;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
-final class NameplateMountModel extends BakedModelWrapper<BakedModel> {
+final class NameplateMountModel extends BakedModelWrapper<SceneModel> {
     private static final ModelProperty<Float> INSET = new ModelProperty<>();
-    private final Map<ShiftedQuad, BakedQuad> shifted = new ConcurrentHashMap<>();
-    private record ShiftedQuad(BakedQuad quad, Direction back, float inset) {}
+    private final Map<ShiftedQuad, SceneQuad> shifted = new ConcurrentHashMap<>();
+    private record ShiftedQuad(SceneQuad quad, Direction back, float inset) {}
 
-    private NameplateMountModel(BakedModel original) {
+    private NameplateMountModel(SceneModel original) {
         super(original);
     }
 
@@ -41,7 +41,7 @@ final class NameplateMountModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
         var quads = super.getQuads(state, side, random, data, type);
         Float inset = data.get(INSET);
         if (inset == null || state == null || quads.isEmpty()) return quads;

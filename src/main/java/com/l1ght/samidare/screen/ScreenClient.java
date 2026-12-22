@@ -13,15 +13,15 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import javax.imageio.ImageIO;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import com.l1ght.samidare.platform.Messages;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryStack;
@@ -32,7 +32,7 @@ public final class ScreenClient {
 
     private static final int DATA_BYTES = 32 * 1024 * 1024, TEXTURE_BYTES = 96 * 1024 * 1024;
     private static final int MAX_SIDE = 4096, MAX_PIXELS = 4 * 1024 * 1024, MAX_BUILDING = 2;
-    private record Texture(ResourceLocation id, int bytes) {}
+    private record Texture(Identifier id, int bytes) {}
     private static final LinkedHashMap<String, byte[]> DATA = new LinkedHashMap<>(16, .75f, true);
     private static final LinkedHashMap<String, byte[][]> PARTS = new LinkedHashMap<>();
     private static final LinkedHashMap<String, Long> REQUESTED = new LinkedHashMap<>();
@@ -76,7 +76,7 @@ public final class ScreenClient {
         while (dataBytes > DATA_BYTES) dataBytes -= DATA.pollFirstEntry().getValue().length;
     }
 
-    public static ResourceLocation texture(Key key) {
+    public static Identifier texture(Key key) {
         Texture texture = TEXTURES.get(key);
         if (texture != null) return texture.id();
         if (key.w() <= 0 || key.h() <= 0 || (long) key.w() * key.h() > ScreenBlock.MAX_CELLS
@@ -85,7 +85,7 @@ public final class ScreenClient {
         byte[] data = DATA.get(key.hash());
         if (data == null && ScreenBlockEntity.preset(key.hash()) >= 0) {
             var resource = Minecraft.getInstance().getResourceManager().getResource(
-                    ResourceLocation.fromNamespaceAndPath("samidare", "textures/screen/" + key.hash() + ".png"));
+                    Identifier.fromNamespaceAndPath("samidare", "textures/screen/" + key.hash() + ".png"));
             if (resource.isEmpty()) return null;
             try (var in = resource.get().open()) {
                 data = in.readAllBytes();
@@ -121,16 +121,16 @@ public final class ScreenClient {
                     failed(key);
                     return;
                 }
-                var id = ResourceLocation.fromNamespaceAndPath("samidare", "screen/" + nextId++);
+                var id = Identifier.fromNamespaceAndPath("samidare", "screen/" + nextId++);
                 // DynamicTexture retains a CPU copy as well as the GL allocation.
                 int cost = image.getWidth() * image.getHeight() * 8;
-                Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(image));
+                Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(() -> "samidare:ScreenClient", image));
                 TEXTURES.put(key, new Texture(id, cost));
                 textureBytes += cost;
                 while (textureBytes > TEXTURE_BYTES) {
                     var oldest = TEXTURES.pollFirstEntry();
                     textureBytes -= oldest.getValue().bytes();
-                    Minecraft.getInstance().tell(() -> Minecraft.getInstance().getTextureManager().release(oldest.getValue().id()));
+                    Minecraft.getInstance().execute(() -> Minecraft.getInstance().getTextureManager().release(oldest.getValue().id()));
                 }
             });
         });
@@ -186,7 +186,7 @@ public final class ScreenClient {
         for (int y = 0; y < ch; y++) {
             for (int x = 0; x < cw; x++) {
                 int rgb = canvas.getRGB(x, y);
-                pixels.setPixelRGBA(x, y, 0xFF000000 | (rgb & 0xFF) << 16 | rgb & 0xFF00 | rgb >>> 16 & 0xFF);
+                pixels.setPixel(x, y, 0xFF000000 | rgb);
             }
         }
         return pixels;
@@ -327,14 +327,14 @@ public final class ScreenClient {
         public boolean isPauseScreen() { return false; }
 
         @Override
-        public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-            super.render(graphics, mouseX, mouseY, partialTick);
+        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+            super.extractRenderState(graphics, mouseX, mouseY, partialTick);
             int top = top();
-            graphics.drawCenteredString(font, title, width / 2, top - 14, 0xFFFFFF);
-            graphics.drawCenteredString(font, payload.complete()
+            graphics.centeredText(font, title, width / 2, top - 14, 0xFFFFFFFF);
+            graphics.centeredText(font, payload.complete()
                     ? Component.translatable("screen.samidare.screen.size", payload.width(), payload.height())
                     : Component.translatable("screen.samidare.screen.incomplete"), width / 2, top + 100, payload.complete() ? 0xA0A0A0 : 0xFF5555);
-            graphics.drawCenteredString(font, status, width / 2, top + 112, 0xFFAA55);
+            graphics.centeredText(font, status, width / 2, top + 112, 0xFFFFAA55);
         }
     }
 

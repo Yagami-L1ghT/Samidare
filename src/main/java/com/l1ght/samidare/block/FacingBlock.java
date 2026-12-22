@@ -62,7 +62,7 @@ public class FacingBlock extends HorizontalDirectionalBlock {
             var result = computeShape(state);
             return hasDynamicShape() ? SurfaceGeometry.worktop(state, result) : result;
         });
-        if (!hasDynamicShape()) return shape;
+        if (l == net.minecraft.world.level.EmptyBlockGetter.INSTANCE || !hasDynamicShape()) return shape;
         if (SurfaceStore.small(s)) {
             var tray = SurfaceStore.read(l,p,s);
             if (tray != null && !tray.geometry(s).parts().isEmpty()) return tray.geometry(s).parts().getFirst().outline();
@@ -73,7 +73,7 @@ public class FacingBlock extends HorizontalDirectionalBlock {
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape base = super.getCollisionShape(state,level,pos,context);
-        return hasDynamicShape() && (Tabletop.isTable(state) || SurfaceStore.small(state))
+        return level != net.minecraft.world.level.EmptyBlockGetter.INSTANCE && hasDynamicShape() && (Tabletop.isTable(state) || SurfaceStore.small(state))
                 ? SurfaceStore.collision(state,level,pos,base) : base;
     }
 

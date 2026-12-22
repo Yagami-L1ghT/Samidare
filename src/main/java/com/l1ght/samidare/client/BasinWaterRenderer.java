@@ -8,29 +8,24 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 
 final class BasinWaterRenderer implements FluidRenderHandler {
-    @Override public TextureAtlasSprite[] getFluidSprites(BlockAndTintGetter level, BlockPos pos, FluidState fluid) {
-        return FluidRenderHandlerRegistry.INSTANCE.get(Fluids.WATER).getFluidSprites(level, pos, Fluids.WATER.defaultFluidState());
-    }
-    @Override public int getFluidColor(BlockAndTintGetter level, BlockPos pos, FluidState fluid) {
-        return FluidRenderHandlerRegistry.INSTANCE.get(Fluids.WATER).getFluidColor(level, pos, Fluids.WATER.defaultFluidState());
-    }
-    @Override public void renderFluid(BlockPos pos, BlockAndTintGetter level, VertexConsumer consumer, BlockState block, FluidState fluid) {
-        var water = getFluidSprites(level, pos, fluid);
-        var sprite = water[0];
-        if (sprite == null) return;
-        int tint = getFluidColor(level, pos, fluid) | 0xFF000000;
-        int here = LevelRenderer.getLightColor(level, pos);
-        int above = LevelRenderer.getLightColor(level, pos.above());
+    @Override public void renderFluid(net.minecraft.client.renderer.block.FluidRenderer renderer, BlockPos pos,
+            BlockAndTintGetter level, net.minecraft.client.renderer.block.FluidRenderer.Output out, BlockState block, FluidState fluid) {
+        var waterModel = net.minecraft.client.Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(Fluids.WATER.defaultFluidState());
+        var consumer = out.getBuilder(waterModel.layer());
+        var sprite = waterModel.stillMaterial().sprite();
+        int tint = waterModel.tintSource().colorInWorld(block,level,pos) | 0xFF000000;
+        int here = LevelRenderer.getLightCoords(level, pos);
+        int above = LevelRenderer.getLightCoords(level, pos.above());
         int light = Math.max(here & 0xFF, above & 0xFF) | Math.max(here >>> 16, above >>> 16) << 16;
         int turn = Shape.rotY(BasinWater.facing(fluid)) / 90;
         var basin = BasinWater.basin(fluid);
@@ -41,7 +36,7 @@ final class BasinWaterRenderer implements FluidRenderHandler {
             vertex(consumer, sprite, pos, turn, surface, surface.x1(), surface.z0(), tint, light);
         }
         if (basin == BasinWater.Basin.CITY_FOUNTAIN || basin == BasinWater.Basin.CITY_LAB_SINK) {
-            var flow = water[1];
+            var flow = waterModel.flowingMaterial().sprite();
             if (flow != null) {
                 double[][] path = basin == BasinWater.Basin.CITY_FOUNTAIN ? new double[][]{
                     {6.38,15.09,11.36}, {6.86,15.61,10.52}, {7.36,15.48,9.47}, {7.74,14.76,8.70}, {8,11.45,8.28}

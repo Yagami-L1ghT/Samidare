@@ -19,12 +19,12 @@ import javax.imageio.ImageIO;
 import javax.imageio.stream.MemoryCacheImageInputStream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 final class CoverArt {
     private static final int CAPACITY = 16;
     private static final int LABEL_PIXELS = 256;
-    private record Label(ResourceLocation texture, long retryAfter) {}
+    private record Label(Identifier texture, long retryAfter) {}
     private static final Map<String, Label> READY = new LinkedHashMap<>(16, .75f, true);
     // Keep a tiny cooldown for evicted labels. More than 16 records in one room must not
     // continuously re-download one another's artwork as the LRU rotates.
@@ -36,7 +36,7 @@ final class CoverArt {
 
     private CoverArt() {}
 
-    static ResourceLocation get(String id) {
+    static Identifier get(String id) {
         var label = id == null ? null : READY.get(id);
         return label == null ? null : label.texture;
     }
@@ -45,7 +45,7 @@ final class CoverArt {
         if (!track.publicDeckSong() || !MusicSettings.clientExternal()) return;
         String id = track.netEaseSongId();
         var label = READY.get(id);
-        long now = net.minecraft.Util.getMillis();
+        long now = net.minecraft.util.Util.getMillis();
         if (label != null && (label.texture != null || now < label.retryAfter)) return;
         if (now < RECENT.getOrDefault(id, 0L)) return;
         if (!PENDING.add(id)) return;
@@ -65,7 +65,7 @@ final class CoverArt {
                         var first = READY.keySet().iterator().next();
                         var texture = READY.remove(first).texture;
                         RECENT.remove(first);
-                        RECENT.put(first, net.minecraft.Util.getMillis() + 60_000);
+                        RECENT.put(first, net.minecraft.util.Util.getMillis() + 60_000);
                         if (RECENT.size() > 128) RECENT.remove(RECENT.keySet().iterator().next());
                         if (texture != null) mc.getTextureManager().release(texture);
                     }
@@ -74,13 +74,13 @@ final class CoverArt {
                         var image = new NativeImage(LABEL_PIXELS, LABEL_PIXELS, false);
                         for (int y = 0; y < LABEL_PIXELS; y++) {
                             for (int x = 0; x < LABEL_PIXELS; x++) {
-                                image.setPixelRGBA(x, y, result[y * LABEL_PIXELS + x]);
+                                image.setPixelABGR(x, y, result[y * LABEL_PIXELS + x]);
                             }
                         }
-                        mc.getTextureManager().register(location, new DynamicTexture(image));
+                        mc.getTextureManager().register(location, new DynamicTexture(() -> "samidare:CoverArt", image));
                     }
                     // A transient timeout must not leave a blank label until the next login.
-                    READY.put(id, new Label(location, net.minecraft.Util.getMillis() + 60_000));
+                    READY.put(id, new Label(location, net.minecraft.util.Util.getMillis() + 60_000));
                 });
             });
         } catch (RejectedExecutionException saturated) {

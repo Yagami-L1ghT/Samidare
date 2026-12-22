@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.l1ght.samidare.client.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "client": [
     "BakingMixin",
     "BlockModelMixin",
@@ -10,7 +10,8 @@
     "ModelJsonMixin",
     "MusicChannelMixin",
     "TerminalHandMixin",
-    "TerminalHudMixin"
+    "TerminalHudMixin",
+    "SceneDiscoveryMixin"
   ],
   "injectors": {
     "defaultRequire": 1

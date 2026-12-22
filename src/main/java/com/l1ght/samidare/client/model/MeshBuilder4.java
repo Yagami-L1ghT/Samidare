@@ -1,6 +1,6 @@
 package com.l1ght.samidare.client.model;
 
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import com.l1ght.samidare.client.model.SceneQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 
@@ -35,7 +35,7 @@ public final class MeshBuilder4 implements IQuadTransformer {
     static int packed(float x, float y, float z) {
         return (Math.round(x*127) & 255) | (Math.round(y*127) & 255) << 8 | (Math.round(z*127) & 255) << 16;
     }
-    public BakedQuad finish() {
+    public SceneQuad finish() {
         if (at != STRIDE * 3 || sprite == null || direction == null) throw new IllegalStateException("Incomplete mesh face");
         at=-STRIDE;
         return new MeshQuad(v.clone(), tint, direction, sprite, shade, ambient);

@@ -145,17 +145,17 @@ public final class TerminalNetwork {
     static void open(ServerPlayer player, Terminals.Device device, InteractionHand hand, BlockPos desk, String selected) {
         if (player.isSpectator() || !player.isAlive()) return;
         var data = new Open(device, hand, desk, player.getDirection(), selected,
-                player.getRandom().nextLong(), TerminalSettings.copperEnabled(player.serverLevel().getServer()), loadGuide(player));
+                player.getRandom().nextLong(), TerminalSettings.copperEnabled(player.level().getServer()), loadGuide(player));
         if (!available(player, data)) return;
-        SESSIONS.put(player, new Session(data, player.serverLevel()));
+        SESSIONS.put(player, new Session(data, player.level()));
         Messages.sendToPlayer(player, data);
     }
 
     private static boolean available(ServerPlayer player, Open data) {
         if (player.isSpectator() || !player.isAlive() || player.containerMenu != player.inventoryMenu) return false;
         if (data.device == Terminals.Device.LAPTOP) {
-            return data.desk != null && player.serverLevel().hasChunkAt(data.desk) &&
-                    player.serverLevel().getBlockState(data.desk).is(Terminals.laptop.get()) &&
+            return data.desk != null && player.level().hasChunkAt(data.desk) &&
+                    player.level().getBlockState(data.desk).is(Terminals.laptop.get()) &&
                     player.getEyePosition().distanceToSqr(Vec3.atCenterOf(data.desk)) <= 36;
         }
         return player.getItemInHand(data.hand).getItem() instanceof Terminals.Handheld item && item.device == data.device;
@@ -177,39 +177,39 @@ public final class TerminalNetwork {
     }
 
     private static boolean active(ServerPlayer player, Session session, long token) {
-        return session != null && session.open.session == token && session.world == player.serverLevel()
+        return session != null && session.open.session == token && session.world == player.level()
                 && available(player, session.open);
     }
 
     private static Guide loadGuide(ServerPlayer player) {
         var data = ((com.l1ght.samidare.platform.PlayerGuide) player).samidare$guideData();
         boolean legacy = !data.contains(BUILD_GUIDE);
-        var saved = data.getCompound(legacy ? RAMP_GUIDE : BUILD_GUIDE);
-        if (!saved.getString("dimension").equals(player.serverLevel().dimension().location().toString())) return null;
-        var direction = Direction.byName(saved.getString(legacy ? "uphill" : "direction"));
-        String example = legacy ? "ramp" : saved.getString("example");
+        var saved = data.getCompoundOrEmpty(legacy ? RAMP_GUIDE : BUILD_GUIDE);
+        if (!saved.getStringOr("dimension", "").equals(player.level().dimension().identifier().toString())) return null;
+        var direction = Direction.byName(saved.getStringOr(legacy ? "uphill" : "direction", ""));
+        String example = legacy ? "ramp" : saved.getStringOr("example", "");
         return direction == null || !direction.getAxis().isHorizontal() || BuildExamples.get(example) == null
-                ? null : new Guide(example, BlockPos.of(saved.getLong("origin")), direction);
+                ? null : new Guide(example, BlockPos.of(saved.getLongOr("origin", 0L)), direction);
     }
 
     private static void follow(ServerPlayer player, Follow request) {
         var session = SESSIONS.get(player);
         // Site selection happens out in the world, including away from the desk where the example was opened.
-        if (session == null || session.open.session != request.session || session.world != player.serverLevel()
+        if (session == null || session.open.session != request.session || session.world != player.level()
                 || player.isSpectator() || !player.isAlive()) {
             reply(player, request.session, GuideStatus.CLOSED, null);
             return;
         }
         var example = BuildExamples.get(request.example);
         if (example == null || !request.direction.getAxis().isHorizontal()
-                || !player.canInteractWithBlock(request.support, 1)
+                || !player.isWithinBlockInteractionRange(request.support, 1)
                 || !example.validOrigin(session.world, request.support, request.direction)) {
             reply(player, request.session, GuideStatus.BAD_ORIGIN, null);
             return;
         }
         var origin = request.support.above();
         var saved = new CompoundTag();
-        saved.putString("dimension", session.world.dimension().location().toString());
+        saved.putString("dimension", session.world.dimension().identifier().toString());
         saved.putString("example", request.example);
         saved.putString("direction", request.direction.getSerializedName());
         saved.putLong("origin", origin.asLong());
@@ -252,8 +252,8 @@ public final class TerminalNetwork {
     }
 
     static Status swap(Inventory inventory, Item payment, int price, ItemStack product, int quantity) {
-        var draft = new ArrayList<ItemStack>(inventory.items.size());
-        for (ItemStack stack : inventory.items) draft.add(stack.copy());
+        var draft = new ArrayList<ItemStack>(inventory.getNonEquipmentItems().size());
+        for (ItemStack stack : inventory.getNonEquipmentItems()) draft.add(stack.copy());
         int remaining = price;
         for (ItemStack stack : draft) {
             if (!stack.is(payment)) continue;
@@ -267,7 +267,7 @@ public final class TerminalNetwork {
         remaining = merge(draft, product, remaining, true);
         if (remaining > 0) return Status.SPACE;
         for (int slot = 0; slot < draft.size(); slot++) {
-            if (!ItemStack.matches(draft.get(slot), inventory.items.get(slot))) inventory.setItem(slot, draft.get(slot));
+            if (!ItemStack.matches(draft.get(slot), inventory.getNonEquipmentItems().get(slot))) inventory.setItem(slot, draft.get(slot));
         }
         inventory.setChanged();
         return Status.COMPLETE;

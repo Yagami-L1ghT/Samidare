@@ -1,133 +1,15 @@
-<p align="center">
-  <img src="src/readme/streetscape-cover.webp" width="720" alt="五月雨街景，便利店、餐馆、玻璃候车亭和行人信号灯沿街排列">
-</p>
+# Samidare 0.1.8 | Fabric 26.1
 
-<h1 align="center">五月雨 · Samidare</h1>
+![Samidare City](src/readme/streetscape-cover.webp)
 
-<p align="center">
-  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
-</p>
+Modern Japanese buildings, streets, shops and working fixtures for creative builders. [Download the release](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.8) · [Changelog](CHANGELOG.md)
 
-<p align="center">
-  <strong>Minecraft Java 1.21.1</strong> &nbsp;·&nbsp; <strong>Fabric</strong> &nbsp;·&nbsp; Java 21 &nbsp;·&nbsp; <code>samidare</code>
-</p>
+**Minecraft 26.1 · Java 25 · Fabric Loader 0.20.1 + Fabric API 0.145.1+26.1**
 
-五月雨是一套以**现代日本街区**为主题的创造模式建筑模组。用清水混凝土、幕墙和屋瓦搭起沿街建筑，用盲道、路缘石和信号灯做路口，再给便利店和车站补上货架、自动门、贩卖机和站名牌。建筑材料、店铺内装与公共设施可以在同一张地图里组合。
+Use the same `samidare-0.1.8-fabric-26.1.jar` on the server and clients. Back up worlds before upgrading. The optional `Samidare-LabPBR-0.1.8-26.1.zip` is for clients only. This port includes static trains, not Create integration.
 
-**[下载五月雨](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[游戏内实拍](#游戏内实拍)** · **[方块与场景](#从一条街搭到整座街区)** · **[放置与交互](#放置与交互)** · **[安装与构建](#安装与构建)**
+## Build
 
-## 0.1.8 · 五月雨市
+Set `JAVA_HOME` to a JDK 25 installation. `./gradlew build` On Windows use `gradlew.bat`. The mod is written to `build/libs/`.
 
-在路边用一枚赛钱铜币买罐咖啡，乘扶梯到商场二楼，再为自己的拉面店点亮招牌。新增 **381 个方块**，从公寓厨房、商店街和写字楼，到工厂与装卸区。
-
-[更新日志](CHANGELOG.md) · [下载 0.1.8](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.8) · 更新前请备份存档。使用 LabPBR 时请同步更新资源包。
-
-## 游戏内实拍
-
-<table>
-  <tr>
-    <td width="50%"><img src="src/readme/street-fixtures.webp" alt="红蓝贩卖机、立式邮筒与回收箱"></td>
-    <td width="50%"><img src="src/readme/facade-and-paving.webp" alt="清水混凝土外立面与不同材质的连续铺装"></td>
-  </tr>
-  <tr>
-    <td><strong>人行道上的街具</strong><br>贩卖机、红色邮筒、回收箱和细尺度铺砖。</td>
-    <td><strong>建筑外立面与铺装</strong><br>清水混凝土、玻璃窗和分区铺设的地面材料。</td>
-  </tr>
-</table>
-
-<details>
-<summary><strong>展开查看 LabPBR 地面与方块展示</strong></summary>
-
-![地面样板场，连续铺设的石材、木地板及金属板](src/readme/pbr-floor-gallery.webp)
-
-![方块样板场，灯具、家具、街道设备与车辆](src/readme/pbr-block-gallery.webp)
-
-这两张图使用可选的 LabPBR 资源包和光影，分别展示连续铺装与独立模型的材质表现。基础模组可直接在 Fabric + Fabric API 上使用。
-
-</details>
-
-## 从一条街搭到整座街区
-
-| 想搭的场景 | 对应的方块和部件 |
-| --- | --- |
-| **商店街和路口** | 沥青、路缘石、排水沟、导向与警示盲道，配路灯、道路标识、车辆灯、行人灯和按钮盒。街边还能放邮筒、贩卖机、电话亭和分类回收桶。 |
-| **便利店和餐饮店** | 横向铺开的门头、相邻时合为一组的便利店自动门、玻璃橱窗、收银台、饮料冷柜、熟食柜、关东煮台、货架和餐厅席位。 |
-| **住宅和公寓** | 玄关、榻榻米、隔扇、壁橱、床之间、公寓信箱和门牌，配厨房、卫生间、浴缸、洗手池、冰箱与空调外机。 |
-| **结构与外立面** | 清水混凝土柱、墙、梁、玻璃幕墙、瓦屋面、百叶、窗台、排水件与外机支架。石材、瓷砖和木地板提供多种表面和建筑收边件。 |
-| **学校、诊所与公共设施** | 校门与门柱、学生课桌椅、教室黑板、诊所候诊椅、公告栏、公共信息屏、公园长椅和球场围网。 |
-| **电车站和站前广场** | 槽轨、立体碎石轨、站台铺装、立式与吊挂式站名牌、候车棚、检票闸机、整列静态车、转向架和车体部件。 |
-| **公园、庭园与神社** | 花坛、花槽、树池、托树架、多格景观树和攀藤。用可混铺的落叶与落樱布置园路，以朱红或石造的大小鸟居搭建参道。 |
-| **工地和平成近未来空间** | 橙黄黑、纯绿施工网栏，带可连接的转角与端撑。平成近未来分类提供极光玻璃板、果冻隔断、水族箱、水母灯和抛光地砖。 |
-
-<details>
-<summary><strong>查看 18 个创造分类</strong></summary>
-
-每个标签页都以「五月雨 - 」开头。
-
-| 用途 | 标签页 |
-| --- | --- |
-| 建筑与装修 | 建筑材料、结构外立面、室内装修、灯具电气 |
-| 店铺与住宅 | 商业服务、住宅公寓、家具生活、厨卫电器 |
-| 交通与街具 | 道路交通、轨道电车、市政公用、标识文字 |
-| 公共空间与设备 | 学校校园、医院警消、公园体育、数码设备 |
-| 工地与专题 | 工业工务、平成近未来 |
-
-</details>
-
-### 搭一间街角便利店
-
-1. 从「道路交通」取沥青、路缘石和盲道。导向盲道沿人行道铺，警示盲道放在过街入口与站台边。
-2. 把两扇便利店自动门并排放在同一朝向，沿两边延伸玻璃橱窗。门头贴墙，沿外立面横排，也可以上下拼成更高的带状看板。
-3. 在店内安排收银、货架和冷柜。街边用贩卖机与分类回收桶，墙上用托架、外机和管路补齐设备层。
-
-## 放置与交互
-
-方块集中在**创造物品栏**的「五月雨 - 分类」标签页。立式黑板、门和大型设备等多格成品用一个物品放置，周围留出对应的占格空间即可。
-
-| 设备 | 操作 |
-| --- | --- |
-| **站名牌与黑板** | 空手右键编辑。电车站名牌分五个输入框，分别填写本站假名、汉字、罗马字与左右相邻站名。 |
-| **门牌、店招与大屏** | 门牌支持改字。部分店招可切换发光。涩谷大屏由薄板拼成完整矩形，也能沿外转角延伸画面。空手潜行右键可导入最多 **2 MiB** 的 PNG 或 JPEG，设置精度、发光及拉伸、填充或原比例显示。 |
-| **道路标识与信号设备** | 空手潜行右键可切换挂式标识的四档深度。持标识点击信号杆或路灯杆的侧面可贴杆。信号控制箱、按钮盒和行人灯可以拼在同一根信号杆上。 |
-| **列车与道口** | 从「五月雨-轨道电车」拿放置器，面对车身延伸方向，对空地顶部右键。道口灯与栏杆默认同步定时，空手潜行右键切换红石控制。检票闸机可空手开合。 |
-| **便利店与住宅设施** | 走近便利店自动门会触发开启。空手潜行右键切换贩卖机配色和空调外机风扇。家电与厨卫部件按各自的开关方式操作。 |
-| **家具与街具** | 部分座椅支持坐下。可开启的垃圾桶有关闭、开盖空桶和开盖有垃圾三种外观。 |
-
-## 安装与构建
-
-### 在游戏中安装
-
-1. 创建 **Minecraft Java 1.21.1** 实例，使用 **Java 21** 和 **Fabric Loader 0.18.4 + Fabric API 0.116.18+1.21.1**。
-2. 将 `samidare-0.1.6-fabric-1.21.1.jar` 放入 `mods/`。联机时，客户端和服务端需安装同一版本。
-3. 进入创造模式，在「五月雨」分类下选择方块。 此分支可放置静态列车，不含机械动力的列车驾驶联动。
-
-### LabPBR 材质
-
-将同版本的 LabPBR ZIP 放入 `resourcepacks/` 并启用，再在支持 LabPBR 的光影中开启材质反射。车漆、车顶、前挡玻璃、灯罩、金属边框和橡胶密封条使用不同的粗糙度和反射参数。
-
-### 从 GitHub 源码构建
-
-安装 JDK 21，切换到 `fabric-1.21.1` 分支，在项目根目录运行：
-
-```powershell
-.\gradlew.bat build
-```
-
-```bash
-./gradlew build
-```
-
-构建产物为 `build/libs/samidare-0.1.6-fabric-1.21.1.jar`。开发客户端使用 `runClient`。
-
-| 路径 | 内容 |
-| --- | --- |
-| `src/main/java` | 方块行为、交互与渲染代码 |
-| `src/main/resources` | 游戏运行用的手工模型、贴图、结构和模组图标 |
-| `src/generated/resources` | 生成的方块状态、派生模型、物品模型、译文与战利品表 |
-| `gradle/wrapper` | 本项目固定版本的 Gradle Wrapper |
-
-## 作者与许可
-
-**Yagami-L1ghT** 创作并维护五月雨。原创代码采用 **MIT**，原创游戏资源采用 **CC BY-NC-ND 4.0**。
-
-[代码许可](LICENSE) · [资源许可](src/main/resources/META-INF/SAMIDARE-ASSETS.txt) · [提交问题](https://github.com/Yagami-L1ghT/Samidare/issues)
+The code and assets are distributed under separate terms. See [LICENSE](LICENSE) and [asset terms](src/main/resources/META-INF/SAMIDARE-ASSETS.txt).

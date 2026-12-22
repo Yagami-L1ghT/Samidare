@@ -19,7 +19,7 @@ abstract class AccessSupportRefreshMixin implements PanelChunkRefresh.Owner {
     @Override public PanelChunkRefresh samidare$panels() { return samidare$panels; }
 
     // Vanilla/Fabric can return early for equal POI types, even on a block replacement.
-    @Inject(method = "onBlockStateChange", at = @At("RETURN"))
+    @Inject(method = "updatePOIOnBlockStateChange", at = @At("RETURN"))
     private void samidare$refreshAccess(BlockPos pos, BlockState oldState, BlockState newState, CallbackInfo info) {
         var level = (ServerLevel) (Object) this;
         if (oldState == newState || !level.getServer().isSameThread()) return;

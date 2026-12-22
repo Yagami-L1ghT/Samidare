@@ -19,7 +19,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class UrbanCell extends BlockEntity {
+public final class UrbanCell extends BlockEntity implements com.l1ght.samidare.platform.LoadAware {
     public record Draw(int mesh, int turns) {}
 
     private record Snapshot(List<UrbanParts.Placement> parts, List<Draw> meshes, VoxelShape collision, VoxelShape outline,
@@ -79,6 +79,7 @@ public final class UrbanCell extends BlockEntity {
         boolean skyChanged = visible.blocksSky() != blocksSky;
         visible = new Snapshot(List.copyOf(parts), List.copyOf(meshes), solids, outline.optimize(), roofBacking, blocksSky);
         if (send && level != null) {
+            if (level instanceof ServerLevel) syncSkyState();
             if (skyChanged && level instanceof ServerLevel server) {
                 var chunk = server.getChunkAt(worldPosition);
                 chunk.getSkyLightSources().update(chunk, worldPosition.getX() & 15, worldPosition.getY(), worldPosition.getZ() & 15);
@@ -89,11 +90,23 @@ public final class UrbanCell extends BlockEntity {
         }
     }
 
+    @Override public void onLoad() {
+        if (level instanceof ServerLevel) syncSkyState();
+    }
+    private void syncSkyState() {
+        var state=getBlockState();
+        if (!isRemoved() && state.hasProperty(UrbanBlock.BLOCKS_SKY) && state.getValue(UrbanBlock.BLOCKS_SKY)!=visible.blocksSky()
+                && level.getBlockState(worldPosition)==state) {
+            level.setBlock(worldPosition,state.setValue(UrbanBlock.BLOCKS_SKY,visible.blocksSky()), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
     public List<Draw> meshes() { return visible.meshes(); }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.saveAdditional(tag, lookup);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
         var save = new ListTag();
         for (var part : parts()) {
             var entry = new CompoundTag();
@@ -103,20 +116,22 @@ public final class UrbanCell extends BlockEntity {
             save.add(entry);
         }
         tag.put("modules", save);
+    } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.loadAdditional(tag, lookup);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
         var values = new ArrayList<UrbanParts.Placement>();
-        var save = tag.getList("modules", Tag.TAG_COMPOUND);
+        var save = tag.getListOrEmpty("modules");
         for (int i = 0; i < save.size(); i++) {
-            var e = save.getCompound(i);
-            String recipe = e.getString("recipe");
-            BlockPos anchor = e.contains("anchor_offset", Tag.TAG_LONG)
-                    ? worldPosition.offset(BlockPos.of(e.getLong("anchor_offset")))
-                    : BlockPos.of(e.getLong("anchor"));
-            if (UrbanParts.recipe(recipe) != null) values.add(new UrbanParts.Placement(recipe, anchor, e.getByte("turns")));
+            var e = save.getCompoundOrEmpty(i);
+            String recipe = e.getStringOr("recipe", "");
+            BlockPos anchor = com.l1ght.samidare.platform.Storage261.has(e, "anchor_offset", Tag.TAG_LONG)
+                    ? worldPosition.offset(BlockPos.of(e.getLongOr("anchor_offset", 0L)))
+                    : BlockPos.of(e.getLongOr("anchor", 0L));
+            if (UrbanParts.recipe(recipe) != null) values.add(new UrbanParts.Placement(recipe, anchor, e.getByteOr("turns", (byte)0)));
         }
         change(values, false);
         refreshClient();
@@ -133,7 +148,7 @@ public final class UrbanCell extends BlockEntity {
     }
 
     private void refreshClient() {
-        if (level == null || !level.isClientSide) return;
+        if (level == null || !level.isClientSide()) return;
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 }

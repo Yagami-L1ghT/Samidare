@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class ParkShrubPlanterBlock extends Block {
+public final class ParkShrubPlanterBlock extends Block implements com.l1ght.samidare.platform.Removal261 {
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     private static final VoxelShape BED = Block.box(0, 0, 0, 16, 10, 16);
 
@@ -50,7 +50,7 @@ public final class ParkShrubPlanterBlock extends Block {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    protected boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
@@ -61,13 +61,12 @@ public final class ParkShrubPlanterBlock extends Block {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        super.onRemove(state, level, pos, replacement, moving);
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!replacement.is(this)) refresh(level, pos);
     }
 
     private void refresh(Level level, BlockPos pos) {
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
         for (BlockPos point : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
             if (point.equals(pos) || !isPlanter(level, point)) continue;
             BlockState other = level.getBlockState(point);

@@ -68,7 +68,7 @@ public final class MusicClient {
 
     private static List<MusicTrack> recordingList(LocalPlayer player) {
         var list = new ArrayList<MusicTrack>();
-        for (ItemStack item : player.getInventory().items) addTrack(player, item, list);
+        for (ItemStack item : player.getInventory().getNonEquipmentItems()) addTrack(player, item, list);
         addTrack(player, player.getOffhandItem(), list);
         return list;
     }
@@ -83,7 +83,7 @@ public final class MusicClient {
         var list = recordingList(player);
         if (list.isEmpty()) {
             clearPortable();
-            player.displayClientMessage(Component.translatable("samidare.music.no_discs"), true);
+            player.sendOverlayMessage(Component.translatable("samidare.music.no_discs"));
             return;
         }
         int active = -1;
@@ -107,7 +107,7 @@ public final class MusicClient {
     public static void authorizeDeck(net.minecraft.world.phys.BlockHitResult hit) {
         var player = Minecraft.getInstance().player;
         if (player == null
-                || !player.level().isClientSide || !MusicSettings.clientExternal()) return;
+                || !player.level().isClientSide() || !MusicSettings.clientExternal()) return;
         var pos = hit.getBlockPos();
         if (player.level().getBlockEntity(pos) instanceof TurntableBlock.Deck deck) {
             if (deck.disc().isEmpty()) {
@@ -122,7 +122,7 @@ public final class MusicClient {
             MusicTrack.from(player.level(), deck.disc()).filter(MusicTrack::online).ifPresent(track -> {
                 var session = NEARBY.computeIfAbsent(deck, block -> new DeckSession());
                 if (!needle && !track.publicDeckSong() && (session.approvedTrack == null || session.ended)) {
-                    player.displayClientMessage(Component.translatable("samidare.music.listen_link"), true);
+                    player.sendOverlayMessage(Component.translatable("samidare.music.listen_link"));
                 }
                 session.approvedRevision = deck.discRevision();
                 session.approvedTrack = track;
@@ -217,13 +217,13 @@ public final class MusicClient {
 
     private static boolean carriesPlayer(LocalPlayer player) {
         var item = MusicPlayers.mp3.get();
-        return player.getOffhandItem().is(item) || player.getInventory().items.stream().anyMatch(stack -> stack.is(item));
+        return player.getOffhandItem().is(item) || player.getInventory().getNonEquipmentItems().stream().anyMatch(stack -> stack.is(item));
     }
 
     private static boolean carriesRecording(LocalPlayer player, MusicTrack track) {
         if (track.online() && (!MusicSettings.clientExternal() || !track.available(player.level()))) return false;
-        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(track.disc());
-        for (var stack : player.getInventory().items) {
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(track.disc());
+        for (var stack : player.getInventory().getNonEquipmentItems()) {
             if (stack.is(item) && MusicTrack.from(player.level(), stack).filter(track::sameRecording).isPresent()) return true;
         }
         var offhand = player.getOffhandItem();
@@ -240,10 +240,10 @@ public final class MusicClient {
     }
 
     private static void fail(LocalPlayer local) {
-        local.displayClientMessage(Component.translatable("samidare.music.unavailable"), true);
+        local.sendOverlayMessage(Component.translatable("samidare.music.unavailable"));
     }
 
-    static net.minecraft.resources.ResourceLocation cover(TurntableBlock.Deck deck) {
+    static net.minecraft.resources.Identifier cover(TurntableBlock.Deck deck) {
         var session = NEARBY.get(deck);
         if (session == null || !MusicSettings.clientExternal()) return null;
         var track = session.recording(deck);

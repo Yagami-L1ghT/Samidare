@@ -1,0 +1,78 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_sorted"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_contents"
+      },
+      "when": {
+        "facing": "north",
+        "filled": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_sorted",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_contents",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "filled": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_sorted",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_contents",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "filled": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_sorted",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/street/street_bin_contents",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "filled": "true"
+      }
+    }
+  ]
+}

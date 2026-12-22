@@ -17,7 +17,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import com.l1ght.samidare.platform.Messages;
@@ -26,7 +26,7 @@ public final class ScreenPackets {
     public static final int UP_CHUNK = 30000, DOWN_CHUNK = 512 * 1024;
 
     public record Open(BlockPos pos, String image, int precision, int fit, boolean lit, int width, int height, boolean complete) implements CustomPacketPayload {
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_open"));
+        public static final Type<Open> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "screen_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.image, 64).writeVarInt(value.precision).writeVarInt(value.fit).writeBoolean(value.lit)
                 .writeVarInt(value.width).writeVarInt(value.height).writeBoolean(value.complete),
@@ -36,7 +36,7 @@ public final class ScreenPackets {
     }
 
     public record Apply(BlockPos pos, String image, int precision, int fit, boolean lit) implements CustomPacketPayload {
-        public static final Type<Apply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_apply"));
+        public static final Type<Apply> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "screen_apply"));
         public static final StreamCodec<FriendlyByteBuf, Apply> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.image, 64).writeVarInt(value.precision).writeVarInt(value.fit).writeBoolean(value.lit),
                 buf -> new Apply(buf.readBlockPos(), buf.readUtf(64), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
@@ -44,7 +44,7 @@ public final class ScreenPackets {
     }
 
     public record Chunk(String hash, int total, int index, byte[] data) implements CustomPacketPayload {
-        public static final Type<Chunk> UP = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_upload"));
+        public static final Type<Chunk> UP = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "screen_upload"));
         static StreamCodec<FriendlyByteBuf, Chunk> codec(int limit) {
             return StreamCodec.of((buf, value) -> buf.writeUtf(value.hash, 64).writeVarInt(value.total).writeVarInt(value.index).writeByteArray(value.data),
                     buf -> new Chunk(buf.readUtf(64), buf.readVarInt(), buf.readVarInt(), buf.readByteArray(limit)));
@@ -58,10 +58,10 @@ public final class ScreenPackets {
         @Override public Type<Down> type() { return DOWN_TYPE; }
     }
 
-    public static final CustomPacketPayload.Type<Down> DOWN_TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_download"));
+    public static final CustomPacketPayload.Type<Down> DOWN_TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "screen_download"));
 
     public record Request(String hash) implements CustomPacketPayload {
-        public static final Type<Request> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "screen_request"));
+        public static final Type<Request> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "screen_request"));
         public static final StreamCodec<FriendlyByteBuf, Request> CODEC = StreamCodec.of((buf, value) -> buf.writeUtf(value.hash, 64),
                 buf -> new Request(buf.readUtf(64)));
         @Override public Type<Request> type() { return TYPE; }
@@ -127,7 +127,7 @@ public final class ScreenPackets {
 
     public static void open(ServerPlayer player, BlockPos pos) {
         if (!allowed(player, pos)) return;
-        var level = player.serverLevel();
+        var level = player.level();
         if (level.getBlockState(pos).getBlock() instanceof BillboardBlock board) {
             var anchor = board.anchorPos(level.getBlockState(pos), pos);
             if (!(level.getBlockEntity(anchor) instanceof ScreenBlockEntity screen)) return;
@@ -144,7 +144,7 @@ public final class ScreenPackets {
     }
 
     private static boolean allowed(ServerPlayer player, BlockPos pos) {
-        var level = player.serverLevel();
+        var level = player.level();
         return player.mayBuild() && !player.isSpectator() && level.hasChunkAt(pos) && level.mayInteract(player, pos)
                 && player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) <= 64 && (level.getBlockState(pos).getBlock() instanceof ScreenBlock || level.getBlockState(pos).getBlock() instanceof BillboardBlock);
     }
@@ -152,7 +152,7 @@ public final class ScreenPackets {
     private static void upload(ServerPlayer player, Chunk chunk) {
         UUID id = player.getUUID();
         if (chunk.index == 0) {
-            long now = player.serverLevel().getGameTime();
+            long now = player.level().getGameTime();
             Long last = LAST_UPLOAD.get(id);
             if (last != null && now - last >= 0 && now - last < 100 || chunk.total <= 0 || chunk.total > ScreenImages.LIMIT
                     || !ScreenBlockEntity.validImage(chunk.hash) || chunk.hash.length() != 64 || !player.mayBuild()
@@ -175,7 +175,7 @@ public final class ScreenPackets {
         upload.got[chunk.index] = true;
         if (--upload.left > 0) return;
         UPLOADS.remove(id);
-        var path = ScreenImages.file(player.server, upload.hash);
+        var path = ScreenImages.file(player.level().getServer(), upload.hash);
         var pending = io(() -> {
             if (!ScreenImages.hash(upload.data).equals(upload.hash) || !ScreenImages.valid(upload.data)) return false;
             try {
@@ -198,25 +198,25 @@ public final class ScreenPackets {
             applyReady(player, payload);
             return;
         }
-        var level = player.serverLevel();
+        var level = player.level();
         var clicked = level.getBlockEntity(payload.pos);
         var token = new Object();
         EDITS.put(id, token);
         var save = SAVES.get(id);
-        var path = ScreenImages.file(player.server, payload.image);
+        var path = ScreenImages.file(player.level().getServer(), payload.image);
         var ready = save != null && save.hash().equals(payload.image) ? save.ready()
                 : io(() -> Files.isRegularFile(path), false);
-        ready.thenAccept(valid -> player.server.execute(() -> {
-            if (!EDITS.remove(id, token) || player.server.getPlayerList().getPlayer(id) != player
-                    || player.serverLevel() != level || !allowed(player, payload.pos)
+        ready.thenAccept(valid -> player.level().getServer().execute(() -> {
+            if (!EDITS.remove(id, token) || player.level().getServer().getPlayerList().getPlayer(id) != player
+                    || player.level() != level || !allowed(player, payload.pos)
                     || level.getBlockEntity(payload.pos) != clicked) return;
             if (valid) applyReady(player, payload);
-            else player.displayClientMessage(Component.translatable("message.samidare.screen_bad_image"), true);
+            else player.sendOverlayMessage(Component.translatable("message.samidare.screen_bad_image"));
         }));
     }
 
     private static void applyReady(ServerPlayer player, Apply payload) {
-        var level = player.serverLevel();
+        var level = player.level();
         if (level.getBlockState(payload.pos).getBlock() instanceof BillboardBlock board) {
             var state = level.getBlockState(payload.pos);
             var anchor = board.anchorPos(state, payload.pos);
@@ -235,17 +235,17 @@ public final class ScreenPackets {
 
     private static void request(ServerPlayer player, String hash) {
         if (hash.length() != 64 || !ScreenBlockEntity.validImage(hash)) return;
-        long now = player.serverLevel().getGameTime();
+        long now = player.level().getGameTime();
         long[] window = REQUESTS.computeIfAbsent(player.getUUID(), key -> new long[]{now, 0});
         if (now - window[0] > 200 || now < window[0]) {
             window[0] = now;
             window[1] = 0;
         }
         if (++window[1] > 16) return;
-        var path = ScreenImages.file(player.server, hash);
+        var path = ScreenImages.file(player.level().getServer(), hash);
         io(() -> ScreenImages.load(path), null).thenAccept(data -> {
-            if (data != null) player.server.execute(() -> {
-                if (player.server.getPlayerList().getPlayer(player.getUUID()) == player) deliver(player, hash, data);
+            if (data != null) player.level().getServer().execute(() -> {
+                if (player.level().getServer().getPlayerList().getPlayer(player.getUUID()) == player) deliver(player, hash, data);
             });
         });
     }

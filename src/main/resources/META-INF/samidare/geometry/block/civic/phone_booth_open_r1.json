@@ -1,0 +1,2336 @@
+{
+ "samidare:loader": "neoforge:composite",
+ "textures": {
+  "particle": "samidare:block/civic/phone_booth_atlas"
+ },
+ "children": {
+  "solid": {
+   "parent": "minecraft:block/block",
+   "ambientocclusion": false,
+   "textures": {
+    "body": "samidare:block/civic/phone_booth_atlas",
+    "particle": "samidare:block/civic/phone_booth_atlas",
+    "sumi_street_trash_can_stainless": "samidare:block/street/trash_can_stainless",
+    "sumi_street_recycling_bin_bottles": "samidare:block/street/recycling_bin_bottles",
+    "sumi_street_restroom_wall_bin": "samidare:block/street/restroom_wall_bin",
+    "sumi_street_wastebasket_plastic_mesh": "samidare:block/street/wastebasket_plastic_mesh"
+   },
+   "elements": [
+    {
+     "name": "east_front_post_r1",
+     "from": [
+      0.52,
+      0,
+      0.52
+     ],
+     "to": [
+      1.52,
+      14.780000000000001,
+      1.52
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "east_rear_post_r1",
+     "from": [
+      0.52,
+      0,
+      14.48
+     ],
+     "to": [
+      1.52,
+      14.780000000000001,
+      15.48
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "west_front_post_r1",
+     "from": [
+      14.48,
+      0,
+      0.52
+     ],
+     "to": [
+      15.48,
+      14.780000000000001,
+      1.52
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "west_rear_post_r1",
+     "from": [
+      14.48,
+      0,
+      14.48
+     ],
+     "to": [
+      15.48,
+      14.780000000000001,
+      15.48
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.23826
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "side_head_west",
+     "from": [
+      0.62,
+      11.219999999999999,
+      1.52
+     ],
+     "to": [
+      1.44,
+      11.8,
+      14.48
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.78625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "south": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.78625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "up": {
+       "uv": [
+        4.0,
+        13.5,
+        4.05125,
+        14.31
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        4.0,
+        12.5625,
+        4.05125,
+        13.3725
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "side_lintel_west",
+     "from": [
+      0.62,
+      11.8,
+      1.52
+     ],
+     "to": [
+      1.44,
+      14.780000000000001,
+      14.48
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.375,
+        9.75,
+        7.185,
+        9.93625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "south": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        3.875,
+        7.25,
+        7.125,
+        8.125
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        4.0,
+        12.5625,
+        4.05125,
+        13.3725
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        4.0,
+        12.5625,
+        4.05125,
+        13.3725
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "side_head_east",
+     "from": [
+      14.56,
+      11.219999999999999,
+      1.52
+     ],
+     "to": [
+      15.38,
+      11.8,
+      14.48
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.78625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "south": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.78625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "up": {
+       "uv": [
+        4.0,
+        13.5,
+        4.05125,
+        14.31
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        4.0,
+        12.5625,
+        4.05125,
+        13.3725
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "side_lintel_east",
+     "from": [
+      14.56,
+      11.8,
+      1.52
+     ],
+     "to": [
+      15.38,
+      14.780000000000001,
+      14.48
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        3.875,
+        7.25,
+        7.125,
+        8.125
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.375,
+        10.0625,
+        7.185,
+        10.24875
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "up": {
+       "uv": [
+        4.0,
+        12.5625,
+        4.05125,
+        13.3725
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        4.0,
+        12.5625,
+        4.05125,
+        13.3725
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "rear_lintel",
+     "from": [
+      1.52,
+      11.219999999999999,
+      14.48
+     ],
+     "to": [
+      14.48,
+      14.780000000000001,
+      15.48
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.5,
+        15.625,
+        5.31,
+        15.8475
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "east": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        4.5,
+        15.25,
+        5.31,
+        15.4725
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "west": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        5.4375,
+        10.5,
+        6.2475,
+        10.5625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.8125
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "front_lintel",
+     "from": [
+      1.52,
+      14.16,
+      0.52
+     ],
+     "to": [
+      14.48,
+      14.780000000000001,
+      1.65
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.375,
+        4.5,
+        12.875,
+        5.75
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.78875
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "west": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.820625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.820625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "upper_hinge",
+     "from": [
+      1.27,
+      5.800000000000001,
+      0.52
+     ],
+     "to": [
+      1.83,
+      7.25,
+      1.22
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "roof_flange",
+     "from": [
+      0,
+      14.780000000000001,
+      0
+     ],
+     "to": [
+      16,
+      15.02,
+      16
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        13.375,
+        10.6875,
+        14.375,
+        11.6875
+       ],
+       "texture": "#sumi_street_trash_can_stainless"
+      },
+      "down": {
+       "uv": [
+        13.375,
+        0.5,
+        15.375,
+        2.5
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "roof_pan",
+     "from": [
+      0.33,
+      15.02,
+      0.33
+     ],
+     "to": [
+      15.67,
+      15.68,
+      15.67
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2.6875,
+        12.6875,
+        3.64625,
+        12.72875
+       ],
+       "texture": "#sumi_street_recycling_bin_bottles"
+      },
+      "east": {
+       "uv": [
+        2.6875,
+        12.6875,
+        3.64625,
+        12.72875
+       ],
+       "texture": "#sumi_street_recycling_bin_bottles"
+      },
+      "south": {
+       "uv": [
+        2.6875,
+        12.6875,
+        3.64625,
+        12.72875
+       ],
+       "texture": "#sumi_street_recycling_bin_bottles"
+      },
+      "west": {
+       "uv": [
+        2.6875,
+        12.6875,
+        3.64625,
+        12.72875
+       ],
+       "texture": "#sumi_street_recycling_bin_bottles"
+      },
+      "up": {
+       "uv": [
+        11.125,
+        14.0625,
+        12.08375,
+        15.02125
+       ],
+       "texture": "#sumi_street_trash_can_stainless"
+      },
+      "down": {
+       "uv": [
+        11.125,
+        12.9375,
+        12.08375,
+        13.89625
+       ],
+       "texture": "#sumi_street_trash_can_stainless"
+      }
+     }
+    },
+    {
+     "name": "roof_pressed_cap",
+     "from": [
+      1,
+      15.68,
+      1
+     ],
+     "to": [
+      15,
+      15.96,
+      15
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        6.875,
+        0.5,
+        9.125,
+        2.75
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        9.375,
+        11.6875,
+        10.25,
+        12.5625
+       ],
+       "texture": "#sumi_street_recycling_bin_bottles"
+      }
+     }
+    },
+    {
+     "name": "lamp_recess",
+     "from": [
+      4.5,
+      14.45,
+      5.7
+     ],
+     "to": [
+      11.5,
+      14.780000000000001,
+      10.3
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.5625,
+        9.5625,
+        8.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        8.5625,
+        9.5625,
+        8.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        8.5625,
+        9.5625,
+        8.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        8.5625,
+        9.5625,
+        8.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        8.5625,
+        9.5625,
+        8.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        8.5625,
+        9.5625,
+        8.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      }
+     },
+     "shade": false
+    },
+    {
+     "name": "lamp_diffuser",
+     "from": [
+      4.85,
+      14.36,
+      6
+     ],
+     "to": [
+      11.15,
+      14.45,
+      10
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.8125,
+        10.9375,
+        6.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.8125,
+        10.9375,
+        6.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.8125,
+        10.9375,
+        6.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.8125,
+        10.9375,
+        6.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        6.8125,
+        10.9375,
+        6.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        6.8125,
+        10.9375,
+        6.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "meeting_stile_r1",
+     "from": [
+      1.24,
+      0,
+      -11.66
+     ],
+     "to": [
+      1.9000000000000001,
+      14.120000000000001,
+      -11.03
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "rotation": 270,
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "hinge_stile_r1",
+     "from": [
+      1.24,
+      0,
+      0.6600000000000001
+     ],
+     "to": [
+      1.9000000000000001,
+      14.120000000000001,
+      1.3000000000000003
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        5.2311
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "rotation": 270,
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "upper_glazing_bead",
+     "from": [
+      1.24,
+      13.600000000000001,
+      -11.03
+     ],
+     "to": [
+      1.9000000000000001,
+      14.120000000000001,
+      0.6600000000000001
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        8.8125,
+        10.125,
+        9.543125,
+        10.1575
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "south": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        8.8125,
+        10.125,
+        9.543125,
+        10.1575
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "up": {
+       "uv": [
+        8.8125,
+        11.25,
+        8.85375,
+        11.980625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        8.3125,
+        14.125,
+        8.35375,
+        14.855625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "upper_pull_mount_r1",
+     "from": [
+      0.8899999999999999,
+      0,
+      -11.56
+     ],
+     "to": [
+      1.36,
+      0.28000000000000114,
+      -10.51
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.63542
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.63542
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.63542
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.63542
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        6.0625,
+        9.5625,
+        6.1875,
+        9.6875
+       ],
+       "rotation": 270,
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "pull_bar_r1",
+     "from": [
+      0.6200000000000001,
+      0,
+      -11.19
+     ],
+     "to": [
+      0.8899999999999999,
+      0.33999999999999986,
+      -10.58
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.57137
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.57137
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.57137
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        6.125,
+        4.5,
+        6.375,
+        4.60647
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        7.3125,
+        9.5625,
+        7.4375,
+        9.6875
+       ],
+       "rotation": 270,
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "pull_sign",
+     "from": [
+      1.485,
+      0.8200000000000003,
+      -10.54
+     ],
+     "to": [
+      1.5200000000000002,
+      1.8399999999999999,
+      -8.43
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        0.5,
+        7.25,
+        2.875,
+        8.5
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "rotation": 270,
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "rotation": 90,
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "upper_rear_mounting_rail",
+     "from": [
+      1.52,
+      6.84,
+      14.48
+     ],
+     "to": [
+      14.48,
+      7.5,
+      15.33
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.79125
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "east": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.79125
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "west": {
+       "uv": [
+        3.5625,
+        9.5625,
+        3.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        5.4375,
+        10.5,
+        6.2475,
+        10.553125
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "down": {
+       "uv": [
+        5.4375,
+        9.75,
+        6.2475,
+        9.803125
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      }
+     }
+    },
+    {
+     "name": "rear_backplate_r1",
+     "from": [
+      4.13,
+      0,
+      14.53
+     ],
+     "to": [
+      11.87,
+      8.399999999999999,
+      14.76
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.875,
+        4.5,
+        5.125,
+        5.58155
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        13.5625,
+        9.5625,
+        13.6875,
+        9.65263
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        3.875,
+        4.5,
+        5.125,
+        5.58155
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        13.5625,
+        9.5625,
+        13.6875,
+        9.65263
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        13.5625,
+        9.5625,
+        13.6875,
+        9.6875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "rear_chassis_r1",
+     "from": [
+      4,
+      0,
+      12.25
+     ],
+     "to": [
+      12,
+      7.489999999999998,
+      14.54
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        14.1875,
+        15.3125,
+        14.6875,
+        15.780625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "east": {
+       "uv": [
+        4.4375,
+        15.0625,
+        4.580625,
+        15.530625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "south": {
+       "uv": [
+        14.1875,
+        14.6875,
+        14.6875,
+        15.155625
+       ],
+       "texture": "#sumi_street_restroom_wall_bin"
+      },
+      "west": {
+       "uv": [
+        4.4375,
+        15.0625,
+        4.580625,
+        15.530625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "up": {
+       "uv": [
+        4.8125,
+        12.5,
+        5.3125,
+        12.643125
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      }
+     }
+    },
+    {
+     "name": "pressed_case_cap",
+     "from": [
+      4,
+      7.489999999999998,
+      11.29
+     ],
+     "to": [
+      12,
+      8.05,
+      14.54
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        3.1875,
+        15.3125,
+        3.6875,
+        15.3475
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "east": {
+       "uv": [
+        1.8125,
+        10.9375,
+        1.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        3.1875,
+        15.3125,
+        3.6875,
+        15.3475
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "west": {
+       "uv": [
+        1.8125,
+        10.9375,
+        1.9375,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        1.1875,
+        15.4375,
+        1.6875,
+        15.640625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "down": {
+       "uv": [
+        3.1875,
+        14.9375,
+        3.6875,
+        15.140625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      }
+     }
+    },
+    {
+     "name": "operations_face_r1",
+     "from": [
+      6.76,
+      0,
+      11.36
+     ],
+     "to": [
+      11.92,
+      7.489999999999998,
+      12.25
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.5,
+        0.5,
+        3,
+        3.41062
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        2.8125,
+        15.0625,
+        2.868125,
+        15.530625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "south": {
+       "uv": [
+        0.6875,
+        13.1875,
+        1.01,
+        13.655625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "west": {
+       "uv": [
+        2.8125,
+        15.0625,
+        2.868125,
+        15.530625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "up": {
+       "uv": [
+        9.5625,
+        12.0625,
+        9.885,
+        12.118125
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      }
+     }
+    },
+    {
+     "name": "hook_recess_r1",
+     "from": [
+      4,
+      0,
+      11.41
+     ],
+     "to": [
+      6.76,
+      7.489999999999998,
+      12.25
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.4375,
+        13.8125,
+        4.61,
+        14.280625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "east": {
+       "uv": [
+        2.8125,
+        11.9375,
+        2.865,
+        12.405625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "south": {
+       "uv": [
+        4.4375,
+        14.4375,
+        4.61,
+        14.905625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "west": {
+       "uv": [
+        2.8125,
+        11.9375,
+        2.865,
+        12.405625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "up": {
+       "uv": [
+        3.0625,
+        10.9375,
+        3.1875,
+        11.0625
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "receiver_shank",
+     "from": [
+      4.77,
+      1.6999999999999993,
+      10.35
+     ],
+     "to": [
+      5.95,
+      6.059999999999999,
+      11.04
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        10.8125,
+        12.9375,
+        10.88625,
+        13.21
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "east": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        10.8125,
+        12.9375,
+        10.88625,
+        13.21
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "west": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "receiver_ear",
+     "from": [
+      4.34,
+      6.059999999999999,
+      10.15
+     ],
+     "to": [
+      6.44,
+      7.260000000000002,
+      11.55
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        4.8125,
+        9.5625,
+        4.9375,
+        9.6875
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "receiver_mouth",
+     "from": [
+      4.34,
+      0.4800000000000004,
+      10.15
+     ],
+     "to": [
+      6.44,
+      1.6999999999999993,
+      11.55
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "receiver_cable_drop_r1",
+     "from": [
+      5.08,
+      0,
+      11.03
+     ],
+     "to": [
+      5.41,
+      0.4800000000000004,
+      11.36
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        8.0625,
+        10.9375,
+        8.1875,
+        10.97321
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        8.0625,
+        10.9375,
+        8.1875,
+        10.97321
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        8.0625,
+        10.9375,
+        8.1875,
+        10.97321
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        8.0625,
+        10.9375,
+        8.1875,
+        10.97321
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        8.0625,
+        10.9375,
+        8.1875,
+        11.0625
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "instruction_plaque",
+     "from": [
+      2.17,
+      4.920000000000002,
+      14.43
+     ],
+     "to": [
+      4.13,
+      8.25,
+      14.62
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        0.5,
+        4.5,
+        2.875,
+        6.25
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        11.5625,
+        11.9375,
+        11.685,
+        12.145625
+       ],
+       "texture": "#sumi_street_wastebasket_plastic_mesh"
+      },
+      "west": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        0.5625,
+        10.9375,
+        0.6875,
+        11.0625
+       ],
+       "texture": "#body"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "minecraft:block/block",
+   "ambientocclusion": false,
+   "textures": {
+    "body": "samidare:block/civic/phone_booth_atlas",
+    "particle": "samidare:block/civic/phone_booth_atlas"
+   },
+   "elements": [
+    {
+     "name": "door_safety_glass_r1",
+     "from": [
+      1.5200000000000002,
+      0,
+      -11.03
+     ],
+     "to": [
+      1.6600000000000004,
+      13.600000000000001,
+      0.6600000000000001
+     ],
+     "faces": {
+      "east": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.14251
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.14251
+       ],
+       "texture": "#body"
+      }
+     },
+     "shade": false
+    },
+    {
+     "name": "rear_safety_glass_r1",
+     "from": [
+      1.52,
+      0,
+      14.79
+     ],
+     "to": [
+      14.48,
+      11.219999999999999,
+      14.96
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.00134
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.00134
+       ],
+       "texture": "#body"
+      }
+     },
+     "shade": false
+    },
+    {
+     "name": "side_safety_glass_0.91_r1",
+     "from": [
+      0.91,
+      0,
+      1.52
+     ],
+     "to": [
+      1.07,
+      11.219999999999999,
+      14.48
+     ],
+     "faces": {
+      "east": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.00134
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.00134
+       ],
+       "texture": "#body"
+      }
+     },
+     "shade": false
+    },
+    {
+     "name": "side_safety_glass_14.93_r1",
+     "from": [
+      14.93,
+      0,
+      1.52
+     ],
+     "to": [
+      15.09,
+      11.219999999999999,
+      14.48
+     ],
+     "faces": {
+      "east": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.00134
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        4,
+        0.5,
+        5.875,
+        2.00134
+       ],
+       "texture": "#body"
+      }
+     },
+     "shade": false
+    }
+   ],
+   "samidare:render_type": "minecraft:translucent"
+  }
+ }
+}

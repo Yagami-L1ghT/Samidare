@@ -4,17 +4,17 @@ import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.client.sra.RenderBudget;
 import java.util.List;
 import java.util.stream.IntStream;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
+final class FloorBakedModel extends BakedModelWrapper<SceneModel> {
     private static final ModelProperty<Integer> SAMPLE = new ModelProperty<>();
     private static final ModelData[] POSITIONS = IntStream.range(0, 192)
             .mapToObj(i -> ModelData.builder().with(SAMPLE, i).build()).toArray(ModelData[]::new);
@@ -43,7 +43,7 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     private final Tiles tiles;
     private final boolean inventory;
 
-    FloorBakedModel(BakedModel original, Tiles tiles, boolean inventory) {
+    FloorBakedModel(SceneModel original, Tiles tiles, boolean inventory) {
         super(original);
         this.tiles = tiles;
         this.inventory = inventory;
@@ -62,7 +62,7 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         Integer sample = data.get(SAMPLE);
         if (sample == null && state == null && !inventory) return super.getQuads(state, side, random, data, layer);
         int key = sample == null ? 0 : sample;
@@ -70,9 +70,9 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
         if (quads.isEmpty()) return quads;
         int x = key & 3, y = (key >> 2) & 3, z = (key >> 4) & 3;
         int variant = tiles.compatible[key >> 6] ? key >> 6 : 0;
-        var out = quads.size() == 1 ? null : new BakedQuad[quads.size()];
+        var out = quads.size() == 1 ? null : new SceneQuad[quads.size()];
         for (int i = 0; i < quads.size(); i++) {
-            BakedQuad quad = quads.get(i);
+            SceneQuad quad = quads.get(i);
             if (!quad.getSprite().contents().name().equals(tiles.sprites[0].contents().name())) {
                 if (out == null) return quads;
                 out[i] = quad;
@@ -84,7 +84,7 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
             int v = axis == Direction.Axis.Y ? z : y;
             int index = (variant << 4) | (v << 2) | u;
             var cache = tiles.samples.cells[index];
-            BakedQuad result = cache.get(quad);
+            SceneQuad result = cache.get(quad);
             var sprite = tiles.sprites[variant];
             if (result == null || result.getSprite() != sprite) {
                 result = remap(quad, sprite, u, v);
@@ -97,16 +97,16 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random) {
         return getQuads(state, side, random, ModelData.EMPTY, null);
     }
 
     @Override
-    public List<BakedModel> getRenderPasses(net.minecraft.world.item.ItemStack stack, boolean fabulous) {
+    public List<SceneModel> getRenderPasses(net.minecraft.world.item.ItemStack stack, boolean fabulous) {
         return List.of(this);
     }
 
-    private static BakedQuad remap(BakedQuad quad, TextureAtlasSprite sprite, int cell, int row) {
+    private static SceneQuad remap(SceneQuad quad, TextureAtlasSprite sprite, int cell, int row) {
         int[] vertices = quad.getVertices().clone();
         Direction.Axis axis = quad.getDirection().getAxis();
         boolean flip = quad.getDirection() == Direction.NORTH || quad.getDirection() == Direction.EAST;
@@ -166,7 +166,7 @@ final class FloorBakedModel extends BakedModelWrapper<BakedModel> {
                 for (int y = 0; y < height; y++) {
                     if (x % tileWidth >= 2 && x % tileWidth < tileWidth - 2
                             && y % tileHeight >= 2 && y % tileHeight < tileHeight - 2) continue;
-                    if (base.getPixelRGBA(x, y) != alternate.getPixelRGBA(x, y)) {
+                    if (base.getPixel(x, y) != alternate.getPixel(x, y)) {
                         match[variant] = false;
                         break;
                     }

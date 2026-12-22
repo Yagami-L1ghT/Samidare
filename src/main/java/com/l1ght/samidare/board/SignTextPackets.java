@@ -7,7 +7,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import com.l1ght.samidare.platform.Messages;
@@ -16,7 +16,7 @@ public final class SignTextPackets {
     public static final int LIMIT = BoardStyle.PRINT_LIMIT;
 
     public record Edit(BlockPos pos, String text, int color, boolean glowing, float size, BoardStyle style) implements CustomPacketPayload {
-        public static final Type<Edit> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "sign_text_edit"));
+        public static final Type<Edit> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "sign_text_edit"));
         public static final StreamCodec<FriendlyByteBuf, Edit> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()),
                 buf -> new Edit(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat(), new BoardStyle(buf.readInt())));
@@ -24,7 +24,7 @@ public final class SignTextPackets {
     }
 
     public record Open(BlockPos pos, String text, int color, boolean glowing, float size, BoardStyle style) implements CustomPacketPayload {
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "sign_text_open"));
+        public static final Type<Open> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "sign_text_open"));
         public static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, value) -> buf.writeBlockPos(value.pos)
                 .writeUtf(value.text, LIMIT).writeInt(value.color).writeBoolean(value.glowing).writeFloat(value.size).writeInt(value.style.bits()),
                 buf -> new Open(buf.readBlockPos(), buf.readUtf(LIMIT), buf.readInt(), buf.readBoolean(), buf.readFloat(), new BoardStyle(buf.readInt())));
@@ -60,7 +60,7 @@ public final class SignTextPackets {
     private static final java.util.Map<java.util.UUID, Long> LAST_EDIT = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static void apply(ServerPlayer player, Edit payload) {
-        long now = player.serverLevel().getGameTime();
+        long now = player.level().getGameTime();
         Long last = LAST_EDIT.put(player.getUUID(), now);
         if (last != null && now - last >= 0 && now - last < 10) return;
         WritableSignBlockEntity sign = target(player, payload.pos);
@@ -71,10 +71,10 @@ public final class SignTextPackets {
                 && (!MenuNorenBlock.valid(text) || payload.color != curtain.ink || payload.glowing
                 || payload.size != 1 || !payload.style.equals(BoardStyle.DEFAULT.typeface(payload.style.typeface())))
                 || Arrays.stream(Board.PALETTE).noneMatch(color -> color == payload.color)) {
-            player.displayClientMessage(Component.translatable("samidare.board.invalid"), true);
+            player.sendOverlayMessage(Component.translatable("samidare.board.invalid"));
             return;
         }
-        var level = player.serverLevel();
+        var level = player.level();
         var state = sign.getBlockState();
         var block = (WritableSignBlock) state.getBlock();
         var root = sign.getBlockPos();
@@ -96,7 +96,7 @@ public final class SignTextPackets {
     }
 
     private static WritableSignBlockEntity target(ServerPlayer player, BlockPos pos) {
-        var level = player.serverLevel();
+        var level = player.level();
         if (!player.mayBuild() || player.isSpectator() || !level.hasChunkAt(pos) || !level.mayInteract(player, pos)
                 || player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) > 64) return null;
         var state = level.getBlockState(pos);

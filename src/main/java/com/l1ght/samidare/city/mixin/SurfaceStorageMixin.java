@@ -1,22 +1,44 @@
 package com.l1ght.samidare.city.mixin;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.chunk.LevelChunk;
+
+import com.l1ght.samidare.court.CourtStore;
+import com.l1ght.samidare.tabletop.SurfaceStore;
 import net.minecraft.nbt.CompoundTag;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.*;
-@Mixin(net.minecraft.world.level.chunk.storage.ChunkSerializer.class)
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.chunk.*;
+import net.minecraft.world.level.chunk.storage.*;
+import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** Carry just our two compounds across both halves of the asynchronous 26.1 chunk codec. */
+@Mixin(SerializableChunkData.class)
 abstract class SurfaceStorageMixin {
-    @Inject(method="write",at=@At("RETURN"))
-    private static void samidare$write(ServerLevel level,net.minecraft.world.level.chunk.ChunkAccess chunk,CallbackInfoReturnable<CompoundTag> cir) {
-        com.l1ght.samidare.tabletop.SurfaceStore.saveChunk(chunk,cir.getReturnValue());
-        com.l1ght.samidare.court.CourtStore.saveChunk(chunk,cir.getReturnValue());
+    @Unique private CompoundTag samidare$extras;
+    @Inject(method="parse",at=@At("RETURN"))
+    private static void samidare$parse(LevelHeightAccessor height,PalettedContainerFactory factory,CompoundTag root,
+                                        CallbackInfoReturnable<SerializableChunkData> result){
+        if(result.getReturnValue()==null)return;
+        var extras=new CompoundTag();
+        for(var key:java.util.List.of("samidare:tabletop","samidare:court_lines"))
+            root.getCompound(key).ifPresent(value->extras.put(key,value.copy()));
+        if(!extras.isEmpty())((SurfaceStorageMixin)(Object)result.getReturnValue()).samidare$extras=extras;
     }
     @Inject(method="read",at=@At("RETURN"))
-    private static void samidare$read(ServerLevel level,net.minecraft.world.entity.ai.village.poi.PoiManager poi,net.minecraft.world.level.chunk.storage.RegionStorageInfo info,
-            net.minecraft.world.level.ChunkPos pos,CompoundTag tag,CallbackInfoReturnable<net.minecraft.world.level.chunk.ProtoChunk> cir) {
-        com.l1ght.samidare.tabletop.SurfaceStore.loadChunk(cir.getReturnValue(),tag);
-        com.l1ght.samidare.court.CourtStore.loadChunk(cir.getReturnValue(),tag);
+    private void samidare$read(ServerLevel level,PoiManager poi,RegionStorageInfo info,ChunkPos pos,CallbackInfoReturnable<ProtoChunk> result){
+        if(samidare$extras==null)return;
+        SurfaceStore.loadChunk(result.getReturnValue(),samidare$extras);
+        CourtStore.loadChunk(result.getReturnValue(),samidare$extras);
+    }
+    @Inject(method="copyOf",at=@At("RETURN"))
+    private static void samidare$capture(ServerLevel level,ChunkAccess chunk,CallbackInfoReturnable<SerializableChunkData> result){
+        var extras=new CompoundTag();
+        SurfaceStore.saveChunk(chunk,extras);CourtStore.saveChunk(chunk,extras);
+        if(!extras.isEmpty())((SurfaceStorageMixin)(Object)result.getReturnValue()).samidare$extras=extras;
+    }
+    @Inject(method="write",at=@At("RETURN"))
+    private void samidare$write(CallbackInfoReturnable<CompoundTag> result){
+        if(samidare$extras!=null)result.getReturnValue().merge(samidare$extras);
     }
 }

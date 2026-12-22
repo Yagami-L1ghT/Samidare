@@ -51,7 +51,7 @@ public final class Escalator {
     }
     private record Change(BlockPos p, BlockState before, BlockState after) {}
     private static InteractionResult incomplete(ServerPlayer user) {
-        user.displayClientMessage(Component.translatable("home.samidare.escalator.incomplete"), true);
+        user.sendOverlayMessage(Component.translatable("home.samidare.escalator.incomplete"));
         return InteractionResult.FAIL;
     }
     static InteractionResult control(HomeBlock b, BlockState clicked, Level level, BlockPos p, Player player) {
@@ -108,7 +108,7 @@ public final class Escalator {
                 return incomplete(user);
             }
         }
-        user.displayClientMessage(Component.translatable("home.samidare.escalator." + next.key), true);
+        user.sendOverlayMessage(Component.translatable("home.samidare.escalator." + next.key));
         world.playSound(null,p,SoundEvents.LEVER_CLICK,SoundSource.BLOCKS,.38f,1f+next.sign*.12f);
         return InteractionResult.CONSUME;
     }

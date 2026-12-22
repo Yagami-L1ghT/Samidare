@@ -114,15 +114,15 @@ public record SurfacePiece(String id, int x, int z, int turn, int view, String n
         return tag;
     }
     static SurfacePiece load(CompoundTag tag) {
-        String id = tag.getString("id");
-        int view = tag.getByte("view");
+        String id = tag.getStringOr("id", "");
+        int view = tag.getByteOr("view", (byte)0);
         var family = Tabletop.FAMILIES.get(id);
         // The original index is still accepted for saves made before stable view keys.
         if (family != null && tag.contains("model")) {
-            var model = tag.getString("model");
+            var model = tag.getStringOr("model", "");
             view = -1;
             for (int i=0;i<family.views().size();i++) if (family.view(i).model().equals(model)) { view=i; break; }
         }
-        return new SurfacePiece(id,tag.getByte("x"),tag.getByte("z"),tag.getByte("turn"),view,tag.getString("number"),tag.getByte("shelf"));
+        return new SurfacePiece(id,tag.getByteOr("x", (byte)0),tag.getByteOr("z", (byte)0),tag.getByteOr("turn", (byte)0),view,tag.getStringOr("number", ""),tag.getByteOr("shelf", (byte)0));
     }
 }

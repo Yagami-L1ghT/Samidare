@@ -20,7 +20,7 @@ public final class GardenPlants {
 
         Block create(Properties properties) {
             if (kind == Kind.STONE) return new GardenPlantBlock(properties, 2, height);
-            var plant = properties.mapColor(MapColor.PLANT).sound(SoundType.GRASS).noCollission().strength(.2f);
+            var plant = properties.mapColor(MapColor.PLANT).sound(SoundType.GRASS).noCollision().strength(.2f);
             return switch (kind) {
                 case CLUMP -> new GardenPlantBlock(plant, 1, height);
                 case GROUNDCOVER -> new GardenPlantBlock.Groundcover(plant, height);

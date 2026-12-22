@@ -9,30 +9,29 @@ import com.l1ght.samidare.registry.SamidareContent;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
 import com.l1ght.samidare.client.terminal.TerminalClient;
 import com.l1ght.samidare.client.music.MusicClient;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.event.client.player.ClientPickBlockGatherCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.resource.*;
 import net.minecraft.server.packs.PackType;
 
 public final class SamidareClient implements net.fabricmc.api.ClientModInitializer {
+    public static final net.minecraft.client.KeyMapping.Category KEYS = net.minecraft.client.KeyMapping.Category.register(Identifier.parse("samidare:controls"));
     @Override public void onInitializeClient() {
         registerRenderers();
         ClientChunkEvents.CHUNK_LOAD.register(ApartmentFinish::boundary);
@@ -44,9 +43,9 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
             RollerMotion.tick();
             EscalatorMotion.tick();
         });
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(RollerMotion::draw);
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(EscalatorMotion::draw);
-        HudRenderCallback.EVENT.register((gui, time) -> VendingHint.price(gui));
+        LevelRenderEvents.BEFORE_GIZMOS.register(RollerMotion::draw);
+        LevelRenderEvents.BEFORE_GIZMOS.register(EscalatorMotion::draw);
+        HudElementRegistry.addLast(Identifier.parse("samidare:vending"), (gui, time) -> VendingHint.price(gui));
         com.l1ght.samidare.client.settings.SamidareConfigScreen.register();
         PlacementPreview.keys();
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> FixtureVisibility.install());
@@ -57,26 +56,23 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             com.l1ght.samidare.client.sra.SectionLod.tick(); PlacementPreview.tick(); TabletopClient.release(); CourtClient.tick();
         });
-        WorldRenderEvents.LAST.register(PlacementPreview::render);
-        WorldRenderEvents.LAST.register(CourtClient::render);
-        HudRenderCallback.EVENT.register((gui, time) -> CourtClient.hud(gui));
-        WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register(TabletopClient::outline);
+        LevelRenderEvents.END_MAIN.register(PlacementPreview::render);
+        LevelRenderEvents.END_MAIN.register(CourtClient::render);
+        HudElementRegistry.addLast(Identifier.parse("samidare:court"), (gui, time) -> CourtClient.hud(gui));
+        LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register((event,outline) -> TabletopClient.outline(event, net.minecraft.client.Minecraft.getInstance().hitResult));
         itemProperties();
         MusicClient.install();
         TerminalClient.property();
         TerminalClient.register();
         ShinkansenLighting.register();
-        FluidRenderHandlerRegistry.INSTANCE.register(BasinWater.WATER.get(), new BasinWaterRenderer());
-        BlockRenderLayerMap.INSTANCE.putFluid(BasinWater.WATER.get(), RenderType.translucent());
+        FluidRenderingRegistry.register(BasinWater.WATER.get(), net.minecraft.client.renderer.block.FluidStateModelSet.WATER_MODEL, new BasinWaterRenderer());
         SceneModelResolver.register();
         ModelLoadingPlugin.register(context -> {
-            ModelEvent.RegisterAdditional add = id -> context.addModels(id.id());
-            additionalModels(add);
-            TerminalClient.models(add);
+            SceneBake261.register(context, add -> { additionalModels(add); TerminalClient.models(add); });
             MimicWallCompat.register(context);
         });
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
-            @Override public ResourceLocation getFabricId() { return ResourceLocation.fromNamespaceAndPath("samidare", "client_textures"); }
+            @Override public Identifier getFabricId() { return Identifier.fromNamespaceAndPath("samidare", "client_textures"); }
             @Override public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager resources) {
                 BoardLayout.clear(); DrawingAtlas.clear(); BoardFonts.reload(resources);
                 SignGlyphs.reload(resources);
@@ -91,25 +87,22 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> TerminalClient.login());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { MusicClient.logout(); TerminalClient.logout(); });
         ItemTooltipCallback.EVENT.register((stack, context, flags, lines) -> BlockTooltips.tooltip(stack, lines,flags.isAdvanced()));
-        WorldRenderEvents.LAST.register(TerminalClient::worldScreen);
-        HudRenderCallback.EVENT.register((gui, time) -> TerminalClient.guideHint(gui));
-        ClientPickBlockGatherCallback.EVENT.register((player, hit) -> {
-            if (hit instanceof net.minecraft.world.phys.BlockHitResult blockHit) {
-                var pos = blockHit.getBlockPos();
-                var state = player.level().getBlockState(pos);
-                if (state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock part)
-                    return part.pickPart(state, hit, player.level(), pos, player);
-            }
-            return net.minecraft.world.item.ItemStack.EMPTY;
-        });
+        LevelRenderEvents.END_MAIN.register(TerminalClient::worldScreen);
+        HudElementRegistry.addLast(Identifier.parse("samidare:guide"), (gui, time) -> TerminalClient.guideHint(gui));
+
     }
 
-    public static void itemProperties() {
-        ItemProperties.register(SamidareContent.ITEMS_BY_ID.get("konbini_shelf").get(),
-                SamidareContent.SHELF_GOODS, (stack, level, entity, seed) -> {
-                    Props.Goods goods = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(Props.GOODS);
+    public record ShelfGoods() implements net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty {
+        public static final com.mojang.serialization.MapCodec<ShelfGoods> CODEC = com.mojang.serialization.MapCodec.unit(new ShelfGoods());
+        @Override public com.mojang.serialization.MapCodec<ShelfGoods> type() { return CODEC; }
+        @Override public float get(net.minecraft.world.item.ItemStack stack, net.minecraft.client.multiplayer.ClientLevel level,
+                net.minecraft.world.entity.ItemOwner player, int seed) {
+            Props.Goods goods = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(Props.GOODS);
                     return goods == null ? Props.Goods.DRINKS.ordinal() : goods.ordinal();
-                });
+        }
+    }
+    public static void itemProperties() {
+        net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties.ID_MAPPER.put(SamidareContent.SHELF_GOODS, ShelfGoods.CODEC);
     }
 
     public static void registerRenderers() {
@@ -198,9 +191,9 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         for (String[] material : FloorMaterials.ALL) {
             TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];
             for (int variant = 0; variant < sprites.length; variant++) {
-                var name = ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID,
+                var name = Identifier.fromNamespaceAndPath(Samidare.MOD_ID,
                         "block/floor/" + FloorMaterials.texture(material[0]) + "_v" + variant);
-                sprites[variant] = event.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS, name));
+                sprites[variant] = event.getTextureGetter().apply(new Material(name));
             }
             var tiles = new FloorBakedModel.Tiles(sprites, samples);
             for (String shape : FloorMaterials.SHAPES) materials.put(material[0] + shape, tiles);

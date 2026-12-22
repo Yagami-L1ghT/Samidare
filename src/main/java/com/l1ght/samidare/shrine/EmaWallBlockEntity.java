@@ -43,14 +43,16 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var registries = io261.lookup();
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
         if (tag.contains("Occupied")) {
-            occupied = tag.getInt("Occupied") & VALID_SLOTS;
+            occupied = tag.getIntOr("Occupied", 0) & VALID_SLOTS;
             return;
         }
         items.clear();
-        ContainerHelper.loadAllItems(tag, items, registries);
+        ContainerHelper.loadAllItems(io261, items);
         occupied = 0;
         for (int slot = 0; slot < items.size(); slot++) {
             ItemStack item = items.get(slot);
@@ -64,9 +66,9 @@ public final class EmaWallBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        ContainerHelper.saveAllItems(tag, items, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        ContainerHelper.saveAllItems(io261,items);
     }
 
     @Override

@@ -41,8 +41,8 @@ public final class BalconyDeckBlock extends CounterBlock {
 
     private static InteractionResult adjust(BlockState state, Level level, BlockPos pos, Player player) {
         if (!player.isShiftKeyDown() || !player.mayBuild() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide) level.setBlockAndUpdate(pos, state.cycle(FLUSH));
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (!level.isClientSide()) level.setBlockAndUpdate(pos, state.cycle(FLUSH));
+        return InteractionResult.SUCCESS;
     }
 
     @Override

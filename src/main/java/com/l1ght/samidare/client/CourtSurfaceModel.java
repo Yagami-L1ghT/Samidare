@@ -9,25 +9,25 @@ import com.l1ght.samidare.court.CourtStore.Stroke;
 import com.l1ght.samidare.tabletop.Tabletop;
 import java.util.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import static com.l1ght.samidare.court.CourtGeometry.*;
 import static com.l1ght.samidare.client.model.IQuadTransformer.*;
 
 /** Paint is baked into the terrain pass. One visible layer of paint even at intersections. */
-final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
+final class CourtSurfaceModel extends BakedModelWrapper<SceneModel> {
     private record Tile(Cell cell,List<Stroke> strokes) {}
     private static final ModelProperty<Tile> TILE=new ModelProperty<>();
-    private record Key(Tile tile,BakedQuad face) {}
+    private record Key(Tile tile,SceneQuad face) {}
     // POM shaders derive a rectangular UV window from mc_midTexCoord. Clipped floor polygons
     // make that window warp at every cut. Preserve the original quad under Iris, including when
     // the shader is toggled without refreshing the resource pack. The thin paint is height-biased
@@ -37,11 +37,11 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
         final boolean preserveFloor=net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("iris") || net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("oculus");
         final Cache<Stroke,Map<Cell,List<List<Point>>>> paths=CacheBuilder.newBuilder()
                 .maximumWeight(RenderBudget.MASONRY_FACES/3).weigher((Stroke s,Map<Cell,List<List<Point>>> cells)->Math.max(1,cells.size())).build();
-        final Cache<Key,List<BakedQuad>> meshes=CacheBuilder.newBuilder().maximumWeight(RenderBudget.MASONRY_FACES)
-                .weigher((Key k,List<BakedQuad> v)->v.size()).build();
+        final Cache<Key,List<SceneQuad>> meshes=CacheBuilder.newBuilder().maximumWeight(RenderBudget.MASONRY_FACES)
+                .weigher((Key k,List<SceneQuad> v)->v.size()).build();
     }
     static void wrap(ModelEvent.ModifyBakingResult e) {
-        var white=e.getTextureGetter().apply(new Material(TextureAtlas.LOCATION_BLOCKS,Tabletop.key("block/school/chalk")));
+        var white=e.getTextureGetter().apply(new Material(Tabletop.key("block/school/chalk")));
         var cache=new Library();
         e.getModels().replaceAll((id,model)->{
             if(!id.id().getNamespace().equals("samidare") || id.variant().equals("inventory")) return model;
@@ -52,7 +52,7 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
     private final int height;
     private final TextureAtlasSprite white;
     private final Library library;
-    private CourtSurfaceModel(BakedModel base,int h,TextureAtlasSprite white,Library library) {
+    private CourtSurfaceModel(SceneModel base,int h,TextureAtlasSprite white,Library library) {
         super(base); height=h; this.white=white; this.library=library;
     }
     @Override public ModelData getModelData(BlockAndTintGetter region,BlockPos pos,BlockState state,ModelData input) {
@@ -60,7 +60,7 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
         var lines=CourtStore.at(Minecraft.getInstance().level,pos,height);
         return lines.isEmpty() ? data : data.derive().with(TILE,new Tile(new Cell(pos.getX(),pos.getZ()),lines)).build();
     }
-    @Override public List<BakedQuad> getQuads(BlockState state,Direction side,RandomSource random,ModelData data,RenderType type) {
+    @Override public List<SceneQuad> getQuads(BlockState state,Direction side,RandomSource random,ModelData data,RenderType type) {
         var base=super.getQuads(state,side,random,data,type);
         var tile=data.get(TILE);
         if(tile==null || side!=null && side!=Direction.UP) return base;
@@ -84,14 +84,14 @@ final class CourtSurfaceModel extends BakedModelWrapper<BakedModel> {
         }
         return corners==15;
     }
-    private List<BakedQuad> mesh(Key key) {
+    private List<SceneQuad> mesh(Key key) {
         var strips=new ArrayList<List<Point>>();
         for(var s:key.tile.strokes) {
             var cells=library.paths.asMap().computeIfAbsent(s,k->k.path().tiles(k.width()));
             strips.addAll(cells.getOrDefault(key.tile.cell,List.of()));
         }
         if(strips.isEmpty()) return List.of(key.face);
-        var out=new ArrayList<BakedQuad>();
+        var out=new ArrayList<SceneQuad>();
         if(library.preserveFloor) out.add(key.face);
         // A single clipped stripe is already inside this tile. Under POM the floor
         // stays whole, so there are no uncovered polygons to generate or discard.

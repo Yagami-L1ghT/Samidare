@@ -68,19 +68,23 @@ public final class AutoDoorBlockEntity extends BlockEntity implements com.l1ght.
         super.setRemoved();
     }
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
         tag.putLong("start", start);
         tag.putFloat("from", from);
         tag.putBoolean("opening", opening);
+    } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        start = tag.getLong("start");
-        from = tag.getFloat("from");
-        opening = tag.getBoolean("opening");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
+        start = tag.getLongOr("start", 0L);
+        from = tag.getFloatOr("from", 0F);
+        opening = tag.getBooleanOr("opening", false);
     }
 
     @Override

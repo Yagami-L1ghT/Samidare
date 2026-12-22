@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -39,7 +39,7 @@ public final class ToolRail {
     }
     private static boolean set(HomeBlock b, BlockState state, Level level, BlockPos pos, Player user, int n) {
         if (user.isSpectator() || !user.mayBuild() || !level.mayInteract(user, pos)) return false;
-        if (level.isClientSide) return true;
+        if (level.isClientSide()) return true;
         if (LinePorts.read(level, pos) != state || !level.setBlock(pos, b.with(state, mode(n)),
                 Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) return false;
         level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, .35f, 1.25f);
@@ -60,28 +60,28 @@ public final class ToolRail {
         int hook = hook(state, hit.getBlockPos(), hit);
         // The preview is a single insert, never a duplicate of existing utensils.
         return BuildItem.Plan.single(hit.getBlockPos(), b.with(state, mode(digit * hook)),
-                accepts(user, hit, stack, code(b.mode(state)), hook) && !user.getCooldowns().isOnCooldown(stack.getItem()));
+                accepts(user, hit, stack, code(b.mode(state)), hook) && !user.getCooldowns().isOnCooldown(stack));
     }
-    static ItemInteractionResult hang(HomeBlock b, BlockState state, Level level, BlockPos pos,
+    static InteractionResult hang(HomeBlock b, BlockState state, Level level, BlockPos pos,
             Player user, ItemStack stack, BlockHitResult hit) {
         int digit = toolKind(stack);
-        if (digit == 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (digit == 0) return InteractionResult.TRY_WITH_EMPTY_HAND;
         int n = code(b.mode(state)), hook = hook(state, pos, hit);
         // Only plain tools can be represented losslessly. Never silently erase custom data.
         // FAIL alone falls through to BlockItem.useOn and can place the utensil next to the rail.
         if (!accepts(user, hit, stack, n, hook) || !set(b, state, level, pos, user, n + digit * hook))
-            return ItemInteractionResult.CONSUME;
-        if (!level.isClientSide && !user.getAbilities().instabuild) stack.shrink(1);
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.CONSUME;
+        if (!level.isClientSide() && !user.getAbilities().instabuild) stack.shrink(1);
+        return InteractionResult.SUCCESS;
     }
     static InteractionResult take(HomeBlock b, BlockState state, Level level, BlockPos pos,
             Player user, BlockHitResult hit) {
         int pose = b.mode(state), n = code(pose), hook = hook(state, pos, hit), digit = n / hook % 3;
         if (pose != 1 && digit == 0) return InteractionResult.PASS;
         if (!set(b, state, level, pos, user, n - digit * hook)) return InteractionResult.FAIL;
-        if (!level.isClientSide && digit != 0 && !user.getAbilities().instabuild)
+        if (!level.isClientSide() && digit != 0 && !user.getAbilities().instabuild)
             user.getInventory().placeItemBackInInventory(tool(digit));
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
     static void drop(ServerLevel level, BlockPos pos, int pose) {
         for (int n = code(pose); n != 0; n /= 3)

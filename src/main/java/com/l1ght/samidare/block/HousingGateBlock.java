@@ -127,7 +127,7 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 boolean open = state.getValue(BlockStateProperties.OPEN);
                 boolean nextOpen = !open || state.getValue(OPEN_EMPTY);
                 setAll(level, state, pos, member -> member.setValue(BlockStateProperties.OPEN, nextOpen).setValue(OPEN_EMPTY, !open));
@@ -136,7 +136,7 @@ public class HousingGateBlock extends ExportedMultiBlock.Gate {
                             SoundSource.BLOCKS, .6f, 1);
                 }
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
     }
 }

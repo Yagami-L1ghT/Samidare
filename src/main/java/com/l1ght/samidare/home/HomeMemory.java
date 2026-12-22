@@ -55,21 +55,25 @@ public final class HomeMemory extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
         write(tag);
+    } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
         target = read(tag, "target");
         source = read(tag, "source");
-        travel = Math.clamp(tag.getInt("distance"), 0, 12);
-        returning = tag.getBoolean("returning");
-        alternate = tag.getBoolean("alternate");
-        stamp = tag.getLong("stamp");
-        for (int i = 0; i < labels.length; i++) labels[i] = label(tag.getString("label" + i));
+        travel = Math.clamp(tag.getIntOr("distance", 0), 0, 12);
+        returning = tag.getBooleanOr("returning", false);
+        alternate = tag.getBooleanOr("alternate", false);
+        stamp = tag.getLongOr("stamp", 0L);
+        for (int i = 0; i < labels.length; i++) labels[i] = label(tag.getStringOr("label" + i, ""));
     }
 
     static String label(String input) {
@@ -82,7 +86,7 @@ public final class HomeMemory extends BlockEntity {
 
     private BlockPos read(CompoundTag tag, String key) {
         if (!tag.contains(key)) return null;
-        var pos = BlockPos.of(tag.getLong(key));
+        var pos = BlockPos.of(tag.getLongOr(key, 0L));
         return pos.distSqr(worldPosition) <= 32 * 32 ? pos : null;
     }
 

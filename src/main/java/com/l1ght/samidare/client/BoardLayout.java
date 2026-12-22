@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -288,7 +288,7 @@ final class BoardLayout {
         }
     }
     void drawPreview(PoseStack pose, MultiBufferSource buffers, int color) {
-        draw(pose, buffers, color, LightTexture.FULL_BRIGHT, SignGlyphs.Finish.PROOF);
+        draw(pose, buffers, color, LightCoordsUtil.FULL_BRIGHT, SignGlyphs.Finish.PROOF);
     }
     void draw(PoseStack pose, MultiBufferSource buffers, int color, int light, boolean glow) {
         draw(pose, buffers, color, light, glow ? SignGlyphs.Finish.GLOW : SignGlyphs.Finish.PAINT);

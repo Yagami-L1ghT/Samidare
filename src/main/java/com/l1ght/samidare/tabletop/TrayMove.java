@@ -45,7 +45,7 @@ public final class TrayMove {
 
     public static void select(ServerPlayer user, BlockPos p, BlockState s) {
         ARMED.put(user, pick(user.level(), p, s));
-        user.displayClientMessage(Component.translatable("home.samidare.move"), true);
+        user.sendOverlayMessage(Component.translatable("home.samidare.move"));
     }
 
     public static boolean valid(Player user, Pick move, BlockHitResult hit) {
@@ -63,8 +63,8 @@ public final class TrayMove {
                 || !l.hasChunkAt(dst)
                 || l.isOutsideBuildHeight(dst)
                 || !l.getWorldBorder().isWithinBounds(dst)
-                || !user.canInteractWithBlock(p, .25)
-                || !user.canInteractWithBlock(src, .5)
+                || !user.isWithinBlockInteractionRange(p, .25)
+                || !user.isWithinBlockInteractionRange(src, .5)
                 || !l.mayInteract(user, p)
                 || !l.mayInteract(user, src)
                 || !l.mayInteract(user, dst)
@@ -93,7 +93,7 @@ public final class TrayMove {
     }
 
     static boolean commit(ServerPlayer user, Pick move, BlockHitResult hit) {
-        var l = user.serverLevel();
+        var l = user.level();
         var src = move.source;
         var dst = hit.getBlockPos().above();
         if (!valid(user, move, hit) || !SurfaceTarget.visibleTop(user, hit)) return false;
@@ -148,8 +148,8 @@ public final class TrayMove {
                 || move.world.get() != user.level()
                 || move.until < user.level().getGameTime()) return InteractionResult.PASS;
         if (!hit.getBlockPos().equals(move.source) && !commit(user, move, hit))
-            user.displayClientMessage(
-                    Component.translatable("tooltip.samidare.tabletop.blocked"), true);
+            user.sendOverlayMessage(
+                    Component.translatable("tooltip.samidare.tabletop.blocked"));
         return InteractionResult.SUCCESS;
     }
 

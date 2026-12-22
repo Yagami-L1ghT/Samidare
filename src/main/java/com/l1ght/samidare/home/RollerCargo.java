@@ -17,6 +17,11 @@ import static com.l1ght.samidare.home.LinePorts.*;
 
 /** One saved owner per moving stack, not a container or a ticking block per roller. */
 public final class RollerCargo extends Entity {
+    @Override public boolean hurtServer(net.minecraft.server.level.ServerLevel server, net.minecraft.world.damagesource.DamageSource damage, float amount) {
+        if (!isInvulnerableToBase(damage)) markHurt();
+        return false;
+    }
+
     private static final EntityDataAccessor<ItemStack> LOAD = SynchedEntityData.defineId(RollerCargo.class, EntityDataSerializers.ITEM_STACK);
     public interface Drive {
         Step step(ServerLevel world, BlockPos cell);
@@ -29,8 +34,7 @@ public final class RollerCargo extends Entity {
     private BlockPos cell;
     private Direction entry;
     private float progress;
-    private Vec3 destination;
-    private int lerp;
+    private final net.minecraft.world.entity.InterpolationHandler interpolation = new net.minecraft.world.entity.InterpolationHandler(this, 2);
 
     public RollerCargo(EntityType<? extends RollerCargo> type, Level world) {
         super(type, world);
@@ -40,18 +44,21 @@ public final class RollerCargo extends Entity {
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { b.define(LOAD, ItemStack.EMPTY); }
     public ItemStack loadStack() { return entityData.get(LOAD); }
     public BlockPos support() { return cell; }
-    @Override protected void addAdditionalSaveData(CompoundTag tag) {
+    @Override protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput storage261) {
+        CompoundTag tag = new CompoundTag();
         if (cell == null || loadStack().isEmpty()) return;
-        tag.put("Cargo", loadStack().save(registryAccess()));
+        storage261.store("Cargo", ItemStack.CODEC, loadStack());
         tag.putLong("Cell", cell.asLong());
         tag.putInt("Entry", entry.get2DDataValue());
         tag.putFloat("Travel", progress);
+        storage261.store(com.l1ght.samidare.platform.Storage261.MAP, tag);
     }
-    @Override protected void readAdditionalSaveData(CompoundTag tag) {
-        cell = BlockPos.of(tag.getLong("Cell"));
-        entry = Direction.from2DDataValue(tag.getInt("Entry"));
-        progress = Math.clamp(tag.getFloat("Travel"), .001f, .999f);
-        entityData.set(LOAD, ItemStack.parseOptional(registryAccess(),tag.getCompound("Cargo")));
+    @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput storage261) {
+        CompoundTag tag = storage261.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+        cell = BlockPos.of(tag.getLongOr("Cell", 0L));
+        entry = Direction.from2DDataValue(tag.getIntOr("Entry", 0));
+        progress = Math.clamp(tag.getFloatOr("Travel", 0F), .001f, .999f);
+        entityData.set(LOAD, storage261.read("Cargo", ItemStack.CODEC).orElse(ItemStack.EMPTY));
     }
     private static boolean occupied(ServerLevel world, BlockPos p) {
         return !world.getEntitiesOfClass(RollerCargo.class, new AABB(p), c -> p.equals(c.cell)).isEmpty();
@@ -73,13 +80,11 @@ public final class RollerCargo extends Entity {
         return world.addFreshEntity(cargo) ? ItemStack.EMPTY : stack;
     }
     private void place(Step step) { setPos(point(cell, entry, step.to, progress, step.first,step.last)); }
-    @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int ticks) {
-        destination = new Vec3(x,y,z); lerp = Math.clamp(ticks,1,2);
-    }
+    @Override public net.minecraft.world.entity.InterpolationHandler getInterpolation() { return interpolation; }
     @Override public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel world)) {
-            if (lerp > 0) setPos(position().lerp(destination, 1d / lerp--));
+            interpolation.interpolate();
             return;
         }
         if (cell == null || loadStack().isEmpty()) { discard(); return; }

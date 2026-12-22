@@ -39,7 +39,7 @@ public final class TerminalPolicy {
                 send(player, false);
                 return;
             }
-            var server = player.serverLevel().getServer();
+            var server = player.level().getServer();
             long before = TerminalSettings.revision(server);
             var result = TerminalSettings.change(player, request.expectedRevision, request.enabled);
             if (result == TerminalSettings.Result.OK && before != TerminalSettings.revision(server)) broadcast(server);
@@ -52,7 +52,7 @@ public final class TerminalPolicy {
     }
 
     public static void send(ServerPlayer player, boolean failed) {
-        var server = player.serverLevel().getServer();
+        var server = player.level().getServer();
         Messages.sendToPlayer(player, new State(TerminalSettings.revision(server), TerminalSettings.copperEnabled(server),
                 TerminalSettings.canManage(player), failed));
     }

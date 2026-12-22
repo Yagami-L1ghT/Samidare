@@ -8,12 +8,12 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.*;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import static com.l1ght.samidare.home.Joinery.*;
 import static com.l1ght.samidare.home.LinePorts.*;
@@ -21,7 +21,7 @@ import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
 import static com.l1ght.samidare.client.model.IQuadTransformer.*;
 
 /** Terrain-only joinery. Once per mesh, never per frame. Masks are not registered block states. */
-final class JoineryModel extends BakedModelWrapper<BakedModel> {
+final class JoineryModel extends BakedModelWrapper<SceneModel> {
     private static final Set<String> OLD = Set.of("pendant_lamp_bar","retaining_wall_stone","konbini_freezer");
     private static final ModelProperty<Layout> JOINTS = new ModelProperty<>();
     private static final List<String> PARTS = parts();
@@ -51,18 +51,18 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
     private record Key(BlockState state,Layout layout,Direction side,RenderType type) {}
     private record Tile(String name,int turns) {}
     private static final class Library {
-        final Map<Tile,List<BakedQuad>> tiles=new ConcurrentHashMap<>();
-        final Cache<Key,List<BakedQuad>> cache=CacheBuilder.newBuilder().maximumWeight(RenderBudget.MASONRY_FACES)
-                .weigher((Key k,List<BakedQuad> v)->Math.max(4,v.size())).build();
+        final Map<Tile,List<SceneQuad>> tiles=new ConcurrentHashMap<>();
+        final Cache<Key,List<SceneQuad>> cache=CacheBuilder.newBuilder().maximumWeight(RenderBudget.MASONRY_FACES)
+                .weigher((Key k,List<SceneQuad> v)->Math.max(4,v.size())).build();
         final Map<End,List<Bounds>> ends=new ConcurrentHashMap<>();
-        List<BakedQuad> tile(String name,int turns) {
+        List<SceneQuad> tile(String name,int turns) {
             return tiles.computeIfAbsent(new Tile(name,turns&3),key -> Objects.requireNonNull(tiles.get(new Tile(name,0)),name)
                     .stream().map(q->TabletopModel.rotatePreview(q,key.turns)).toList());
         }
     }
     private final Library library;
     private final String name;
-    private JoineryModel(BakedModel base,Library parts,String id){super(base);library=parts;name=id;}
+    private JoineryModel(SceneModel base,Library parts,String id){super(base);library=parts;name=id;}
     @Override public ModelData getModelData(BlockAndTintGetter world,BlockPos pos,BlockState s,ModelData incoming) {
         var data=super.getModelData(world,pos,s,incoming);
         if(!s.hasProperty(FACING))return data;
@@ -97,15 +97,15 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
     }
     @Override public ChunkRenderTypeSet getRenderTypes(BlockState s,RandomSource random,ModelData data) {
         var nativeTypes=super.getRenderTypes(s,random,data);
-        return data.has(JOINTS)&&!nativeTypes.contains(RenderType.solid()) ? ChunkRenderTypeSet.union(nativeTypes,ChunkRenderTypeSet.of(RenderType.solid())):nativeTypes;
+        return data.has(JOINTS)&&!nativeTypes.contains(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock()) ? ChunkRenderTypeSet.union(nativeTypes,ChunkRenderTypeSet.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())):nativeTypes;
     }
-    @Override public List<BakedQuad> getQuads(BlockState s,Direction side,RandomSource random,ModelData data,RenderType type) {
+    @Override public List<SceneQuad> getQuads(BlockState s,Direction side,RandomSource random,ModelData data,RenderType type) {
         Layout layout=data.get(JOINTS);
         if(layout==null || s==null)return super.getQuads(s,side,random,data,type);
         Key key=new Key(s,layout,side,type);
         var hit=library.cache.getIfPresent(key);
         if(hit!=null)return hit;
-        var base=type==null||super.getRenderTypes(s,random,data).contains(type) ? super.getQuads(s,side,random,data,type):List.<BakedQuad>of();
+        var base=type==null||super.getRenderTypes(s,random,data).contains(type) ? super.getQuads(s,side,random,data,type):List.<SceneQuad>of();
         if(base.isEmpty() && side!=null)return base;
         var result=assemble(key,base);
         library.cache.put(key,result);
@@ -113,7 +113,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
     }
     private record End(BlockState state,Direction normal) {}
     private record Bounds(float x,float y,float z,float X,float Y,float Z) {
-        static Bounds of(BakedQuad q,int turns){
+        static Bounds of(SceneQuad q,int turns){
             int[] v=q.getVertices();float x=99,y=99,z=99,X=-99,Y=-99,Z=-99;
             for(int i=0;i<4;i++) {
                 int j=i*STRIDE+POSITION;
@@ -131,11 +131,11 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
     private boolean covered(BlockState neighbour,Direction d,Bounds bounds,int turns,boolean left) {
         if(neighbour==null || !bounds.edge(left))return false;
         var caps=library.ends.computeIfAbsent(new End(neighbour,d),k->{
-            var model=net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getBlockModel(neighbour);
+            var model=com.l1ght.samidare.client.model.SceneBake261.block(neighbour);
             var random=RandomSource.create(0);
             var list=new ArrayList<Bounds>();
-            if(!LayeredModel.layers(model, neighbour,random,ModelData.EMPTY).contains(RenderType.solid()))return list;
-            for(int i=0;i<2;i++) for(var q:LayeredModel.quads(model, neighbour,i==0?d:null,random,ModelData.EMPTY,RenderType.solid())) {
+            if(!LayeredModel.layers(model, neighbour,random,ModelData.EMPTY).contains(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock()))return list;
+            for(int i=0;i<2;i++) for(var q:LayeredModel.quads(model, neighbour,i==0?d:null,random,ModelData.EMPTY,net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())) {
                 if(q.getDirection()!=d)continue;
                 Bounds other=Bounds.of(q,turns);
                 if(!other.edge(!left))continue;
@@ -158,7 +158,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
             default -> null;
         };
     }
-    private List<BakedQuad> assemble(Key key,List<BakedQuad> base) {
+    private List<SceneQuad> assemble(Key key,List<SceneQuad> base) {
         BlockState state=key.state;
         int m=key.layout.mask, sides=m&15;
         Direction f=state.getValue(FACING);
@@ -177,7 +177,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
         boolean counter = name.equals("district_chilled_counter");
         var trimL = counter ? counterReturn(key.layout.left) : null;
         var trimR = counter ? counterReturn(key.layout.right) : null;
-        var result=new ArrayList<BakedQuad>(base.size()+16);
+        var result=new ArrayList<SceneQuad>(base.size()+16);
         if(!replace) for(var q:base) {
             Bounds box=Bounds.of(q,turns);
             if (name.equals(Escalator.RUN) && (m&SPECIAL)!=0) {
@@ -190,7 +190,7 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
             if(remove(name,box,m,cell))continue;
             if (counter && box.y==2 && box.Y==14 && box.z==1 && box.Z==13
                     && ((trimL!=null && box.edge(true)) || (trimR!=null && box.edge(false)))) continue;
-            if((key.type==null || key.type==RenderType.solid()) && (
+            if((key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock()) && (
                     covered(key.layout.left,f.getCounterClockWise(),box,turns,true)
                     || covered(key.layout.right,f.getClockWise(),box,turns,false)))continue;
             result.add(q);
@@ -198,17 +198,17 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
         if(key.side!=null)return List.copyOf(result);
         if(name.equals("district_landing") || name.equals("district_mall_escalator")) {
             if (name.equals(Escalator.RUN) && (m&SPECIAL)!=0) {
-                if (key.type==null || key.type==RenderType.solid())
+                if (key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())
                     result.addAll(library.tile(cell[0]==0?"pan_l":"pan_r",turns));
                 if ((m&DOWN)==0) return List.copyOf(result);
             }
             String prefix=name.equals("district_mall_escalator")?"run_":(m&UP)!=0?"landing_high_":"landing_low_";
             String socket=prefix+(cell[0]==0?"l":"r");
-            if(key.type==null || key.type==RenderType.solid())result.addAll(library.tile(socket,turns));
-            if(key.type==null || key.type==RenderType.translucent())result.addAll(library.tile(socket+"_glass",turns));
+            if(key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())result.addAll(library.tile(socket,turns));
+            if(key.type==null || key.type==net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock())result.addAll(library.tile(socket+"_glass",turns));
             return List.copyOf(result);
         }
-        if(key.type!=null && key.type!=RenderType.solid())return List.copyOf(result);
+        if(key.type!=null && key.type!=net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock())return List.copyOf(result);
         var parts=new Parts(result,turns);
         switch(name) {
             case "district_mullion" -> parts.pair("transom",m);
@@ -319,9 +319,9 @@ final class JoineryModel extends BakedModelWrapper<BakedModel> {
         };
     }
     private final class Parts {
-        final List<BakedQuad> target;
+        final List<SceneQuad> target;
         final int turns;
-        Parts(List<BakedQuad> list,int turns){target=list;this.turns=turns;}
+        Parts(List<SceneQuad> list,int turns){target=list;this.turns=turns;}
         void add(String name){add(name,0);}
         void add(String name,int extra){target.addAll(library.tile(name,turns+extra));}
         void pair(String name,int mask){if((mask&LEFT)!=0)add(name+"_l");if((mask&RIGHT)!=0)add(name+"_r");}

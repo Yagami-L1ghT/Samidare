@@ -332,6 +332,6 @@ final class KitExamples {
             steps.add(step(new BlockPos(x, y, z), block.state(name, facing), item(id), hint, FACING));
         }
 
-        Example finish(Direction front) { return new Example(id, title, item(subject).getDescription(), List.copyOf(steps), front); }
+        Example finish(Direction front) { return new Example(id, title, item(subject).getDefaultInstance().getHoverName(), List.copyOf(steps), front); }
     }
 }

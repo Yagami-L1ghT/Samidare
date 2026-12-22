@@ -19,13 +19,14 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** Remember just the unloaded cells of dismantled assemblies, not all assemblies in the world. */
 public final class MultiBlockCleanup extends SavedData {
     private static final String FILE = "samidare_assembly_cleanup";
-    private static final Factory<MultiBlockCleanup> FACTORY =
-            new Factory<>(MultiBlockCleanup::new, MultiBlockCleanup::load, null);
+    private static final net.minecraft.world.level.saveddata.SavedDataType<MultiBlockCleanup> FACTORY =
+            new net.minecraft.world.level.saveddata.SavedDataType<>(net.minecraft.resources.Identifier.withDefaultNamespace(FILE),
+                    MultiBlockCleanup::new, CompoundTag.CODEC.xmap(MultiBlockCleanup::load, data -> data.save(new CompoundTag())), null);
     private record Orphan(BlockState group, BlockPos anchor) {}
     private final LinkedHashMap<Long, Map<BlockPos, Orphan>> pending = new LinkedHashMap<>();
 
     private static MultiBlockCleanup get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, FILE);
+        return level.getDataStorage().computeIfAbsent(FACTORY);
     }
 
     static void defer(ServerLevel level, BlockPos pos, BlockState group, BlockPos anchor) {
@@ -35,17 +36,17 @@ public final class MultiBlockCleanup extends SavedData {
     }
 
     private void put(BlockPos pos, Orphan orphan) {
-        pending.computeIfAbsent(new ChunkPos(pos).toLong(), key -> new HashMap<>()).put(pos.immutable(), orphan);
+        pending.computeIfAbsent(ChunkPos.containing(pos).pack(), key -> new HashMap<>()).put(pos.immutable(), orphan);
     }
 
     static void reconcile(ServerLevel level, ChunkPos chunk) {
-        var data = level.getDataStorage().get(FACTORY, FILE);
+        var data = level.getDataStorage().get(FACTORY);
         if (data == null) return;
-        data.reconcile(level, chunk.toLong());
+        data.reconcile(level, chunk.pack());
     }
 
     public static void retryLoadedChunks(ServerLevel level) {
-        var data = level.getDataStorage().get(FACTORY, FILE);
+        var data = level.getDataStorage().get(FACTORY);
         if (data == null || data.pending.isEmpty()) return;
         // Load events can precede publication of the FULL chunk. Retain the journal
         // and retry using non-loading lookups instead of assuming the first event was enough.
@@ -74,21 +75,20 @@ public final class MultiBlockCleanup extends SavedData {
         }
     }
 
-    private static MultiBlockCleanup load(CompoundTag tag, HolderLookup.Provider registries) {
+    private static MultiBlockCleanup load(CompoundTag tag) {
         var result = new MultiBlockCleanup();
-        var blocks = registries.lookupOrThrow(Registries.BLOCK);
-        for (Tag entry : tag.getList("pending", Tag.TAG_COMPOUND)) {
-            var cell = (CompoundTag) entry;
-            var state = NbtUtils.readBlockState(blocks, cell.getCompound("state"));
+        var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
+        for (Tag entry : tag.getListOrEmpty("pending")) {
+            if (!(entry instanceof CompoundTag cell)) continue;
+            var state = NbtUtils.readBlockState(blocks, cell.getCompoundOrEmpty("state"));
             if (state.getBlock() instanceof MultiBlock) {
-                result.put(BlockPos.of(cell.getLong("cell")), new Orphan(state, BlockPos.of(cell.getLong("anchor"))));
+                result.put(BlockPos.of(cell.getLongOr("cell", 0L)), new Orphan(state, BlockPos.of(cell.getLongOr("anchor", 0L))));
             }
         }
         return result;
     }
 
-    @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    private CompoundTag save(CompoundTag tag) {
         var cells = new ListTag();
         for (var entries : pending.values()) entries.forEach((pos, orphan) -> {
             var cell = new CompoundTag();

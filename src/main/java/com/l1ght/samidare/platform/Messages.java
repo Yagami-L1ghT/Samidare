@@ -17,11 +17,11 @@ public final class Messages {
     public static boolean client() { return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT; }
 
     public <T extends CustomPacketPayload> void playToServer(CustomPacketPayload.Type<T> id, StreamCodec<FriendlyByteBuf,T> codec, BiConsumer<T,Context> handler) {
-        PayloadTypeRegistry.playC2S().register(id, codec);
+        PayloadTypeRegistry.serverboundPlay().register(id, codec);
         ServerPlayNetworking.registerGlobalReceiver(id, (data, ctx) -> handler.accept(data, new Context(ctx.player())));
     }
     public <T extends CustomPacketPayload> void playToClient(CustomPacketPayload.Type<T> id, StreamCodec<FriendlyByteBuf,T> codec, BiConsumer<T,Context> handler) {
-        PayloadTypeRegistry.playS2C().register(id, codec);
+        PayloadTypeRegistry.clientboundPlay().register(id, codec);
         if (client()) Client.receive(id, handler);
     }
     public static void sendToPlayer(ServerPlayer player, CustomPacketPayload message) { ServerPlayNetworking.send(player, message); }

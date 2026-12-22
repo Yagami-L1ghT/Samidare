@@ -122,8 +122,7 @@ public final class ParasolBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-            BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         return state.getValue(PART).row == 0 && side == Direction.DOWN
                 && !neighbor.isFaceSturdy(level, neighborPos, Direction.UP, SupportType.CENTER)
                 ? Blocks.AIR.defaultBlockState() : state;
@@ -138,8 +137,8 @@ public final class ParasolBlock extends MultiBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
-        if (!level.isClientSide && !replacement.is(this) && !state.getValue(PART).center()) {
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+        if (!level.isClientSide() && !replacement.is(this) && !state.getValue(PART).center()) {
             BlockPos anchor = anchorPos(state, pos);
             if (level.hasChunkAt(anchor)) {
                 var root = level.getBlockState(anchor);
@@ -148,7 +147,7 @@ public final class ParasolBlock extends MultiBlock {
                 if (root.is(this) && root.getValue(PART) == Piece.BASE && root.getValue(FACING) == state.getValue(FACING)) return;
             }
         }
-        super.onRemove(state, level, pos, replacement, moved);
+        super.samidare$removed(state, level, pos, replacement, moved);
     }
 
     @Override
@@ -177,7 +176,7 @@ public final class ParasolBlock extends MultiBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
         BlockPos anchor = anchorPos(state, pos);
         if (!isComplete(level, state, anchor)) return InteractionResult.FAIL;
         if (player.isShiftKeyDown()) {

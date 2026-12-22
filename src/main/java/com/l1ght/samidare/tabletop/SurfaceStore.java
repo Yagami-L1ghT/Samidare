@@ -27,10 +27,10 @@ public final class SurfaceStore {
     private final Map<Long, Tray> records = new ConcurrentHashMap<>();
     private static final String KEY = "samidare:tabletop";
     public static void loadChunk(net.minecraft.world.level.chunk.ChunkAccess chunk,CompoundTag tag) {
-        if (!tag.contains(KEY,Tag.TAG_COMPOUND)) return;
+        if (!com.l1ght.samidare.platform.Storage261.has(tag, KEY, Tag.TAG_COMPOUND)) return;
         if (chunk instanceof net.minecraft.world.level.chunk.ImposterProtoChunk imp) chunk=imp.getWrapped();
         if (!(chunk instanceof LevelChunk full)) return;
-        var store=new SurfaceStore(); store.deserializeNBT(tag.getCompound(KEY));
+        var store=new SurfaceStore(); store.deserializeNBT(tag.getCompoundOrEmpty(KEY));
         if (!store.records.isEmpty()) STORES.put(full,store);
     }
     public static void saveChunk(net.minecraft.world.level.chunk.ChunkAccess chunk,CompoundTag tag) {
@@ -97,12 +97,12 @@ public final class SurfaceStore {
             var list=new ListTag(); pieces.forEach(p -> list.add(p.save())); t.put("items",list); return t;
         }
         static Tray load(CompoundTag t) {
-            var list=t.getList("items", Tag.TAG_COMPOUND);
-            boolean unsupported=t.getInt("format")!=1 || list.size()>LIMIT;
+            var list=t.getListOrEmpty("items");
+            boolean unsupported=t.getIntOr("format", 0)!=1 || list.size()>LIMIT;
             var pieces=new ArrayList<SurfacePiece>();
-            if (!unsupported) for (int i=0;i<list.size();i++) pieces.add(SurfacePiece.load(list.getCompound(i)));
+            if (!unsupported) for (int i=0;i<list.size();i++) pieces.add(SurfacePiece.load(list.getCompoundOrEmpty(i)));
             unsupported |= pieces.stream().anyMatch(piece -> !piece.known());
-            return new Tray(t.getString("owner"),t.getLong("rev"),pieces,unsupported?t.copy():null);
+            return new Tray(t.getStringOr("owner", ""),t.getLongOr("rev", 0L),pieces,unsupported?t.copy():null);
         }
     }
     public static Tray standalone(BlockState s) {
@@ -143,7 +143,7 @@ public final class SurfaceStore {
         if (c==null || raw(level,pos)!=expected || items.size()>LIMIT) return false;
         // Independent unpredictable revisions also invalidate delayed actions after removal/replacement.
         var next=items.isEmpty()?null:new Tray(owner,ThreadLocalRandom.current().nextLong(1,Long.MAX_VALUE),items,null);
-        put(c,pos,next); c.setUnsaved(true);
+        put(c,pos,next); c.markUnsaved();
         SurfacePackets.changed(level,pos,next);
         return true;
     }
@@ -153,11 +153,11 @@ public final class SurfaceStore {
         tag.put("tables",rows); return tag;
     }
     public void deserializeNBT(CompoundTag tag) {
-        records.clear(); var rows=tag.getList("tables", Tag.TAG_COMPOUND);
+        records.clear(); var rows=tag.getListOrEmpty("tables");
         for(int i=0;i<rows.size();i++) {
-            var row=rows.getCompound(i); var tray=Tray.load(row);
-            records.put(row.getLong("pos"),tray);
-            if (!tray.editable()) com.mojang.logging.LogUtils.getLogger().warn("Keeping unknown tabletop data at {}: {}",BlockPos.of(row.getLong("pos")),tray.owner);
+            var row=rows.getCompoundOrEmpty(i); var tray=Tray.load(row);
+            records.put(row.getLongOr("pos", 0L),tray);
+            if (!tray.editable()) com.mojang.logging.LogUtils.getLogger().warn("Keeping unknown tabletop data at {}: {}",BlockPos.of(row.getLongOr("pos", 0L)),tray.owner);
         }
     }
     void each(java.util.function.BiConsumer<BlockPos,Tray> action) { records.forEach((k,v)->action.accept(BlockPos.of(k),v)); }

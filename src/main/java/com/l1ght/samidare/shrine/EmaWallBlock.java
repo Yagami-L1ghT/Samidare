@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -44,10 +44,10 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        if (!level.isClientSide && !replacement.is(this) && anchor(state)
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        if (!level.isClientSide() && !replacement.is(this) && anchor(state)
                 && level.getBlockEntity(pos) instanceof EmaWallBlockEntity wall) wall.dropContents();
-        super.onRemove(state, level, pos, replacement, moving);
+        super.samidare$removed(state, level, pos, replacement, moving);
     }
 
     private int slotAt(BlockState state, Player player, BlockHitResult hit) {
@@ -88,22 +88,22 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         int slot = slotAt(state, player, hit);
         EmaWallBlockEntity wall = wall(level, state, pos);
         if (wall == null || slot < 0 || (!stack.is(ShrineContent.EMA.get()) && (wall.occupied() & 1 << slot) == 0))
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (player instanceof ServerPlayer server) interact(server, level, pos, wall, slot, hand);
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty() || player.getOffhandItem().is(ShrineContent.EMA.get())
                 || slotAt(state, player, hit) < 0) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer server) server.displayClientMessage(Component.translatable("message.samidare.ema.how_to_hang"), true);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (player instanceof ServerPlayer server) server.sendOverlayMessage(Component.translatable("message.samidare.ema.how_to_hang"));
+        return InteractionResult.SUCCESS;
     }
 
     private static void interact(ServerPlayer player, Level level, BlockPos pos, EmaWallBlockEntity wall, int slot, InteractionHand hand) {
@@ -115,8 +115,8 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
         }
         if (!player.mayBuild() || !level.mayInteract(player, wall.getBlockPos())) return;
         if (wish != null) {
-            if (!wish.owner().equals(player.getUUID()) && !player.hasPermissions(2)) {
-                player.displayClientMessage(Component.translatable("message.samidare.ema.owner_only"), true);
+            if (!wish.owner().equals(player.getUUID()) && !player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)) {
+                player.sendOverlayMessage(Component.translatable("message.samidare.ema.owner_only"));
                 return;
             }
             wall.put(slot, ItemStack.EMPTY);
@@ -129,7 +129,7 @@ public final class EmaWallBlock extends MultiBlock implements EntityBlock {
             }
             wall.put(slot, held.copyWithCount(1));
             held.consume(1, player);
-            player.displayClientMessage(Component.translatable("message.samidare.ema.hung"), true);
+            player.sendOverlayMessage(Component.translatable("message.samidare.ema.hung"));
         }
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, .75f, 1.23f);
     }

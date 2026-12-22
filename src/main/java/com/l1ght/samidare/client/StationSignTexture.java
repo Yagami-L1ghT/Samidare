@@ -10,18 +10,18 @@ import java.util.LinkedHashMap;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 final class StationSignTexture {
-    private static final ResourceLocation PAPER = ResourceLocation.fromNamespaceAndPath(
+    private static final Identifier PAPER = Identifier.fromNamespaceAndPath(
             "samidare", "textures/block/tram/station_sign_paper.png");
     private static final int WIDTH = 124, HEIGHT = 52;
     private static final int CACHE_LIMIT = 128;
-    private static final LinkedHashMap<Key, ResourceLocation> TEXTURES = new LinkedHashMap<>(16, .75f, true);
+    private static final LinkedHashMap<Key, Identifier> TEXTURES = new LinkedHashMap<>(16, .75f, true);
     private static BufferedImage paper;
     private static int nextId;
 
@@ -43,7 +43,7 @@ final class StationSignTexture {
         for (boolean rear : new boolean[]{false, true}) {
             var key = new Key(text, percent, rear);
             var texture = TEXTURES.computeIfAbsent(key, StationSignTexture::create);
-            var out = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
+            var out = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(texture));
             float left = (rear ? .5f : 31.5f) / 16;
             float right = (rear ? 31.5f : .5f) / 16;
             float z = (rear ? 8.84f : 7.16f) / 16;
@@ -57,11 +57,11 @@ final class StationSignTexture {
             var oldest = TEXTURES.pollFirstEntry();
             var manager = Minecraft.getInstance().getTextureManager();
             // The earlier sign may still be in the current render buffer.
-            Minecraft.getInstance().tell(() -> manager.release(oldest.getValue()));
+            Minecraft.getInstance().execute(() -> manager.release(oldest.getValue()));
         }
     }
 
-    private static ResourceLocation create(Key key) {
+    private static Identifier create(Key key) {
         var image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
         var graphics = image.createGraphics();
         try {
@@ -80,11 +80,11 @@ final class StationSignTexture {
         for (int y = 0; y < HEIGHT; y++) {
             for (int x = 0; x < WIDTH; x++) {
                 int rgb = image.getRGB(x, y);
-                pixels.setPixelRGBA(x, y, 0xFF000000 | (rgb & 0xFF) << 16 | rgb & 0xFF00 | rgb >>> 16 & 0xFF);
+                pixels.setPixelABGR(x, y, 0xFF000000 | (rgb & 0xFF) << 16 | rgb & 0xFF00 | rgb >>> 16 & 0xFF);
             }
         }
-        var id = ResourceLocation.fromNamespaceAndPath("samidare", "station_sign/" + nextId++);
-        Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(pixels));
+        var id = Identifier.fromNamespaceAndPath("samidare", "station_sign/" + nextId++);
+        Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(() -> "samidare:StationSignTexture", pixels));
         return id;
     }
 

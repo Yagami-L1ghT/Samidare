@@ -2,7 +2,7 @@ package com.l1ght.samidare.client.model;
 
 import java.util.List;
 import com.mojang.math.Transformation;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import com.l1ght.samidare.client.model.SceneQuad;
 import net.minecraft.core.Direction;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -15,9 +15,9 @@ public final class QuadTransformers implements IQuadTransformer {
         this.matrix = matrix;
         this.normals = matrix.normal(new Matrix3f());
     }
-    public static QuadTransformers applying(Transformation pose) { return new QuadTransformers(pose.getMatrix()); }
-    public List<BakedQuad> process(List<BakedQuad> quads) { return quads.stream().map(this::process).toList(); }
-    public BakedQuad process(BakedQuad quad) {
+    public static QuadTransformers applying(Transformation pose) { return new QuadTransformers(pose.getMatrixCopy()); }
+    public List<SceneQuad> process(List<SceneQuad> quads) { return quads.stream().map(this::process).toList(); }
+    public SceneQuad process(SceneQuad quad) {
         int[] data = quad.getVertices().clone();
         var dir = quad.getDirection();
         var vec = new Vector3f();
@@ -34,7 +34,7 @@ public final class QuadTransformers implements IQuadTransformer {
             }
         }
         normals.transform(vec.set(dir.getStepX(), dir.getStepY(), dir.getStepZ())).normalize();
-        return new MeshQuad(data, quad.getTintIndex(), Direction.getNearest(vec.x, vec.y, vec.z), quad.getSprite(),
+        return new MeshQuad(data, quad.getTintIndex(), Direction.getApproximateNearest(vec.x, vec.y, vec.z), quad.getSprite(),
                 quad.isShade(), MeshQuad.ambient(quad));
     }
 }

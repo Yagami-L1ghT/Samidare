@@ -1,7 +1,7 @@
 package com.l1ght.samidare.client.model;
 
 import java.util.*;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 
 public record ChunkRenderTypeSet(List<RenderType> layers) implements Iterable<RenderType> {
     public static ChunkRenderTypeSet of(RenderType... types) { return of(Arrays.asList(types)); }

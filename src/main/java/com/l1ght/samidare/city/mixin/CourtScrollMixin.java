@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 abstract class CourtScrollMixin {
     @Inject(method="onScroll",at=@At("HEAD"),cancellable=true)
     private void samidare$cycle(long window,double x,double y,CallbackInfo ci) {
-        if (window==net.minecraft.client.Minecraft.getInstance().getWindow().getWindow()
+        if (window==net.minecraft.client.Minecraft.getInstance().getWindow().handle()
                 && com.l1ght.samidare.client.CourtClient.scroll(y)) ci.cancel();
     }
 }

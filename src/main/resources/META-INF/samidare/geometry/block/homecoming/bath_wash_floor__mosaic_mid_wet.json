@@ -1,0 +1,354 @@
+{
+ "textures": {
+  "particle": "samidare:block/school/mosaic",
+  "damp": "samidare:block/homecoming/damp",
+  "mosaic": "samidare:block/school/mosaic",
+  "steel": "samidare:block/school/steel",
+  "vent": "samidare:block/homecoming/vent",
+  "warm": "samidare:block/homecoming/warm"
+ },
+ "samidare:loader": "neoforge:composite",
+ "children": {
+  "solid": {
+   "textures": {
+    "particle": "samidare:block/school/mosaic",
+    "damp": "samidare:block/homecoming/damp",
+    "mosaic": "samidare:block/school/mosaic",
+    "steel": "samidare:block/school/steel",
+    "vent": "samidare:block/homecoming/vent",
+    "warm": "samidare:block/homecoming/warm",
+    "sumi_appliance_appliance_kitchen": "samidare:block/appliance/appliance_kitchen",
+    "sumi_appliance_appliance_machines": "samidare:block/appliance/appliance_machines",
+    "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans"
+   },
+   "samidare:render_type": "minecraft:solid",
+   "elements": [
+    {
+     "name": "floor",
+     "from": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      16.0,
+      14.5,
+      16.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        7.6875,
+        13.625,
+        8.6875,
+        14.53125
+       ]
+      },
+      "east": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        7.6875,
+        13.625,
+        8.6875,
+        14.53125
+       ]
+      },
+      "down": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        7.6875,
+        8.125,
+        8.6875,
+        9.125
+       ]
+      },
+      "north": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        7.6875,
+        13.625,
+        8.6875,
+        14.53125
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        7.6875,
+        13.625,
+        8.6875,
+        14.53125
+       ]
+      }
+     }
+    },
+    {
+     "name": "substrate",
+     "from": [
+      0.0,
+      14.5,
+      0.0
+     ],
+     "to": [
+      16.0,
+      15.5,
+      16.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        0.0625,
+        14.75,
+        1.0625,
+        14.8125
+       ]
+      },
+      "east": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        0.0625,
+        14.75,
+        1.0625,
+        14.8125
+       ]
+      },
+      "up": {
+       "texture": "#sumi_appliance_appliance_kitchen",
+       "uv": [
+        0.0625,
+        7.75,
+        2.0625,
+        9.75
+       ]
+      },
+      "north": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        0.0625,
+        14.75,
+        1.0625,
+        14.8125
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        0.0625,
+        14.75,
+        1.0625,
+        14.8125
+       ]
+      }
+     }
+    },
+    {
+     "name": "tile",
+     "from": [
+      0.0,
+      15.5,
+      0.0
+     ],
+     "to": [
+      16.0,
+      16.0,
+      7.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#mosaic",
+       "uv": [
+        0.0,
+        0.0,
+        7.0,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#mosaic",
+       "uv": [
+        9.0,
+        0.0,
+        16.0,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#mosaic",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        7.0
+       ]
+      },
+      "north": {
+       "texture": "#mosaic",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "tile",
+     "from": [
+      0.0,
+      15.5,
+      9.0
+     ],
+     "to": [
+      16.0,
+      16.0,
+      16.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#mosaic",
+       "uv": [
+        9.0,
+        0.0,
+        16.0,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#mosaic",
+       "uv": [
+        0.0,
+        0.0,
+        7.0,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#mosaic",
+       "uv": [
+        0.0,
+        9.0,
+        16.0,
+        16.0
+       ]
+      },
+      "south": {
+       "texture": "#mosaic",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "drain",
+     "from": [
+      0.0,
+      15.5,
+      7.0
+     ],
+     "to": [
+      16.0,
+      16.0,
+      9.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#vent",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        4.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "translucent": {
+   "textures": {
+    "particle": "samidare:block/school/mosaic",
+    "damp": "samidare:block/homecoming/damp",
+    "mosaic": "samidare:block/school/mosaic",
+    "steel": "samidare:block/school/steel",
+    "vent": "samidare:block/homecoming/vent",
+    "warm": "samidare:block/homecoming/warm"
+   },
+   "samidare:render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "name": "film",
+     "from": [
+      0.0,
+      16.0,
+      0.0
+     ],
+     "to": [
+      16.0,
+      16.25,
+      7.0
+     ],
+     "faces": {
+      "up": {
+       "texture": "#damp",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        7.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "film",
+     "from": [
+      0.0,
+      16.0,
+      9.0
+     ],
+     "to": [
+      16.0,
+      16.25,
+      16.0
+     ],
+     "faces": {
+      "up": {
+       "texture": "#damp",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        7.0
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

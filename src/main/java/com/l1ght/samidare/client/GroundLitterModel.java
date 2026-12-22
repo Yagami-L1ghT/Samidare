@@ -12,22 +12,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.SceneModel;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
-    private static final ModelProperty<List<BakedQuad>> GEOMETRY = new ModelProperty<>();
-    private static final ChunkRenderTypeSet CUTOUT = ChunkRenderTypeSet.of(RenderType.cutout());
+final class GroundLitterModel extends BakedModelWrapper<SceneModel> {
+    private static final ModelProperty<List<SceneQuad>> GEOMETRY = new ModelProperty<>();
+    private static final ChunkRenderTypeSet CUTOUT = ChunkRenderTypeSet.of(net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock());
     private static final String[] DENSITY = {"sparse", "dense"};
     // The two touching quarters in the north-facing strip's UV order after each quarter turn.
     private static final int[][] EDGE_QUARTERS = {{0, 1}, {1, 3}, {3, 2}, {2, 0}};
@@ -37,7 +37,7 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
     private static final List<String> PARTS = partNames();
     private final Geometry geometry;
 
-    private GroundLitterModel(BakedModel original, Geometry geometry) {
+    private GroundLitterModel(SceneModel original, Geometry geometry) {
         super(original);
         this.geometry = geometry;
     }
@@ -47,9 +47,9 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
     }
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
-        var parts = new HashMap<String, List<BakedQuad>>();
+        var parts = new HashMap<String, List<SceneQuad>>();
         for (String name : PARTS) {
-            BakedModel model = event.getModels().get(resource(name));
+            SceneModel model = event.getModels().get(resource(name));
             if (model != null) parts.put(name, List.copyOf(LayeredModel.quads(model, null, null, RandomSource.create(0), ModelData.EMPTY, null)));
         }
         var geometry = new Geometry(Map.copyOf(parts));
@@ -58,8 +58,8 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
                 ? new GroundLitterModel(model, geometry) : model);
     }
 
-    private static ModelResourceLocation resource(String name) {
-        return ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "block/ground_litter/" + name));
+    private static ModelIdentifier resource(String name) {
+        return ModelEvent.standalone(Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "block/ground_litter/" + name));
     }
 
     private static List<String> partNames() {
@@ -85,7 +85,7 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData incoming) {
         if (!(level.getBlockEntity(pos) instanceof GroundLitterBlock.Entity entity)) return incoming;
         Mound mound = entity.mound();
-        var quads = new ArrayList<BakedQuad>();
+        var quads = new ArrayList<SceneQuad>();
         int turn = Math.floorMod(pos.hashCode(), 4);
         for (int i = 0; i < mound.size(); i++) {
             String model = layer(mound.layer(i), i + 1);
@@ -106,7 +106,7 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
         return incoming.derive().with(GEOMETRY, List.copyOf(quads)).build();
     }
 
-    private void appendEdge(List<BakedQuad> quads, Mound mound, Mound other, Direction side, BlockPos edgeStart) {
+    private void appendEdge(List<SceneQuad> quads, Mound mound, Mound other, Direction side, BlockPos edgeStart) {
         int turn = Shape.rotY(side) / 90;
         int[] quarters = EDGE_QUARTERS[turn];
         int reverse = side.getAxis() == Direction.Axis.X ? 1 : 2;
@@ -138,9 +138,9 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType renderType) {
-        if (renderType != null && renderType != RenderType.cutout()) return List.of();
-        List<BakedQuad> drawn = data.get(GEOMETRY);
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType renderType) {
+        if (renderType != null && renderType != net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock()) return List.of();
+        List<SceneQuad> drawn = data.get(GEOMETRY);
         if (drawn == null) return super.getQuads(state, side, random, data, renderType);
         return side == null ? drawn : List.of();
     }
@@ -151,19 +151,19 @@ final class GroundLitterModel extends BakedModelWrapper<BakedModel> {
     }
 
     private static final class Geometry {
-        private final Map<String, List<BakedQuad>> parts;
-        private final Map<Placement, List<BakedQuad>> cache = new ConcurrentHashMap<>();
+        private final Map<String, List<SceneQuad>> parts;
+        private final Map<Placement, List<SceneQuad>> cache = new ConcurrentHashMap<>();
 
-        private Geometry(Map<String, List<BakedQuad>> parts) {
+        private Geometry(Map<String, List<SceneQuad>> parts) {
             this.parts = parts;
         }
 
-        private List<BakedQuad> quads(String name, int turn, int lift) {
+        private List<SceneQuad> quads(String name, int turn, int lift) {
             return cache.computeIfAbsent(new Placement(name, turn, lift), this::bake);
         }
 
-        private List<BakedQuad> bake(Placement placement) {
-            List<BakedQuad> quads = parts.getOrDefault(placement.name(), List.of());
+        private List<SceneQuad> bake(Placement placement) {
+            List<SceneQuad> quads = parts.getOrDefault(placement.name(), List.of());
             if (placement.turn() == 0 && placement.lift() == 0) return quads;
             var rotation = new Quaternionf().rotationY(-placement.turn() * (float) Math.PI / 2);
             var center = new Vector3f(.5f, 0, .5f);

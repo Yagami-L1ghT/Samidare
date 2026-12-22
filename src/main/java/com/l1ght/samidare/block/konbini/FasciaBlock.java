@@ -59,7 +59,7 @@ public final class FasciaBlock extends FacingBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction direction, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         return direction.getAxis().isVertical() ? link(state, direction, neighbor) : state;
     }
 

@@ -13,34 +13,32 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlock.Deck> {
-    private static final ModelResourceLocation ARM = model("arm");
-    private static final ModelResourceLocation DISC = model("record");
+public final class TurntableRenderer implements com.l1ght.samidare.client.Renderer261<TurntableBlock.Deck> {
+    private static final ModelIdentifier ARM = model("arm");
+    private static final ModelIdentifier DISC = model("record");
     private static final double ARM_X = 13.25 / 16, ARM_Y = 6.5 / 16, ARM_Z = 4.25 / 16;
     private static final double DISK_X = 6.5 / 16, DISK_Z = 8.5 / 16;
     // Visual turn only: four seconds per revolution. Never change the audio clock.
     private static final int TICKS_PER_TURN = 80;
     private static final float LABEL_RADIUS = 2.5f / 16;
-    private static final ResourceLocation DEFAULT_LABEL = MusicPlayers.id("textures/item/music/record_label.png");
-    private final BlockRenderDispatcher blocks;
+    private static final Identifier DEFAULT_LABEL = MusicPlayers.id("textures/item/music/record_label.png");
     private final RandomSource random = RandomSource.create();
     private final Map<TurntableBlock.Deck, CueAnimation> cues = new WeakHashMap<>();
-    private static final Map<ResourceLocation, ResourceLocation> PACK_LABELS = new java.util.HashMap<>();
+    private static final Map<Identifier, Identifier> PACK_LABELS = new java.util.HashMap<>();
 
-    public TurntableRenderer(BlockEntityRendererProvider.Context ctx) { blocks = ctx.getBlockRenderDispatcher(); }
+    public TurntableRenderer(BlockEntityRendererProvider.Context ctx) {  }
 
-    private static ModelResourceLocation model(String part) {
+    private static ModelIdentifier model(String part) {
         return ModelEvent.standalone(MusicPlayers.id("block/music/vinyl_turntable_" + part));
     }
 
@@ -72,7 +70,7 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
             pose.mulPose(Axis.YP.rotationDegrees(-360f * phase / TICKS_PER_TURN));
             pose.translate(-DISK_X, 0, -DISK_Z);
             renderPart(state, DISC, pose, buffers, light, overlay);
-            ResourceLocation art = null;
+            Identifier art = null;
             if (DynamicRenderPolicy.draw(deck, Part.COVER_ART)) {
                 art = MusicClient.cover(deck);
                 if (art == null) art = packLabel(BuiltInRegistries.ITEM.getKey(deck.disc().getItem()));
@@ -90,16 +88,16 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
         pose.popPose();
     }
 
-    private void renderPart(BlockState state, ModelResourceLocation id, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        var model = Minecraft.getInstance().getModelManager().getModel(id);
+    private void renderPart(BlockState state, ModelIdentifier id, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        var model = com.l1ght.samidare.client.model.SceneBake261.get(id);
         random.setSeed(42);
         for (var layer : LayeredModel.layers(model, state, random, ModelData.EMPTY)) {
             var buffer = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), buffer, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
+            com.l1ght.samidare.client.model.Mesh261.render(pose.last(), buffer, state, LayeredModel.pass(model, ModelData.EMPTY, layer), 1, 1, 1, light, overlay);
         }
     }
 
-    private static ResourceLocation packLabel(ResourceLocation item) {
+    private static Identifier packLabel(Identifier item) {
         if (PACK_LABELS.containsKey(item)) return PACK_LABELS.get(item);
         var fallback = MusicPlayers.id("textures/item/music/cover/" + item.getNamespace() + "/" + item.getPath() + ".png");
         var label = Minecraft.getInstance().getResourceManager().getResource(fallback).isPresent() ? fallback : null;
@@ -108,8 +106,8 @@ public final class TurntableRenderer implements BlockEntityRenderer<TurntableBlo
         return label;
     }
 
-    private static void label(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture, int light, int overlay) {
-        var mesh = buffers.getBuffer(RenderType.entityCutout(texture));
+    private static void label(PoseStack pose, MultiBufferSource buffers, Identifier texture, int light, int overlay) {
+        var mesh = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(texture));
         float x = (float) DISK_X, z = (float) DISK_Z, y = 5.005f / 16;
         var surface = pose.last();
         // One planar UV rectangle, not a radial fan: shader packs can derive a

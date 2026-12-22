@@ -15,25 +15,19 @@ import com.l1ght.samidare.shrine.EmaWallBlockEntity;
 import com.l1ght.samidare.shrine.ShrineRitualBlock;
 import com.l1ght.samidare.terminal.BuildExamples;
 import com.l1ght.samidare.urban.StreetBlock;
-import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -42,7 +36,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
@@ -55,7 +49,6 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import org.lwjgl.opengl.GL11;
 
 /** An isolated render scene made from the same models and blockstates as the playable world. */
 final class TerminalPreview {
@@ -77,28 +70,22 @@ final class TerminalPreview {
             this.states = states;
             this.entities = entities;
             var mc = Minecraft.getInstance();
-            this.tint = mc.level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME)
-                    .getHolderOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS).value();
+            this.tint = mc.level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+                    .getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS).value();
         }
 
         @Override public BlockEntity getBlockEntity(BlockPos pos) { return entities.get(pos); }
         @Override public BlockState getBlockState(BlockPos pos) { return states.getOrDefault(pos, Blocks.AIR.defaultBlockState()); }
         @Override public FluidState getFluidState(BlockPos pos) { return getBlockState(pos).getFluidState(); }
         @Override public int getHeight() { return 384; }
-        @Override public int getMinBuildHeight() { return -64; }
+        @Override public int getMinY() { return -64; }
         @Override public LevelLightEngine getLightEngine() { return Minecraft.getInstance().level.getLightEngine(); }
         @Override public int getBrightness(LightLayer light, BlockPos pos) {
             return light == LightLayer.SKY ? 15 : getBlockState(pos).getLightEmission();
         }
         @Override public int getRawBrightness(BlockPos pos, int darken) { return 15 - darken; }
-        @Override public float getShade(Direction face, boolean shade) {
-            if (!shade) return 1;
-            return switch (face) {
-                case DOWN -> .67f;
-                case UP -> 1;
-                case NORTH, SOUTH -> .88f;
-                case EAST, WEST -> .79f;
-            };
+        @Override public net.minecraft.world.level.CardinalLighting cardinalLighting() {
+            return new net.minecraft.world.level.CardinalLighting(.67f, 1f, .88f, .88f, .79f, .79f);
         }
         @Override public int getBlockTint(BlockPos pos, ColorResolver resolver) {
             return resolver.getColor(tint, pos.getX(), pos.getZ());
@@ -110,73 +97,62 @@ final class TerminalPreview {
     private record ExampleScene(BuildExamples.Example example, int stage, Direction direction, Scene scene, AABB focus,
                                 BuildExamples.Attachment attachment, GuideFace face) {}
     private ExampleScene exampleScene;
-    private BakedModel framedModel;
-    private BlockState framedState;
-    private ItemFrame itemFrame;
-
     private record ItemFrame(float x, float y, float z, float span) {
-        static ItemFrame fit(BakedModel model, BlockState state, ItemStack stack) {
+        static ItemFrame fit(SceneModel model, BlockState state, net.minecraft.client.renderer.item.ItemStackRenderState item) {
             var min = new Vector3f(Float.POSITIVE_INFINITY);
             var max = new Vector3f(Float.NEGATIVE_INFINITY);
-            var point = new Vector3f();
-            var random = RandomSource.create();
-            var sides = Direction.values();
-            for (var pass : List.of(model)) {
-                for (int side = 0; side <= sides.length; side++) {
-                    random.setSeed(42);
-                    for (var quad : LayeredModel.quads(pass, state, side == sides.length ? null : sides[side], random, ModelData.EMPTY, null)) {
-                        var vertices = quad.getVertices();
-                        for (int i = 0; i < vertices.length; i += vertices.length / 4) {
-                            point.set(Float.intBitsToFloat(vertices[i]), Float.intBitsToFloat(vertices[i + 1]),
-                                    Float.intBitsToFloat(vertices[i + 2]));
-                            min.min(point);
-                            max.max(point);
+            if (state==null) {
+                item.visitExtents(point -> { min.min(point); max.max(point); });
+            } else {
+                var random=RandomSource.create(42);
+                var scene=new Scene(Map.of(BlockPos.ZERO,state));
+                var data=LayeredModel.data(model,scene,BlockPos.ZERO,state,ModelData.EMPTY);
+                for (var layer:LayeredModel.layers(model,state,random,data)) {
+                    for(int side=0;side<=6;side++) {
+                        random.setSeed(state.getSeed(BlockPos.ZERO));
+                        for(var face:LayeredModel.quads(model,state,side==6?null:Direction.from3DDataValue(side),random,data,layer)) {
+                            var vertices=face.getVertices();
+                            for(int i=0;i<vertices.length;i+=vertices.length/4){
+                                var p=new Vector3f(Float.intBitsToFloat(vertices[i]),Float.intBitsToFloat(vertices[i+1]),Float.intBitsToFloat(vertices[i+2]));
+                                min.min(p);max.max(p);
+                            }
                         }
                     }
                 }
             }
-            if (!Float.isFinite(min.x)) return new ItemFrame(.5f, .5f, .5f, 1.6f);
-            return new ItemFrame((min.x + max.x) / 2, (min.y + max.y) / 2, (min.z + max.z) / 2,
-                    Math.max(.85f, max.distance(min)));
+            if(!Float.isFinite(min.x)){float c=state==null?0:.5f;return new ItemFrame(c,c,c,1.6f);}
+            return new ItemFrame((min.x+max.x)/2,(min.y+max.y)/2,(min.z+max.z)/2,Math.max(.85f,max.distance(min)));
         }
     }
 
-    void item(GuiGraphics gui, Area a, int height, ItemStack stack, float yaw, float pitch, float zoom) {
+    void item(GuiGraphicsExtractor gui, Area a, int height, ItemStack stack, float yaw, float pitch, float zoom) {
         if (stack.isEmpty()) return;
-        withViewport(gui, a, height, () -> {
+        withViewport(gui, a, height, pass -> {
             var mc = Minecraft.getInstance();
-            var model = mc.getItemRenderer().getModel(stack, mc.level, mc.player, 0);
-            var display = model.getTransforms().getTransform(ItemDisplayContext.GUI);
+            var items=mc.getItemModelResolver();
+            var actual=new net.minecraft.client.renderer.item.ItemStackRenderState();
+            items.updateForTopItem(actual,stack,ItemDisplayContext.GUI,mc.level,mc.player,0);
+            float rotation=actual.isEmpty()?0:actual.firstLayer().itemTransform.rotation().y();
+            items.updateForTopItem(actual,stack,ItemDisplayContext.NONE,mc.level,mc.player,0);
+            SceneModel model=null;
             BlockState state = null;
             if (stack.getItem() instanceof BlockItem item
                     && item.getBlock().defaultBlockState().isCollisionShapeFullBlock(mc.level, mc.player.blockPosition())
                     && !(item.getBlock() instanceof StreetBlock)) {
                 state = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).apply(item.getBlock().defaultBlockState());
-                model = mc.getBlockRenderer().getBlockModel(state);
+                model = com.l1ght.samidare.client.model.SceneBake261.block(state);
             }
-            if (model != framedModel || state != framedState) {
-                itemFrame = ItemFrame.fit(model, state, stack);
-                framedModel = model;
-                framedState = state;
-            }
-            float scale = Math.min(a.width, a.height) * .87f * zoom / itemFrame.span;
-            float offset = state == null ? .5f : 0;
-            var pose = pose(a, scale, display.rotation.y() + yaw, pitch,
-                    itemFrame.x - offset, itemFrame.y - offset, itemFrame.z - offset);
-            if (state != null) {
-                drawBlocks(new Scene(Map.of(BlockPos.ZERO, state)), pose, gui.bufferSource());
-            } else {
-                RenderSystem.setShaderLights(KEY_LIGHT, FILL_LIGHT);
-                mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, LightTexture.FULL_BRIGHT,
-                        OverlayTexture.NO_OVERLAY, pose, gui.bufferSource(), mc.level, 0);
-            }
-            gui.bufferSource().endBatch();
+            var fit = ItemFrame.fit(model, state, actual);
+            float scale = Math.min(a.width, a.height) * .87f * zoom / fit.span;
+            var pose = pose(a, scale, rotation + yaw, pitch, fit.x,fit.y,fit.z);
+            if (state != null) drawBlocks(new Scene(Map.of(BlockPos.ZERO,state)),pose,pass.mesh);
+            else actual.submit(pose,pass.nodes,LightCoordsUtil.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,0);
         });
     }
 
-    void example(GuiGraphics gui, Area a, int height, BuildExamples.Example example, int stage,
+    void example(GuiGraphicsExtractor gui, Area a, int height, BuildExamples.Example example, int stage,
                  Direction direction, float yaw, float pitch, float zoom) {
-        withViewport(gui, a, height, () -> {
+        withViewport(gui, a, height, pass -> {
             if (exampleScene == null || exampleScene.example != example || exampleScene.stage != stage || exampleScene.direction != direction) {
                 exampleScene = makeExampleScene(example, stage, direction);
             }
@@ -192,15 +168,13 @@ final class TerminalPreview {
             var pose = pose(a, Math.min(a.width / horizontal, a.height / vertical) * .93f * zoom,
                     yaw + front.toYRot(), pitch, (float)center.x, (float)center.y - (mount == null ? .4f : 0), (float)center.z);
             var scene = exampleScene.scene;
-            drawBlocks(scene, pose, gui.bufferSource());
-            gui.bufferSource().endBatch();
+            drawBlocks(scene, pose, pass.mesh);
             for (var entity : scene.entities.values()) {
                 if (entity instanceof EmaWallBlockEntity || entity instanceof CrossingBlock.Entity) {
-                    drawEntity(entity, pose, gui.bufferSource());
+                    drawEntity(entity, pose, pass.mesh);
                 }
             }
-            gui.bufferSource().endBatch();
-            if (stage >= 0) outline(pose.last().pose(), example.steps().get(stage).target(BlockPos.ZERO, direction), exampleScene.face);
+            if (stage >= 0) outline(gui, a, pose.last().pose(), example.steps().get(stage).target(BlockPos.ZERO, direction), exampleScene.face);
         });
     }
 
@@ -249,12 +223,15 @@ final class TerminalPreview {
     }
 
     private static <T extends BlockEntity> void drawEntity(T entity, PoseStack pose, MultiBufferSource buffers) {
-        var renderer = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(entity);
+        Object renderer = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(entity);
         if (renderer == null) return;
         var pos = entity.getBlockPos();
         pose.pushPose();
         pose.translate(pos.getX(), pos.getY(), pos.getZ());
-        renderer.render(entity, 0, pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        if (!(renderer instanceof com.l1ght.samidare.client.Renderer261<?> local))
+            throw new IllegalStateException("Unexpected example renderer: " + renderer.getClass());
+        @SuppressWarnings("unchecked") var exampleRenderer = (com.l1ght.samidare.client.Renderer261<T>) local;
+        exampleRenderer.render(entity, 0, pose, buffers, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }
 
@@ -291,24 +268,42 @@ final class TerminalPreview {
     private static void drawBlock(Scene scene, PoseStack pose, MultiBufferSource buffers, RandomSource random,
                                   BlockPos pos, BlockState state) {
         if (state.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL) return;
-        var dispatcher = Minecraft.getInstance().getBlockRenderer();
-        var model = dispatcher.getBlockModel(state);
-        var modelData = LayeredModel.data(model, scene, pos, state, state.getBlock() instanceof com.l1ght.samidare.urban.StreetBlock
-                            ? com.l1ght.samidare.client.sra.StreetDetail.PREVIEW : ModelData.EMPTY);
+        var model = com.l1ght.samidare.client.model.SceneBake261.block(state);
+        var data = LayeredModel.data(model,scene,pos,state,state.getBlock() instanceof StreetBlock
+                ? com.l1ght.samidare.client.sra.StreetDetail.PREVIEW : ModelData.EMPTY);
+        var colors = Minecraft.getInstance().getBlockColors();
         pose.pushPose();
-        pose.translate(pos.getX(), pos.getY(), pos.getZ());
-        random.setSeed(state.getSeed(pos));
-        for (RenderType layer : LayeredModel.layers(model, state, random, modelData)) {
-            var type = layer == RenderType.translucent() ? RenderType.translucentMovingBlock() : layer;
-            dispatcher.getModelRenderer().tesselateBlock(scene, LayeredModel.pass(model, modelData, layer), state, pos,
-                    pose, buffers.getBuffer(type), true, random, state.getSeed(pos), net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+        pose.translate(pos.getX(),pos.getY(),pos.getZ());
+        long seed=state.getSeed(pos);
+        random.setSeed(seed);
+        for (var layer : LayeredModel.layers(model,state,random,data)) {
+            var sink=buffers.getBuffer(com.l1ght.samidare.client.model.RenderTypeHelper.getEntityRenderType(layer,false));
+            for(int i=0;i<=6;i++) {
+                var side=i==6?null:Direction.from3DDataValue(i);
+                if(side!=null && !net.minecraft.world.level.block.Block.shouldRenderFace(state,scene.getBlockState(pos.relative(side)),side))continue;
+                random.setSeed(seed);
+                for(var face:LayeredModel.quads(model,state,side,random,data,layer)) {
+                    int tint=-1;
+                    if(face.isTinted()) {
+                        if(com.l1ght.samidare.client.ShinkansenLighting.enabled(state.getBlock()))
+                            tint=com.l1ght.samidare.client.ShinkansenLighting.shade(state,scene,face.getTintIndex());
+                        else {
+                            var source=colors.getTintSource(state,face.getTintIndex());
+                            if(source!=null)tint=source.colorInWorld(state,scene,pos);
+                        }
+                    }
+                    float shade=face.isShade()?scene.cardinalLighting().byFace(face.getDirection()):1;
+                    com.l1ght.samidare.client.model.Mesh261.quad(pose.last(),sink,face,shade*((tint>>16)&255)/255f,
+                            shade*((tint>>8)&255)/255f,shade*(tint&255)/255f,1,LightCoordsUtil.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+                }
+            }
         }
         pose.popPose();
     }
 
     private static PoseStack pose(Area a, float scale, float yaw, float pitch, float cx, float cy, float cz) {
         var pose = new PoseStack();
-        pose.translate(a.x + a.width * .5f, a.y + a.height * .51f, 400);
+        pose.translate(a.width * .5f, a.height * .51f, 400);
         pose.scale(scale, -scale, scale);
         pose.mulPose(Axis.XP.rotationDegrees(pitch));
         pose.mulPose(Axis.YP.rotationDegrees(yaw));
@@ -316,43 +311,45 @@ final class TerminalPreview {
         return pose;
     }
 
-    private static void withViewport(GuiGraphics gui, Area area, int height, Runnable render) {
-        gui.flush();
-        int density = TerminalGraphics.RASTER_SCALE;
-        RenderSystem.enableScissor(area.x * density, (height - area.y - area.height) * density, area.width * density, area.height * density);
-        RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
-        RenderSystem.enableDepthTest();
-        Lighting.setupFor3DItems();
-        try { render.run(); }
-        finally {
-            RenderSystem.disableScissor();
-            Lighting.setupFor3DItems();
-        }
+    private static void withViewport(GuiGraphicsExtractor gui, Area area, int height,
+                                     java.util.function.Consumer<TerminalSurface.Layer> render) {
+        gui.nextStratum();
+        gui.enableScissor(area.x, area.y, area.x + area.width, area.y + area.height);
+        try { render.accept(TerminalSurface.preview(gui, area.x, area.y, area.width, area.height)); }
+        finally { gui.disableScissor(); }
     }
 
-    private static void outline(Matrix4f pose, BlockPos at, GuideFace face) {
-        RenderSystem.disableDepthTest();
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        var line = Tesselator.getInstance().begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
-        float x = at.getX() - .015f, y = at.getY() + .012f, z = at.getZ() - .015f;
-        int ink = 0xffae3c27;
-        for (int dy = 0; dy <= 1; dy++) {
-            line.addVertex(pose, x, y + dy, z).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z).setColor(ink);
-            line.addVertex(pose, x, y + dy, z).setColor(ink);
-            line.addVertex(pose, x, y + dy, z + 1.03f).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z + 1.03f).setColor(ink);
-            line.addVertex(pose, x, y + dy, z + 1.03f).setColor(ink);
-            line.addVertex(pose, x + 1.03f, y + dy, z + 1.03f).setColor(ink);
-        }
-        BufferUploader.drawWithShader(line.buildOrThrow());
-        if (face != null) attachmentOutline(pose, face);
-        RenderSystem.enableDepthTest();
+    private static void edge(com.mojang.blaze3d.vertex.VertexConsumer out, Matrix4f pose,
+                             float x, float y, float z, float dx, float dz, int color) {
+        var a = pose.transformPosition(new Vector3f(x,y,z));
+        var b = pose.transformPosition(new Vector3f(x+dx,y,z+dz));
+        float sx = b.x-a.x, sy = b.y-a.y, length = (float)Math.hypot(sx,sy);
+        if (length < .02f) return;
+        float u = -.5f*sy/length, v = .5f*sx/length;
+        out.addVertex(a.x-u,a.y-v,0).setColor(color);
+        out.addVertex(a.x+u,a.y+v,0).setColor(color);
+        out.addVertex(b.x+u,b.y+v,0).setColor(color);
+        out.addVertex(b.x-u,b.y-v,0).setColor(color);
     }
 
-    private static void attachmentOutline(Matrix4f pose, GuideFace face) {
-        var ink = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+    private static void outline(GuiGraphicsExtractor gui, Area area, Matrix4f model, BlockPos at, GuideFace face) {
+        var pose = new Matrix4f().translate(area.x, area.y, 0).mul(model);
+        gui.nextStratum();
+        com.l1ght.samidare.client.Draw261.gui(gui,(unused,buffers) -> {
+            var line = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.debugQuads());
+            float x = at.getX() - .015f, y = at.getY() + .012f, z = at.getZ() - .015f;
+            int ink = 0xffae3c27;
+            for (int dy = 0; dy <= 1; dy++) {
+                edge(line,pose,x,y+dy,z,1.03f,0,ink);
+                edge(line,pose,x,y+dy,z,0,1.03f,ink);
+                edge(line,pose,x+1.03f,y+dy,z,0,1.03f,ink);
+                edge(line,pose,x,y+dy,z+1.03f,1.03f,0,ink);
+            }
+            if (face != null) attachmentOutline(pose, face, line);
+        });
+    }
+
+    private static void attachmentOutline(Matrix4f pose, GuideFace face, com.mojang.blaze3d.vertex.VertexConsumer ink) {
         // Work in terminal pixels so the mark remains legible at all zoom levels and render scales.
         for (int pass = 0; pass < 2; pass++) {
             int color = pass == 0 ? 0xfffff2d5 : GuideFace.INK;
@@ -370,7 +367,5 @@ final class TerminalPreview {
                 ink.addVertex(b.x - x, b.y - y, b.z).setColor(color);
             }
         }
-        var mesh = ink.build();
-        if (mesh != null) BufferUploader.drawWithShader(mesh);
     }
 }

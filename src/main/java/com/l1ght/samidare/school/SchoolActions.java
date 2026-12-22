@@ -11,7 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -51,26 +51,26 @@ public final class SchoolActions {
             if (old!=state) level.setBlock(q,state,b.spec.action()==Action.SWITCH ? Block.UPDATE_ALL : Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
     }
-    static ItemInteractionResult useItem(SchoolBlock b, ItemStack stack, BlockState state, Level level, BlockPos pos,
+    static InteractionResult useItem(SchoolBlock b, ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         Action action=b.spec.action();
         if (!stack.is(Items.GLASS_BOTTLE) || (action!=Action.WATER && action!=Action.BASIN))
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         var root=b.anchorPos(state,pos);
         if (action==Action.WATER) {
-            if (b.part(state)!=0 || b.pose(state).equals("pour")) return ItemInteractionResult.FAIL;
+            if (b.part(state)!=0 || b.pose(state).equals("pour")) return InteractionResult.FAIL;
             var local=hit.getLocation().subtract(Vec3.atLowerCornerOf(root)).scale(16);
             var point=SurfaceGeometry.unrotate(local,state.getValue(FACING).getOpposite());
-            if (SchoolCatalog.COLD_TAP.stream().noneMatch(box -> box.contains(point))) return ItemInteractionResult.FAIL;
+            if (SchoolCatalog.COLD_TAP.stream().noneMatch(box -> box.contains(point))) return InteractionResult.FAIL;
         }
         if (level instanceof ServerLevel world) {
             if (!allowed(b,world,root,state,player) || !player.mayUseItemAt(pos,hit.getDirection(),stack)
-                    || !flow(b,world,root,player)) return ItemInteractionResult.FAIL;
+                    || !flow(b,world,root,player)) return InteractionResult.FAIL;
             var filled=PotionContents.createItemStack(Items.POTION,Potions.WATER);
             player.setItemInHand(hand,ItemUtils.createFilledResult(stack,player,filled));
             sound(world,root,SoundEvents.BOTTLE_FILL,1.05f);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
     // No flood fill or persistent ticker. Validate the whole accessible run before changing any cell.
     private static final int MAX_TAPS=256;
@@ -272,7 +272,7 @@ public final class SchoolActions {
     public static void motion(ServerPlayer player) {
         if (!player.isAlive() || player.isSpectator()
                 || ((player.tickCount + player.getId()) & 7) != 0) return;
-        var level=player.serverLevel();
+        var level=player.level();
         var pos=player.blockPosition();
         // One loaded column, never a demand load. No BlockPos allocations on the no-lamp path.
         var chunk=level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);

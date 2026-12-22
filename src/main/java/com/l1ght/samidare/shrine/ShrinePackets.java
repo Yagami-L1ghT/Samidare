@@ -10,7 +10,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -80,15 +80,15 @@ public final class ShrinePackets {
         if (text.isBlank() || text.chars().filter(c -> c == '\n').count() > 5
                 || text.codePoints().anyMatch(c -> c == '§' || c != '\n' && (Character.isISOControl(c)
                 || Character.getType(c) == Character.FORMAT || Character.getType(c) == Character.SURROGATE))) {
-            player.displayClientMessage(Component.translatable("message.samidare.ema.invalid"), true);
+            player.sendOverlayMessage(Component.translatable("message.samidare.ema.invalid"));
             return;
         }
-        held.set(ShrineContent.WISH.get(), new ShrineItems.Wish(player.getUUID(), player.getGameProfile().getName(), text));
+        held.set(ShrineContent.WISH.get(), new ShrineItems.Wish(player.getUUID(), player.getGameProfile().name(), text));
         player.getInventory().setChanged();
-        player.displayClientMessage(Component.translatable("message.samidare.ema.written"), true);
+        player.sendOverlayMessage(Component.translatable("message.samidare.ema.written"));
     }
 
-    private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path); }
+    private static Identifier id(String path) { return Identifier.fromNamespaceAndPath(Samidare.MOD_ID, path); }
 
     private ShrinePackets() {}
 }

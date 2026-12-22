@@ -12,39 +12,39 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.ItemOverrides;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelState;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 /** The connected parts share their authored UVs in world and item models. */
 final class ParkEntranceModel implements LayeredModel {
     private static final Gson JSON = new Gson();
-    private static final ModelProperty<List<BakedQuad>> GEOMETRY = new ModelProperty<>();
+    private static final ModelProperty<List<SceneQuad>> GEOMETRY = new ModelProperty<>();
     private static final String[] SIDES = {"north", "east", "south", "west"};
     private static final String[] CORNERS = {"ne", "se", "sw", "nw"};
 
     record Source(String kind, int textureCount, Map<String,float[][]> parts, int[] leaves, int[] inner) {
-        public BakedModel bake(net.minecraft.client.renderer.block.model.BlockModel context, ModelBaker baker,
+        public SceneModel bake(net.minecraft.client.resources.model.ResolvedModel context, ModelBaker baker,
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var tiles = new TextureAtlasSprite[textureCount];
-            for (int i = 0; i < tiles.length; i++) tiles[i] = sprites.apply(context.getMaterial("tile" + i));
-            return new ParkEntranceModel(this, tiles, sprites.apply(context.getMaterial("particle")),
-                    context.getTransforms(), overrides);
+            for (int i = 0; i < tiles.length; i++) tiles[i] = sprites.apply(context.getTopTextureSlots().getMaterial("tile" + i));
+            return new ParkEntranceModel(this, tiles, sprites.apply(context.getTopTextureSlots().getMaterial("particle")),
+                    context.getTopTransforms(), overrides);
         }
     }
 
@@ -55,8 +55,8 @@ final class ParkEntranceModel implements LayeredModel {
     private final ItemTransforms transforms;
     private final ItemOverrides overrides;
     private final boolean cutout;
-    private final List<BakedQuad> held;
-    private final Map<Part,List<BakedQuad>> parts = new ConcurrentHashMap<>();
+    private final List<SceneQuad> held;
+    private final Map<Part,List<SceneQuad>> parts = new ConcurrentHashMap<>();
 
     private ParkEntranceModel(Source source, TextureAtlasSprite[] tiles, TextureAtlasSprite particle,
             ItemTransforms transforms, ItemOverrides overrides) {
@@ -66,7 +66,7 @@ final class ParkEntranceModel implements LayeredModel {
         this.transforms = transforms;
         this.overrides = overrides;
         cutout = source.kind.equals("planter");
-        var shape = new ArrayList<BakedQuad>();
+        var shape = new ArrayList<SceneQuad>();
         switch (source.kind) {
             case "planter" -> planter(shape, 0, RandomSource.create(3));
             case "rail" -> rail(shape, 0, false, 0);
@@ -77,7 +77,7 @@ final class ParkEntranceModel implements LayeredModel {
 
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData incoming) {
-        var shape = new ArrayList<BakedQuad>();
+        var shape = new ArrayList<SceneQuad>();
         if (state.getBlock() instanceof ParkShrubPlanterBlock planter) {
             planter(shape, planter.connections(level, pos), RandomSource.create(Mth.getSeed(pos)));
         } else if (state.getBlock() instanceof ParkAccessRailBlock) {
@@ -96,7 +96,7 @@ final class ParkEntranceModel implements LayeredModel {
         return incoming.derive().with(GEOMETRY, List.copyOf(shape)).build();
     }
 
-    private void planter(List<BakedQuad> shape, int mask, RandomSource random) {
+    private void planter(List<SceneQuad> shape, int mask, RandomSource random) {
         add(shape, "body", 0, false, 0);
         int variety = random.nextInt(source.leaves.length) + source.leaves.length * random.nextInt(source.inner.length);
         add(shape, "crown_" + mask, 0, false, variety);
@@ -123,18 +123,18 @@ final class ParkEntranceModel implements LayeredModel {
         }
     }
 
-    private void rail(List<BakedQuad> shape, int turns, boolean mirror, int links) {
+    private void rail(List<SceneQuad> shape, int turns, boolean mirror, int links) {
         add(shape, "rail_post", turns, mirror, 0);
         add(shape, (links & 1) != 0 ? "rail_front" : "rail_front_end", turns, mirror, 0);
         add(shape, (links & 2) != 0 ? "rail_rear" : "rail_rear_end", turns, mirror, 0);
     }
 
-    private void add(List<BakedQuad> shape, String part, int turns, boolean mirror, int variant) {
+    private void add(List<SceneQuad> shape, String part, int turns, boolean mirror, int variant) {
         shape.addAll(parts.computeIfAbsent(new Part(part, turns, mirror, variant), this::bakePart));
     }
 
-    private List<BakedQuad> bakePart(Part key) {
-        var out = new ArrayList<BakedQuad>();
+    private List<SceneQuad> bakePart(Part key) {
+        var out = new ArrayList<SceneQuad>();
         for (float[] quad : source.parts.get(key.name())) {
             int tile = (int)quad[0];
             if (cutout && tile == source.leaves[0]) tile = source.leaves[key.variation() % source.leaves.length];
@@ -160,7 +160,7 @@ final class ParkEntranceModel implements LayeredModel {
             normal.normalize();
             var baker = new MeshBuilder4();
             baker.setSprite(sprite);
-            baker.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
+            baker.setDirection(Direction.getApproximateNearest(normal.x, normal.y, normal.z));
             baker.setTintIndex(-1);
             baker.setShade(true);
             baker.setHasAmbientOcclusion(key.name().equals("body"));
@@ -177,9 +177,9 @@ final class ParkEntranceModel implements LayeredModel {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         if (side != null) return List.of();
-        List<BakedQuad> shape = data.get(GEOMETRY);
+        List<SceneQuad> shape = data.get(GEOMETRY);
         if (shape != null) return shape;
         if (state == null || cutout || source.kind.equals("rail")) return held;
         int turns = Shape.rotY(state.getValue(FacingBlock.FACING)) / 90;
@@ -187,15 +187,15 @@ final class ParkEntranceModel implements LayeredModel {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random) {
         return getQuads(state, side, random, ModelData.EMPTY, null);
     }
 
     @Override public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
-        return ChunkRenderTypeSet.of(cutout ? RenderType.cutout() : RenderType.solid());
+        return ChunkRenderTypeSet.of(cutout ? net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock() : net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock());
     }
     @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) {
-        return List.of(cutout ? Sheets.cutoutBlockSheet() : Sheets.solidBlockSheet());
+        return List.of(cutout ? Sheets.cutoutBlockSheet() : Sheets.cutoutBlockSheet());
     }
     @Override public boolean useAmbientOcclusion() { return true; }
     @Override public boolean isGui3d() { return true; }

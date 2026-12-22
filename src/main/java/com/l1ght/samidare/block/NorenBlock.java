@@ -51,10 +51,10 @@ public class NorenBlock extends FacingBlock {
 
     public static InteractionResult cycle(BlockState s, Level level, BlockPos pos, Player player) {
         if (!player.isShiftKeyDown() || !player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.setBlock(pos, s.setValue(Props.HANG, s.getValue(Props.HANG).next()), UPDATE_ALL);
             level.playSound(null, pos, s.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 1);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 }

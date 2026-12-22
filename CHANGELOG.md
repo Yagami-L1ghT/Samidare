@@ -4,6 +4,8 @@
 
 ## Added
 
+- Minecraft 26.1 builds for Fabric and NeoForge (Java 25). Trains are static on 26.1.
+
 - **Homes:** entryway storage, slippers, kitchen cabinets, appliances, a bath controller, bunk beds and a folding futon. The two bunks can be used separately. Fold the futon away in the morning to free up the floor.
 - **Offices and high-rises:** two-by-three top-hung windows, curtain wall framing, lobby furniture, workstations, meeting booths and office equipment. Right-click a window with an empty hand to open it, or sneak and right-click to open a connected row.
 - **Shopping streets:** covered walkways, shop windows, bakeries, supermarkets, drugstores, bookshops, ramen counters and commercial kitchens. Add a cinema, karaoke rooms, bowling lanes or a twin-screen rhythm cabinet to the next floor.
@@ -17,6 +19,8 @@
 - Reworked models, pixel textures and inventory views across kitchens, furniture, schools, public services, roads, signs and railways. Trimmed unused texture space without downscaling the artwork. Updated the optional LabPBR pack to match.
 
 ## Fixed
+
+- On Fabric 1.21.1, some modpacks could show missing textures on composite blocks in the inventory and in the world.
 
 - Connected corridor sinks now run together and keep their continuous rim while water is flowing.
 - Twin-tube and ceiling lights respond correctly to manual switching and redstone. The water dispenser now fills bottles at the blue cold-water button.
@@ -39,109 +43,11 @@
 
 | Minecraft | Java | NeoForge | Fabric |
 | --- | --- | --- | --- |
+| 26.1 | 25 | `samidare-0.1.8-neoforge-26.1.jar` | `samidare-0.1.8-fabric-26.1.jar` |
 | 1.21.1 | 21 | `samidare-0.1.8-neoforge-1.21.1.jar` | `samidare-0.1.8-fabric-1.21.1.jar` |
 | 1.20.4 | 17 | `samidare-0.1.8-neoforge-1.20.4.jar` | `samidare-0.1.8-fabric-1.20.4.jar` |
 | 1.20.1 | 17 | `samidare-0.1.8-neoforge-1.20.1.jar` | `samidare-0.1.8-fabric-1.20.1.jar` |
 
-- **Materials:** replace the old resource pack with `Samidare-LabPBR-0.1.8.zip` in `resourcepacks/`. Enable it with a LabPBR-compatible shader. All six builds use the same ZIP. Do not mix this texture layout with an older Samidare pack.
+- **26.1:** use NeoForge 26.1.0.19-beta or Fabric Loader 0.20.1 with Fabric API 0.145.1+26.1. These files target 26.1, not 26.1.x. [Fabric source](https://github.com/Yagami-L1ghT/Samidare/tree/fabric-26.1) · [NeoForge source](https://github.com/Yagami-L1ghT/Samidare/tree/neoforge-26.1) · [Updated Fabric 1.21.1 source](https://github.com/Yagami-L1ghT/Samidare/tree/fabric-1.21.1).
+- **Materials:** replace the old resource pack with `Samidare-LabPBR-0.1.8.zip` in `resourcepacks/`. Enable it with a LabPBR-compatible shader. This ZIP covers 1.20.1, 1.20.4 and 1.21.1. For Minecraft 26.1 use `Samidare-LabPBR-0.1.8-26.1.zip` instead. Do not mix this texture layout with an older Samidare pack.
 - **Trains:** static trains are included in all builds. For driveable trains use NeoForge 1.21.1 with Create 6.0.9, NeoForge 1.20.1 with Create 6.0.8, or Fabric 1.20.1 with Create Fabric 6.0.8.1.
-
----
-
-# Samidare 0.1.7
-
-**Hang a satchel from a desk, sketch the seating plan on the blackboard, then mark out the courts for sports day.** Samidare 0.1.7 adds **82 blocks** and brings freehand drawing and a new text editor to existing boards.
-
-Available for **Fabric and NeoForge on Minecraft 1.20.1, 1.20.4 and 1.21.1**. [Choose your file](#installation)
-
-## Classrooms, corridors and the gym
-
-- Added sliding classroom doors, transom windows, a teacher’s desk, a wall clock, a corner TV, a PA speaker, air conditioners and a retractable projection screen. Hang a satchel on either side of an existing student desk and leave the top free for books and stationery.
-- Build fabric curtains one block at a time. Two panels can meet in the middle and still open independently in opposite directions.
-- Added corridor noticeboards, sinks, a water dispenser, motion-activated lights, cleaning supplies, cafeteria fixtures and washroom fittings. Use a glass bottle at a sink or the dispenser’s cold tap to fill it.
-- Set up a **3 × 5 table tennis table** with separate paddles and balls. Added folding hoops, bleachers, vaulting boxes, mats, ball carts, equipment lockers and racks, hurdles, goals, nets and track surfaces. The folding hoop and projection screen also respond to redstone.
-
-## Draw your own courts and running tracks
-
-Hold **Court Line** in your main hand and press **V** by default to open the guide. **Shift + scroll** cycles through the tools.
-
-- Right-click two points for a straight line, three for an arc, or a center and a point on the rim for a circle. Copy a straight or curved line into up to eight parallel lanes at a time.
-- Adjust line width and snapping. Crossings stay flat, and you can erase one stroke without removing the other. Left-click to step back one point or press **Ctrl+Z** to undo.
-- Paint on continuous, level runs of maple sports flooring, gym slabs, red or blue track and cushioned surfacing. Removing one floor block clears only the paint on that block. The original block-by-block tool is still available in the guide.
-
-## Hand-drawn boards, lettering and menu curtains
-
-- Right-click a classroom blackboard, standing board or connected blackboard/whiteboard with an empty hand. Switch between writing and drawing without losing either layer. Freehand drawing includes **15 colors, five brush sizes, undo, redo and clear**. Clearing the drawing leaves the writing alone.
-- The editor now previews the finished layout. Long text wraps and scales to fit on boards, so lines no longer disappear after the first few rows. Writing boards accept up to **2,048 characters** and writable menu boards and flat signs up to **512**.
-- Supported surfaces offer alignment, letter and line spacing, bold, italic and underline. Choose the game font or one of four bundled display styles: Gothic, Mincho, Handwritten or JPN Pixel. The input field keeps your usual game font. Existing writing is preserved; table numbers still take just one or two digits.
-- Added **Ivory and Indigo Menu Noren**. Give each hanging panel a vertical name and an optional price. Leave the prices blank for a simple shop sign. Sneak and right-click to change the mounting position.
-
-## Performance and fixes
-
-- Reduced client memory use when entering a world, reloading resources and browsing large numbers of models. Reduced unnecessary work at chunk borders and around sensor lights.
-- Removed unused texture space without downscaling the artwork. Updated the optional LabPBR pack to match the new layout and campus materials.
-- Fixed occupied swing seats sometimes staying still in long-running worlds or after a client lost the seat’s occupied state.
-- Fixed clipped board text and improved spacing on signs, menus and direction boards. Drawings and text now save together, with a warning if another player changed the board during editing.
-
-## Installation
-
-**Back up your world first.** Keep your Minecraft version and loader. Replace the previous Samidare JAR with **one** matching file in `mods/` on the server and all clients. Fabric requires **Fabric API**.
-
-| Minecraft | Java | NeoForge | Fabric |
-| --- | --- | --- | --- |
-| 1.21.1 | 21 | `samidare-0.1.7-neoforge-1.21.1.jar` | `samidare-0.1.7-fabric-1.21.1.jar` |
-| 1.20.4 | 17 | `samidare-0.1.7-neoforge-1.20.4.jar` | `samidare-0.1.7-fabric-1.20.4.jar` |
-| 1.20.1 | 17 | `samidare-0.1.7-neoforge-1.20.1.jar` | `samidare-0.1.7-fabric-1.20.1.jar` |
-
-- **Materials:** replace the old resource pack with `Samidare-LabPBR-0.1.7.zip` in `resourcepacks/`. Enable it with a LabPBR-compatible shader. All six builds use the same ZIP. Do not mix this texture layout with an older Samidare pack.
-- **Trains:** static trains are included in all builds. For driveable trains use NeoForge 1.21.1 with Create 6.0.9, NeoForge 1.20.1 with Create 6.0.8, or Fabric 1.20.1 with Create Fabric 6.0.8.1.
-
----
-
-# Samidare 0.1.6
-
-**Set a table for two, right down to the spoons.** Place a cream soda, a pudding and a little `07` sign on the same café table. Pick up the spoon without disturbing anything else.
-
-Available for **Fabric and NeoForge on Minecraft 1.20.1, 1.20.4 and 1.21.1**. [Choose your file](#installation)
-
-## Tables and decorations
-
-- Added **15 tables and counters** across six designs: window counters, single-pedestal café tables, low writing desks, art-room worktables, kitchen islands and record cabinets.
-- Added **68 tabletop decorations**, including color and material variants. Mix coffee cups, cream sodas, desserts, books, stationery, glass vases, miniature vending machines and model trains on one surface.
-- Aim at a free spot and right-click to place a decoration. **Left-click** it to pick up just that piece. **Sneak and right-click with an empty hand** to rotate it in place.
-- Open a drawer, turn the pages of a book or change the records on display. Right-click a table number with an empty hand to enter one or two digits. Leading zeroes are kept.
-- Item tooltips now identify compatible surfaces and decorations. Existing desks and counters work too. Devices such as desk fans and turntables now sit flush on supported low surfaces.
-
-## Placement preview and settings
-
-- Decorations and supported multiblock structures show a translucent preview. Press **V** by default to rotate it. Red means the placement is blocked. Ordinary blocks do not show a preview.
-- Open **`/samidareconfig`** to toggle previews, simplify distant tree crowns and bridge details, set the full-detail distance or reduce detail on distant devices.
-- Single-player world owners and server operators can switch copper exchange on or off without restarting. One copper ingot buys 16 Samidare coins when enabled. Switching it off does not affect existing balances.
-
-## Rendering and performance
-
-- Reduced memory use during startup and resource reloads. Inventory models are built as needed, and street models no longer load long lists of unused textures.
-- Reduced hidden faces on paving, glass and street trees. Improved rendering of stacked glass, road markings and animated devices. These improvements also apply with distant detail (LOD) turned off.
-- Updated the optional LabPBR resource pack for the new furniture and decorations.
-
-## Fixes
-
-- **Fabric 1.21.1:** fixed a model-loading conflict that could turn doors, ATMs, arcade cabinets and kitchen furniture into black-and-purple placeholders both in the world and in the Creative inventory. The fix is built in. No separate patch is needed.
-- Fixed unnecessary connection updates at chunk boundaries that could stall the server while nearby chunks were loading. Ramp rails can be removed without breaking the ramp.
-- Improved compatibility with EntityCulling for moving parts such as swing seats, rocking rides and claw machine claws.
-- Fixed blocked passages between cars on two Shinkansen models.
-- Improved turntable artwork loading and MP3 screen rendering. Nearby players can hear supported NetMusic records with a NetEase track ID without each starting playback. Other external audio links still require the listener’s permission.
-
-## Installation
-
-**Back up your world first.** Replace the old JAR with **one** matching file in `mods/` on both the server and all clients. Remove any old Samidare hotfix or model checker. For an existing save, keep the same Minecraft version and loader. Fabric also requires **Fabric API**.
-
-| Minecraft | Java | NeoForge | Fabric |
-| --- | --- | --- | --- |
-| 1.21.1 | 21 | `samidare-0.1.6-neoforge-1.21.1.jar` | `samidare-0.1.6-fabric-1.21.1.jar` |
-| 1.20.4 | 17 | `samidare-0.1.6-neoforge-1.20.4.jar` | `samidare-0.1.6-fabric-1.20.4.jar` |
-| 1.20.1 | 17 | `samidare-0.1.6-neoforge-1.20.1.jar` | `samidare-0.1.6-fabric-1.20.1.jar` |
-
-- **Trains:** all builds include static trains. For driveable trains use NeoForge 1.21.1 with Create 6.0.9, NeoForge 1.20.1 with Create 6.0.8, or Fabric 1.20.1 with Create Fabric 6.0.8.1. Fabric 1.21.1 does not include native Create train controls.
-- **Music:** vanilla discs work without extra mods. Linked records require a compatible NetMusic build.
-- **Materials:** put `Samidare-LabPBR-0.1.6.zip` in `resourcepacks/` and enable it with a LabPBR-compatible shader. The same ZIP works across all six builds.

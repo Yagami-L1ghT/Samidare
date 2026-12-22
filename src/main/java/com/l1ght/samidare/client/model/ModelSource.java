@@ -20,5 +20,4 @@ public interface ModelSource {
 
     void samidare$setJson(JsonObject source);
     JsonObject samidare$json();
-    BlockModel samidare$parent();
 }

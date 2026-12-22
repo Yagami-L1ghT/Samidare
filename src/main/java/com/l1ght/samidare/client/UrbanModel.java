@@ -19,30 +19,30 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.ItemOverrides;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
+import com.l1ght.samidare.client.model.SceneModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelState;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 final class UrbanModel implements LayeredModel {
     private static final ModelProperty<List<UrbanCell.Draw>> GEOMETRY = new ModelProperty<>();
-    private static final List<RenderType> WORLD = List.of(RenderType.solid(), RenderType.cutout(), RenderType.translucent());
-    private static final List<RenderType> PAINT = List.of(RenderType.solid(), RenderType.cutoutMipped(), RenderType.translucent());
-    private static final List<RenderType> ITEM = List.of(Sheets.solidBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
+    private static final List<RenderType> WORLD = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock());
+    private static final List<RenderType> PAINT = List.of(net.minecraft.client.renderer.rendertype.RenderTypes.solidMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.cutoutMovingBlock(), net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock());
+    private static final List<RenderType> ITEM = List.of(Sheets.cutoutBlockSheet(), Sheets.cutoutBlockSheet(), Sheets.translucentItemSheet());
     private static final ModelProperty<Integer> MASONRY_PHASE = new ModelProperty<>();
     private static final ModelProperty<Integer> FASCIA_SEAMS = new ModelProperty<>();
     private static final ModelProperty<Integer> GLASS_CAPS = new ModelProperty<>();
@@ -70,7 +70,7 @@ final class UrbanModel implements LayeredModel {
     }
 
     record Source(String family) {
-        public BakedModel bake(net.minecraft.client.renderer.block.model.BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
+        public SceneModel bake(net.minecraft.client.resources.model.ResolvedModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> sprites,
                                ModelState state, ItemOverrides overrides) {
             boolean street = StreetKit.blocks().containsKey(family);
             var geometry = street ? Assets.STREET : Assets.GEOMETRY;
@@ -86,14 +86,14 @@ final class UrbanModel implements LayeredModel {
                 needed.set(0, pages.length);
             }
             for (int i = needed.nextSetBit(0); i >= 0; i = needed.nextSetBit(i+1)) {
-                pages[i] = sprites.apply(context.getMaterial("page" + i));
+                pages[i] = sprites.apply(context.getTopTextureSlots().getMaterial("page" + i));
             }
-            return new UrbanModel(family, pages, sprites.apply(context.getMaterial("particle")), context.getTransforms(), overrides);
+            return new UrbanModel(family, pages, sprites.apply(context.getTopTextureSlots().getMaterial("particle")), context.getTopTransforms(), overrides);
         }
     }
 
-    private record Mesh(List<BakedQuad> solid, List<BakedQuad> cutout, List<BakedQuad> transparent, List<BakedQuad> all) {
-        List<BakedQuad> at(int layer) {
+    private record Mesh(List<SceneQuad> solid, List<SceneQuad> cutout, List<SceneQuad> transparent, List<SceneQuad> all) {
+        List<SceneQuad> at(int layer) {
             return switch (layer) {
                 case 0 -> solid;
                 case 1 -> cutout;
@@ -109,7 +109,7 @@ final class UrbanModel implements LayeredModel {
     private final ItemOverrides overrides;
     private final MeshPool meshes;
     private final boolean glassCorner, graded;
-    private record Inventory(Mesh mesh, List<RenderType> layers, List<BakedModel> passes) {}
+    private record Inventory(Mesh mesh, List<RenderType> layers, List<SceneModel> passes) {}
     private final int[][] itemCells;
     private volatile Inventory inventory;
     private final List<RenderType> worldLayers;
@@ -165,10 +165,10 @@ final class UrbanModel implements LayeredModel {
         String defaultRecipe = family + '/' + spec.defaultState();
         var source = UrbanParts.recipe(heldRecipe == null ? defaultRecipe : heldRecipe);
         overrides = heldRecipe == null ? new ItemOverrides() {
-            private final Map<String, BakedModel> variants = new ConcurrentHashMap<>();
+            private final Map<String, SceneModel> variants = new ConcurrentHashMap<>();
 
             @Override
-            public BakedModel resolve(BakedModel model, ItemStack stack, ClientLevel level, LivingEntity entity, int seed) {
+            public SceneModel resolve(SceneModel model, ItemStack stack, ClientLevel level, LivingEntity entity, int seed) {
                 String key = UrbanBlock.recipeFrom(stack);
                 var part = UrbanParts.recipe(key);
                 if (part == null || !family.equals(part.family()) || defaultRecipe.equals(key)) {
@@ -189,8 +189,8 @@ final class UrbanModel implements LayeredModel {
             if (inventory == null) {
                 var mesh = item(itemCells);
                 var layers = itemLayers(mesh);
-                List<BakedModel> passes = layers.size() > 1
-                        ? layers.stream().<BakedModel>map(layer -> new ItemLayer(this, layer, mesh.at(ITEM.indexOf(layer)))).toList()
+                List<SceneModel> passes = layers.size() > 1
+                        ? layers.stream().<SceneModel>map(layer -> new ItemLayer(this, layer, mesh.at(ITEM.indexOf(layer)))).toList()
                         : List.of(this);
                 inventory = new Inventory(mesh, layers, passes);
             }
@@ -254,7 +254,7 @@ final class UrbanModel implements LayeredModel {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType layer) {
         if (state == null) return side == null ? inventory().mesh.at(layer == null ? -1 : ITEM.indexOf(layer)) : List.of();
         int index = layer == null ? -1 : worldLayers.indexOf(layer);
         if (layer != null && index < 0) return List.of();
@@ -278,19 +278,19 @@ final class UrbanModel implements LayeredModel {
             }
             if (ApartmentFinish.accepts(state)) return RoofWallModel.finishApartment(quads, data);
             String marker = block.wallSkin();
-            return marker != null && RoofWallModel.hasSupport(data) && layer != RenderType.translucent()
+            return marker != null && RoofWallModel.hasSupport(data) && layer != net.minecraft.client.renderer.rendertype.RenderTypes.translucentMovingBlock()
                     ? RoofWallModel.inheritWindowWall(quads, data, marker) : quads;
         }
         if (side != null && (!side.getAxis().isHorizontal() || !RoofWallModel.hasSupport(data))) return List.of();
         var pieces = data.get(GEOMETRY);
         if (pieces == null || pieces.isEmpty()) return List.of();
         if (pieces.size() == 1) return RoofWallModel.inheritGeneral(bake(pieces.getFirst()).at(index), data, side);
-        var quads = new ArrayList<BakedQuad>();
+        var quads = new ArrayList<SceneQuad>();
         for (var draw : pieces) quads.addAll(bake(draw).at(index));
         return RoofWallModel.inheritGeneral(quads, data, side);
     }
 
-    private static boolean coveredCanopyFace(BakedQuad quad, boolean roof, int seams) {
+    private static boolean coveredCanopyFace(SceneQuad quad, boolean roof, int seams) {
         var side = quad.getDirection();
         if (side.getAxis().isVertical() || !roof && (seams & 1 << side.get2DDataValue()) == 0) return false;
         int index = side.getAxis() == Direction.Axis.X ? 0 : 2;
@@ -309,7 +309,7 @@ final class UrbanModel implements LayeredModel {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random) {
         return getQuads(state, side, random, ModelData.EMPTY, null);
     }
 
@@ -332,23 +332,23 @@ final class UrbanModel implements LayeredModel {
     // assembly for every type paints translucent and cutout faces as solid first.
     private static final class ItemLayer extends BakedModelWrapper<UrbanModel> {
         private final List<RenderType> type;
-        private final List<BakedQuad> faces;
-        ItemLayer(UrbanModel parent, RenderType type, List<BakedQuad> faces) {
+        private final List<SceneQuad> faces;
+        ItemLayer(UrbanModel parent, RenderType type, List<SceneQuad> faces) {
             super(parent);
             this.type = List.of(type);
             this.faces = faces;
         }
         @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) { return type; }
-        @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+        @Override public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random) {
             return side == null ? faces : List.of();
         }
-        @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random,
+        @Override public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random,
                                                   ModelData data, RenderType layer) {
             return side == null && (layer == null || type.contains(layer)) ? faces : List.of();
         }
     }
 
-    @Override public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) { return inventory().passes; }
+    @Override public List<SceneModel> getRenderPasses(ItemStack stack, boolean fabulous) { return inventory().passes; }
     @Override public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) { return inventory().layers; }
     @Override public boolean useAmbientOcclusion() { return street; }
     @Override public boolean isGui3d() { return true; }
@@ -473,7 +473,7 @@ final class UrbanModel implements LayeredModel {
         var sprite = sprites[atlas];
         var builder = out.consumer;
         builder.setSprite(sprite);
-        builder.setDirection(Direction.getNearest(normal.x, normal.y, normal.z));
+        builder.setDirection(Direction.getApproximateNearest(normal.x, normal.y, normal.z));
         builder.setTintIndex(-1);
         builder.setShade(true);
         builder.setHasAmbientOcclusion(street && page.layer() == 0);
@@ -491,7 +491,7 @@ final class UrbanModel implements LayeredModel {
         final Vector3f normal = new Vector3f();
         // bakeQuad clones and clears this consumer's vertex buffer after each completed quad.
         final MeshBuilder4 consumer = new MeshBuilder4();
-        final List<List<BakedQuad>> layers = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        final List<List<SceneQuad>> layers = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         Mesh finish() {
             var solid = List.copyOf(layers.get(0));
             var cutout = List.copyOf(layers.get(1));

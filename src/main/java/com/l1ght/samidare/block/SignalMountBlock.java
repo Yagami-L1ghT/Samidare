@@ -52,14 +52,14 @@ public class SignalMountBlock extends FacingBlock {
         if (!mountable || !player.isCreative() || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             BlockState pole = SamidareContent.BLOCKS_BY_ID.get("road_signal_pole").get().defaultBlockState()
                     .setValue(FACING, state.getValue(FACING));
             level.setBlockAndUpdate(pos, pole);
             var sound = pole.getSoundType();
             level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     public static final class Pole extends FacingBlock {

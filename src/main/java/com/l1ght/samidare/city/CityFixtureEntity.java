@@ -70,7 +70,7 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     public void trackClientMount(int slot, FurnitureSeat mount) {
-        if (slot < 0 || slot > 1 || level == null || !level.isClientSide) return;
+        if (slot < 0 || slot > 1 || level == null || !level.isClientSide()) return;
         if (mount.isVehicle()) {
             if (trackedMounts == null) trackedMounts = new int[2];
             trackedMounts[slot] = mount.getId();
@@ -125,7 +125,7 @@ public final class CityFixtureEntity extends BlockEntity {
 
     private void changed(boolean rebuildAll) {
         setChanged();
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         BlockState state = getBlockState();
         level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
         if (rebuildAll && state.getBlock() instanceof CityFixtureBlock block) {
@@ -139,8 +139,10 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.saveAdditional(tag, lookup);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
         var fields = new ListTag();
         text.forEach(value -> fields.add(StringTag.valueOf(value)));
         if (!fields.isEmpty()) tag.put("fields", fields);
@@ -149,21 +151,23 @@ public final class CityFixtureEntity extends BlockEntity {
         tag.putLong("right_hit", rightHit);
         tag.putString("previous_pose", previousPose);
         tag.putLong("transition_start", transitionStart);
+    } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.loadAdditional(tag, lookup);
-        var fields = tag.getList("fields", Tag.TAG_STRING);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
+        var fields = tag.getListOrEmpty("fields");
         var values = new ArrayList<String>(fields.size());
-        for (int i = 0; i < fields.size(); i++) values.add(fields.getString(i));
+        for (int i = 0; i < fields.size(); i++) values.add(fields.getStringOr(i, ""));
         text = List.copyOf(values);
-        revision = tag.getInt("revision");
-        leftHit = tag.getLong("left_hit");
-        rightHit = tag.getLong("right_hit");
-        previousPose = tag.getString("previous_pose");
-        transitionStart = tag.getLong("transition_start");
-        if (tag.contains("seats")) seats = tag.getInt("seats");
+        revision = tag.getIntOr("revision", 0);
+        leftHit = tag.getLongOr("left_hit", 0L);
+        rightHit = tag.getLongOr("right_hit", 0L);
+        previousPose = tag.getStringOr("previous_pose", "");
+        transitionStart = tag.getLongOr("transition_start", 0L);
+        if (tag.contains("seats")) seats = tag.getIntOr("seats", 0);
         refreshClient();
     }
 
@@ -180,7 +184,7 @@ public final class CityFixtureEntity extends BlockEntity {
     }
 
     private void refreshClient() {
-        if (level == null || !level.isClientSide) return;
+        if (level == null || !level.isClientSide()) return;
         if (level == null || !(getBlockState().getBlock() instanceof CityFixtureBlock block) || !block.spec().editable()) return;
         for (BlockPos pos : block.cells(getBlockState(), worldPosition)) {
             BlockState state = level.getBlockState(pos);

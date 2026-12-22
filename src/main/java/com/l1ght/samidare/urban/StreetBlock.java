@@ -19,7 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -186,7 +186,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation261, boolean moved) {
         if (cyclesSignal() && level instanceof ServerLevel server && state.getValue(RoadSignalBlock.WIRED)) {
             BlockPos root = anchorPos(state, pos);
             if (level.hasChunkAt(root) && level.getBlockState(root).is(this)) refreshSignal(server, root, level.getBlockState(root));
@@ -209,13 +209,13 @@ public final class StreetBlock extends MultiBlock {
     boolean superseded() { return spec.successor() != null; }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        if (!superseded()) return super.getCloneItemStack(level, pos, state);
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+        if (!superseded()) return super.getCloneItemStack(level, pos, state, includeData);
         return successorItem();
     }
 
     ItemStack successorItem() {
-        return new ItemStack(BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath(
                 "samidare", spec.successor())));
     }
 
@@ -666,7 +666,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     private static boolean transformerBelow(BlockGetter level, BlockPos pos, Direction facing) {
-        for (var at = pos.below(); at.getY() >= level.getMinBuildHeight(); at = at.below()) {
+        for (var at = pos.below(); at.getY() >= level.getMinY(); at = at.below()) {
             var state = level.getBlockState(at);
             if (!(state.getBlock() instanceof StreetBlock pole) || state.getValue(FACING) != facing
                     || !pole.spec.mount().equals("utility_shaft")) return false;
@@ -676,7 +676,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     private static void refreshPoleHead(Level level, BlockPos pos) {
-        for (var at = pos.above(); at.getY() < level.getMaxBuildHeight(); at = at.above()) {
+        for (var at = pos.above(); at.getY() < (level.getMaxY() + 1); at = at.above()) {
             if (!level.hasChunkAt(at) || !(level.getBlockState(at).getBlock() instanceof StreetBlock pole)
                     || !pole.hasForm("transformer")) return;
             level.scheduleTick(at, pole, 1);
@@ -749,8 +749,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
-                                     BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         if (cyclesSignal()) {
             var front = state.getValue(FACING);
             boolean detached = spec.mount().equals("signal_head")
@@ -760,7 +759,7 @@ public final class StreetBlock extends MultiBlock {
         }
         if (member(state).index() != 0) {
             if (spec.mount().equals("signal_head") && !canSurvive(state, level, pos)) {
-                level.scheduleTick(anchorPos(state, pos), this, 1);
+                ticks261.scheduleTick(anchorPos(state, pos), this, 1);
             }
             return connectsTallWindow() || spec.mount().equals("exterior_flight") ? connect(state, level, pos) : state;
         }
@@ -771,7 +770,7 @@ public final class StreetBlock extends MultiBlock {
                  "utility_service", "utility_stay", "utility_stay_ground", "yard_gate" -> true;
             default -> false;
         })) {
-            level.scheduleTick(pos, this, 1);
+            ticks261.scheduleTick(pos, this, 1);
             return state;
         }
         return connect(state, level, pos);
@@ -780,12 +779,12 @@ public final class StreetBlock extends MultiBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moving) {
         super.onPlace(state, level, pos, previous, moving);
-        if (!level.isClientSide && cyclesSignal() && !previous.is(this)) level.scheduleTick(pos, this, 1);
-        if (!level.isClientSide && isFascia() && !previous.is(this)) scheduleFasciaNeighbors(level, pos, state);
+        if (!level.isClientSide() && cyclesSignal() && !previous.is(this)) level.scheduleTick(pos, this, 1);
+        if (!level.isClientSide() && isFascia() && !previous.is(this)) scheduleFasciaNeighbors(level, pos, state);
         if (!previous.is(this) && isDoorLanding() && level instanceof ServerLevel server && server.getServer().isSameThread()) {
             PanelChunkRefresh.of(server).landing(pos, true);
         }
-        if (!level.isClientSide && !previous.is(this)) {
+        if (!level.isClientSide() && !previous.is(this)) {
             UtilityStay.scheduleLower(level, pos, state);
             if (isUtilityPoleSection(state)) UtilityStay.scheduleAttachments(level, pos);
             if (spec.mount().equals("utility_shaft")) refreshPoleHead(level, pos);
@@ -793,13 +792,13 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        super.onRemove(state, level, pos, replacement, moving);
-        if (!level.isClientSide && isFascia() && !replacement.is(this)) scheduleFasciaNeighbors(level, pos, state);
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        super.samidare$removed(state, level, pos, replacement, moving);
+        if (!level.isClientSide() && isFascia() && !replacement.is(this)) scheduleFasciaNeighbors(level, pos, state);
         if (!replacement.is(this) && isDoorLanding() && level instanceof ServerLevel server && server.getServer().isSameThread()) {
             PanelChunkRefresh.of(server).landing(pos, false);
         }
-        if (!level.isClientSide && !replacement.is(this)) {
+        if (!level.isClientSide() && !replacement.is(this)) {
             UtilityStay.scheduleLower(level, pos, state);
             if (isUtilityPoleSection(state)) UtilityStay.scheduleAttachments(level, pos);
             if (spec.mount().equals("utility_shaft")) refreshPoleHead(level, pos);
@@ -1074,13 +1073,13 @@ public final class StreetBlock extends MultiBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                              Player player, InteractionHand hand, BlockHitResult hit) {
         if (cyclesSignal() && stack.is(net.minecraft.world.item.Items.REDSTONE) && player.mayBuild()) {
             if (level instanceof ServerLevel server) {
                 var root = anchorPos(state, pos);
                 if (!isComplete(level, state, root) || cells(state, root).stream().anyMatch(cell -> !level.mayInteract(player, cell))) {
-                    return ItemInteractionResult.FAIL;
+                    return InteractionResult.FAIL;
                 }
                 boolean wired = !state.getValue(RoadSignalBlock.WIRED);
                 var rootState = level.getBlockState(root).setValue(RoadSignalBlock.WIRED, wired);
@@ -1088,11 +1087,11 @@ public final class StreetBlock extends MultiBlock {
                 refreshSignal(server, root, rootState);
                 RoadSignalBlock.modeMessage(player, wired);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
         if ((wallSkin() != null && stack.getItem() instanceof BlockItem) || (stackableGate && stack.is(asItem())
                 && hit.getDirection() == Direction.UP)) {
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
@@ -1101,13 +1100,13 @@ public final class StreetBlock extends MultiBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (state.hasProperty(WALL_SOURCE) && player.isShiftKeyDown() && player.mayBuild()
                 && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()) {
-            if (!level.isClientSide && level.mayInteract(player, pos)) {
+            if (!level.isClientSide() && level.mayInteract(player, pos)) {
                 var next = state.cycle(WALL_SOURCE);
                 level.setBlock(pos, next, UPDATE_CLIENTS);
-                player.displayClientMessage(Component.translatable("message.samidare.wall_source."
-                        + next.getValue(WALL_SOURCE).getSerializedName()), true);
+                player.sendOverlayMessage(Component.translatable("message.samidare.wall_source."
+                        + next.getValue(WALL_SOURCE).getSerializedName()));
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.SUCCESS;
         }
         var interaction = spec.interaction();
         if (interaction == null || !player.mayBuild()) return InteractionResult.PASS;
@@ -1116,7 +1115,7 @@ public final class StreetBlock extends MultiBlock {
         if (stackableGate) return sneaking ? InteractionResult.PASS : useStackableGate(state, level, pos, player);
         String target = interaction.get((sneaking ? "sneak/" : "") + form(state));
         if (target == null) return InteractionResult.PASS;
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             var next = keepOptions(state, state(target, state.getValue(FACING)));
             var anchor = anchorPos(state, pos);
             var cells = cells(state, anchor);
@@ -1133,7 +1132,7 @@ public final class StreetBlock extends MultiBlock {
                 level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, .6f, 1.1f);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     private boolean gateHalf(BlockState state, Direction front, boolean upper) {
@@ -1145,7 +1144,7 @@ public final class StreetBlock extends MultiBlock {
     }
 
     private InteractionResult useStackableGate(BlockState state, Level level, BlockPos pos, Player player) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             var front = state.getValue(FACING);
             var lower = form(state).startsWith("upper_") ? pos.below() : pos;
             var upper = lower.above();
@@ -1163,7 +1162,7 @@ public final class StreetBlock extends MultiBlock {
             if (tall) level.setBlock(upper, nextUpper, UPDATE_ALL);
             playDoor(level, lower, open, false);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     private static void playDoor(Level level, BlockPos pos, boolean open, boolean wood) {

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "samidare:block/paving_plaza_column"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/paving_plaza_column_top"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "samidare:block/paving_plaza_column_bottom"
+      },
+      "when": {
+        "down": "false"
+      }
+    }
+  ]
+}

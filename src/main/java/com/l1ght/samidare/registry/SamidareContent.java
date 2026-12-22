@@ -99,59 +99,59 @@ public final class SamidareContent {
     public static final Ref<net.minecraft.world.entity.EntityType<RollerCargo>> ROLLER_CARGO =
             ENTITIES.register("roller_cargo", () -> net.minecraft.world.entity.EntityType.Builder
                     .<RollerCargo>of(RollerCargo::new, net.minecraft.world.entity.MobCategory.MISC)
-                    .sized(.34f, .3f).fireImmune().noSummon().clientTrackingRange(4).updateInterval(2).build("samidare:roller_cargo"));
+                    .sized(.34f, .3f).fireImmune().noSummon().clientTrackingRange(4).updateInterval(2).build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.parse("samidare:roller_cargo"))));
     public static final Ref<net.minecraft.world.entity.EntityType<FurnitureSeat>> FURNITURE_SEAT =
             ENTITIES.register("furniture_seat", () -> net.minecraft.world.entity.EntityType.Builder
                     .<FurnitureSeat>of(FurnitureSeat::new, net.minecraft.world.entity.MobCategory.MISC)
-                    .sized(.1f, .1f).noSave().noSummon().clientTrackingRange(4).build("samidare:furniture_seat"));
-    public static final net.minecraft.resources.ResourceLocation SHELF_GOODS =
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "shelf_goods");
+                    .sized(.1f, .1f).noSave().noSummon().clientTrackingRange(4).build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.parse("samidare:furniture_seat"))));
+    public static final net.minecraft.resources.Identifier SHELF_GOODS =
+            net.minecraft.resources.Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "shelf_goods");
     public static final Entries<Block> BLOCKS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.BLOCK);
     public static final Entries<Item> ITEMS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.ITEM);
     public static final Entries<CreativeModeTab> TABS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB);
     public static final Entries<BlockEntityType<?>> BLOCK_ENTITY_TYPES = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE);
     public static final Ref<BlockEntityType<com.l1ght.samidare.home.HomeMemory>> HOME_BE =
-            BLOCK_ENTITY_TYPES.register("home_control", () -> BlockEntityType.Builder.of(com.l1ght.samidare.home.HomeMemory::new,
-                    com.l1ght.samidare.home.HomeCatalog.memoryBlocks()).build(null));
+            BLOCK_ENTITY_TYPES.register("home_control", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.home.HomeMemory::new,
+                    com.l1ght.samidare.home.HomeCatalog.memoryBlocks()).build());
     public static final Ref<BlockEntityType<GroundLitterBlock.Entity>> GROUND_LITTER_BE =
-            BLOCK_ENTITY_TYPES.register("ground_litter", () -> BlockEntityType.Builder.of(GroundLitterBlock.Entity::new,
+            BLOCK_ENTITY_TYPES.register("ground_litter", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GroundLitterBlock.Entity::new,
                     java.util.Arrays.stream(GroundLitterBlock.Material.values())
                             .map(material -> SamidareContent.BLOCKS_BY_ID.get(material.id()).get())
-                            .toArray(Block[]::new)).build(null));
+                            .toArray(Block[]::new)).build());
     public static final Ref<BlockEntityType<com.l1ght.samidare.block.FanBlock.RotorEntity>> FAN_BE =
-            BLOCK_ENTITY_TYPES.register("fan_rotor", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.FanBlock.RotorEntity::new,
+            BLOCK_ENTITY_TYPES.register("fan_rotor", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.block.FanBlock.RotorEntity::new,
                     SamidareContent.BLOCKS_BY_ID.get("fan_desk").get(), SamidareContent.BLOCKS_BY_ID.get("air_conditioner_outdoor").get(),
                     SamidareContent.BLOCKS_BY_ID.get("fan_floor").get(), SamidareContent.BLOCKS_BY_ID.get("fan_wall").get(),
-                    SamidareContent.BLOCKS_BY_ID.get("washing_machine").get()).build(null));
+                    SamidareContent.BLOCKS_BY_ID.get("washing_machine").get()).build());
     public static final Ref<BlockEntityType<com.l1ght.samidare.block.CrossingBlock.Entity>> CROSSING_BE =
-            BLOCK_ENTITY_TYPES.register("rail_crossing", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.CrossingBlock.Entity::new,
+            BLOCK_ENTITY_TYPES.register("rail_crossing", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.block.CrossingBlock.Entity::new,
                     SamidareContent.BLOCKS_BY_ID.get("rail_crossing_barrier").get(), SamidareContent.BLOCKS_BY_ID.get("rail_crossing_warning_light").get(),
-                    SamidareContent.BLOCKS_BY_ID.get("rail_crossing_warning_light_mount").get()).build(null));
+                    SamidareContent.BLOCKS_BY_ID.get("rail_crossing_warning_light_mount").get()).build());
     public static final Ref<BlockEntityType<com.l1ght.samidare.block.RoadSignalBlock.Entity>> ROAD_SIGNAL_BE =
-            BLOCK_ENTITY_TYPES.register("road_signal", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.RoadSignalBlock.Entity::new,
-                    SamidareContent.BLOCKS_BY_ID.get("road_signal_vehicle").get(), SamidareContent.BLOCKS_BY_ID.get("road_signal_pedestrian").get()).build(null));
+            BLOCK_ENTITY_TYPES.register("road_signal", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.block.RoadSignalBlock.Entity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("road_signal_vehicle").get(), SamidareContent.BLOCKS_BY_ID.get("road_signal_pedestrian").get()).build());
     public static final Ref<BlockEntityType<com.l1ght.samidare.block.ParkingGateBlock.Entity>> PARKING_GATE_BE =
-            BLOCK_ENTITY_TYPES.register("parking_gate", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.ParkingGateBlock.Entity::new,
-                    SamidareContent.BLOCKS_BY_ID.get("parking_barrier_gate").get()).build(null));
+            BLOCK_ENTITY_TYPES.register("parking_gate", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.block.ParkingGateBlock.Entity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("parking_barrier_gate").get()).build());
     public static final Ref<BlockEntityType<com.l1ght.samidare.block.ShowerBlock.Entity>> SHOWER_BE =
-            BLOCK_ENTITY_TYPES.register("shower", () -> BlockEntityType.Builder.of(com.l1ght.samidare.block.ShowerBlock.Entity::new,
-                    SamidareContent.BLOCKS_BY_ID.get("shower_fixture").get()).build(null));
+            BLOCK_ENTITY_TYPES.register("shower", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.block.ShowerBlock.Entity::new,
+                    SamidareContent.BLOCKS_BY_ID.get("shower_fixture").get()).build());
     public static final Ref<StreetLampLightBlock> STREET_LAMP_LIGHT = BLOCKS.register("street_lamp_light",
-            () -> new StreetLampLightBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion().replaceable().noLootTable()
+            () -> new StreetLampLightBlock(com.l1ght.samidare.platform.Entries.block().noCollision().noOcclusion().replaceable().noLootTable()
                     .lightLevel(state -> 15).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final Map<String, Ref<? extends Block>> BLOCKS_BY_ID = new LinkedHashMap<>();
     public static final Map<String, Ref<? extends Item>> ITEMS_BY_ID = new LinkedHashMap<>();
     public static final Map<String, List<Ref<? extends Item>>> TAB_ITEMS = new LinkedHashMap<>();
     public static final Ref<BlockEntityType<com.l1ght.samidare.city.CityFixtureEntity>> CITY_FIXTURE_BE =
-            BLOCK_ENTITY_TYPES.register("city_fixture", () -> BlockEntityType.Builder.of(com.l1ght.samidare.city.CityFixtureEntity::new,
+            BLOCK_ENTITY_TYPES.register("city_fixture", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.city.CityFixtureEntity::new,
                     com.l1ght.samidare.city.CityFixtures.ALL.stream().filter(com.l1ght.samidare.city.CityFixtures.Spec::needsEntity)
-                            .map(spec -> BLOCKS_BY_ID.get(spec.id()).get()).toArray(Block[]::new)).build(null));
+                            .map(spec -> BLOCKS_BY_ID.get(spec.id()).get()).toArray(Block[]::new)).build());
     public static final List<Ref<? extends Block>> TRAM_DOORS = new ArrayList<>();
     public static final Ref<AutoDoorBlock> AUTO_DOOR = BLOCKS.register("konbini_auto_door",
             () -> new AutoDoorBlock(decoration()));
     public static final Ref<BlockEntityType<AutoDoorBlockEntity>> AUTO_DOOR_BE =
-            BLOCK_ENTITY_TYPES.register("auto_door", () -> BlockEntityType.Builder.of(AutoDoorBlockEntity::new,
-                    AUTO_DOOR.get(), BLOCKS_BY_ID.get("door_sliding_automatic").get()).build(null));
+            BLOCK_ENTITY_TYPES.register("auto_door", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(AutoDoorBlockEntity::new,
+                    AUTO_DOOR.get(), BLOCKS_BY_ID.get("door_sliding_automatic").get()).build());
 
     public static final Ref<Block> BOARD_SIGN = BLOCKS.register("shop_signboard", () -> new BoardBlock(
             decoration().lightLevel(state -> state.getValue(BoardBlock.GLOWING) ? 8 : 0), Board.Kind.SIGN));
@@ -168,33 +168,33 @@ public final class SamidareContent {
     private static final Ref<StationSignBlock> HANGING_STATION_SIGN = BLOCKS.register("tram_station_name_sign_hanging",
             () -> new StationSignBlock(decoration(), true));
     public static final Ref<BlockEntityType<Trueno.Hinges>> TRUENO_BE =
-            BLOCK_ENTITY_TYPES.register("ae86_hinges", () -> BlockEntityType.Builder.of(Trueno.Hinges::new,
-                    BLOCKS_BY_ID.get("ae86_trueno").get()).build(null));
+            BLOCK_ENTITY_TYPES.register("ae86_hinges", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(Trueno.Hinges::new,
+                    BLOCKS_BY_ID.get("ae86_trueno").get()).build());
     public static final Ref<BlockEntityType<BoardBlockEntity>> BOARD_BE =
-            BLOCK_ENTITY_TYPES.register("board", () -> BlockEntityType.Builder.of(BoardBlockEntity::new,
+            BLOCK_ENTITY_TYPES.register("board", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(BoardBlockEntity::new,
                     BOARD_SIGN.get(), BOARD_BLACK.get(), BOARD_WHITE.get(), STANDING_BLACK.get(), STANDING_WHITE.get(),
-                    CLASSROOM_BOARD.get(), CLASSROOM_BLANK.get(), STATION_SIGN.get(), HANGING_STATION_SIGN.get()).build(null));
+                    CLASSROOM_BOARD.get(), CLASSROOM_BLANK.get(), STATION_SIGN.get(), HANGING_STATION_SIGN.get()).build());
     public static final Ref<BlockEntityType<com.l1ght.samidare.board.WritableSignBlockEntity>> WRITABLE_SIGN_BE =
-            BLOCK_ENTITY_TYPES.register("writable_sign", () -> BlockEntityType.Builder.of(com.l1ght.samidare.board.WritableSignBlockEntity::new,
+            BLOCK_ENTITY_TYPES.register("writable_sign", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.board.WritableSignBlockEntity::new,
                     BLOCKS_BY_ID.values().stream().map(Ref::get)
-                            .filter(block -> block instanceof com.l1ght.samidare.board.WritableSignBlock).toArray(Block[]::new)).build(null));
+                            .filter(block -> block instanceof com.l1ght.samidare.board.WritableSignBlock).toArray(Block[]::new)).build());
     public static final Ref<BlockEntityType<DirectionBoardBlock.Entity>> DIRECTION_BOARD_BE =
-            BLOCK_ENTITY_TYPES.register("direction_board", () -> BlockEntityType.Builder.of(DirectionBoardBlock.Entity::new,
+            BLOCK_ENTITY_TYPES.register("direction_board", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(DirectionBoardBlock.Entity::new,
                     BLOCKS_BY_ID.values().stream().map(Ref::get)
-                            .filter(DirectionBoardBlock.class::isInstance).toArray(Block[]::new)).build(null));
+                            .filter(DirectionBoardBlock.class::isInstance).toArray(Block[]::new)).build());
     public static final Ref<com.l1ght.samidare.screen.ScreenBlock> SHIBUYA_SCREEN = BLOCKS.register("shibuya_screen",
             () -> new com.l1ght.samidare.screen.ScreenBlock(decoration().lightLevel(state -> state.getValue(com.l1ght.samidare.screen.ScreenBlock.LIT) ? 12 : 0)));
     public static final Ref<BlockEntityType<com.l1ght.samidare.screen.ScreenBlockEntity>> SCREEN_BE =
-            BLOCK_ENTITY_TYPES.register("screen", () -> BlockEntityType.Builder.of(com.l1ght.samidare.screen.ScreenBlockEntity::new,
+            BLOCK_ENTITY_TYPES.register("screen", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.screen.ScreenBlockEntity::new,
                     java.util.stream.Stream.concat(java.util.stream.Stream.of(SHIBUYA_SCREEN.get()), BLOCKS_BY_ID.values().stream().map(Ref::get)
-                            .filter(block -> block instanceof com.l1ght.samidare.screen.BillboardBlock)).toArray(Block[]::new)).build(null));
+                            .filter(block -> block instanceof com.l1ght.samidare.screen.BillboardBlock)).toArray(Block[]::new)).build());
     public static final Ref<com.l1ght.samidare.urban.UrbanBlock> URBAN_PART_CELL = BLOCKS.register("urban_part_cell",
             () -> new com.l1ght.samidare.urban.UrbanBlock(decoration(), "urban_part_cell"));
     public static final Ref<BlockEntityType<com.l1ght.samidare.urban.UrbanCell>> URBAN_CELL_BE =
-            BLOCK_ENTITY_TYPES.register("urban_part_cell", () -> BlockEntityType.Builder.of(com.l1ght.samidare.urban.UrbanCell::new,
+            BLOCK_ENTITY_TYPES.register("urban_part_cell", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(com.l1ght.samidare.urban.UrbanCell::new,
                     java.util.stream.Stream.concat(java.util.stream.Stream.of(URBAN_PART_CELL.get()), BLOCKS_BY_ID.values().stream()
                             .map(Ref::get).filter(block -> block instanceof com.l1ght.samidare.urban.UrbanBlock))
-                            .toArray(Block[]::new)).build(null));
+                            .toArray(Block[]::new)).build());
 
     private SamidareContent() {}
 
@@ -237,7 +237,7 @@ public final class SamidareContent {
                     () -> new com.l1ght.samidare.block.RailBogeyBlock(decoration().sound(SoundType.METAL), id));
             BLOCKS_BY_ID.put(id + "_static", staticBogey);
             {
-                var item = ITEMS.register(id, () -> new BlockItem(staticBogey.get(), new Item.Properties()));
+                var item = ITEMS.register(id, () -> new BlockItem(staticBogey.get(), com.l1ght.samidare.platform.Entries.item().useBlockDescriptionPrefix()));
                 ITEMS_BY_ID.put(id, item);
                 TAB_ITEMS.get("rail_trams").add(item);
             }
@@ -271,7 +271,7 @@ public final class SamidareContent {
                 "rail_trams", "municipal", "parks_sports", "industrial", "commerce", "schools", "medical_safety", "signage", "heisei_futurism"}) {
             TAB_ITEMS.put(id, new ArrayList<>());
             TABS.register("tab_" + id, () -> {
-                var builder = net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup.builder().title(Component.translatable("itemGroup.samidare." + id))
+                var builder = net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder().title(Component.translatable("itemGroup.samidare." + id))
                         .icon(() -> new ItemStack(TAB_ITEMS.get(id).getFirst().get()))
                         .displayItems((parameters, output) -> TAB_ITEMS.get(id).forEach(item -> {
                             if (com.l1ght.samidare.urban.StreetKit.legacyItem(item.getId().getPath())) return;
@@ -323,7 +323,7 @@ public final class SamidareContent {
                         .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 10 : 0),
                 Shape.b(2.5, 0, 2.5, 13.5, 2.22, 13.5), Shape.b(3, 2.22, 3.85, 13, 14.22, 12.15)), tab);
         registerBlock("aero_aquarium", () -> new AeroAquariumBlock(decoration().dynamicShape().strength(.3f).sound(SoundType.GLASS)), tab);
-        registerBlock("aero_soda_glass", () -> new FacingBlock(decoration().noCollission().strength(.1f).sound(SoundType.GLASS),
+        registerBlock("aero_soda_glass", () -> new FacingBlock(decoration().noCollision().strength(.1f).sound(SoundType.GLASS),
                 Shape.b(6.25, 0, 6.25, 9.75, 4.5, 9.75), Shape.b(7.5, 4.5, 7.3, 10.3, 5.8, 8.2)), tab);
         registerBlock("aero_jelly_glass_brick", () -> new TransparentBlock(decoration().strength(.3f).sound(SoundType.GLASS)), tab);
         registerBlock("aero_microcement", () -> new Block(common()), tab);
@@ -415,10 +415,10 @@ public final class SamidareContent {
                 case "shinkansen_n700s_cab_door" -> "shinkansen_n700s_nose_z7_r0";
                 default -> null;
             };
-            var sill = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, car + "_side_skirt");
-            var sills = support == null ? new net.minecraft.resources.ResourceLocation[] {sill}
-                    : new net.minecraft.resources.ResourceLocation[] {sill,
-                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, support)};
+            var sill = net.minecraft.resources.Identifier.fromNamespaceAndPath(Samidare.MOD_ID, car + "_side_skirt");
+            var sills = support == null ? new net.minecraft.resources.Identifier[] {sill}
+                    : new net.minecraft.resources.Identifier[] {sill,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath(Samidare.MOD_ID, support)};
             TRAM_DOORS.add(registerBlock(id, () -> new com.l1ght.samidare.block.TramDoorBlock(decoration(), sills), "rail_trams"));
         }
         for (String[] console : ShinkansenKit.CONSOLE_NAMES) {
@@ -456,7 +456,7 @@ public final class SamidareContent {
         }
         for (var material : GroundLitterBlock.Material.values()) {
             registerBlock(material.id(), () -> new GroundLitterBlock(decoration().mapColor(MapColor.PLANT)
-                    .sound(SoundType.GRASS).instabreak().noCollission()
+                    .sound(SoundType.GRASS).instabreak().noCollision()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), material), "parks_sports");
         }
     }
@@ -584,8 +584,8 @@ public final class SamidareContent {
                     ? new com.l1ght.samidare.block.RoofBlock(properties, asset.id(), asset.boxes())
                     : new FacingBlock(SOLID.contains(asset.id()) ? common() : properties, asset.boxes());
             case THIN -> asset.id().contains("_noren") ? new com.l1ght.samidare.block.NorenBlock((asset.id().endsWith("_backlit")
-                    ? properties.lightLevel(s -> 10) : properties).noCollission(), asset.boxes())
-                    : new FacingBlock(properties.noCollission(), asset.boxes());
+                    ? properties.lightLevel(s -> 10) : properties).noCollision(), asset.boxes())
+                    : new FacingBlock(properties.noCollision(), asset.boxes());
             case POWERED -> new PoweredDecorationBlock(properties.lightLevel(state ->
                     state.getValue(BlockStateProperties.LIT) ? asset.light() : 0), asset.id().equals("television_wall"), asset.boxes());
             case LINE -> asset.id().equals("curtain_wall_glass") ? new com.l1ght.samidare.block.EdgeLineBlock.CurtainWall(
@@ -640,7 +640,7 @@ public final class SamidareContent {
                 };
             }
             case PLANAR -> new PlanarMultiBlock(asset.id().equals("parking_bay_marking_accessible")
-                    ? properties.noCollission() : properties, ExportedBlocks.footprint(asset),
+                    ? properties.noCollision() : properties, ExportedBlocks.footprint(asset),
                     !asset.id().startsWith("tram_grooved_rail_curve"), asset.boxes()[0]);
             case PANE -> ConnectedPanelBlock.shiftable(asset.id(), asset.family())
                     ? new com.l1ght.samidare.block.ShiftPanelBlock(properties, asset.id(), asset.height(), asset.boxes())
@@ -696,12 +696,20 @@ public final class SamidareContent {
         Ref<BlockItem> item = ITEMS.register(id, () -> {
             Block value = block.get();
             if (value instanceof com.l1ght.samidare.urban.StreetBlock street) return street.createItem();
+            if (value instanceof com.l1ght.samidare.music.TurntableBlock deck) return new BlockItem(deck, com.l1ght.samidare.platform.Entries.item().useBlockDescriptionPrefix()) {
+                @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, Item.TooltipContext context,
+                        net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<net.minecraft.network.chat.Component> lines,
+                        net.minecraft.world.item.TooltipFlag flags) {
+                    super.appendHoverText(stack, context, display, lines, flags);
+                    com.l1ght.samidare.music.TurntableBlock.appendDeckTips(stack, context, display, lines, flags);
+                }
+            };
             if (value instanceof MultiBlock multi) return new MultiBlockItem(multi);
             if (value instanceof GroundLitterBlock litter) return new GroundLitterBlock.LitterItem(litter);
             if (value instanceof com.l1ght.samidare.block.ParkAccessRailBlock rail) return new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);
             if (value instanceof net.minecraft.world.level.block.DoorBlock door) return new com.l1ght.samidare.placement.BuildItem(door);
             return com.l1ght.samidare.tabletop.Tabletop.PROPS.contains(id)
-                    ? new com.l1ght.samidare.placement.BuildItem(block.get()) : new BlockItem(block.get(), new Item.Properties());
+                    ? new com.l1ght.samidare.placement.BuildItem(block.get()) : new BlockItem(block.get(), com.l1ght.samidare.platform.Entries.item().useBlockDescriptionPrefix());
         });
         ITEMS_BY_ID.put(id, item);
         if (tab != null) TAB_ITEMS.get(tab).add(item);
@@ -712,7 +720,7 @@ public final class SamidareContent {
     }
 
     private static BlockBehaviour.Properties common() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5f, 6f).sound(SoundType.STONE);
+        return com.l1ght.samidare.platform.Entries.block().mapColor(MapColor.STONE).strength(1.5f, 6f).sound(SoundType.STONE);
     }
 
     private static BlockBehaviour.Properties decoration() {
@@ -725,7 +733,7 @@ public final class SamidareContent {
     }
 
     private static BlockBehaviour.Properties wood() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f, 3f).sound(SoundType.WOOD);
+        return com.l1ght.samidare.platform.Entries.block().mapColor(MapColor.WOOD).strength(2f, 3f).sound(SoundType.WOOD);
     }
 
 }

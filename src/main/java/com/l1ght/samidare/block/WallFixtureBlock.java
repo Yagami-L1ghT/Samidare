@@ -40,7 +40,7 @@ public final class WallFixtureBlock extends FacingBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!corner || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide) level.setBlock(pos, state.setValue(FACING, state.getValue(FACING).getClockWise()), UPDATE_ALL);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (!level.isClientSide()) level.setBlock(pos, state.setValue(FACING, state.getValue(FACING).getClockWise()), UPDATE_ALL);
+        return InteractionResult.SUCCESS;
     }
 }

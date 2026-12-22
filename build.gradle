@@ -1,75 +1,37 @@
 plugins {
-    id 'java-library'
-    id 'fabric-loom' version '1.14.10'
+    id 'net.fabricmc.fabric-loom' version '1.15.5'
 }
-
 version = mod_version
-group = mod_group_id
-base { archivesName = mod_id }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-sourceSets.main.resources {
-    srcDir 'src/generated/resources'
-    exclude 'assets/samidare/models/block/fence/retaining_wall_coping.json', 'assets/samidare/models/block/home/genkan_step_inner.json'
-    exclude 'data/samidare/urban_city/blueprint.json.gz', 'data/samidare/urban_city/street_blueprint.json.gz'
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    options.compilerArgs += ['-Xmaxerrs', '2500']
-}
-
-tasks.named('jar') {
-    from('LICENSE') { into 'META-INF'; rename { 'SAMIDARE-CODE.txt' } }
- }
-
+group = 'com.l1ght.samidare'
+base { archivesName = 'samidare' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 repositories { mavenCentral() }
 dependencies {
+    // MC no longer bundles Apache HttpClient 4. Keep MediaHttp's pinned-DNS and bounded streaming path.
+    ['org.apache.httpcomponents:httpclient:4.5.13', 'org.apache.httpcomponents:httpcore:4.4.16',
+     'commons-logging:commons-logging:1.2', 'commons-codec:commons-codec:1.19.0'].each { dep ->
+        implementation(dep) { transitive = false }
+        include(dep) { transitive = false }
+    }
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 }
-
-tasks.named('remapJar') { archiveClassifier = "fabric-${minecraft_version}" }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs += ['-Xmaxerrs', '5000', '-Xdiags:verbose']
+}
 processResources {
-    inputs.property 'resourceDialect', 'fabric-1.21.1-v4'
-    // Porting Lib can claim Forge keys before our Fabric baker sees the model, even
-    // for nested parts. Keep these keys private in the packaged Samidare models.
-    filteringCharset = 'UTF-8'
-    filesMatching('assets/samidare/models/**/*.json') {
-        filter { String line -> line.replaceAll(/"(loader|render_type|transform)"(?=\s*:)/, '"samidare:$1"') }
-    }
-
-    // Keep the heavy payload out of the eager vanilla scan as well as out of dynamic model parsers.
-    // Copy the original bytes, not re-serialized coordinates, to the mod-private geometry tree.
-    doLast {
-        def models = new File(destinationDir, 'assets/samidare/models')
-        def geometry = new File(destinationDir, 'META-INF/samidare/geometry')
-        def paths = []
-        def vanilla = ['parent', 'textures', 'ambientocclusion', 'gui_light', 'display', 'overrides', 'elements'] as Set
-        def marker = ~/"samidare:loader"\s*:\s*"(?:neoforge:composite|samidare:city_fixture)"/
-        models.eachFileRecurse(groovy.io.FileType.FILES) { source ->
-            if (!source.name.endsWith('.json')) return
-            def text = source.getText('UTF-8')
-            if (!marker.matcher(text).find()) return
-            def root = new groovy.json.JsonSlurper().parseText(text)
-            if (!(root['samidare:loader'] in ['neoforge:composite', 'samidare:city_fixture'])) return
-            def relative = models.toPath().relativize(source.toPath()).toString().replace(File.separator, '/')
-            def payload = new File(geometry, relative)
-            payload.parentFile.mkdirs()
-            java.nio.file.Files.copy(source.toPath(), payload.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
-            source.setText(groovy.json.JsonOutput.toJson(root.findAll { k, v -> vanilla.contains(k) }), 'UTF-8')
-            paths.add(relative.substring(0, relative.length() - 5))
-        }
-        if (paths.empty) throw new GradleException('No Samidare composite/fixture models found')
-        new File(geometry, 'index.txt').setText(paths.sort().join('\n') + '\n', 'UTF-8')
-    }
-    rename 'terminal-sans-OFL.txt', 'terminal-sans-ofl.txt'
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
 }
-
-// Version-specific resources
-
+jar {
+    archiveClassifier = "fabric-${minecraft_version}"
+    from('LICENSE') { into 'META-INF'; rename { 'SAMIDARE-CODE.txt' } }
+}
+tasks.register('classpath261') {
+    doLast { file('evidence/classpath.txt').text = sourceSets.main.compileClasspath.asPath }
+}
 loom { accessWidenerPath = file('src/main/resources/samidare.accesswidener') }

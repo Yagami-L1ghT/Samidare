@@ -55,7 +55,7 @@ public final class SurfacePackets {
     }
     static void changed(ServerLevel level,BlockPos pos,SurfaceStore.Tray tray) {
         Row row=new Row(pos.immutable(),tray==null?null:tray.save());
-        for (var player : net.fabricmc.fabric.api.networking.v1.PlayerLookup.tracking(level,new ChunkPos(pos))) Messages.sendToPlayer(player,row);
+        for (var player : net.fabricmc.fabric.api.networking.v1.PlayerLookup.tracking(level,ChunkPos.containing(pos))) Messages.sendToPlayer(player,row);
     }
     public static void snapshot(ServerPlayer player,net.minecraft.world.level.chunk.LevelChunk chunk) {
         var store=SurfaceStore.find(chunk);

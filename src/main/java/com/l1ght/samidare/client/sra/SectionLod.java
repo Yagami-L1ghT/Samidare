@@ -34,9 +34,9 @@ public final class SectionLod {
     private record Change(long section, Tier previous, Tier next, double distanceSq) {}
     private record View(Vec3 camera, int radius) {
         double distanceSq(long key) {
-            double x = outside(camera.x, SectionPos.x(key));
+            double x = outside(camera.x(), SectionPos.x(key));
             double y = outside(camera.y, SectionPos.y(key));
-            double z = outside(camera.z, SectionPos.z(key));
+            double z = outside(camera.z(), SectionPos.z(key));
             return x*x + y*y + z*z;
         }
         private static double outside(double pos, int section) {
@@ -71,8 +71,8 @@ public final class SectionLod {
         var index = active;
         if (index.sections.isEmpty()) return;
         var pos = chunk.getPos();
-        for (int y = level.getMinSection(); y < level.getMaxSection(); y++) {
-            index.sections.remove(SectionPos.asLong(pos.x, y, pos.z));
+        for (int y = level.getMinSectionY(); y < level.getMaxSectionY() + 1; y++) {
+            index.sections.remove(SectionPos.asLong(pos.x(), y, pos.z()));
         }
     }
 
@@ -83,7 +83,7 @@ public final class SectionLod {
     }
 
     private void update(Minecraft mc) {
-        var camera = mc.gameRenderer.getMainCamera().getPosition();
+        var camera = mc.gameRenderer.getMainCamera().position();
         ++ticks;
         int base = ClientSettings.lod() ? ClientSettings.radius() : 0;
         if (base == 0 && view.radius == 0 && pending.isEmpty() && sections.isEmpty()) return;

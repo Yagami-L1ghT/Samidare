@@ -1,0 +1,471 @@
+{
+ "parent": "minecraft:block/block",
+ "samidare:loader": "neoforge:composite",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "samidare:block/tram/kit_enoden2000"
+ },
+ "children": {
+  "body": {
+   "parent": "block/block",
+   "ambientocclusion": false,
+   "textures": {
+    "body": "samidare:block/tram/kit_enoden2000",
+    "particle": "samidare:block/tram/kit_enoden2000",
+    "mill_roof": "samidare:block/structure/roof"
+   },
+   "samidare:render_type": "minecraft:solid",
+   "elements": [
+    {
+     "name": "wall",
+     "from": [
+      0,
+      0,
+      0.0
+     ],
+     "to": [
+      16,
+      16,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        4.0,
+        0.0,
+        8.0,
+        4.0
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        0.0,
+        6.0,
+        4.0,
+        10.0
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        7.7,
+        0.0,
+        8.0,
+        4.0
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        4.0,
+        0.0,
+        4.3,
+        4.0
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        4.0,
+        0.0,
+        8.0,
+        0.3
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        4.0,
+        0.0,
+        8.0,
+        0.3
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "number",
+     "from": [
+      5,
+      1.5,
+      -0.3
+     ],
+     "to": [
+      11,
+      4.5,
+      0
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        12.0,
+        4.0,
+        15.0,
+        5.5
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        2.7375,
+        14.125,
+        2.7625,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        2.7375,
+        14.125,
+        2.7625,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.625,
+        14.24375,
+        2.875,
+        14.25625
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        2.625,
+        14.24375,
+        2.875,
+        14.25625
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "grab_bar",
+     "from": [
+      5,
+      8,
+      -0.9
+     ],
+     "to": [
+      11,
+      8.5,
+      -0.4
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2.46875,
+        12.875,
+        2.84375,
+        12.90625
+       ],
+       "texture": "#mill_roof"
+      },
+      "south": {
+       "uv": [
+        2.46875,
+        12.875,
+        2.84375,
+        12.90625
+       ],
+       "texture": "#mill_roof"
+      },
+      "east": {
+       "uv": [
+        2.125,
+        14.125,
+        2.375,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        2.125,
+        14.125,
+        2.375,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.46875,
+        12.875,
+        2.84375,
+        12.90625
+       ],
+       "texture": "#mill_roof"
+      },
+      "down": {
+       "uv": [
+        2.46875,
+        12.875,
+        2.84375,
+        12.90625
+       ],
+       "texture": "#mill_roof"
+      }
+     }
+    },
+    {
+     "name": "grab_post",
+     "from": [
+      5,
+      8,
+      -0.4
+     ],
+     "to": [
+      5.5,
+      8.5,
+      0
+     ],
+     "faces": {
+      "east": {
+       "uv": [
+        2.15,
+        14.125,
+        2.35,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        2.15,
+        14.125,
+        2.35,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.125,
+        14.15,
+        2.375,
+        14.35
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        2.125,
+        14.15,
+        2.375,
+        14.35
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "grab_post",
+     "from": [
+      10.5,
+      8,
+      -0.4
+     ],
+     "to": [
+      11.0,
+      8.5,
+      0
+     ],
+     "faces": {
+      "east": {
+       "uv": [
+        2.15,
+        14.125,
+        2.35,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        2.15,
+        14.125,
+        2.35,
+        14.375
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        2.125,
+        14.15,
+        2.375,
+        14.35
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        2.125,
+        14.15,
+        2.375,
+        14.35
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "ws_frame",
+     "from": [
+      0,
+      10.5,
+      -0.1
+     ],
+     "to": [
+      16,
+      11,
+      1.2
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        2.09375,
+        12.0,
+        3.09375,
+        12.03125
+       ],
+       "texture": "#mill_roof"
+      },
+      "south": {
+       "uv": [
+        2.09375,
+        12.0,
+        3.09375,
+        12.03125
+       ],
+       "texture": "#mill_roof"
+      },
+      "east": {
+       "uv": [
+        6.53125,
+        12.0,
+        6.6125,
+        12.03125
+       ],
+       "texture": "#mill_roof"
+      },
+      "west": {
+       "uv": [
+        6.53125,
+        12.0,
+        6.6125,
+        12.03125
+       ],
+       "texture": "#mill_roof"
+      },
+      "up": {
+       "uv": [
+        2.09375,
+        11.96875,
+        3.09375,
+        12.05
+       ],
+       "texture": "#mill_roof"
+      },
+      "down": {
+       "uv": [
+        2.09375,
+        11.96875,
+        3.09375,
+        12.05
+       ],
+       "texture": "#mill_roof"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "parent": "block/block",
+   "ambientocclusion": false,
+   "textures": {
+    "body": "samidare:block/tram/kit_enoden2000",
+    "particle": "samidare:block/tram/kit_enoden2000"
+   },
+   "samidare:render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "name": "windshield",
+     "from": [
+      0,
+      11,
+      -0.1
+     ],
+     "to": [
+      16,
+      16,
+      0.1
+     ],
+     "faces": {
+      "north": {
+       "uv": [
+        12.0,
+        10.0,
+        16.0,
+        11.25
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        12.0,
+        10.0,
+        16.0,
+        11.25
+       ],
+       "texture": "#body"
+      },
+      "east": {
+       "uv": [
+        15.975,
+        10.3125,
+        16.0,
+        10.9375
+       ],
+       "texture": "#body"
+      },
+      "west": {
+       "uv": [
+        12.0,
+        10.3125,
+        12.025,
+        10.9375
+       ],
+       "texture": "#body"
+      },
+      "up": {
+       "uv": [
+        13.0,
+        10.0,
+        15.0,
+        10.025
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        13.0,
+        10.0,
+        15.0,
+        10.025
+       ],
+       "texture": "#body"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

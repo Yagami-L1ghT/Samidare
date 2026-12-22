@@ -8,30 +8,30 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.level.Level;
 
 /** No NetMusic dependency on the dedicated or client classpath unless the optional mod is loaded. */
-public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation sound, URI remote, int length,
+public record MusicTrack(Identifier disc, Component name, Identifier sound, URI remote, int length,
                          MusicSources.Kind sourceKind) {
     public static final int MAX_TRACK_TICKS = 20 * 60 * 60;
     private static final String NETEASE_HOST = "music.163.com";
     private static final String NETEASE_AUDIO = "/song/media/outer/url";
     private static final Pattern SONG_ID = Pattern.compile("(?:^|&)id=([0-9]{1,17})(?:[.]mp3)?(?=&|$)");
 
-    public MusicTrack(ResourceLocation disc, Component name, ResourceLocation sound, URI remote, int length) {
+    public MusicTrack(Identifier disc, Component name, Identifier sound, URI remote, int length) {
         this(disc, name, sound, remote, length, remote == null ? null : linkKind(remote));
     }
 
     public static Optional<MusicTrack> from(Level level, ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();
         var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        var record = JukeboxSong.fromStack(level.registryAccess(), stack);
+        var record = JukeboxSong.fromStack(stack);
         if (record.isPresent()) {
             var song = record.get().value();
-            return Optional.of(new MusicTrack(id, song.description(), song.soundEvent().value().getLocation(),
+            return Optional.of(new MusicTrack(id, song.description(), song.soundEvent().value().location(),
                     null, Math.clamp(song.lengthInTicks(), 1, MAX_TRACK_TICKS)));
         }
         if (!MusicSettings.external(level)) return Optional.empty();
@@ -142,7 +142,7 @@ public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation
         return match.find() ? match.group(1) : null;
     }
 
-    private static Optional<MusicTrack> onlineTrack(ResourceLocation id, String title, URI uri, int seconds, MusicSources.Kind kind) {
+    private static Optional<MusicTrack> onlineTrack(Identifier id, String title, URI uri, int seconds, MusicSources.Kind kind) {
         if (title == null || title.isBlank()) return Optional.empty();
         var builder = new StringBuilder();
         title.codePoints().filter(c -> !Character.isISOControl(c)).limit(120).forEach(builder::appendCodePoint);
@@ -155,7 +155,7 @@ public record MusicTrack(ResourceLocation disc, Component name, ResourceLocation
     private record NetDisc(Class<?> cd, Method get, Field name, Field url, Field time) {
         private static final NetDisc API = find();
 
-        static Optional<MusicTrack> read(ResourceLocation id, ItemStack stack) {
+        static Optional<MusicTrack> read(Identifier id, ItemStack stack) {
             if (API == null || !API.cd.isInstance(stack.getItem())) return Optional.empty();
             try {
                 Object info = API.get.invoke(null, stack);

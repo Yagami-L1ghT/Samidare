@@ -16,7 +16,7 @@ abstract class ClientInputMixin {
         com.l1ght.samidare.client.BoardFonts.beginFrame();
         com.l1ght.samidare.client.DrawingAtlas.frame();
     }
-    @Inject(method="pickBlock",at=@At("HEAD"),cancellable=true)
+    @Inject(method="pickBlockOrEntity",at=@At("HEAD"),cancellable=true)
     private void samidare$pickDecor(CallbackInfo ci) { if (TabletopClient.input(false,true)) ci.cancel(); }
     @Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)
     private void samidare$use(CallbackInfo ci) {

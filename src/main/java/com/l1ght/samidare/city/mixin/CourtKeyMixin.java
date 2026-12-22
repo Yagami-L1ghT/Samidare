@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 @Mixin(net.minecraft.client.KeyboardHandler.class)
 abstract class CourtKeyMixin {
     @Inject(method="keyPress",at=@At("HEAD"))
-    private void samidare$undo(long window,int key,int scancode,int action,int mods,CallbackInfo ci) {
-        if (window==net.minecraft.client.Minecraft.getInstance().getWindow().getWindow())
-            com.l1ght.samidare.client.CourtClient.key(key,action);
+    private void samidare$undo(long window,int action,net.minecraft.client.input.KeyEvent event,CallbackInfo ci) {
+        if (window==net.minecraft.client.Minecraft.getInstance().getWindow().handle())
+            com.l1ght.samidare.client.CourtClient.key(event.key(),action);
     }
 }

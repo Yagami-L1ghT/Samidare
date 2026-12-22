@@ -7,24 +7,24 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 
-final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoardBlock.Entity> {
-    private static final ResourceLocation ATLAS = ResourceLocation.fromNamespaceAndPath("samidare", "textures/gui/direction_board_arrows.png");
-    private static final RenderType ARROWS = RenderType.entityCutout(ATLAS);
+final class DirectionBoardRenderer implements com.l1ght.samidare.client.Renderer261<DirectionBoardBlock.Entity> {
+    private static final Identifier ATLAS = Identifier.fromNamespaceAndPath("samidare", "textures/gui/direction_board_arrows.png");
+    private static final RenderType ARROWS = net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(ATLAS);
     private static final float EDGE = .20f;
     private static final int IVORY = 0xFFF1EAD5;
     private final Font font;
 
     DirectionBoardRenderer(BlockEntityRendererProvider.Context context) {
-        font = context.getFont();
+        font = context.font();
     }
 
     @Override
@@ -46,16 +46,18 @@ final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoard
         pose.popPose();
     }
 
-    static void drawPreview(Font font, DirectionBoardBlock.Text text, int w, int h, GuiGraphics g) {
-        float size = drawText(font, text, w, h, g.pose(), g.bufferSource(), LightTexture.FULL_BRIGHT);
+    static void drawPreview(Font font, DirectionBoardBlock.Text text, int w, int h, GuiGraphicsExtractor g) {
+        var preview = new Draw261();
+        float size = drawText(font, text, w, h, new PoseStack(), preview, LightCoordsUtil.FULL_BRIGHT);
+        preview.extractGui(g);
         if (text.arrow() == Arrow.NONE) return;
         // Blit the same 16x16 sprite without the item shader darkening its ivory pixels.
         int index = text.arrow().ordinal() - 1;
-        g.pose().pushPose();
-        g.pose().translate(w - EDGE - size, (h - size) / 2, 0);
-        g.pose().scale(size / 16, size / 16, 1);
-        g.blit(ATLAS, 0, 0, index % 4 * 16, index / 4 * 16, 16, 16, 64, 32);
-        g.pose().popPose();
+        g.pose().pushMatrix();
+        g.pose().translate(w - EDGE - size, (h - size) / 2);
+        g.pose().scale(size / 16, size / 16);
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ATLAS, 0, 0, index % 4 * 16, index / 4 * 16, 16, 16, 64, 32);
+        g.pose().popMatrix();
     }
 
     private static float drawText(Font font, DirectionBoardBlock.Text text, int w, int h, PoseStack pose,
@@ -112,5 +114,5 @@ final class DirectionBoardRenderer implements BlockEntityRenderer<DirectionBoard
     }
 
     @Override
-    public boolean shouldRenderOffScreen(DirectionBoardBlock.Entity sign) { return true; }
+    public boolean shouldRenderOffScreen() { return true; }
 }

@@ -8,14 +8,14 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 
 /** The same item is shown on the button, ejected through the flap and consumed by the player. */
 public enum Drink {
     MINERAL_WATER("drink_mineral_water"), GREEN_TEA("drink_green_tea"), OOLONG_TEA("drink_oolong_tea"),
     CANNED_COFFEE("drink_canned_coffee"), SODA("drink_soda"), SPORTS_DRINK("drink_sports_drink");
 
-    private static final FoodProperties SERVING = new FoodProperties(1, 0f, true, 3f, Optional.empty(), List.of());
+    private static final FoodProperties SERVING = new FoodProperties(1, 0f, true);
     private final String id;
     private Ref<Item> item;
 
@@ -25,9 +25,8 @@ public enum Drink {
 
     public static void register() {
         for (Drink drink : values()) {
-            drink.item = SamidareContent.ITEMS.register(drink.id, () -> new Item(new Item.Properties().food(SERVING)) {
-                @Override public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.DRINK; }
-                @Override public SoundEvent getEatingSound() { return getDrinkingSound(); }
+            drink.item = SamidareContent.ITEMS.register(drink.id, () -> new Item(com.l1ght.samidare.platform.Entries.item().food(SERVING, net.minecraft.world.item.component.Consumables.defaultDrink().consumeSeconds(3f).build())) {
+                @Override public ItemUseAnimation getUseAnimation(ItemStack stack) { return ItemUseAnimation.DRINK; }
             });
             SamidareContent.ITEMS_BY_ID.put(drink.id, drink.item);
             SamidareContent.TAB_ITEMS.get("municipal").add(drink.item);

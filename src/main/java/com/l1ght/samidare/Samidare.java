@@ -35,19 +35,27 @@ public final class Samidare implements ModInitializer {
                     .merge(((com.l1ght.samidare.platform.PlayerGuide) from).samidare$guideData());
         });
         UseBlockCallback.EVENT.register(MultiBlock::sneakUse);
-        var last=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("samidare","tabletop");
+        var last=net.minecraft.resources.Identifier.fromNamespaceAndPath("samidare","tabletop");
         UseBlockCallback.EVENT.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE,last);
         UseBlockCallback.EVENT.register(last,com.l1ght.samidare.tabletop.SurfaceActions::place);
         UseBlockCallback.EVENT.register(last,com.l1ght.samidare.tabletop.TrayMove::confirm);
         UseBlockCallback.EVENT.register(last,com.l1ght.samidare.home.HomeLinks::pair);
         ServerTickEvents.END_SERVER_TICK.register(TerminalSettings::tick);
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(com.l1ght.samidare.school.SchoolActions::motion));
-        ServerChunkEvents.CHUNK_LOAD.register(PanelChunkRefresh::load);
+        ServerChunkEvents.CHUNK_LOAD.register((world,chunk,generated) -> PanelChunkRefresh.load(world,chunk));
+        net.fabricmc.fabric.api.event.player.PlayerPickItemEvents.BLOCK.register((player,pos,state,includeData) -> {
+            if (state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock part) {
+                var hit = player.pick(player.blockInteractionRange(),1f,false);
+                if (hit instanceof net.minecraft.world.phys.BlockHitResult block && block.getBlockPos().equals(pos))
+                    return part.pickPart(state,hit,player.level(),pos,player);
+            }
+            return net.minecraft.world.item.ItemStack.EMPTY;
+        });
         ServerChunkEvents.CHUNK_UNLOAD.register(PanelChunkRefresh::unload);
-        ServerTickEvents.END_WORLD_TICK.register(PanelChunkRefresh::flush);
+        ServerTickEvents.END_LEVEL_TICK.register(PanelChunkRefresh::flush);
         ServerChunkEvents.CHUNK_UNLOAD.register(AutoDoorBlock::unload);
-        ServerTickEvents.END_WORLD_TICK.register(MultiBlockCleanup::retryLoadedChunks);
-        ServerTickEvents.END_WORLD_TICK.register(ScreenBlock::processLayouts);
+        ServerTickEvents.END_LEVEL_TICK.register(MultiBlockCleanup::retryLoadedChunks);
+        ServerTickEvents.END_LEVEL_TICK.register(ScreenBlock::processLayouts);
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(AutoDoorBlock::detectPlayers));
         ServerLifecycleEvents.SERVER_STARTING.register(TerminalSettings::load);
         ServerLifecycleEvents.SERVER_STOPPED.register(TerminalSettings::unload);

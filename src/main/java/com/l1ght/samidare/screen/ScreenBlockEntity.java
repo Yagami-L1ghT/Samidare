@@ -57,23 +57,27 @@ public class ScreenBlockEntity extends BlockEntity implements com.l1ght.samidare
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput io261) {
+        super.saveAdditional(io261);
+        var tag = new CompoundTag();
+        try {
         tag.putString("image", image);
         tag.putInt("precision", precision);
         tag.putInt("fit", fit);
         tag.putIntArray("cell", new int[]{u, v, w, h});
+    } finally { io261.store(com.l1ght.samidare.platform.Storage261.MAP, tag); }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        String id = tag.getString("image");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput io261) {
+        super.loadAdditional(io261);
+        var tag = io261.read(com.l1ght.samidare.platform.Storage261.MAP).orElseGet(CompoundTag::new);
+        String id = tag.getStringOr("image", "");
         image = validImage(id) ? id : "";
-        int value = tag.getInt("precision");
+        int value = tag.getIntOr("precision", 0);
         precision = validPrecision(value) ? value : 32;
-        fit = Math.clamp(tag.getInt("fit"), 0, 2);
-        int[] cell = tag.getIntArray("cell");
+        fit = Math.clamp(tag.getIntOr("fit", 0), 0, 2);
+        int[] cell = tag.getIntArray("cell").orElseGet(() -> new int[0]);
         boolean ok = cell.length == 4 && cell[2] > 0 && cell[3] > 0
                 && (long) cell[2] * cell[3] <= ScreenBlock.MAX_CELLS
                 && cell[0] >= 0 && cell[1] >= 0 && cell[0] < cell[2] && cell[1] < cell[3];

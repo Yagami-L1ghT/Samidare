@@ -22,7 +22,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -319,8 +319,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
-            LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos pos, net.minecraft.core.Direction side, BlockPos neighborPos, BlockState neighbor, net.minecraft.util.RandomSource random261) {
         if (isVacantMember(state)) return state;
         if (side == Direction.DOWN && SurfaceDevices.height(state,neighbor) > 0) return state;
         return side == supportSide(state, part(state)) &&
@@ -334,9 +333,9 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
+    public void samidare$removed(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moved) {
         // Removing a placeholder from an old save must not take the real goal with it.
-        if (!isVacantMember(state)) super.onRemove(state, level, pos, replacement, moved);
+        if (!isVacantMember(state)) super.samidare$removed(state, level, pos, replacement, moved);
     }
 
     public CityFixtureEntity data(BlockGetter level, BlockPos pos, BlockState state) {
@@ -390,6 +389,7 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         var base = shape(part(state), appearance(level, pos, state));
+        if (level == net.minecraft.world.level.EmptyBlockGetter.INSTANCE) return base;
         return Tabletop.isTable(state) ? SurfaceStore.collision(state,level,pos,base) : SurfaceDevices.move(state,level,pos,base);
     }
 
@@ -431,10 +431,10 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.getItem() instanceof BlockItem && hit.getDirection() == Direction.UP && !player.isShiftKeyDown()) {
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
@@ -472,13 +472,13 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
         super.onPlace(state, level, pos, oldState, moving);
-        if (!level.isClientSide && state.getBlock() != oldState.getBlock()
+        if (!level.isClientSide() && state.getBlock() != oldState.getBlock()
                 && spec.id().equals("station_platform_gate")) level.scheduleTick(anchorPos(state, pos), this, 1);
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean moving) {
-        if (!level.isClientSide && spec.id().equals("station_platform_gate")) level.scheduleTick(anchorPos(state, pos), this, 1);
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, net.minecraft.world.level.redstone.Orientation orientation261, boolean moving) {
+        if (!level.isClientSide() && spec.id().equals("station_platform_gate")) level.scheduleTick(anchorPos(state, pos), this, 1);
     }
 
     @Override
@@ -522,8 +522,8 @@ public final class CityFixtureBlock extends MultiBlock implements EntityBlock, B
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
-        if (spec == null) return super.propagatesSkylightDown(state, level, pos);
+    protected boolean propagatesSkylightDown(BlockState state) {
+        if (spec == null) return super.propagatesSkylightDown(state);
         // The lighting worker can reach a fixture while adjacent chunks are still loading.
         // Its opacity depends on the fixed fixture body, which can be read directly from the state.
         String pose = modelPose(state);

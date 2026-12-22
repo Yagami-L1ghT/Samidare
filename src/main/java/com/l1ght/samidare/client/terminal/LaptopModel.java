@@ -6,22 +6,22 @@ import com.mojang.math.Transformation;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import com.l1ght.samidare.client.model.SceneQuad;
+import com.l1ght.samidare.client.model.SceneModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
-final class LaptopModel extends BakedModelWrapper<BakedModel> {
+final class LaptopModel extends BakedModelWrapper<SceneModel> {
     private static final ModelProperty<Float> DESK_OFFSET = new ModelProperty<>();
-    private record OffsetQuad(BakedQuad quad, float height) {}
-    private final Map<OffsetQuad, BakedQuad> shifted = new ConcurrentHashMap<>();
+    private record OffsetQuad(SceneQuad quad, float height) {}
+    private final Map<OffsetQuad, SceneQuad> shifted = new ConcurrentHashMap<>();
 
-    private LaptopModel(BakedModel model) { super(model); }
+    private LaptopModel(SceneModel model) { super(model); }
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
         event.getModels().replaceAll((id, model) ->
@@ -35,7 +35,7 @@ final class LaptopModel extends BakedModelWrapper<BakedModel> {
     }
 
     @Override
-    public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
+    public List<SceneQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data, RenderType type) {
         var quads = super.getQuads(state, side, random, data, type);
         Float offset = data.get(DESK_OFFSET);
         if (offset == null || quads.isEmpty()) return quads;

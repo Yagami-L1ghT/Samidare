@@ -4,16 +4,16 @@ import com.l1ght.samidare.client.model.*;
 import com.l1ght.samidare.Samidare;
 import com.l1ght.samidare.board.BoardDrawing;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.platform.TextureUtil;
+import com.mojang.blaze3d.textures.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.LinkedHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 
 /** Lazy sheets, independent of the block atlas. One quad per painted cell, no stroke replay. */
@@ -24,7 +24,7 @@ public final class DrawingAtlas extends AbstractTexture {
     private static int uploads;
     private final int size, stride;
     private final NativeImage tile;
-    private final ResourceLocation id;
+    private final Identifier id;
     private final LinkedHashMap<BoardDrawing, Slot> slots = new LinkedHashMap<>(32, .75f, true);
     private static final class Slot {
         final int x, y;
@@ -35,8 +35,12 @@ public final class DrawingAtlas extends AbstractTexture {
         this.size = size;
         stride = SIDE / size;
         tile = new NativeImage(size, size, false);
-        id = ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, "drawing/page_" + size);
-        TextureUtil.prepareImage(getId(), SIDE, SIDE);
+        id = Identifier.fromNamespaceAndPath(Samidare.MOD_ID, "drawing/page_" + size);
+        var device = com.mojang.blaze3d.systems.RenderSystem.getDevice();
+        texture = device.createTexture(() -> id.toString(), GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_COPY_SRC | GpuTexture.USAGE_TEXTURE_BINDING,
+                TextureFormat.RGBA8, SIDE, SIDE, 1, 1);
+        textureView = device.createTextureView(texture);
+        sampler = com.mojang.blaze3d.systems.RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
         Minecraft.getInstance().getTextureManager().register(id, this);
     }
     public static void frame() { frame++; uploads = 0; }
@@ -47,8 +51,7 @@ public final class DrawingAtlas extends AbstractTexture {
             sheets[i] = null;
         }
     }
-    @Override public void load(ResourceManager manager) {}
-    @Override public void close() { tile.close(); releaseId(); }
+    @Override public void close() { tile.close(); super.close(); }
     static int abgr(int ink) {
         int c = BoardDrawing.color(ink);
         return (c & 0xff00ff00) | (c & 255) << 16 | (c >> 16 & 255);
@@ -62,10 +65,9 @@ public final class DrawingAtlas extends AbstractTexture {
         } else slot = new Slot(slots.size() % stride * size, slots.size() / stride * size);
         uploads++;
         for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
-            tile.setPixelRGBA(x, y, abgr(image.pixel(x * image.width / w, y * image.height / h)));
+            tile.setPixelABGR(x, y, abgr(image.pixel(x * image.width / w, y * image.height / h)));
         }
-        bind();
-        tile.upload(0, slot.x, slot.y, 0, 0, w, h, false, true, false, false);
+        com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture, tile, 0, 0, slot.x, slot.y, w, h, 0, 0);
         slots.put(image, slot);
         return slot;
     }
@@ -84,7 +86,7 @@ public final class DrawingAtlas extends AbstractTexture {
             slot.used = frame;
             float l = (slot.x + .01f) / SIDE, r = (slot.x + tw - .01f) / SIDE;
             float t = (slot.y + .01f) / SIDE, b = (slot.y + th - .01f) / SIDE;
-            var out = buffers.getBuffer(RenderType.entityCutoutNoCull(page.id));
+            var out = buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(page.id));
             vertex(out, pose, 0, 0, l, t, light);
             vertex(out, pose, 0, h, l, b, light);
             vertex(out, pose, w, h, r, b, light);

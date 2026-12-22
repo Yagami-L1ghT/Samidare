@@ -18,7 +18,7 @@ public record BlockSnapshot(Level level, BlockPos pos, BlockState state, Compoun
         level.setBlock(pos, state, Block.UPDATE_ALL);
         var entity = level.getBlockEntity(pos);
         if (entity != null && data != null) {
-            entity.loadWithComponents(data, level.registryAccess());
+            entity.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, level.registryAccess(), data));
             entity.setChanged();
         }
     }

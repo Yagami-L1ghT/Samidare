@@ -38,14 +38,14 @@ public class KerbGutterBlock extends ConnBlock implements SimpleWaterloggedBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
-        if (s.getValue(BlockStateProperties.WATERLOGGED)) l.scheduleTick(p, Fluids.WATER, Fluids.WATER.getTickDelay(l));
-        return super.updateShape(s, d, n, l, p, np);
+    protected BlockState updateShape(BlockState s, net.minecraft.world.level.LevelReader l, net.minecraft.world.level.ScheduledTickAccess ticks261, BlockPos p, net.minecraft.core.Direction d, BlockPos np, BlockState n, net.minecraft.util.RandomSource random261) {
+        if (s.getValue(BlockStateProperties.WATERLOGGED)) ticks261.scheduleTick(p, Fluids.WATER, Fluids.WATER.getTickDelay(l));
+        return super.updateShape(s, l, ticks261, p, d, np, n, random261);
     }
 
     @Override
     public void handlePrecipitation(BlockState s, Level l, BlockPos p, Biome.Precipitation precipitation) {
-        if (precipitation == Biome.Precipitation.RAIN && !s.getValue(BlockStateProperties.WATERLOGGED) && l.random.nextInt(4) == 0)
+        if (precipitation == Biome.Precipitation.RAIN && !s.getValue(BlockStateProperties.WATERLOGGED) && l.getRandom().nextInt(4) == 0)
             l.setBlockAndUpdate(p, s.setValue(BlockStateProperties.WATERLOGGED, true));
     }
 }

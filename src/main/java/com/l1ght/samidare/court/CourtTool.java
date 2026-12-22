@@ -79,7 +79,7 @@ public final class CourtTool {
             var it=cells.iterator();
             while(it.hasNext()) {
                 Cell cell=it.next(); var p=stroke.pos(cell);
-                if(ch==null || ch.getPos().x!=(cell.x()>>4) || ch.getPos().z!=(cell.z()>>4)) ch=chunk(level,p);
+                if(ch==null || ch.getPos().x()!=(cell.x()>>4) || ch.getPos().z()!=(cell.z()>>4)) ch=chunk(level,p);
                 if(ch==null) { error="unloaded"; continue; }
                 var store=find(ch);
                 if(erase) {
@@ -100,7 +100,7 @@ public final class CourtTool {
         return new Plan(drawings,error,touched.size());
     }
     private static boolean permitted(ServerPlayer p,BlockPos pos,Vec3 location) {
-        var l=p.serverLevel();
+        var l=p.level();
         if(!l.getWorldBorder().isWithinBounds(pos) || !l.mayInteract(p,pos) || !p.mayUseItemAt(pos,Direction.UP,p.getMainHandItem())) return false;
         var hit=new BlockHitResult(location,Direction.UP,pos,false);
         var decision=net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.invoker()
@@ -113,8 +113,8 @@ public final class CourtTool {
                 && Math.abs(c.gap())>=8 && Math.abs(c.gap())<=128 && c.copies()>=1 && c.copies()<=8;
     }
     static String click(ServerPlayer player,Click c) {
-        var level=player.serverLevel(); var stack=player.getMainHandItem();
-        if(!held(stack) || !player.mayBuild() || player.isSpectator() || player.getCooldowns().isOnCooldown(stack.getItem())) return "denied";
+        var level=player.level(); var stack=player.getMainHandItem();
+        if(!held(stack) || !player.mayBuild() || player.isSpectator() || player.getCooldowns().isOnCooldown(stack)) return "denied";
         var s=SESSIONS.computeIfAbsent(player,k->new Session());
         if(s.dimension!=level.dimension()) { s.pins.clear(); s.history.clear(); s.dimension=level.dimension(); }
         long now=level.getGameTime();
@@ -128,7 +128,7 @@ public final class CourtTool {
             if(result==null || result.equals("gone")) s.history.removeLast();
             return result==null ? "undone" : result;
         }
-        if(!valid(c) || level.isOutsideBuildHeight(c.floor()) || !player.canInteractWithBlock(c.floor(),.25)) return "denied";
+        if(!valid(c) || level.isOutsideBuildHeight(c.floor()) || !player.isWithinBlockInteractionRange(c.floor(),.25)) return "denied";
         var ch=chunk(level,c.floor()); if(ch==null) return "unloaded";
         int h=height(ch.getBlockState(c.floor())); if(h==0) return "floor";
         int plane=2*c.floor().getY()+h;
@@ -146,8 +146,8 @@ public final class CourtTool {
             return paint(player,s,plan(level,c,plane,List.of(),selected,Purpose.COMMIT));
         }
         if(c.step()==0) {
-            s.pins.clear(); s.draft=c.draft(); s.plane=plane; s.mode=c.mode(); s.slot=player.getInventory().selected;
-        } else if(s.draft!=c.draft() || s.pins.size()<c.step() || now-s.lastPin>20*300 || s.mode!=c.mode() || s.slot!=player.getInventory().selected) return "expired";
+            s.pins.clear(); s.draft=c.draft(); s.plane=plane; s.mode=c.mode(); s.slot=player.getInventory().getSelectedSlot();
+        } else if(s.draft!=c.draft() || s.pins.size()<c.step() || now-s.lastPin>20*300 || s.mode!=c.mode() || s.slot!=player.getInventory().getSelectedSlot()) return "expired";
         if(plane!=s.plane) return "floor";
         while(s.pins.size()>c.step()) s.pins.removeLast();
         s.pins.add(aim.snap(c.snap())); s.lastPin=now;
@@ -157,7 +157,7 @@ public final class CourtTool {
     }
     private static String paint(ServerPlayer player,Session session,Plan plan) {
         if(!plan.valid()) return plan.error();
-        var l=player.serverLevel(); int count=plan.strokes.size();
+        var l=player.level(); int count=plan.strokes.size();
         if(!player.isCreative() && player.getMainHandItem().getCount()<count) return "cost";
         var edits=new LinkedHashMap<LevelChunk,List<Part>>();
         for(var drawing:plan.strokes) {
@@ -174,7 +174,7 @@ public final class CourtTool {
         // Protection callbacks can change a block. Recheck the whole support before the first write.
         for(var entry:edits.entrySet()) {
             var ch=entry.getKey();
-            if(l.getChunkSource().getChunkNow(ch.getPos().x,ch.getPos().z)!=ch) return "unloaded";
+            if(l.getChunkSource().getChunkNow(ch.getPos().x(),ch.getPos().z())!=ch) return "unloaded";
             var store=find(ch);
             if(store!=null && !store.writable(entry.getValue().size())) return "limit";
             for(var part:entry.getValue()) {
@@ -199,7 +199,7 @@ public final class CourtTool {
         return "painted";
     }
     private static String erase(ServerPlayer player,Stroke stroke) {
-        var l=player.serverLevel(); var edits=new LinkedHashMap<LevelChunk,List<Part>>();
+        var l=player.level(); var edits=new LinkedHashMap<LevelChunk,List<Part>>();
         for(Cell cell:stroke.path().cells(stroke.width())) {
             var p=stroke.pos(cell); var c=chunk(l,p); if(c==null) return "unloaded";
             var store=find(c); var part=store==null ? null : store.part(stroke.id());

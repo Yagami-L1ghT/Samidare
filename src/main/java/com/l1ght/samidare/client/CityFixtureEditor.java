@@ -4,7 +4,7 @@ import com.l1ght.samidare.city.CityFixturePackets;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -41,9 +41,12 @@ public final class CityFixtureEditor extends Screen {
         for (int i = 0; i < fields.size(); i++) {
             var field = fields.get(i);
             var label = Component.translatable("samidare.city.field." + field.key());
-            var input = new EditBox(font, left + 74, top() + 27 + i * 27, 133, 19, label);
+            var input = new EditBox(font, left + 74, top() + 27 + i * 27, 133, 19, label) {
+                @Override public void insertText(String text) {
+                    if(!field.numeric() || text.chars().allMatch(c -> c >= '0' && c <= '9')) super.insertText(text);
+                }
+            };
             input.setMaxLength(field.limit());
-            if (field.numeric()) input.setFilter(value -> value.chars().allMatch(c -> c >= '0' && c <= '9'));
             input.setValue(values.get(i));
             addRenderableWidget(input);
             inputs.add(input);
@@ -65,11 +68,11 @@ public final class CityFixtureEditor extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, top(), 0xffffff);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(font, title, width / 2, top(), 0xffffff);
         for (int i = 0; i < fields.size(); i++) {
-            graphics.drawString(font, Component.translatable("samidare.city.field." + fields.get(i).key()),
+            graphics.text(font, Component.translatable("samidare.city.field." + fields.get(i).key()),
                     width / 2 - 104, top() + 33 + i * 27, 0xe2e2e2);
         }
     }

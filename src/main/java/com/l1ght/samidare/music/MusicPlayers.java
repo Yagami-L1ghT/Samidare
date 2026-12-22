@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -24,23 +24,23 @@ public final class MusicPlayers {
 
     private MusicPlayers() {}
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(Samidare.MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(Samidare.MOD_ID, path);
     }
 
     public static void register() {
-        mp3 = SamidareContent.ITEMS.register(MP3_ID, () -> new Item(new Item.Properties().stacksTo(1)) {
+        mp3 = SamidareContent.ITEMS.register(MP3_ID, () -> new Item(com.l1ght.samidare.platform.Entries.item().stacksTo(1)) {
             @Override
-            public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
-                for (int n = 1; n <= 3; ++n) lines.add(Component.translatable("samidare.music.mp3.tip." + n).withStyle(ChatFormatting.GRAY));
+            public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> lines, TooltipFlag flags) {
+                for (int n = 1; n <= 3; ++n) lines.accept(Component.translatable("samidare.music.mp3.tip." + n).withStyle(ChatFormatting.GRAY));
             }
         });
         SamidareContent.ITEMS_BY_ID.put(MP3_ID, mp3);
         SamidareContent.TAB_ITEMS.get("electronics").add(mp3);
-        deck = SamidareContent.registerBlock(DECK_ID, () -> new TurntableBlock(BlockBehaviour.Properties.of()
+        deck = SamidareContent.registerBlock(DECK_ID, () -> new TurntableBlock(com.l1ght.samidare.platform.Entries.block()
                 .strength(.85f).noOcclusion().sound(SoundType.METAL)), "electronics");
         deckType = SamidareContent.BLOCK_ENTITY_TYPES.register(DECK_ID,
-                () -> BlockEntityType.Builder.of(TurntableBlock.Deck::new, deck.get()).build(null));
+                () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(TurntableBlock.Deck::new, deck.get()).build());
     }
 
     public static void translations(int language, BiConsumer<String, String> add) {

@@ -61,13 +61,13 @@ public final class TerminalSettings {
     }
 
     static boolean canManage(ServerPlayer player) {
-        var server = player.serverLevel().getServer();
+        var server = player.level().getServer();
         if (active == null || active.server != server) return false;
         var profile = player.getGameProfile();
         // LAN's "allow commands for everyone" must not confer ownership of the economy.
         var owner = server.getSingleplayerProfile();
-        return (!server.isDedicatedServer() && owner != null && player.getUUID().equals(owner.getId()))
-                || server.getPlayerList().getOps().get(profile) != null;
+        return (!server.isDedicatedServer() && owner != null && player.getUUID().equals(owner.id()))
+                || server.getPlayerList().getOps().get(new net.minecraft.server.players.NameAndId(profile)) != null;
     }
 
     static Result change(ServerPlayer player, long expected, boolean next) {
@@ -86,7 +86,7 @@ public final class TerminalSettings {
         }
         settings.seen = null;
         settings.commit(next);
-        LOGGER.info("Samidare copper exchange set to {} by {}", next, player.getGameProfile().getName());
+        LOGGER.info("Samidare copper exchange set to {} by {}", next, player.getGameProfile().name());
         return Result.OK;
     }
 

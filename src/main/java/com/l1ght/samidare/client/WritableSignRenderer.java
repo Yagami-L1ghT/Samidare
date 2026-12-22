@@ -6,7 +6,7 @@ import com.l1ght.samidare.board.WritableSignBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -14,11 +14,11 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 
-public final class WritableSignRenderer implements BlockEntityRenderer<WritableSignBlockEntity> {
+public final class WritableSignRenderer implements com.l1ght.samidare.client.Renderer261<WritableSignBlockEntity> {
     private final Font font;
 
     public WritableSignRenderer(BlockEntityRendererProvider.Context context) {
-        font = context.getFont();
+        font = context.font();
     }
 
     @Override
@@ -35,7 +35,7 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
         var face = BoardLayout.Face.sign(block, length);
         float x0 = (float) (16 - b[3]) / 16, y0 = (float) (16 - b[4]) / 16;
         int color = 0xFF000000 | sign.color;
-        int lit = sign.glowing || block.powered && state.getValue(BlockStateProperties.LIT) ? LightTexture.FULL_BRIGHT : light;
+        int lit = sign.glowing || block.powered && state.getValue(BlockStateProperties.LIT) ? LightCoordsUtil.FULL_BRIGHT : light;
         pose.pushPose();
         pose.translate(.5, 0, .5);
         pose.mulPose(Axis.YP.rotationDegrees(-Shape.rotY(state.getValue(HorizontalDirectionalBlock.FACING))));
@@ -43,7 +43,7 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
         pose.mulPose(Axis.ZP.rotationDegrees(180));
         if (block.isTofu() && length > 1) pose.translate(1, 0, 0);
         if (block.isTofu()) {
-            lit = state.getValue(BlockStateProperties.LIT) ? LightTexture.FULL_BRIGHT : light;
+            lit = state.getValue(BlockStateProperties.LIT) ? LightCoordsUtil.FULL_BRIGHT : light;
             if (housePrint) TofuPrint.draw(pose.last(), buffers, Math.max(1, length - 1), lit);
             else BoardLayout.get(font, face, sign.text, sign.size, sign.style)
                     .draw(pose, buffers, color, lit, false);
@@ -58,5 +58,5 @@ public final class WritableSignRenderer implements BlockEntityRenderer<WritableS
     }
 
     @Override
-    public boolean shouldRenderOffScreen(WritableSignBlockEntity sign) { return true; }
+    public boolean shouldRenderOffScreen() { return true; }
 }

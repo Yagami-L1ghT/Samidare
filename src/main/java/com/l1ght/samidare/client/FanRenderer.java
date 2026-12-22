@@ -11,18 +11,17 @@ import com.mojang.math.Axis;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+import com.l1ght.samidare.client.model.ModelIdentifier;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 
-final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
-    record Rotor(ModelResourceLocation model, ModelResourceLocation compact, double x, double y, int degreesPerTick) {}
+final class FanRenderer implements com.l1ght.samidare.client.Renderer261<FanBlock.RotorEntity> {
+    record Rotor(ModelIdentifier model, ModelIdentifier compact, double x, double y, int degreesPerTick) {}
     static final Map<String, Rotor> ROTORS = Map.of(
             "fan_desk", rotor("fan_desk", 8, 7.4, 24),
             "fan_floor", rotor("fan_floor", 8, 11.13, 24),
@@ -30,17 +29,16 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
             "air_conditioner_outdoor", rotor("air_conditioner_outdoor", 6.2, 7.3, 30),
             "washing_machine", rotor("washing_machine", 8, 7.15, 7));
 
-    private final BlockRenderDispatcher blocks;
     private final RandomSource random = RandomSource.create();
 
     FanRenderer(BlockEntityRendererProvider.Context context) {
-        blocks = context.getBlockRenderDispatcher();
+
     }
 
     private static Rotor rotor(String id, double x, double y, int speed) {
-        var location = ModelEvent.standalone(ResourceLocation.fromNamespaceAndPath("samidare", "block/appliance/" + id + "_rotor"));
+        var location = ModelEvent.standalone(Identifier.fromNamespaceAndPath("samidare", "block/appliance/" + id + "_rotor"));
         var compact = id.equals("washing_machine") ? null : ModelEvent.standalone(
-                ResourceLocation.fromNamespaceAndPath("samidare", "block/appliance/" + id + "_rotor_far"));
+                Identifier.fromNamespaceAndPath("samidare", "block/appliance/" + id + "_rotor_far"));
         return new Rotor(location, compact, x / 16, y / 16, speed);
     }
 
@@ -61,11 +59,11 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
         if (entry == null) return;
 
         var models = Minecraft.getInstance().getModelManager();
-        var rotor = models.getModel(entry.model());
-        if (rotor == models.getMissingModel()) return;
+        var rotor = com.l1ght.samidare.client.model.SceneBake261.get(entry.model());
+        if (rotor == com.l1ght.samidare.client.model.SceneBake261.missingView()) return;
         if (entry.compact() != null && !DynamicRenderPolicy.draw(entity, Part.BLADE_TIPS)) {
-            var compact = models.getModel(entry.compact());
-            if (compact != models.getMissingModel()) rotor = compact;
+            var compact = com.l1ght.samidare.client.model.SceneBake261.get(entry.compact());
+            if (compact != com.l1ght.samidare.client.model.SceneBake261.missingView()) rotor = compact;
         }
         float angle = ((entity.getLevel().getGameTime() % 360 + tick) * entry.degreesPerTick()) % 360;
         pose.pushPose();
@@ -78,12 +76,12 @@ final class FanRenderer implements BlockEntityRenderer<FanBlock.RotorEntity> {
         random.setSeed(42);
         for (var layer : LayeredModel.layers(rotor, state, random, ModelData.EMPTY)) {
             var consumers = buffers.getBuffer(RenderTypeHelper.getEntityRenderType(layer, false));
-            blocks.getModelRenderer().renderModel(pose.last(), consumers, state, LayeredModel.pass(rotor, ModelData.EMPTY, layer), 1, 1, 1,
+            com.l1ght.samidare.client.model.Mesh261.render(pose.last(), consumers, state, LayeredModel.pass(rotor, ModelData.EMPTY, layer), 1, 1, 1,
                     light, overlay);
         }
         pose.popPose();
     }
 
     @Override
-    public boolean shouldRenderOffScreen(FanBlock.RotorEntity entity) { return true; }
+    public boolean shouldRenderOffScreen() { return true; }
 }
