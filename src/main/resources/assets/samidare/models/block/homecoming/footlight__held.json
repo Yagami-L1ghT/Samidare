@@ -1,0 +1,458 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/door",
+  "door": "samidare:block/homecoming/door",
+  "edge": "samidare:block/school/edge",
+  "ivory": "samidare:block/homecoming/ivory",
+  "opal_slot": "samidare:block/homecoming/opal_slot",
+  "steel": "samidare:block/school/steel",
+  "warm": "samidare:block/homecoming/warm",
+  "sumi_home_apartment": "samidare:block/home/apartment",
+  "sumi_home_housing_materials": "samidare:block/home/housing_materials",
+  "sumi_sign_parking_totem": "samidare:block/sign/parking_totem"
+ },
+ "elements": [
+  {
+   "name": "mount",
+   "from": [
+    1.25,
+    5.3,
+    6.65
+   ],
+   "to": [
+    14.75,
+    10.7,
+    7.55
+   ],
+   "faces": {
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    1.25,
+    5.3,
+    7.55
+   ],
+   "to": [
+    2.15,
+    10.7,
+    8.45
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.03125,
+      6.40625,
+      0.059375,
+      6.575
+     ]
+    },
+    "east": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.03125,
+      6.40625,
+      0.059375,
+      6.575
+     ]
+    },
+    "down": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.03125,
+      6.40625,
+      0.059375,
+      6.575
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    13.85,
+    5.3,
+    7.55
+   ],
+   "to": [
+    14.75,
+    10.7,
+    8.45
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.03125,
+      6.40625,
+      0.059375,
+      6.575
+     ]
+    },
+    "east": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.03125,
+      6.40625,
+      0.059375,
+      6.575
+     ]
+    },
+    "down": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.03125,
+      6.40625,
+      0.059375,
+      6.575
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    2.15,
+    5.3,
+    7.55
+   ],
+   "to": [
+    13.85,
+    6.2,
+    8.45
+   ],
+   "faces": {
+    "down": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      11.0625,
+      13.8125,
+      11.79375,
+      13.86875
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      11.0625,
+      13.8125,
+      11.79375,
+      13.86875
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    2.15,
+    9.8,
+    7.55
+   ],
+   "to": [
+    13.85,
+    10.7,
+    8.45
+   ],
+   "faces": {
+    "up": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      11.0625,
+      13.8125,
+      11.79375,
+      13.86875
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    2.15,
+    6.2,
+    7.55
+   ],
+   "to": [
+    13.85,
+    9.8,
+    8.45
+   ],
+   "faces": {
+    "south": {
+     "texture": "#opal_slot",
+     "uv": [
+      1.0,
+      6.0,
+      14.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "hood",
+   "from": [
+    1.25,
+    8.0,
+    8.45
+   ],
+   "to": [
+    14.75,
+    10.7,
+    9.35
+   ],
+   "faces": {
+    "west": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.75
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      7.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      14.0,
+      14.5,
+      14.84375,
+      14.55625
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      1.0625,
+      13.0625,
+      1.90625,
+      13.23125
+     ]
+    },
+    "south": {
+     "texture": "#door",
+     "uv": [
+      8.5,
+      14.5,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "cheek",
+   "from": [
+    1.25,
+    6.2,
+    8.45
+   ],
+   "to": [
+    2.15,
+    8.0,
+    9.35
+   ],
+   "faces": {
+    "west": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "cheek",
+   "from": [
+    13.85,
+    6.2,
+    8.45
+   ],
+   "to": [
+    14.75,
+    8.0,
+    9.35
+   ],
+   "faces": {
+    "west": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#warm",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

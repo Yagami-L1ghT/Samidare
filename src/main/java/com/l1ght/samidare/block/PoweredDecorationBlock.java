@@ -43,7 +43,11 @@ public final class PoweredDecorationBlock extends FacingBlock {
         if (!wallMounted) return super.canSurvive(state, level, pos);
         Direction front = state.getValue(FACING);
         BlockPos back = pos.relative(front.getOpposite());
-        return level.hasChunkAt(back) && level.getBlockState(back).isFaceSturdy(level, back, front, SupportType.CENTER);
+        if (!level.hasChunkAt(back)) return false;
+        var support = level.getBlockState(back);
+        if (support.getBlock() instanceof com.l1ght.samidare.home.HomeBlock panel && panel.id.equals("media_wall"))
+            return support.getValue(FACING) == front;
+        return support.isFaceSturdy(level, back, front, SupportType.CENTER);
     }
 
     @Override

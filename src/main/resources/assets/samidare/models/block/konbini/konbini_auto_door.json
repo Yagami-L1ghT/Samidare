@@ -1,343 +1,344 @@
 {
-	"loader": "neoforge:composite",
-	"textures": {
-		"particle": "samidare:block/konbini/konbini"
-	},
-	"children": {
-		"solid": {
-			"textures": {
-				"body": "samidare:block/konbini/konbini",
-				"particle": "samidare:block/konbini/konbini"
-			},
-			"elements": [
-				{
-					"name": "st0",
-					"from": [
-						0,
-						0,
-						7.25
-					],
-					"to": [
-						0.75,
-						32,
-						8.75
-					],
-					"rotation": {
-						"angle": 0,
-						"axis": "y",
-						"origin": [
-							0.375,
-							16,
-							8
-						]
-					},
-					"faces": {
-						"north": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"east": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"south": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"west": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"up": {
-							"uv": [
-								1.0625,
-								0.0625,
-								1.1875,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"down": {
-							"uv": [
-								1.3125,
-								0.0625,
-								1.4375,
-								0.1875
-							],
-							"texture": "#body"
-						}
-					}
-				},
-				{
-					"name": "st1",
-					"from": [
-						15.25,
-						0,
-						7.25
-					],
-					"to": [
-						16,
-						32,
-						8.75
-					],
-					"rotation": {
-						"angle": 0,
-						"axis": "y",
-						"origin": [
-							15.625,
-							16,
-							8
-						]
-					},
-					"faces": {
-						"north": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"east": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"south": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"west": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"up": {
-							"uv": [
-								1.0625,
-								0.0625,
-								1.1875,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"down": {
-							"uv": [
-								1.3125,
-								0.0625,
-								1.4375,
-								0.1875
-							],
-							"texture": "#body"
-						}
-					}
-				},
-				{
-					"name": "rail_t",
-					"from": [
-						0.75,
-						31,
-						7.25
-					],
-					"to": [
-						15.25,
-						32,
-						8.75
-					],
-					"rotation": {
-						"angle": 0,
-						"axis": "y",
-						"origin": [
-							8,
-							31.5,
-							8
-						]
-					},
-					"faces": {
-						"north": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"south": {
-							"uv": [
-								0.8125,
-								0.0625,
-								0.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"up": {
-							"uv": [
-								1.0625,
-								0.0625,
-								1.1875,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"down": {
-							"uv": [
-								1.3125,
-								0.0625,
-								1.4375,
-								0.1875
-							],
-							"texture": "#body"
-						}
-					}
-				},
-				{
-					"name": "rail_b",
-					"from": [
-						0.75,
-						0,
-						7.25
-					],
-					"to": [
-						15.25,
-						2,
-						8.75
-					],
-					"rotation": {
-						"angle": 0,
-						"axis": "y",
-						"origin": [
-							8,
-							1,
-							8
-						]
-					},
-					"faces": {
-						"north": {
-							"uv": [
-								1.5625,
-								0.0625,
-								1.6875,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"south": {
-							"uv": [
-								1.5625,
-								0.0625,
-								1.6875,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"up": {
-							"uv": [
-								1.8125,
-								0.0625,
-								1.9375,
-								0.1875
-							],
-							"texture": "#body"
-						},
-						"down": {
-							"uv": [
-								2.0625,
-								0.0625,
-								2.1875,
-								0.1875
-							],
-							"texture": "#body"
-						}
-					}
-				}
-			]
-		},
-		"glass": {
-			"render_type": "minecraft:translucent",
-			"textures": {
-				"body": "samidare:block/konbini/konbini",
-				"particle": "samidare:block/konbini/konbini"
-			},
-			"elements": [
-				{
-					"name": "glass",
-					"from": [
-						0.75,
-						2,
-						7.9
-					],
-					"to": [
-						15.25,
-						31,
-						8.1
-					],
-					"rotation": {
-						"angle": 0,
-						"axis": "y",
-						"origin": [
-							8,
-							16.5,
-							8
-						]
-					},
-					"faces": {
-						"north": {
-							"uv": [
-								0,
-								0.25,
-								3.5625,
-								6.4375
-							],
-							"texture": "#body"
-						},
-						"south": {
-							"uv": [
-								0,
-								0.25,
-								3.5625,
-								6.4375
-							],
-							"texture": "#body"
-						}
-					}
-				}
-			]
-		}
-	}
+ "loader": "neoforge:composite",
+ "textures": {
+  "particle": "samidare:block/konbini/konbini"
+ },
+ "children": {
+  "solid": {
+   "textures": {
+    "body": "samidare:block/konbini/konbini",
+    "particle": "samidare:block/konbini/konbini",
+    "sumi_street_park_litter_bin": "samidare:block/street/park_litter_bin"
+   },
+   "elements": [
+    {
+     "name": "st0",
+     "from": [
+      0,
+      0,
+      7.25
+     ],
+     "to": [
+      0.75,
+      32,
+      8.75
+     ],
+     "rotation": {
+      "angle": 0,
+      "axis": "y",
+      "origin": [
+       0.375,
+       16,
+       8
+      ]
+     },
+     "faces": {
+      "north": {
+       "uv": [
+        0.0625,
+        7.9375,
+        0.15625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "east": {
+       "uv": [
+        0.4375,
+        7.9375,
+        0.625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "south": {
+       "uv": [
+        0.0625,
+        7.9375,
+        0.15625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "west": {
+       "uv": [
+        0.4375,
+        7.9375,
+        0.625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "up": {
+       "uv": [
+        1.0625,
+        0.0625,
+        1.1875,
+        0.1875
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        1.3125,
+        0.0625,
+        1.4375,
+        0.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "st1",
+     "from": [
+      15.25,
+      0,
+      7.25
+     ],
+     "to": [
+      16,
+      32,
+      8.75
+     ],
+     "rotation": {
+      "angle": 0,
+      "axis": "y",
+      "origin": [
+       15.625,
+       16,
+       8
+      ]
+     },
+     "faces": {
+      "north": {
+       "uv": [
+        0.0625,
+        7.9375,
+        0.15625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "east": {
+       "uv": [
+        0.4375,
+        7.9375,
+        0.625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "south": {
+       "uv": [
+        0.0625,
+        7.9375,
+        0.15625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "west": {
+       "uv": [
+        0.4375,
+        7.9375,
+        0.625,
+        11.9375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "up": {
+       "uv": [
+        1.0625,
+        0.0625,
+        1.1875,
+        0.1875
+       ],
+       "texture": "#body"
+      },
+      "down": {
+       "uv": [
+        1.3125,
+        0.0625,
+        1.4375,
+        0.1875
+       ],
+       "texture": "#body"
+      }
+     }
+    },
+    {
+     "name": "rail_t",
+     "from": [
+      0.75,
+      31,
+      7.25
+     ],
+     "to": [
+      15.25,
+      32,
+      8.75
+     ],
+     "rotation": {
+      "angle": 0,
+      "axis": "y",
+      "origin": [
+       8,
+       31.5,
+       8
+      ]
+     },
+     "faces": {
+      "north": {
+       "uv": [
+        9.125,
+        8.3125,
+        10.9375,
+        8.4375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "south": {
+       "uv": [
+        9.125,
+        8.3125,
+        10.9375,
+        8.4375
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "up": {
+       "uv": [
+        11.0625,
+        9.0625,
+        12.875,
+        9.25
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "down": {
+       "uv": [
+        9.125,
+        9.375,
+        10.9375,
+        9.5625
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      }
+     }
+    },
+    {
+     "name": "rail_b",
+     "from": [
+      0.75,
+      0,
+      7.25
+     ],
+     "to": [
+      15.25,
+      2,
+      8.75
+     ],
+     "rotation": {
+      "angle": 0,
+      "axis": "y",
+      "origin": [
+       8,
+       1,
+       8
+      ]
+     },
+     "faces": {
+      "north": {
+       "uv": [
+        13.1875,
+        7.9375,
+        15.0,
+        8.1875
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "south": {
+       "uv": [
+        13.1875,
+        7.9375,
+        15.0,
+        8.1875
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "up": {
+       "uv": [
+        9.125,
+        9.0625,
+        10.9375,
+        9.25
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      },
+      "down": {
+       "uv": [
+        13.0,
+        9.0625,
+        14.8125,
+        9.25
+       ],
+       "texture": "#sumi_street_park_litter_bin"
+      }
+     }
+    }
+   ]
+  },
+  "glass": {
+   "render_type": "minecraft:translucent",
+   "textures": {
+    "body": "samidare:block/konbini/konbini",
+    "particle": "samidare:block/konbini/konbini"
+   },
+   "elements": [
+    {
+     "name": "glass",
+     "from": [
+      0.75,
+      2,
+      7.9
+     ],
+     "to": [
+      15.25,
+      31,
+      8.1
+     ],
+     "rotation": {
+      "angle": 0,
+      "axis": "y",
+      "origin": [
+       8,
+       16.5,
+       8
+      ]
+     },
+     "faces": {
+      "north": {
+       "uv": [
+        0,
+        0.25,
+        3.5625,
+        6.4375
+       ],
+       "texture": "#body"
+      },
+      "south": {
+       "uv": [
+        0,
+        0.25,
+        3.5625,
+        6.4375
+       ],
+       "texture": "#body"
+      }
+     }
+    }
+   ]
+  }
+ }
 }

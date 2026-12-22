@@ -2,7 +2,12 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/furniture/wood",
-  "particle": "samidare:block/furniture/wood"
+  "particle": "samidare:block/furniture/wood",
+  "sumi_home_housing_room_pattern": "samidare:block/home/housing_room_pattern",
+  "sumi_home_housing_room": "samidare:block/home/housing_room",
+  "sumi_home_apartment": "samidare:block/home/apartment",
+  "sumi_home_housing_materials": "samidare:block/home/housing_materials",
+  "sumi_home_housing_refuse": "samidare:block/home/housing_refuse"
  },
  "elements": [
   {
@@ -20,30 +25,30 @@
    "faces": {
     "north": {
      "uv": [
-      0.0625,
-      8.0625,
-      0.1875,
-      8.1875
+      13.9375,
+      11.0,
+      14.8625,
+      11.0375
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
-      0.8125,
-      8.0625,
-      0.9375,
-      8.1875
+      13.5625,
+      12.3125,
+      14.50625,
+      12.35
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "west": {
      "uv": [
-      0.8125,
-      8.0625,
-      0.9375,
-      8.1875
+      13.5625,
+      12.3125,
+      14.50625,
+      12.35
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "up": {
      "uv": [
@@ -56,12 +61,12 @@
     },
     "down": {
      "uv": [
-      0.5625,
-      8.0625,
-      0.6875,
-      8.1875
+      9.4375,
+      9.125,
+      10.3625,
+      10.06875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -107,21 +112,21 @@
     },
     "up": {
      "uv": [
-      14.3125,
-      4.0625,
-      14.4375,
-      4.1875
+      12.4375,
+      13.0625,
+      12.4875,
+      14.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.0625,
+      14.1875,
+      12.1125,
+      15.15
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -167,21 +172,21 @@
     },
     "up": {
      "uv": [
-      14.3125,
-      4.0625,
-      14.4375,
-      4.1875
+      12.4375,
+      13.0625,
+      12.4875,
+      14.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.0625,
+      14.1875,
+      12.1125,
+      15.15
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -227,12 +232,12 @@
     },
     "up": {
      "uv": [
-      14.3125,
-      4.0625,
-      14.4375,
-      4.1875
+      12.4375,
+      13.0625,
+      12.4875,
+      14.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -278,12 +283,12 @@
     },
     "up": {
      "uv": [
-      14.3125,
-      4.0625,
-      14.4375,
-      4.1875
+      12.4375,
+      13.0625,
+      12.4875,
+      14.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -560,21 +565,21 @@
    "faces": {
     "north": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "south": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
@@ -596,12 +601,12 @@
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.075
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     }
    }
   },
@@ -620,21 +625,21 @@
    "faces": {
     "north": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "south": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
@@ -656,12 +661,12 @@
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.075
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     }
    }
   },
@@ -680,21 +685,21 @@
    "faces": {
     "north": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "south": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
@@ -716,12 +721,12 @@
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.075
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     }
    }
   },
@@ -740,21 +745,21 @@
    "faces": {
     "north": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "south": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
@@ -776,12 +781,12 @@
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.075
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     }
    }
   },
@@ -800,12 +805,12 @@
    "faces": {
     "north": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.025
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
@@ -827,12 +832,12 @@
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.875,
+      11.0,
+      13.775,
+      11.0625
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     }
    }
   },
@@ -869,39 +874,39 @@
     },
     "east": {
      "uv": [
-      14.8125,
-      4.0625,
-      14.9375,
-      4.1875
+      8.5,
+      4.625,
+      8.55625,
+      5.1625
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "west": {
      "uv": [
-      14.8125,
-      4.0625,
-      14.9375,
-      4.1875
+      8.5,
+      4.625,
+      8.55625,
+      5.1625
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "up": {
      "uv": [
-      14.3125,
-      4.0625,
-      14.4375,
-      4.1875
+      12.4375,
+      12.6875,
+      13.4375,
+      12.74375
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "down": {
      "uv": [
-      14.5625,
-      4.0625,
-      14.6875,
-      4.1875
+      12.4375,
+      12.3125,
+      13.4375,
+      12.36875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -920,21 +925,21 @@
    "faces": {
     "north": {
      "uv": [
-      15.0625,
-      4.0625,
-      15.1875,
-      4.1875
+      14.3125,
+      11.5625,
+      15.3125,
+      11.5875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "south": {
      "uv": [
-      15.0625,
-      4.0625,
-      15.1875,
-      4.1875
+      14.3125,
+      11.5625,
+      15.3125,
+      11.5875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "east": {
      "uv": [
@@ -956,21 +961,21 @@
     },
     "up": {
      "uv": [
-      15.3125,
-      4.0625,
-      15.4375,
-      4.1875
+      14.6875,
+      11.9375,
+      15.6875,
+      12.0125
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     },
     "down": {
      "uv": [
-      15.3125,
-      4.0625,
-      15.4375,
-      4.1875
+      14.6875,
+      11.9375,
+      15.6875,
+      12.0125
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -989,30 +994,30 @@
    "faces": {
     "south": {
      "uv": [
-      15.0625,
-      4.0625,
-      15.1875,
-      4.1875
+      8.125,
+      6.0,
+      8.2,
+      6.5375
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "east": {
      "uv": [
-      15.8125,
-      4.0625,
-      15.9375,
-      4.1875
+      8.5,
+      5.3125,
+      8.5375,
+      5.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "west": {
      "uv": [
-      15.8125,
-      4.0625,
-      15.9375,
-      4.1875
+      8.5,
+      5.3125,
+      8.5375,
+      5.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "up": {
      "uv": [
@@ -1049,30 +1054,30 @@
    "faces": {
     "south": {
      "uv": [
-      15.0625,
-      4.0625,
-      15.1875,
-      4.1875
+      8.125,
+      6.0,
+      8.2,
+      6.5375
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "east": {
      "uv": [
-      15.8125,
-      4.0625,
-      15.9375,
-      4.1875
+      8.5,
+      5.3125,
+      8.5375,
+      5.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "west": {
      "uv": [
-      15.8125,
-      4.0625,
-      15.9375,
-      4.1875
+      8.5,
+      5.3125,
+      8.5375,
+      5.85
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "up": {
      "uv": [
@@ -1109,12 +1114,12 @@
    "faces": {
     "south": {
      "uv": [
-      15.0625,
-      4.0625,
-      15.1875,
-      4.1875
+      14.0,
+      15.625,
+      14.85,
+      15.65
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
@@ -1136,21 +1141,21 @@
     },
     "up": {
      "uv": [
-      15.3125,
-      4.0625,
-      15.4375,
-      4.1875
+      1.0625,
+      14.375,
+      1.9125,
+      14.46875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_materials"
     },
     "down": {
      "uv": [
-      15.5625,
-      4.0625,
-      15.6875,
-      4.1875
+      1.0625,
+      14.625,
+      1.9125,
+      14.71875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_materials"
     }
    }
   },
@@ -1169,12 +1174,12 @@
    "faces": {
     "south": {
      "uv": [
-      10.0625,
-      8.0625,
-      10.1875,
-      8.1875
+      11.9375,
+      12.8125,
+      12.6875,
+      12.8375
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_materials"
     },
     "east": {
      "uv": [
@@ -1322,21 +1327,21 @@
     },
     "east": {
      "uv": [
-      5.8125,
-      8.0625,
-      5.9375,
-      8.1875
+      4.875,
+      4.625,
+      5.475,
+      4.825
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "west": {
      "uv": [
-      5.8125,
-      8.0625,
-      5.9375,
-      8.1875
+      4.875,
+      4.625,
+      5.475,
+      4.825
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "up": {
      "uv": [
@@ -1460,21 +1465,21 @@
     },
     "up": {
      "uv": [
-      4.8125,
-      8.0625,
-      4.9375,
-      8.1875
+      14.625,
+      14.5,
+      15.925,
+      15.15
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room_pattern"
     },
     "down": {
      "uv": [
-      4.8125,
-      8.0625,
-      4.9375,
-      8.1875
+      15.125,
+      14.0625,
+      15.775,
+      14.3875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_materials"
     }
    }
   },
@@ -1544,21 +1549,21 @@
    "faces": {
     "north": {
      "uv": [
-      4.0625,
-      8.0625,
-      4.1875,
-      8.1875
+      10.75,
+      11.75,
+      11.6875,
+      11.86875
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "south": {
      "uv": [
-      4.8125,
-      8.0625,
-      4.9375,
-      8.1875
+      15.0,
+      11.375,
+      15.9375,
+      11.49375
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "east": {
      "uv": [
@@ -1580,12 +1585,12 @@
     },
     "up": {
      "uv": [
-      4.3125,
-      8.0625,
-      4.4375,
-      8.1875
+      10.75,
+      12.0,
+      11.6875,
+      12.1
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     }
    }
   },
@@ -1640,12 +1645,12 @@
     },
     "up": {
      "uv": [
-      3.3125,
-      8.0625,
-      3.4375,
-      8.1875
+      14.6875,
+      12.6875,
+      15.6375,
+      12.75
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_room"
     }
    }
   },
@@ -1673,12 +1678,12 @@
     },
     "east": {
      "uv": [
-      2.8125,
-      8.0625,
-      2.9375,
-      8.1875
+      11.9375,
+      6.75,
+      12.4,
+      6.925
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "west": {
      "uv": [
@@ -1742,12 +1747,12 @@
     },
     "west": {
      "uv": [
-      2.8125,
-      8.0625,
-      2.9375,
-      8.1875
+      12.8125,
+      15.75,
+      13.275,
+      15.925
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_apartment"
     },
     "up": {
      "uv": [
@@ -1811,21 +1816,21 @@
     },
     "up": {
      "uv": [
-      3.3125,
-      8.0625,
-      3.4375,
-      8.1875
+      13.8125,
+      5.25,
+      13.846875,
+      5.7125
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "down": {
      "uv": [
-      3.3125,
-      8.0625,
-      3.4375,
-      8.1875
+      13.8125,
+      5.25,
+      13.846875,
+      5.7125
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     }
    }
   },
@@ -1871,21 +1876,21 @@
     },
     "up": {
      "uv": [
-      3.3125,
-      8.0625,
-      3.4375,
-      8.1875
+      13.8125,
+      5.25,
+      13.846875,
+      5.7125
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     },
     "down": {
      "uv": [
-      3.3125,
-      8.0625,
-      3.4375,
-      8.1875
+      13.8125,
+      5.25,
+      13.846875,
+      5.7125
      ],
-     "texture": "#body"
+     "texture": "#sumi_home_housing_refuse"
     }
    }
   },

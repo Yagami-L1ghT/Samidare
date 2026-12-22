@@ -1,6 +1,7 @@
 package com.l1ght.samidare.school;
 
 import com.l1ght.samidare.school.SchoolCatalog.Action;
+import com.l1ght.samidare.tabletop.SurfaceGeometry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -59,22 +61,53 @@ final class SchoolActions {
         if (!stack.is(Items.GLASS_BOTTLE) || (action!=Action.WATER && action!=Action.BASIN))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         var root=b.anchorPos(state,pos);
-        double y=(hit.getLocation().y-root.getY())*16;
-        if (action==Action.WATER && (SchoolBlock.hitX(state,pos,hit.getLocation())<8 || y<13 || y>22.5))
-            return ItemInteractionResult.FAIL;
+        if (action==Action.WATER) {
+            if (b.part(state)!=0 || b.pose(state).equals("pour")) return ItemInteractionResult.FAIL;
+            var local=hit.getLocation().subtract(Vec3.atLowerCornerOf(root)).scale(16);
+            var point=SurfaceGeometry.unrotate(local,state.getValue(FACING).getOpposite());
+            if (SchoolCatalog.COLD_TAP.stream().noneMatch(box -> box.contains(point))) return ItemInteractionResult.FAIL;
+        }
         if (level instanceof ServerLevel world) {
             if (!allowed(b,world,root,state,player) || !player.mayUseItemAt(pos,hit.getDirection(),stack)
-                    || b.pose(world.getBlockState(root)).equals("pour")) return ItemInteractionResult.FAIL;
-            flow(b,world,root);
+                    || !flow(b,world,root,player)) return ItemInteractionResult.FAIL;
             var filled=PotionContents.createItemStack(Items.POTION,Potions.WATER);
             player.setItemInHand(hand,ItemUtils.createFilledResult(stack,player,filled));
             sound(world,root,SoundEvents.BOTTLE_FILL,1.05f);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
-    private static void flow(SchoolBlock b, ServerLevel level, BlockPos root) {
-        mode(b,level,root,b.spec.modes().indexOf("pour"));
-        level.scheduleTick(root,b,16);
+    // No flood fill or persistent ticker. Validate the whole accessible run before changing any cell.
+    private static final int MAX_TAPS=256;
+    private static boolean flow(SchoolBlock b, ServerLevel level, BlockPos root, Player player) {
+        var base=level.getBlockState(root);
+        if (b.spec.action()==Action.WATER) {
+            if (b.pose(base).equals("pour")) return false;
+            mode(b,level,root,b.spec.modes().indexOf("pour"));
+            level.scheduleTick(root,b,16);
+            return true;
+        }
+        int pour=SchoolConnections.POUR;
+        if (b.mode(base)>=pour) return false;
+        var front=base.getValue(FACING);
+        var along=front.getCounterClockWise();
+        int first=0,last=0;
+        for (int step=-1;step<=1;step+=2) {
+            for (int i=step;;i+=step) {
+                var p=root.relative(along,i);
+                var s=SchoolConnections.read(level,p);
+                if (s==null || !s.is(b) || b.part(s)!=0 || s.getValue(FACING)!=front || !allowed(b,level,p,s,player)) break;
+                if (b.mode(s)>=pour || last-first+1>=MAX_TAPS) return false;
+                if (step<0) first=i; else last=i;
+            }
+        }
+        for (int i=first;i<=last;i++) {
+            var p=root.relative(along,i);
+            var s=SchoolConnections.resolve(b,level.getBlockState(p),level,p);
+            int segment=b.mode(s);
+            mode(b,level,p,pour+(segment<4 ? segment : 0));
+            level.scheduleTick(p,b,16);
+        }
+        return true;
     }
     static InteractionResult use(SchoolBlock b, BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
@@ -87,7 +120,7 @@ final class SchoolActions {
                         .relative(front,high ? -.25 : .25).add(0,high ? .95 : .45,0);
                 return com.l1ght.samidare.block.FurnitureSeat.sitAt(level,pos,player,front,high ? 1 : 0,location);
             }
-            case NONE, ROW, TILE, WATER, BARS, POST, NET, SENSOR, LIGHT, SATCHEL -> { return InteractionResult.PASS; }
+            case NONE, ROW, TILE, WATER, BARS, POST, NET, SENSOR, SATCHEL -> { return InteractionResult.PASS; }
             default -> {}
         }
         if (!(level instanceof ServerLevel world)) return InteractionResult.SUCCESS;
@@ -105,8 +138,7 @@ final class SchoolActions {
                 return InteractionResult.CONSUME;
             }
             case BASIN -> {
-                if (!b.pose(base).equals("pour")) {
-                    flow(b,world,root);
+                if (flow(b,world,root,player)) {
                     sound(world,root,SoundEvents.BUCKET_EMPTY,1.2f);
                 }
                 return InteractionResult.CONSUME;
@@ -129,6 +161,15 @@ final class SchoolActions {
                 if ((next&1)!=0) world.scheduleTick(root,b,50);
                 effect=(next&1)==0 ? SoundEvents.IRON_DOOR_CLOSE : SoundEvents.IRON_DOOR_OPEN;
             }
+            case PARTITION -> {
+                // Keep the original four manual finishes on isolated panels only.
+                var joined=SchoolPartitions.resolve(b,base,world,root);
+                if (b.mode(joined)>=4) {
+                    if (joined!=base) b.setAll(world,base,root,s -> b.memberAt(joined,b.part(s)));
+                    return InteractionResult.CONSUME;
+                }
+                next=(b.mode(joined)+1)%4;
+            }
             case STALL -> {
                 int hinge=now/3*3;
                 boolean inside=hit.getDirection()==state.getValue(FACING).getOpposite();
@@ -147,7 +188,7 @@ final class SchoolActions {
                 world.scheduleTick(root,b,30);
                 effect=SoundEvents.BELL_BLOCK;
             }
-            case HOOP, SCREEN -> {
+            case LIGHT, HOOP, SCREEN -> {
                 if (base.getValue(POWERED)) return InteractionResult.FAIL;
                 if (action==Action.HOOP && next==0 && !clear(b,world,base,root,next)) return InteractionResult.FAIL;
             }
@@ -173,7 +214,12 @@ final class SchoolActions {
         int now=b.mode(base);
         switch (b.spec.action()) {
             case WATER, FLUSH -> mode(b,world,root,0);
-            case BASIN, BARS -> mode(b,world,root,b.mode(SchoolConnections.resolve(b,b.withMode(base,0),world,root)));
+            case BASIN -> {
+                if (now<SchoolConnections.POUR) return;
+                var dry=b.withMode(base,now-SchoolConnections.POUR);
+                mode(b,world,root,b.mode(SchoolConnections.resolve(b,dry,world,root)));
+            }
+            case BARS -> mode(b,world,root,b.mode(SchoolConnections.resolve(b,b.withMode(base,0),world,root)));
             case SAFETY -> {
                 if ((now&1)==0) return;
                 if (occupied(world,root)) world.scheduleTick(root,b,10);
@@ -197,12 +243,14 @@ final class SchoolActions {
             if (level.hasNeighborSignal(cell)) { on=true; break; }
         }
         Action action=b.spec.action();
-        if (action==Action.LIGHT) {
-            mode(b,level,root,on ? 1 : 0);
-            return;
-        }
         if (state.getValue(POWERED)==on) {
             if (action==Action.ALARM && b.mode(state)!=0) mode(b,level,root,0);
+            return;
+        }
+        if (action==Action.LIGHT) {
+            // Only a signal edge overrides a manual toggle; update each half in one write.
+            final boolean powered=on;
+            b.setAll(level,state,root,s -> b.withMode(s, powered ? 1 : 0).setValue(POWERED,powered));
             return;
         }
         if (action==Action.HOOP && !on && !clear(b,level,state,root,0)) {

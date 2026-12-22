@@ -2,7 +2,9 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/structure/facade",
-  "particle": "samidare:block/structure/facade"
+  "particle": "samidare:block/structure/facade",
+  "mill_frame": "samidare:block/structure/frame",
+  "mill_slab": "samidare:block/structure/slab"
  },
  "elements": [
   {
@@ -20,57 +22,48 @@
    "faces": {
     "north": {
      "uv": [
-      1.6,
-      0.5,
-      2.4,
-      4.0
+      4.875,
+      10.59375,
+      5.075,
+      11.46875
      ],
-     "texture": "#body"
+     "texture": "#mill_frame"
     },
     "south": {
      "uv": [
-      1.6,
-      0.5,
-      2.4,
-      4.0
+      4.875,
+      10.59375,
+      5.075,
+      11.46875
      ],
-     "texture": "#body"
+     "texture": "#mill_frame"
     },
     "east": {
      "uv": [
-      0.0,
-      0.5,
-      3.85,
-      4.0
+      7.46875,
+      11.875,
+      8.43125,
+      12.75
      ],
-     "texture": "#body"
+     "texture": "#mill_frame"
     },
     "west": {
      "uv": [
-      0.15,
-      0.5,
-      4.0,
-      4.0
+      7.46875,
+      11.875,
+      8.43125,
+      12.75
      ],
-     "texture": "#body"
-    },
-    "up": {
-     "uv": [
-      1.6,
-      0.15,
-      2.4,
-      4.0
-     ],
-     "texture": "#body"
+     "texture": "#mill_frame"
     },
     "down": {
      "uv": [
-      0.5625,
-      8.0625,
-      0.6875,
-      8.1875
+      4.875,
+      10.53125,
+      5.075,
+      11.49375
      ],
-     "texture": "#body"
+     "texture": "#mill_frame"
     }
    }
   },
@@ -89,57 +82,48 @@
    "faces": {
     "north": {
      "uv": [
-      0.0625,
-      8.0625,
-      0.1875,
-      8.1875
+      15.09375,
+      6.3125,
+      15.24375,
+      6.3375
      ],
-     "texture": "#body"
-    },
-    "south": {
-     "uv": [
-      0.0625,
-      8.0625,
-      0.1875,
-      8.1875
-     ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "east": {
      "uv": [
-      0.8125,
-      8.0625,
-      0.9375,
-      8.1875
+      0.85,
+      8.075,
+      0.9,
+      8.175
      ],
      "texture": "#body"
     },
     "west": {
      "uv": [
-      0.8125,
-      8.0625,
-      0.9375,
-      8.1875
+      0.85,
+      8.075,
+      0.9,
+      8.175
      ],
      "texture": "#body"
     },
     "up": {
      "uv": [
-      0.3125,
-      8.0625,
-      0.4375,
-      8.1875
+      15.09375,
+      6.3125,
+      15.24375,
+      6.325
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "down": {
      "uv": [
-      0.5625,
-      8.0625,
-      0.6875,
-      8.1875
+      15.09375,
+      6.3125,
+      15.24375,
+      6.325
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     }
    }
   },
@@ -158,57 +142,57 @@
    "faces": {
     "north": {
      "uv": [
-      1.5,
-      0.2,
-      2.5,
-      0.5
+      15.03125,
+      6.28125,
+      15.28125,
+      6.35625
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "south": {
      "uv": [
-      1.5,
-      0.2,
-      2.5,
-      0.5
+      15.03125,
+      6.28125,
+      15.28125,
+      6.35625
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "east": {
      "uv": [
-      0.0,
-      0.2,
-      4.0,
-      0.5
+      4.375,
+      6.28125,
+      5.375,
+      6.35625
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "west": {
      "uv": [
-      0.0,
-      0.2,
-      4.0,
-      0.5
+      4.375,
+      6.28125,
+      5.375,
+      6.35625
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "up": {
      "uv": [
-      1.5,
-      0.0,
-      2.5,
-      4.0
+      4.84375,
+      10.53125,
+      5.09375,
+      11.53125
      ],
-     "texture": "#body"
+     "texture": "#mill_frame"
     },
     "down": {
      "uv": [
-      0.5625,
-      8.0625,
-      0.6875,
-      8.1875
+      4.84375,
+      10.53125,
+      5.09375,
+      11.53125
      ],
-     "texture": "#body"
+     "texture": "#mill_frame"
     }
    }
   },
@@ -227,21 +211,21 @@
    "faces": {
     "north": {
      "uv": [
-      0.0625,
-      8.0625,
-      0.1875,
-      8.1875
+      15.03125,
+      6.28125,
+      15.28125,
+      6.31875
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "south": {
      "uv": [
-      0.0625,
-      8.0625,
-      0.1875,
-      8.1875
+      15.03125,
+      6.28125,
+      15.28125,
+      6.31875
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     },
     "east": {
      "uv": [
@@ -261,23 +245,14 @@
      ],
      "texture": "#body"
     },
-    "up": {
-     "uv": [
-      0.3125,
-      8.0625,
-      0.4375,
-      8.1875
-     ],
-     "texture": "#body"
-    },
     "down": {
      "uv": [
-      0.5625,
-      8.0625,
-      0.6875,
-      8.1875
+      15.03125,
+      6.28125,
+      15.28125,
+      6.31875
      ],
-     "texture": "#body"
+     "texture": "#mill_slab"
     }
    }
   }

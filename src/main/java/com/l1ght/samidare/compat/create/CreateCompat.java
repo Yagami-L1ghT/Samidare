@@ -26,6 +26,7 @@ public final class CreateCompat {
 
     public static void init(IEventBus modBus) {
         SamidareBogey.init(modBus);
+        RollerBridge.install();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) CabConsoleMovement.loadModels();
         modBus.addListener(FMLCommonSetupEvent.class, e -> e.enqueueWork(() -> {
             var controls = new ControlsInteractionBehaviour();

@@ -45,10 +45,16 @@ public final class PlacementPreview {
     private static BuildItem selected;
     private static int slot;
     private static Direction locked;
+    private static boolean diagonal;
     private static Aim previous;
     private static BuildItem.Plan plan;
     private static PreviewMesh mesh;
     private static int checked;
+    private static com.l1ght.samidare.tabletop.TrayMove.Pick moving;
+    private static PreviewMesh carryMesh;
+    private static int carryTick;
+    private static BlockPos carryAim;
+    private static BuildItem.Plan carryPlan;
     private static boolean dirty;
     private record Aim(BlockPos pos, Direction face, Direction look, boolean sneaking, boolean occupied,
                        int x, int y, int z, int yaw) {}
@@ -60,9 +66,11 @@ public final class PlacementPreview {
 
     private static void clear() {
         previous = null;
+        moving=null;carryMesh=null;carryAim=null;carryPlan=null;
         mesh = null;
         plan = null;
         locked = null;
+        diagonal = false;
         selected = null;
         world = null;
         dirty = false;
@@ -92,7 +100,15 @@ public final class PlacementPreview {
             if (mc.screen == null && CourtClient.holding()) { CourtClient.open(); continue; }
             if (item == null || plan == null || !(mc.hitResult instanceof BlockHitResult hit)
                     || hit.getType() != HitResult.Type.BLOCK) continue;
-            locked = (locked == null ? mc.player.getDirection() : locked).getClockWise();
+            var base=mc.level.getBlockState(hit.getBlockPos());
+            var id=Tabletop.id(item.getBlock().defaultBlockState());
+            boolean free=Tabletop.isSmall(id) && Tabletop.isTable(base)
+                    && (hit.getDirection()==Direction.UP || hit instanceof SurfaceTarget)
+                    && !com.l1ght.samidare.tabletop.HomeSurfaces.mount(base,id)
+                    && !Tabletop.id(base).equals("induction_hob");
+            if (locked==null) locked=mc.player.getDirection();
+            if (!free || diagonal) locked=locked.getClockWise();
+            diagonal=free && !diagonal;
             previous = null;
         }
     }
@@ -100,12 +116,23 @@ public final class PlacementPreview {
     public static void beforeUse(RightClickBlock e) {
         if (!e.getLevel().isClientSide) return;
         PlacementTurn.bind(e, null);
+        if(e.getHand()==InteractionHand.MAIN_HAND && moving!=null){
+            moving=null;carryMesh=null;
+            if(e.getItemStack().isEmpty())return;
+        }
+        if(e.getHand()==InteractionHand.MAIN_HAND&&e.getItemStack().isEmpty()){
+            var state=e.getLevel().getBlockState(e.getPos());
+            if(e.getEntity().isShiftKeyDown() && Tabletop.id(state).equals("serving_tray")){
+                moving=com.l1ght.samidare.tabletop.TrayMove.pick(e.getLevel(),e.getPos(),state);
+                carryMesh=null;carryAim=null;
+            }
+        }
         var mc = Minecraft.getInstance();
         if (e.getEntity() != mc.player || e.getHand() != InteractionHand.MAIN_HAND || select(mc) == null
                 || locked == null || e.getItemStack().getItem() != selected) return;
         // This event runs before MultiPlayerGameMode sends vanilla's use packet, on the same connection.
-        PlacementTurn.bind(e, locked);
-        PacketDistributor.sendToServer(new PlacementTurn.Turn(e.getHand(), e.getPos(), e.getFace(), locked));
+        PlacementTurn.bind(e, locked, diagonal);
+        PacketDistributor.sendToServer(new PlacementTurn.Turn(e.getHand(), e.getPos(), e.getFace(), locked, diagonal));
     }
     public static void changed(ClientLevel level, BlockPos pos) {
         if (level == world && mesh != null && mesh.near(pos)) dirty = true;
@@ -120,6 +147,24 @@ public final class PlacementPreview {
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         var mc = Minecraft.getInstance();
+        if(moving!=null&&mc.player!=null&&mc.level!=null){
+            if(moving.world().get()!=mc.level||moving.until()<mc.level.getGameTime()){
+                moving=null;carryMesh=null;
+            }else if(mc.player.getMainHandItem().isEmpty() && ClientSettings.preview() && mc.hitResult instanceof BlockHitResult aim && aim.getType()==HitResult.Type.BLOCK && mc.screen==null){
+                if(!aim.getBlockPos().equals(carryAim)||carryTick!=mc.player.tickCount){
+                    carryTick=mc.player.tickCount;carryAim=aim.getBlockPos().immutable();
+                    var dst=carryAim.above();var state=moving.state();var src=moving.source();
+                    if(!mc.level.hasChunkAt(src)||!mc.level.hasChunkAt(dst))return;
+                    var dy=com.l1ght.samidare.tabletop.SurfaceDevices.offset(state,mc.level,dst)-com.l1ght.samidare.tabletop.SurfaceDevices.offset(state,mc.level,src);
+                    carryPlan=new BuildItem.Plan(java.util.List.of(new BuildItem.Cell(src,state)),
+                        new net.minecraft.world.phys.Vec3(dst.getX()-src.getX(),dst.getY()-src.getY()+dy,dst.getZ()-src.getZ()),
+                        com.l1ght.samidare.tabletop.TrayMove.valid(mc.player,moving,aim));
+                    if(carryMesh==null)carryMesh=PreviewMesh.bake(mc,carryPlan);
+                }
+                if(carryMesh!=null)carryMesh.draw(mc,e,carryPlan);
+                return;
+            }
+        }
         var item = select(mc);
         if (item == null) return;
         if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK || opensInstead(mc, hit)) {
@@ -130,18 +175,18 @@ public final class PlacementPreview {
         var pos = hit.getBlockPos().immutable();
         var pt = hit.getLocation();
         boolean small = Tabletop.isSmall(Tabletop.id(item.getBlock().defaultBlockState()));
-        // Small décor follows the same grid as SurfacePiece. A door hinge instead uses the
+        // Small d茅cor follows the same grid as SurfacePiece. A door hinge instead uses the
         // exact side of centre. Do not coalesce clicks on opposite sides of a seam.
         int steps = small ? 32 : 256;
         var aim = new Aim(pos, hit.getDirection(), look, player.isSecondaryUseActive(), hit instanceof SurfaceTarget,
                 small ? (int)Math.round((pt.x-pos.getX())*steps) : (int)Math.floor((pt.x-pos.getX())*steps),
-                small ? 0 : (int)Math.floor((pt.y-pos.getY())*steps),
+                (int)Math.floor((pt.y-pos.getY())*steps),
                 small ? (int)Math.round((pt.z-pos.getZ())*steps) : (int)Math.floor((pt.z-pos.getZ())*steps), small ? 0 : Math.floorMod((int)Math.floor(player.getYRot()/45), 2));
         // Block changes invalidate immediately. Also recheck moving entity collisions at tick rate,
         // not frame rate. Large assemblies get a lower idle validation budget.
         int interval = plan != null && plan.cells().size() > 32 ? 4 : 1;
         if (dirty || !aim.equals(previous) || player.tickCount - checked >= interval) {
-            var next = item.preview(player, InteractionHand.MAIN_HAND, hit, look);
+            var next = item.preview(player, InteractionHand.MAIN_HAND, hit, look, diagonal);
             if (next == null) mesh = null;
             else if (dirty || mesh == null || !next.cells().equals(plan.cells())) mesh = PreviewMesh.bake(mc, next);
             previous = aim;

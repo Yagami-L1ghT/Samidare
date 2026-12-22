@@ -18,7 +18,7 @@ def generated = layout.buildDirectory.dir('generated/sra-atlas').get().asFile
 def overlay = new File(generated, 'overlay')
 def compactAtlas = tasks.register('sraCompactAtlas', JavaExec) {
     group = 'build'
-    description = 'Trim verified unused rows and remap Samidare model UVs before packaging.'
+    description = 'Pack native sprite rows and mip guards, then remap UVs before packaging.'
     dependsOn compileAtlas, tasks.named('processResources')
     javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) })
     classpath = files(compilerDir, compilerLib)
@@ -59,32 +59,48 @@ def verifyAtlasBudget = tasks.register('sraTextureBudget') {
         long pixels = 0L
         int count = 0
         def families = new TreeMap<String, Long>()
-        atlasImages.visit { entry ->
-            if (entry.directory) return
-            entry.file.withDataInputStream { data ->
+        long packed = 0L
+        def readSize = { File png ->
+            png.withDataInputStream { data ->
                 if (data.readLong() != -8552249625308161526L || data.readInt() != 13 || data.readInt() != 0x49484452) {
-                    throw new GradleException("SRA: expected a PNG: ${entry.path}")
+                    throw new GradleException("SRA: expected a PNG: ${png}")
                 }
                 int w = data.readInt(), h = data.readInt()
                 if (w < 1 || h < 1 || w > limits.max_edge || h > limits.max_edge) {
-                    throw new GradleException("SRA: ${entry.path} is ${w}x${h}, limit ${limits.max_edge}")
+                    throw new GradleException("SRA: ${png} is ${w}x${h}, limit ${limits.max_edge}")
                 }
-                def parts = entry.relativePath.segments
-                String family = parts[0] == 'item' ? 'item' : (parts.length > 2 ? parts[1] : 'block')
-                families[family] = (families[family] ?: 0L) + w * h
-                pixels += w * h
-                count++
+                [w, h]
             }
+        }
+        def replacements = new File(overlay, 'assets/samidare/textures')
+        atlasImages.visit { entry ->
+            if (entry.directory) return
+            def original = readSize(entry.file)
+            def replacement = new File(replacements, entry.path)
+            def (w, h) = replacement.isFile() ? readSize(replacement) : original
+            // Validate actual packaged dimensions, including new pages outside the allowlist.
+            if (w % 16 || h % 16) {
+                throw new GradleException("SRA: ${entry.path} is ${w}x${h} after packing; mip 4 requires multiples of 16")
+            }
+            def parts = entry.relativePath.segments
+            String family = parts[0] == 'item' ? 'item' : (parts.length > 2 ? parts[1] : 'block')
+            long area = original[0] * original[1]
+            families[family] = (families[family] ?: 0L) + area
+            pixels += area
+            packed += w * h
+            count++
         }
         if (!count || pixels > limits.source_pixels) {
             throw new GradleException("SRA: ${count} PNGs use ${pixels} pixels (limit ${limits.source_pixels}); review the atlas budget")
         }
         def plan = new groovy.json.JsonSlurper().parse(new File(overlay, 'assets/samidare/sra_atlas.json'))
-        long packed = pixels - plan.saved_pixels
+        if (pixels - packed != plan.saved_pixels) {
+            throw new GradleException("SRA: PNG dimensions disagree with atlas manifest")
+        }
         if (packed <= 0 || packed > limits.packed_pixels) {
             throw new GradleException("SRA: ${packed} packaged pixels exceed budget ${limits.packed_pixels}")
         }
-        def summary = [sprites: count, pixels: pixels, packed_pixels: packed, cropped: plan.heights.size(), families: families]
+        def summary = [sprites: count, pixels: pixels, packed_pixels: packed, cropped: plan.heights.size(), padded: plan.padding.size(), families: families]
         def out = budgetReport.get().asFile
         out.parentFile.mkdirs()
         out.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(summary)) + '\n', 'UTF-8')

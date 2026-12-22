@@ -56,15 +56,51 @@ public final class BlockTooltips {
             out.add(CourtClient.text("hint", PlacementPreview.keyName()).withStyle(ChatFormatting.AQUA));
             out.add(CourtClient.text("floors").withStyle(ChatFormatting.GRAY));
         }
+        boolean hints = com.l1ght.samidare.client.settings.ClientSettings.showHints();
+        if (hints && state.getBlock() instanceof com.l1ght.samidare.home.BrothKettle) {
+            out.add(Component.translatable("home.samidare.district.stock").withStyle(ChatFormatting.GRAY));
+            out.add(Component.translatable("home.samidare.district.servings").withStyle(ChatFormatting.GRAY));
+        }
+        if (hints && state.getBlock() instanceof com.l1ght.samidare.home.HomeBlock home) {
+            var entry = com.l1ght.samidare.home.DistrictCatalog.ALL.get(home.id);
+            String hint = entry != null ? districtHint(home.id, entry) : switch(home.id){
+                case "drawer_chest","microwave_hutch","unit_bath","folding_futon" -> "alternate";
+                case "waste_sorting_unit","moving_carton" -> "label";
+                case "door_contact" -> "contact";
+                case "serving_tray" -> "tray";
+                case "game_console" -> "console";
+                case "water_heater","bath_controller" -> "pair";
+                case "towel_rail" -> "rail";
+                case "robot_vacuum" -> "";
+                default -> "style";
+            };
+            if(!hint.isEmpty())out.add(Component.translatable("home.samidare."+hint).withStyle(ChatFormatting.GRAY));
+        }
         boolean support=state.is(Tabletop.SUPPORTS), prop=state.is(Tabletop.PLACEABLES);
         if (!support && !prop) return;
-        if (support) out.add(Component.translatable("tooltip.samidare.tabletop.support").withStyle(ChatFormatting.AQUA));
+        if (support && !Tabletop.MOUNTS.contains(Tabletop.id(state))) {
+            String label = Tabletop.id(state).equals("district_single_range")
+                    ? "home.samidare.district.range" : "tooltip.samidare.tabletop.support";
+            out.add(Component.translatable(label).withStyle(ChatFormatting.AQUA));
+        }
         if (prop) out.add(Component.translatable("tooltip.samidare.tabletop.prop").withStyle(ChatFormatting.GREEN));
-        if (com.l1ght.samidare.client.settings.ClientSettings.showHints()) appendTableHints(out, state, prop);
+        if (hints) appendTableHints(out, state, prop);
         if (event.getFlags().isAdvanced()) {
             if (support) out.add(Component.literal("#"+Tabletop.SUPPORTS.location()).withStyle(ChatFormatting.DARK_GRAY));
             if (prop) out.add(Component.literal("#"+Tabletop.PLACEABLES.location()).withStyle(ChatFormatting.DARK_GRAY));
         }
+    }
+
+    private static String districtHint(String id, com.l1ght.samidare.home.DistrictCatalog.Entry entry) {
+        if (id.equals(com.l1ght.samidare.home.Escalator.RUN) || id.equals(com.l1ght.samidare.home.Escalator.LANDING))
+            return "district.travel";
+        return switch (entry.action()) {
+            case "fixed" -> "";
+            case "fridge" -> "district.fridge";
+            case "hooks" -> "district.hooks";
+            case "seat" -> "district.seat";
+            default -> entry.link().isEmpty() ? "district.switch" : "district.linked";
+        };
     }
 
     private static void appendTableHints(List<Component> out, net.minecraft.world.level.block.state.BlockState state, boolean prop) {
@@ -145,7 +181,8 @@ public final class BlockTooltips {
         if (block instanceof ConnectedPanelBlock) return List.of(id.startsWith("traffic_cone") ? "cone" : "connect_corner");
         if (block instanceof MeshPostBlock) return List.of("mesh_post");
         if (block instanceof ParasolBlock) return List.of("parasol", "colour");
-        if (block instanceof ColorMultiBlock) return id.startsWith("vending_machine") ? List.of("colour", "vending_display_only") : List.of("colour");
+        if (block instanceof com.l1ght.samidare.vending.DrinkVendingBlock) return List.of("vending_buy", "colour");
+        if (block instanceof ColorMultiBlock) return id.equals("vending_snack_2x2") ? List.of("vending_display_only") : List.of("colour");
         if (block instanceof AeroChairBlock) return List.of("sit", "colour");
         if (block instanceof AeroJellyGlassBlock) return List.of("aero_jelly_join", "colour");
         if (SamidareContent.AURORA_GLASS.contains(id)) return List.of("aero_aurora_join");

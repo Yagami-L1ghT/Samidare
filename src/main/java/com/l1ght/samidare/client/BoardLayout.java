@@ -20,7 +20,7 @@ import org.joml.Matrix4f;
 
 /** All distances are in blocks. A preview and its placed face use exactly the same plan. */
 final class BoardLayout {
-    enum Mode { CHALK, PRINT, COLUMN, LETTERS, ROAD }
+    enum Mode { CHALK, PRINT, COLUMN, LETTERS, ROAD, FASCIA, CAPTION, SHOP }
     record Face(Mode mode, float w, float h) {
         static Face board(boolean classroom, boolean raised, int width, int height) {
             if (raised) return new Face(Mode.LETTERS, width, height);
@@ -31,10 +31,11 @@ final class BoardLayout {
             float w = (float)(b[3] - b[0]) / 16, h = (float)(b[4] - b[1]) / 16;
             boolean vertical = block.run == WritableSignBlock.Run.VERTICAL || block.run == WritableSignBlock.Run.NONE && h > w * 1.5f;
             if (block.run == WritableSignBlock.Run.HORIZONTAL) w += length - 1;
+            if (block.isTofu()) return new Face(Mode.FASCIA, Math.max(1, length - 1), 1); // Ochre product panel
             if (block.run == WritableSignBlock.Run.VERTICAL) h += length - 1;
             return new Face(vertical ? Mode.COLUMN : Mode.PRINT, w, h);
         }
-        int defaultAlign() { return mode == Mode.PRINT || mode == Mode.COLUMN ? BoardStyle.CENTER : BoardStyle.LEFT; }
+        int defaultAlign() { return mode == Mode.PRINT || mode == Mode.COLUMN || mode == Mode.FASCIA || mode == Mode.CAPTION || mode == Mode.SHOP ? BoardStyle.CENTER : BoardStyle.LEFT; }
     }
     private record Key(Font font, Language language, Face face, String text, float size, BoardStyle format) {}
     private record Run(FormattedCharSequence text, BoardTextRun display, float x, float y, float scale) {
@@ -52,6 +53,7 @@ final class BoardLayout {
     private final BoardFonts.Face display;
     private final int align;
     private final float tracking, leading, size, overhang;
+    private BoardLayout caption, title;
     private int rows;
     private float contentHeight;
     float contentHeight() { return contentHeight; }
@@ -71,16 +73,64 @@ final class BoardLayout {
         align = format.alignment(face.defaultAlign());
         tracking = format.tracking() * .5f;
         leading = format.leading();
-        ink = Style.EMPTY.withBold(format.has(BoardStyle.BOLD)).withItalic(format.has(BoardStyle.ITALIC))
+        ink = Style.EMPTY.withBold(face.mode == Mode.SHOP || format.has(BoardStyle.BOLD)).withItalic(format.has(BoardStyle.ITALIC))
                 .withUnderlined(format.has(BoardStyle.UNDERLINE));
         overhang = ink.isItalic() ? 2 : 0;
         if (key.text.isBlank()) return;
         switch (face.mode) {
+            case FASCIA -> fascia(key);
+            case CAPTION, SHOP -> panelRow(key.text);
             case CHALK -> chalk(key.text);
             case PRINT, ROAD -> printed(key.text);
             case COLUMN -> columns(key.text);
             case LETTERS -> raised(key.text);
         }
+    }
+    // Old single-line signs retain the shop name. Extra hard returns remain readable as spaces.
+    private void fascia(Key key) {
+        int split = key.text.indexOf('\n');
+        String top = split < 0 ? WritableSignBlock.HOUSE_CAPTION : key.text.substring(0, split);
+        String name = key.text.substring(split + 1).replace('\n', ' ');
+        caption = new BoardLayout(new Key(font, key.language, new Face(Mode.CAPTION, face.w, .19f), top, size, key.format));
+        title = new BoardLayout(new Key(font, key.language, new Face(Mode.SHOP, face.w, .42f), name, size, key.format));
+        rows = 2;
+        reduced = caption.reduced || title.reduced;
+    }
+    private void panelRow(String text) {
+        // Reserve a whole slot per glyph, never cut a character at a mullion.
+        int panels = (int)face.w, count = text.codePointCount(0, text.length());
+        int slots = Math.max(face.mode == Mode.CAPTION ? 3 : 2, (count + panels - 1) / panels);
+        int used = (count + slots - 1) / slots;
+        int start = (panels - used) * (align - 1) / 2;
+        float slot = .88f / slots;
+        float scale = face.h / height(1);
+        for (int i = 0; i < text.length();) {
+            int cp = text.codePointAt(i);
+            scale = Math.min(scale, slot / Math.max(1, advance(cp) + overhang + 1 + tracking));
+            i += Character.charCount(cp);
+        }
+        reduced = scale < face.h / height(1);
+        scale *= size;
+        for (int i = 0, n = 0; i < text.length(); n++) {
+            int end = i + Character.charCount(text.codePointAt(i));
+            float x = start + n / slots + .06f + n % slots * slot;
+            line(text.substring(i, end), x, (face.h - height(1) * scale) / 2, slot, scale);
+            i = end;
+        }
+    }
+    private void drawFascia(PoseStack pose, MultiBufferSource buffers, int color, int light, SignGlyphs.Finish finish) {
+        pose.pushPose();
+        // The caption follows the tangent between model heights 9 and 11. Proof is unfolded.
+        boolean proof = finish == SignGlyphs.Finish.PROOF;
+        pose.translate(0, .375, proof ? 0 : .01);
+        if (!proof) pose.mulPose(com.mojang.math.Axis.XP.rotation((float)-Math.atan(.16)));
+        pose.translate(0, -caption.face.h / 2, 0);
+        caption.draw(pose, buffers, color, light, finish);
+        pose.popPose();
+        pose.pushPose();
+        pose.translate(0, .49f + leading * .009f, 0);
+        title.draw(pose, buffers, color, light, finish);
+        pose.popPose();
     }
     private float offset(float room) {
         return Math.max(0, room) * (align - 1) * .5f;
@@ -244,6 +294,7 @@ final class BoardLayout {
         draw(pose, buffers, color, light, glow ? SignGlyphs.Finish.GLOW : SignGlyphs.Finish.PAINT);
     }
     private void draw(PoseStack pose, MultiBufferSource buffers, int color, int light, SignGlyphs.Finish finish) {
+        if (caption != null) drawFascia(pose, buffers, color, light, finish);
         if (!runs.isEmpty()) {
             var matrix = new Matrix4f();
             for (var run : runs) {

@@ -2,7 +2,8 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/structure/assembly_parts",
-  "particle": "samidare:block/structure/assembly_parts"
+  "particle": "samidare:block/structure/assembly_parts",
+  "glazing": "samidare:block/urban_city/streetscape_03"
  },
  "elements": [
   {
@@ -20,21 +21,21 @@
    "faces": {
     "east": {
      "uv": [
-      0.5,
-      6.0,
-      2.5,
-      8.0
+      9.0,
+      1.5,
+      9.5,
+      2.0
      ],
-     "texture": "#body"
+     "texture": "#glazing"
     },
     "west": {
      "uv": [
-      0.5,
-      6.0,
-      2.5,
-      8.0
+      9.0,
+      1.5,
+      9.5,
+      2.0
      ],
-     "texture": "#body"
+     "texture": "#glazing"
     }
    }
   }

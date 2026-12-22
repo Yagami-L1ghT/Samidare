@@ -1,0 +1,448 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/coal",
+  "coal": "samidare:block/homecoming/coal",
+  "deck_fan": "samidare:block/homecoming/deck_fan",
+  "deck_rear": "samidare:block/homecoming/deck_rear",
+  "grid": "samidare:block/homecoming/grid",
+  "neon": "samidare:block/homecoming/neon",
+  "rubber": "samidare:block/school/rubber",
+  "slate": "samidare:block/school/slate",
+  "usb_a": "samidare:block/homecoming/usb_a",
+  "void": "samidare:block/school/void",
+  "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans",
+  "sumi_appliance_fridge_packed_goods": "samidare:block/appliance/fridge_packed_goods"
+ },
+ "elements": [
+  {
+   "name": "case",
+   "from": [
+    1.25,
+    6.159091,
+    2.9375
+   ],
+   "to": [
+    14.75,
+    8.0,
+    12.755682
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      13.4375,
+      12.125,
+      14.05113638,
+      12.24005681
+     ]
+    },
+    "east": {
+     "texture": "#sumi_appliance_fridge_packed_goods",
+     "uv": [
+      13.4375,
+      12.125,
+      14.05113638,
+      12.24005681
+     ]
+    },
+    "down": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      9.375,
+      12.125,
+      10.21875,
+      12.73863638
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      9.375,
+      11.375,
+      10.21875,
+      11.98863638
+     ]
+    },
+    "north": {
+     "texture": "#deck_rear",
+     "uv": [
+      2.5,
+      6.0,
+      13.5,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      12.375,
+      11.0625,
+      13.21875,
+      11.17755681
+     ]
+    }
+   }
+  },
+  {
+   "name": "seam",
+   "from": [
+    1.25,
+    8.0,
+    3.551136
+   ],
+   "to": [
+    14.75,
+    8.613636,
+    12.142045
+   ],
+   "faces": {
+    "west": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      14.0,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "case",
+   "from": [
+    1.25,
+    8.613636,
+    2.9375
+   ],
+   "to": [
+    14.75,
+    9.840909,
+    12.755682
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#grid",
+     "uv": [
+      0.0,
+      0.0,
+      8.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "#deck_fan",
+     "uv": [
+      2.5,
+      0.0,
+      13.5,
+      16.0
+     ]
+    },
+    "north": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "power_key",
+   "from": [
+    11.681818,
+    8.613636,
+    12.755682
+   ],
+   "to": [
+    12.295455,
+    9.227273,
+    13.0625
+   ],
+   "faces": {
+    "west": {
+     "texture": "#neon",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#neon",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#neon",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#neon",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#neon",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "socket",
+   "from": [
+    11.068182,
+    6.772727,
+    12.755682
+   ],
+   "to": [
+    12.295455,
+    7.386364,
+    13.0625
+   ],
+   "faces": {
+    "west": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#usb_a",
+     "uv": [
+      6.0,
+      7.0,
+      10.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "socket",
+   "from": [
+    12.909091,
+    6.772727,
+    12.755682
+   ],
+   "to": [
+    14.136364,
+    7.386364,
+    13.0625
+   ],
+   "faces": {
+    "west": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#rubber",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "#usb_a",
+     "uv": [
+      6.0,
+      7.0,
+      10.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "slot",
+   "from": [
+    1.863636,
+    8.613636,
+    12.755682
+   ],
+   "to": [
+    8.613636,
+    9.227273,
+    13.0625
+   ],
+   "faces": {
+    "west": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#void",
+     "uv": [
+      0.0,
+      0.0,
+      11.0,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

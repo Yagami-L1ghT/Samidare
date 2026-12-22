@@ -87,6 +87,22 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public final class SamidareData {
+    private static void vendingLabels(int language, java.util.function.BiConsumer<String, String> add) {
+        String[][] labels = {
+            {"item.samidare.drink_mineral_water", "矿泉水", "ミネラルウォーター", "Mineral Water", "礦泉水"},
+            {"item.samidare.drink_green_tea", "绿茶", "緑茶", "Green Tea", "綠茶"},
+            {"item.samidare.drink_oolong_tea", "乌龙茶", "烏龍茶", "Oolong Tea", "烏龍茶"},
+            {"item.samidare.drink_canned_coffee", "罐装咖啡", "缶コーヒー", "Canned Coffee", "罐裝咖啡"},
+            {"item.samidare.drink_soda", "汽水", "ソーダ", "Soda", "汽水"},
+            {"item.samidare.drink_sports_drink", "运动饮料", "スポーツドリンク", "Sports Drink", "運動飲料"},
+            {"message.samidare.vending.price", "%s  ·  %s × 1", "%s  ·  %s × 1", "%s  ·  1 × %s", "%s  ·  %s × 1"},
+            {"message.samidare.vending.blocked", "取货口被挡住了，没扣铜币。", "取り出し口がふさがっています。銅貨は使っていません。", "The dispenser is blocked. You kept your coin.", "取貨口被擋住了，沒扣銅幣。"},
+            {"message.samidare.vending.unavailable", "这台贩卖机暂时不能用，没扣铜币。", "ただいま販売できません。銅貨は使っていません。", "This machine is unavailable. You kept your coin.", "這台販賣機暫時不能用，沒扣銅幣。"},
+            {"tooltip.samidare.vending_buy", "手持赛钱铜币右键选货按钮，一枚换一份。请从下方取货。", "お賽銭の銅貨を持って商品ボタンを右クリック。1枚で1本。取り出し口は下です。", "Right-click a selection button with a Copper Offering Coin. Pick up your drink below.", "手持賽錢銅幣右鍵點選商品按鈕，一枚換一份。請從下方取貨。"},
+        };
+        for (var row : labels) add.accept(row[0], row[language + 1]);
+    }
+
     private static void courtLabels(int language, java.util.function.BiConsumer<String, String> add) {
         String[][] labels = {
                 {"line", "直线", "直線", "Line", "直線"},
@@ -412,9 +428,12 @@ public final class SamidareData {
                         com.l1ght.samidare.music.MusicPlayers.translations(language, this::add);
                         Tabletop.translations(language, this::add);
                         com.l1ght.samidare.school.SchoolCatalog.translations(language, this::add);
+                        com.l1ght.samidare.home.HomeCatalog.translations(language, this::add);
+                        com.l1ght.samidare.home.DistrictCatalog.translations(language, this::add);
                         settings(language, this::add);
                         boardLabels(language, this::add);
                         courtLabels(language, this::add);
+                        vendingLabels(language, this::add);
                         for (var fixture : ShrineContent.FIXTURES) {
                             add(block(fixture.id()), withBackingName(fixture.id(), fixture.name().localized(language), language));
                         }
@@ -439,12 +458,19 @@ public final class SamidareData {
                     @Override
                     protected void addTranslations() {
                         add(MOD_DESCRIPTION, TRADITIONAL_DESCRIPTION);
+                        add("block.samidare.ae86_trueno", "AE86");
+                        add("block.samidare.fujiwara_tofu_fascia", "商鋪燈箱");
+                        add("block.samidare.sign_road_no_entry", "道路標誌·立入禁止");
+                        add("block.samidare.sign_road_stop", "道路標誌·止まれ");
                         com.l1ght.samidare.music.MusicPlayers.translations(3, this::add);
                         Tabletop.translations(3, this::add);
                         com.l1ght.samidare.school.SchoolCatalog.translations(3, this::add);
+                        com.l1ght.samidare.home.HomeCatalog.translations(3, this::add);
+                        com.l1ght.samidare.home.DistrictCatalog.translations(3, this::add);
                         settings(3, this::add);
                         boardLabels(3, this::add);
                         courtLabels(3, this::add);
+                        vendingLabels(3, this::add);
                         add("block.samidare.restaurant_noren_menu_indigo", "靛藍菜單暖簾");
                         add("block.samidare.restaurant_noren_menu_white", "米白菜單暖簾");
                         JoineryContent.translations(3, this::add);
@@ -465,7 +491,7 @@ public final class SamidareData {
             @Override
             protected void addTags(net.minecraft.core.HolderLookup.Provider lookup) {
                 SamidareContent.BLOCKS_BY_ID.forEach((id, holder) -> {
-                    if (Tabletop.TABLES.contains(id)) tag(Tabletop.SUPPORTS).add(holder.getKey());
+                    if (Tabletop.TABLES.contains(id) || Tabletop.MOUNTS.contains(id)) tag(Tabletop.SUPPORTS).add(holder.getKey());
                     if (Tabletop.PROPS.contains(id)) tag(Tabletop.PLACEABLES).add(holder.getKey());
                     var tool = mineTag(id);
                     if (tool != null) tag(tool).add(holder.getKey());
@@ -487,6 +513,16 @@ public final class SamidareData {
             "school_student_desk_storage_stack", "school_student_chair_stack", "koban_reception_counter", "koban_notice_board");
 
     private static net.minecraft.tags.TagKey<Block> mineTag(String id) {
+        var home = com.l1ght.samidare.home.HomeCatalog.ALL.get(id);
+        if (home == null && id.startsWith("district_")) {
+            var entry = com.l1ght.samidare.home.DistrictCatalog.ALL.get(id);
+            if (entry != null) home = entry.spec();
+        }
+        if (home != null) return switch (home.material()) {
+            case "wood" -> BlockTags.MINEABLE_WITH_AXE;
+            case "cloth" -> null;
+            default -> BlockTags.MINEABLE_WITH_PICKAXE;
+        };
         var school = com.l1ght.samidare.school.SchoolCatalog.ALL.get(id);
         if (school != null) return switch (school.material()) {
             case WOOD -> BlockTags.MINEABLE_WITH_AXE;
@@ -500,7 +536,7 @@ public final class SamidareData {
                 if (fixture.id().equals(id)) return fixture.material().usesAxe() ? BlockTags.MINEABLE_WITH_AXE : BlockTags.MINEABLE_WITH_PICKAXE;
             }
         }
-        if (Tabletop.FAMILIES.containsKey(id)) return Tabletop.TABLES.contains(id) ? BlockTags.MINEABLE_WITH_AXE : null;
+        if (Tabletop.FAMILIES.containsKey(id) && !Tabletop.FAMILIES.get(id).kind().equals("mount_only")) return Tabletop.TABLES.contains(id) ? BlockTags.MINEABLE_WITH_AXE : null;
         if (id.startsWith("ground_litter_")) return null;
         if (id.startsWith("garden_tree_") && !id.equals("garden_tree_pit_open") || id.startsWith("garden_edging_sleeper_")
                 || id.startsWith("torii_") && !id.contains("_stone_")) return BlockTags.MINEABLE_WITH_AXE;
@@ -748,8 +784,10 @@ public final class SamidareData {
         String base = "block/" + asset.family() + "/";
         if (largeTelevision(asset.id())) {
             String original = asset.id().substring(0, asset.id().length() - "_3x2".length());
-            var source = art.load(ModelAdaptations.model(base + original + (lit ? "_lit" : "")));
-            return ModelAdaptations.scaledModel(lit ? ModelAdaptations.streetLamp(source) : source, 0, 0, 3, 2, 1);
+            // This master is drawn in half-scale XY. Isotropic expansion keeps the
+            // panel, mount and native 84 by 32 picture registered across all six cells.
+            var source = art.load(ModelAdaptations.model(base + original + "_wide" + (lit ? "_lit" : "")));
+            return ModelAdaptations.scaledModel(lit ? ModelAdaptations.streetLamp(source) : source, 0, 0, 2, 2, 1);
         }
         if (!asset.id().equals("street_notice_board")) return null;
         var combined = art.load(ModelAdaptations.model(base + "street_notice_board_c0_r0"));
@@ -1495,6 +1533,10 @@ public final class SamidareData {
                 }
                 return;
             }
+            if (id.equals("ae86_trueno")) {
+                appliance(id, family, model, state -> model + "_" + state.getValue(com.l1ght.samidare.block.Trueno.CELL));
+                return;
+            }
             if (id.equals("dining_table")) {
                 appliance(id, family, model + "_single", state -> {
                     int mask = DiningTableBlock.mask(state);
@@ -1512,14 +1554,15 @@ public final class SamidareData {
                 frontItem(id, existing(family, model));
                 return;
             }
-            if (id.equals("shop_sign_horizontal") || id.equals("shop_sign_vertical")) {
+            if (com.l1ght.samidare.board.WritableSignBlock.TOFU.equals(id) || id.equals("shop_sign_horizontal") || id.equals("shop_sign_vertical")) {
                 boolean vertical = id.endsWith("vertical");
                 appliance(id, family, model + "_single", state -> model + "_" + switch (state.getValue(Props.CONN4)) {
                     case LEFT -> vertical ? "top" : "right";
                     case RIGHT -> vertical ? "bottom" : "left";
                     case MIDDLE -> "mid";
                     default -> "single";
-                });
+                } + (com.l1ght.samidare.board.WritableSignBlock.TOFU.equals(id)
+                        && !state.getValue(BlockStateProperties.LIT) ? "_off" : ""));
                 return;
             }
             switch (asset.style()) {
@@ -1873,7 +1916,7 @@ public final class SamidareData {
                 else simpleBlockItem(block, model);
             }
             Block column = block(id + "_column");
-            ModelFile shaft = floorTemplate(id + "_column", "column_shaft", texture);
+            ModelFile shaft = floorTemplate(id + "_column", "column_stem", texture);
             var parts = getMultipartBuilder(column);
             parts.part().modelFile(shaft).addModel().end();
             parts.part().modelFile(floorTemplate(id + "_column_top", "column_cap_top", texture)).addModel().condition(Props.UP, false).end();

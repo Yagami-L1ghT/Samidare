@@ -120,6 +120,49 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         return base;
     }
 
+    static Surface[] apartmentSource(ClientLevel level, BlockPos pos) {
+        if (!level.hasChunkAt(pos)) return null;
+        var state = level.getBlockState(pos);
+        if (state.isAir() || ApartmentFinish.accepts(state)
+                || state.getBlock() instanceof com.l1ght.samidare.urban.StreetBlock b && b.wallSkin() != null
+                || !state.isCollisionShapeFullBlock(level, pos)) return null;
+        return readSurfaces(level, pos, state);
+    }
+
+    static ModelData withApartment(ModelData data, Surface[] faces) {
+        return faces == null ? data : data.derive().with(SURFACES, faces).build();
+    }
+
+    static List<BakedQuad> finishApartment(List<BakedQuad> quads, ModelData data) {
+        var faces = data.get(SURFACES);
+        if (faces == null || quads.isEmpty()) return quads;
+        var result = new ArrayList<BakedQuad>(quads.size());
+        for (var q : quads) {
+            var surface = faces[q.getDirection().ordinal()];
+            result.add(surface != null && concrete(q) ? surface.project(q) : q);
+        }
+        return result;
+    }
+
+    // The legacy atlas mixes concrete with rail stock, coping, anchor plates and drains.
+    // Only test subregions on the apartment families, in original 512px page coordinates.
+    private static boolean concrete(BakedQuad q) {
+        return switch (q.getSprite().contents().name().getPath()) {
+            case "block/street_kit/viaduct_cast_concrete", "block/street_kit/apartment_deck_aggregate",
+                 "block/street_kit/apartment_parapet_concrete", "block/urban_city/city_extension_01" -> true;
+            case "block/urban_city/city_extension_03" -> !patch(q, 343,495,345,500) && !patch(q,483,495,484,500)
+                    && !patch(q,449,495,450,500);
+            case "block/urban_city/city_extension_05" -> patch(q,200,29,216,33) || patch(q,80,129,82,133)
+                    || patch(q,208,69,216,73) || patch(q,330,356,346,358) || patch(q,170,356,186,358)
+                    || patch(q,8,428,40,430) || patch(q,62,482,100,484);
+            default -> false;
+        };
+    }
+
+    private static boolean patch(BakedQuad q, int x, int y, int u, int v) {
+        return inside(q, (x-.1f)/32, (y-.1f)/32, (u+.1f)/32, (v+.1f)/32);
+    }
+
     private static Surface[] readSurfaces(BlockAndTintGetter level, BlockPos materialPos, BlockState material) {
         if (material.getRenderShape() != RenderShape.MODEL) return null;
         Minecraft mc = Minecraft.getInstance();
@@ -230,11 +273,46 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         return true;
     }
 
+    // roof.py: plates("slope") uses two mirrored alpha masks. Replacing the
+    // sprite also replaces the mask. Cut the side to y < run - 1/16 before
+    // mapping wall UVs; leave every other plaster island and the baked source alone.
+    private static void cutSlopePlate(BakedQuad quad, int[] out, int horizontal) {
+        var sprite = quad.getSprite();
+        if (!quad.getDirection().getAxis().isHorizontal()
+                || !sprite.contents().name().getPath().equals("block/structure/roof")
+                || !inside(quad, 11.5f, 4, 15.5f, 6)) return;
+        int stride = IQuadTransformer.STRIDE;
+        int[] source = quad.getVertices();
+        // The high end is the common U seam, independent of blockstate yaw.
+        int foot = -1;
+        for (int i = 0; i < 4; i++) {
+            int at = i * stride;
+            float u = sprite.getUOffset(read(source, at + IQuadTransformer.UV0)) * 16;
+            if (Math.abs(u - 13.5f) < 1 && read(source, at + 1) < EPS) foot = i;
+        }
+        if (foot < 0) return;
+        // Start at the square corner. Tuck the midpoint a quarter model pixel
+        // further into the 2px sloping trim. Both AO triangulations then have
+        // positive area. Preserve the normal and the authored side inset.
+        float high = read(source, foot * stride + horizontal);
+        float run = read(source, ((foot + 2) & 3) * stride + horizontal) - high;
+        float span = 15f / 16;
+        for (int i = 0; i < 4; i++) {
+            int from = ((foot + i) & 3) * stride;
+            int to = i * stride;
+            System.arraycopy(source, from, out, to, stride);
+            if (i == 0) continue;
+            float rise = i == 2 ? span * .5f : read(source, from + 1) * span;
+            out[to + horizontal] = Float.floatToRawIntBits(high + run * (span - rise));
+            out[to + 1] = Float.floatToRawIntBits(i == 2 ? rise + 1f / 64 : rise);
+        }
+    }
+
     private static float read(int[] vertices, int index) {
         return Float.intBitsToFloat(vertices[index]);
     }
 
-    private record Surface(TextureAtlasSprite sprite, float area, int color, float plane,
+    record Surface(TextureAtlasSprite sprite, float area, int color, float plane,
                            float u0, float ux, float uy, float v0, float vx, float vy) {
         static Surface from(BakedQuad quad, int tint) {
             Direction.Axis axis = quad.getDirection().getAxis();
@@ -268,6 +346,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
             int horizontal = axis == Direction.Axis.X ? 2 : 0;
             int vertical = axis == Direction.Axis.Y ? 2 : 1;
             int[] vs = original.getVertices().clone();
+            cutSlopePlate(original, vs, horizontal);
             // A projected edge must round inside its own sprite. Limit the
             // guard to a fraction of one texel so narrow courses retain the
             // same pixel phase as the full wall underneath.

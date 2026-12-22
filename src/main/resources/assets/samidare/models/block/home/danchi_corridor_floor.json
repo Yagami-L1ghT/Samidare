@@ -1,140 +1,141 @@
 {
-  "parent": "minecraft:block/block",
-  "ambientocclusion": true,
-  "textures": {
-    "particle": "minecraft:block/smooth_stone",
-    "housing_materials": "samidare:block/home/housing_materials",
-    "housing_corridor": "samidare:block/home/housing_corridor"
-  },
-  "elements": [
-    {
-      "name": "precast_slab",
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        15.52,
-        16
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            6,
-            0.5,
-            8,
-            2.5
-          ],
-          "texture": "#housing_materials"
-        },
-        "east": {
-          "uv": [
-            6,
-            0.5,
-            8,
-            2.5
-          ],
-          "texture": "#housing_materials"
-        },
-        "south": {
-          "uv": [
-            6,
-            0.5,
-            8,
-            2.5
-          ],
-          "texture": "#housing_materials"
-        },
-        "west": {
-          "uv": [
-            6,
-            0.5,
-            8,
-            2.5
-          ],
-          "texture": "#housing_materials"
-        },
-        "up": {
-          "uv": [
-            6,
-            0.5,
-            8,
-            2.5
-          ],
-          "texture": "#housing_materials"
-        },
-        "down": {
-          "uv": [
-            10.5625,
-            7.0625,
-            10.9375,
-            7.4375
-          ],
-          "texture": "#housing_materials"
-        }
-      }
+ "parent": "minecraft:block/block",
+ "ambientocclusion": true,
+ "textures": {
+  "particle": "minecraft:block/smooth_stone",
+  "housing_materials": "samidare:block/home/housing_materials",
+  "housing_corridor": "samidare:block/home/housing_corridor",
+  "mill_housing_entrance": "samidare:block/home/housing_entrance"
+ },
+ "elements": [
+  {
+   "name": "precast_slab",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    15.52,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.4375,
+      7.5625,
+      8.4375,
+      9.5025
+     ],
+     "texture": "#mill_housing_entrance"
     },
-    {
-      "name": "welded_vinyl_surface",
-      "from": [
-        0,
-        15.52,
-        0
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            12.0625,
-            7.0625,
-            12.4375,
-            7.4375
-          ],
-          "texture": "#housing_materials"
-        },
-        "east": {
-          "uv": [
-            6.0625,
-            7.0625,
-            6.4375,
-            7.4375
-          ],
-          "texture": "#housing_materials"
-        },
-        "south": {
-          "uv": [
-            6.0625,
-            7.0625,
-            6.4375,
-            7.4375
-          ],
-          "texture": "#housing_materials"
-        },
-        "west": {
-          "uv": [
-            6.0625,
-            7.0625,
-            6.4375,
-            7.4375
-          ],
-          "texture": "#housing_materials"
-        },
-        "up": {
-          "uv": [
-            0.5,
-            3.5,
-            2.5,
-            5.5
-          ],
-          "texture": "#housing_corridor"
-        }
-      }
+    "east": {
+     "uv": [
+      6.4375,
+      7.5625,
+      8.4375,
+      9.5025
+     ],
+     "texture": "#mill_housing_entrance"
+    },
+    "south": {
+     "uv": [
+      6.4375,
+      7.5625,
+      8.4375,
+      9.5025
+     ],
+     "texture": "#mill_housing_entrance"
+    },
+    "west": {
+     "uv": [
+      6.4375,
+      7.5625,
+      8.4375,
+      9.5025
+     ],
+     "texture": "#mill_housing_entrance"
+    },
+    "up": {
+     "uv": [
+      6.4375,
+      7.5625,
+      8.4375,
+      9.5625
+     ],
+     "texture": "#mill_housing_entrance"
+    },
+    "down": {
+     "uv": [
+      6.4375,
+      7.5625,
+      8.4375,
+      9.5625
+     ],
+     "texture": "#mill_housing_entrance"
     }
-  ]
+   }
+  },
+  {
+   "name": "welded_vinyl_surface",
+   "from": [
+    0,
+    15.52,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.0,
+      11.9375,
+      13.0,
+      11.9975
+     ],
+     "texture": "#housing_materials"
+    },
+    "east": {
+     "uv": [
+      11.0,
+      11.9375,
+      13.0,
+      11.9975
+     ],
+     "texture": "#housing_materials"
+    },
+    "south": {
+     "uv": [
+      11.0,
+      11.9375,
+      13.0,
+      11.9975
+     ],
+     "texture": "#housing_materials"
+    },
+    "west": {
+     "uv": [
+      11.0,
+      11.9375,
+      13.0,
+      11.9975
+     ],
+     "texture": "#housing_materials"
+    },
+    "up": {
+     "uv": [
+      10.6875,
+      7.5625,
+      12.6875,
+      9.5625
+     ],
+     "texture": "#mill_housing_entrance"
+    }
+   }
+  }
+ ]
 }

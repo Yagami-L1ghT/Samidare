@@ -9,8 +9,8 @@ import java.util.zip.*;
 import javax.imageio.ImageIO;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-/** Trim unused bottom rows only. Keeping the origin, width and binary V scale fixed
- * makes every supported face's original texel address exactly recoverable. */
+/** Trim empty bottom strips or extend undersized sheets. Never move the origin or resample.
+ * A candidate must preserve every texel address at both authoring and game precision. */
 public final class SraAtlas {
     static final String ASSETS = "assets/samidare/", MODELS = ASSETS + "models/", TEX = ASSETS + "textures/";
     static final String MANIFEST = ASSETS + "sra_atlas.json";
@@ -28,17 +28,62 @@ public final class SraAtlas {
     static final String VERMILION = "samidare:block/torii/vermilion", GRANITE = "samidare:block/torii/granite";
     static final Set<String> FIXED = Set.of("structure/eave", "structure/roof", "tram/station_sign_paper",
             "tabletop/number_faces", "tabletop/table_number", "sign/screen");
+    // These three static school sheets predate the mip-4 size contract. Iris
+    // halves both axes four times, even if a side has already reached one.
+    static final Set<String> SMALL = Set.of("school/pan_grip", "school/rainlid", "school/splitkey");
     static final class Page {
-        final int size;
+        final int size, width;
+        final boolean padded;
         int height;
         boolean touched, blocked;
-        Page(int size, int height) { this.size = size; this.height = height; }
+        // Each page has at most 31 smaller mip-aligned heights. Intersect the
+        // choices across all users, without keeping any model or UV list alive.
+        final BitSet viable = new BitSet();
+        Page(int size, int minHeight) {
+            this.size = this.width = size;
+            this.padded = false;
+            viable.set(minHeight / GUARD, size / GUARD + 1);
+        }
+        Page(BufferedImage img) {
+            width = img.getWidth();
+            size = img.getHeight();
+            padded = true;
+            height = Math.max(GUARD, size);
+        }
+        int outWidth() { return padded ? Math.max(GUARD, width) : width; }
+        static boolean exact(double v, int before, int after) {
+            double texel = v * before;
+            double mapped = texel / after;
+            return mapped * after == texel && (float)mapped * after == (float)v * before;
+        }
         void sample(double u, double v, double units) {
             touched = true;
             if (!(u >= 0 && v >= 0 && u <= units && v <= units)) { blocked = true; return; }
-            while (height < size && v * size > (height - GUARD) * units) height *= 2;
+            if (padded) {
+                if (!exact(u, width, outWidth()) || !exact(v, size, height)) blocked = true;
+                return;
+            }
+            // Full height is always the fallback, even for UVs right on the edge.
+            for (int i = viable.nextSetBit(0); i >= 0 && i * GUARD < size; i = viable.nextSetBit(i + 1)) {
+                int h = i * GUARD;
+                if (v * size > (h - GUARD) * units || !exact(v, size, h)) viable.clear(i);
+            }
         }
-        boolean active() { return !blocked && touched && height < size; }
+        void binaryOnly() {
+            // Urban vertices are divided at runtime, not rewritten by point().
+            for (int i = viable.nextSetBit(0); i >= 0; i = viable.nextSetBit(i + 1))
+                if (Integer.bitCount(i) != 1) viable.clear(i);
+        }
+        void finish() { if (!padded) height = viable.nextSetBit(0) * GUARD; }
+        boolean active() { return !blocked && touched && (padded || height < size); }
+        BufferedImage apply(BufferedImage input) {
+            if (!padded) return input.getSubimage(0, 0, width, height);
+            // Extrude only the final row/column. Never interpolate the artwork.
+            var dst = new BufferedImage(outWidth(), height, BufferedImage.TYPE_INT_ARGB);
+            for (int y = 0; y < height; y++) for (int x = 0; x < outWidth(); x++)
+                dst.setRGB(x, y, input.getRGB(Math.min(x, width - 1), Math.min(y, size - 1)));
+            return dst;
+        }
     }
 
     private final Path root, out;
@@ -76,9 +121,7 @@ public final class SraAtlas {
         for (int y = size - 1; y >= 0; y--) {
             for (int x = 0; x < size; x++) {
                 if (img.getRGB(x, y) == 0) continue;
-                int h = size;
-                while (h / 2 >= y + 1 + GUARD) h /= 2;
-                return h;
+                return Math.min(size, (y / GUARD + 2) * GUARD);
             }
         }
         return size;
@@ -90,6 +133,16 @@ public final class SraAtlas {
         for (String file : files(TEX + "block/", ".png")) {
             String key = file.substring(TEX.length(), file.length()-4), name = key.substring(6);
             if (name.endsWith("_n") || name.endsWith("_s")) throw new IOException("Reserved PBR name: " + key);
+            if (SMALL.contains(name) && !Files.exists(root.resolve(file + ".mcmeta"))) {
+                var img = read(file);
+                int w = img.getWidth(), h = img.getHeight();
+                if (Math.min(w,h) < GUARD) {
+                    if (Math.max(w,GUARD) % GUARD != 0 || Math.max(h,GUARD) % GUARD != 0)
+                        throw new IOException("Unexpected mip dimensions: " + name);
+                    pages.put("samidare:" + key, new Page(img));
+                }
+                continue;
+            }
             int slash = name.indexOf('/');
             if (slash < 0 || (!FAMILIES.contains(name.substring(0,slash)) && !STATIC_PAGES.contains(name)) || FIXED.contains(name)
                     || Files.exists(root.resolve(file + ".mcmeta"))) continue;
@@ -111,7 +164,7 @@ public final class SraAtlas {
             pages.remove(VERMILION);
             pages.remove(GRANITE);
         } else {
-            red.height = Math.max(red.height, stone.height);
+            red.viable.and(stone.viable);
             pages.put(GRANITE, red);
         }
     }
@@ -135,14 +188,18 @@ public final class SraAtlas {
             if (page != null) page.blocked = true;
         }
     }
-    // Vanilla UV is in sixteenths, city_fixture UV in normalized units. Only V changes.
+    // Vanilla UV is in sixteenths, city_fixture UV in normalized units. Only small edge-padded pages can change U.
     boolean point(Page page, JsonArray coords, int offset, int units, boolean write) {
         if (page == null || page.blocked) return false;
         double u = coords.get(offset).getAsDouble(), v = coords.get(offset+1).getAsDouble();
         if (!write) { page.sample(u,v,units); return true; }
         if (!page.active()) return false;
-        double mapped = v * (page.size / page.height);
-        if ((float)mapped * page.height != (float)v * page.size) throw new IllegalStateException("Lossy UV");
+        if (page.outWidth() != page.width) {
+            if (!Page.exact(u, page.width, page.outWidth())) throw new IllegalStateException("Lossy U");
+            coords.set(offset, new JsonPrimitive(u * page.width / page.outWidth()));
+        }
+        double mapped = v * page.size / page.height;
+        if (!Page.exact(v, page.size, page.height)) throw new IllegalStateException("Lossy UV");
         coords.set(offset+1, new JsonPrimitive(mapped));
         return true;
     }
@@ -253,6 +310,7 @@ public final class SraAtlas {
                 String prev = urban.put(i,key);
                 if (prev!=null && !key.equals(prev) || meta.get("width").getAsInt()!=page.size || meta.get("height").getAsInt()!=page.size)
                     throw new IOException("Inconsistent urban sheet: " + key);
+                page.binaryOnly();
                 sheets[i] = page;
             }
             if (!in.nextName().equals("meshes")) throw new IOException("Unexpected mesh layout");
@@ -327,24 +385,31 @@ public final class SraAtlas {
             String file = MODELS+id.substring(9)+".json";
             if (Files.exists(root.resolve(file))) model(file,false);
         }
+        pages.values().forEach(Page::finish);
         var heights = new TreeMap<String,int[]>();
+        var padding = new TreeMap<String,int[]>();
         long saved = 0;
         for (var e : pages.entrySet()) {
             var page = e.getValue();
+            if (page.padded && !page.active()) throw new IOException("Unsafe mip padding: " + e.getKey());
             if (!page.active()) continue;
             String key = e.getKey().substring(9), file = TEX+key+".png";
             var original = read(file);
-            var image = original.getSubimage(0,0,page.size,page.height);
+            var image = page.apply(original);
             try (var stream = Files.newOutputStream(output(file))) {
                 if (!ImageIO.write(image,"png",stream)) throw new IOException("PNG encoder missing");
             }
-            heights.put(key,new int[]{page.size,page.height});
-            saved += (long)page.size*(page.size-page.height);
+            if (page.padded) padding.put(key, new int[]{page.width, page.size});
+            else heights.put(key,new int[]{page.size,page.height});
+            saved += (long)page.width * page.size - (long)page.outWidth() * page.height;
         }
         for (String file : models) model(file,true);
         for (String file : geometry) writeGeometry(file);
-        Files.writeString(output(MANIFEST),gson.toJson(new TreeMap<>(Map.of("format",1,"heights",heights,"models",changed,"saved_pixels",saved)))+"\n");
-        System.out.printf("SRA: %d sheets; %,d unused texels removed%n",heights.size(),saved);
+        var plan = new TreeMap<>(Map.of("format", 2, "heights", heights, "padding", padding,
+                "models", changed, "saved_pixels", saved));
+        Files.writeString(output(MANIFEST), gson.toJson(plan) + "\n");
+        System.out.printf("SRA: %d cropped, %d mip-padded; %,d net texels saved%n",
+                heights.size(), padding.size(), saved);
     }
     public static void main(String[] args) throws IOException {
         if (args.length!=2) throw new IllegalArgumentException("Usage: SraAtlas <raw resources or jar> <empty overlay>");

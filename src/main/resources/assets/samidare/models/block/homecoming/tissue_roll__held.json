@@ -1,0 +1,895 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/kraft",
+  "kraft": "samidare:block/homecoming/kraft",
+  "salt": "samidare:block/homecoming/salt",
+  "sumi_home_housing_materials": "samidare:block/home/housing_materials",
+  "sumi_home_apartment": "samidare:block/home/apartment",
+  "sumi_sign_parking_totem": "samidare:block/sign/parking_totem"
+ },
+ "elements": [
+  {
+   "name": "paper",
+   "from": [
+    2.857143,
+    1.25,
+    5.428571
+   ],
+   "to": [
+    5.428571,
+    14.107143,
+    10.571429
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      14.875,
+      8.00892862,
+      15.67857144
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      13.0,
+      8.00892862,
+      13.80357144
+     ]
+    },
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      4.96875,
+      0.58035713,
+      5.12946431
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      4.96875,
+      0.58035713,
+      5.12946431
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      0.0625,
+      15.125,
+      0.22321425,
+      15.92857144
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      0.375,
+      15.125,
+      0.53571425,
+      15.92857144
+     ]
+    }
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    10.571429,
+    1.25,
+    5.428571
+   ],
+   "to": [
+    13.142857,
+    14.107143,
+    10.571429
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      13.0,
+      8.00892862,
+      13.80357144
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      14.875,
+      8.00892862,
+      15.67857144
+     ]
+    },
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      4.96875,
+      0.58035713,
+      5.12946431
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      4.96875,
+      0.58035713,
+      5.12946431
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      0.375,
+      15.125,
+      0.53571425,
+      15.92857144
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_apartment",
+     "uv": [
+      0.0625,
+      15.125,
+      0.22321425,
+      15.92857144
+     ]
+    }
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    3.610296,
+    1.265429,
+    3.610296
+   ],
+   "to": [
+    5.428571,
+    14.091714,
+    7.246847
+   ],
+   "faces": {
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.55682109,
+      6.64489222
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.55682109,
+      6.64489222
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.428571,
+     1.25,
+     5.428571
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    3.610296,
+    1.25,
+    3.610296
+   ],
+   "to": [
+    5.428571,
+    14.107143,
+    7.246847
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.41478444,
+      14.74107144
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.428571,
+     1.25,
+     5.428571
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    3.610296,
+    1.265429,
+    10.571429
+   ],
+   "to": [
+    7.246847,
+    14.091714,
+    12.389704
+   ],
+   "faces": {
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.61364222,
+      6.58807109
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.61364222,
+      6.58807109
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.428571,
+     1.25,
+     10.571429
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    3.610296,
+    1.25,
+    10.571429
+   ],
+   "to": [
+    7.246847,
+    14.107143,
+    12.389704
+   ],
+   "faces": {
+    "south": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.41478444,
+      14.74107144
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.428571,
+     1.25,
+     10.571429
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    8.753153,
+    1.265429,
+    3.610296
+   ],
+   "to": [
+    12.389704,
+    14.091714,
+    5.428571
+   ],
+   "faces": {
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.61364222,
+      6.58807109
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.61364222,
+      6.58807109
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.571429,
+     1.25,
+     5.428571
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    8.753153,
+    1.25,
+    3.610296
+   ],
+   "to": [
+    12.389704,
+    14.107143,
+    5.428571
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.41478444,
+      14.74107144
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.571429,
+     1.25,
+     5.428571
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    10.571429,
+    1.265429,
+    8.753153
+   ],
+   "to": [
+    12.389704,
+    14.091714,
+    12.389704
+   ],
+   "faces": {
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.55682109,
+      6.64489222
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.5,
+      6.53125,
+      0.55682109,
+      6.64489222
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.571429,
+     1.25,
+     10.571429
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "paper",
+   "from": [
+    10.571429,
+    1.25,
+    8.753153
+   ],
+   "to": [
+    12.389704,
+    14.107143,
+    12.389704
+   ],
+   "faces": {
+    "east": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.41478444,
+      14.74107144
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.571429,
+     1.25,
+     10.571429
+    ],
+    "axis": "y",
+    "angle": -45.0
+   }
+  },
+  {
+   "name": "roll",
+   "from": [
+    5.428571,
+    1.25,
+    2.857143
+   ],
+   "to": [
+    10.571429,
+    14.107143,
+    6.071429
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.38839287,
+      14.74107144
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.38839287,
+      14.74107144
+     ]
+    },
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.21875,
+      7.03125,
+      0.37946431,
+      7.13169644
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.21875,
+      7.03125,
+      0.37946431,
+      7.13169644
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      14.875,
+      8.00892862,
+      15.67857144
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      13.9375,
+      8.00892862,
+      14.74107144
+     ]
+    }
+   }
+  },
+  {
+   "name": "roll",
+   "from": [
+    5.428571,
+    1.25,
+    9.928571
+   ],
+   "to": [
+    10.571429,
+    14.107143,
+    13.142857
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.38839287,
+      14.74107144
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      8.1875,
+      13.9375,
+      8.38839287,
+      14.74107144
+     ]
+    },
+    "down": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.21875,
+      7.03125,
+      0.37946431,
+      7.13169644
+     ]
+    },
+    "up": {
+     "texture": "#sumi_sign_parking_totem",
+     "uv": [
+      0.21875,
+      7.03125,
+      0.37946431,
+      7.13169644
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      13.9375,
+      8.00892862,
+      14.74107144
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      7.6875,
+      14.875,
+      8.00892862,
+      15.67857144
+     ]
+    }
+   }
+  },
+  {
+   "name": "roll",
+   "from": [
+    5.428571,
+    1.25,
+    6.071429
+   ],
+   "to": [
+    6.071429,
+    14.107143,
+    9.928571
+   ],
+   "faces": {
+    "down": {
+     "texture": "#salt",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#salt",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "roll",
+   "from": [
+    9.928571,
+    1.25,
+    6.071429
+   ],
+   "to": [
+    10.571429,
+    14.107143,
+    9.928571
+   ],
+   "faces": {
+    "down": {
+     "texture": "#salt",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#salt",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "core",
+   "from": [
+    6.071429,
+    1.25,
+    6.071429
+   ],
+   "to": [
+    6.714286,
+    14.75,
+    9.928571
+   ],
+   "faces": {
+    "west": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      5.25
+     ]
+    },
+    "east": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      5.25
+     ]
+    },
+    "down": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      5.25
+     ]
+    },
+    "south": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      5.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "core",
+   "from": [
+    9.285714,
+    1.25,
+    6.071429
+   ],
+   "to": [
+    9.928571,
+    14.75,
+    9.928571
+   ],
+   "faces": {
+    "west": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      5.25
+     ]
+    },
+    "east": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      5.25
+     ]
+    },
+    "down": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      1.5
+     ]
+    },
+    "north": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      5.25
+     ]
+    },
+    "south": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      5.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "core",
+   "from": [
+    6.714286,
+    1.25,
+    6.071429
+   ],
+   "to": [
+    9.285714,
+    14.75,
+    6.714286
+   ],
+   "faces": {
+    "down": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "north": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      5.25
+     ]
+    },
+    "south": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      5.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "core",
+   "from": [
+    6.714286,
+    1.25,
+    9.285714
+   ],
+   "to": [
+    9.285714,
+    14.75,
+    9.928571
+   ],
+   "faces": {
+    "down": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.25
+     ]
+    },
+    "north": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      5.25
+     ]
+    },
+    "south": {
+     "texture": "#kraft",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      5.25
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -69,7 +69,7 @@ final class UrbanModel implements BakedModel {
         }
     }
     private static volatile MeshPool generation = new MeshPool();
-    static void beginReload() { generation = new MeshPool(); }
+    static void beginReload() { generation = new MeshPool(); ApartmentFinish.reload(); }
     // Each polygon is [atlas index, points]. A point contains x, y, z, u, v in model units and texels.
     private record Geometry(Atlas[] atlases, PackedPolygons[] meshes, Map<Integer, byte[]> detail) {}
     private static final class Assets {
@@ -158,7 +158,14 @@ final class UrbanModel implements BakedModel {
             for (int i = 0; i < used.length; i++) if (used[i]) layers.add(worldLayers.get(i));
             streetLayers = ChunkRenderTypeSet.of(layers);
             overrides = ItemOverrides.EMPTY;
-            var cells = entry.forms().stream().filter(form -> form.name().equals(entry.defaultForm())).findFirst().orElseThrow().cells();
+            // The original crossing starts with a clipped edge. Preview a complete paint
+            // sample without changing world placement, saved part IDs or brush order.
+            String preview = switch (family) {
+                case "city_mark_diagonal" -> "tile_33";
+                case "city_mark_diagonal_cross" -> "tile_09";
+                default -> entry.defaultForm();
+            };
+            var cells = entry.forms().stream().filter(form -> form.name().equals(preview)).findFirst().orElseThrow().cells();
             itemCells = cells.stream().map(c -> new int[]{c.at()[0], c.at()[1], c.at()[2], c.mesh()}).toArray(int[][]::new);
             return;
         }
@@ -222,6 +229,7 @@ final class UrbanModel implements BakedModel {
 
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData incoming) {
+        if (ApartmentFinish.accepts(state)) return ApartmentFinish.lookup(pos, incoming);
         if (graded) {
             if (incoming.has(StreetDetail.DETAIL)) return incoming;
             return StreetDetail.with(incoming, SectionLod.tier(pos));
@@ -277,6 +285,7 @@ final class UrbanModel implements BakedModel {
                 // Only cull exactly shared boundary faces; keep the top, soffit and actual end caps.
                 return quads.stream().filter(quad -> !coveredCanopyFace(quad, block.modularCanopy(), seams)).toList();
             }
+            if (ApartmentFinish.accepts(state)) return RoofWallModel.finishApartment(quads, data);
             String marker = block.wallSkin();
             return marker != null && RoofWallModel.hasSupport(data) && layer != RenderType.translucent()
                     ? RoofWallModel.inheritWindowWall(quads, data, marker) : quads;

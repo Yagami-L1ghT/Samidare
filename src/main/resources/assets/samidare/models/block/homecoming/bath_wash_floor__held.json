@@ -1,0 +1,278 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/school/steel",
+  "steel": "samidare:block/school/steel",
+  "tile": "samidare:block/school/tile",
+  "vent": "samidare:block/homecoming/vent",
+  "warm": "samidare:block/homecoming/warm",
+  "sumi_appliance_appliance_machines": "samidare:block/appliance/appliance_machines",
+  "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans"
+ },
+ "elements": [
+  {
+   "name": "floor",
+   "from": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "to": [
+    14.75,
+    13.484375,
+    14.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      6.5,
+      13.875,
+      7.34375,
+      14.63964844
+     ]
+    },
+    "east": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      6.5,
+      13.875,
+      7.34375,
+      14.63964844
+     ]
+    },
+    "down": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      6.5,
+      12.875,
+      7.34375,
+      13.71875
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      6.5,
+      13.875,
+      7.34375,
+      14.63964844
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      6.5,
+      13.875,
+      7.34375,
+      14.63964844
+     ]
+    }
+   }
+  },
+  {
+   "name": "substrate",
+   "from": [
+    1.25,
+    13.484375,
+    1.25
+   ],
+   "to": [
+    14.75,
+    14.328125,
+    14.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      10.375,
+      12.4375,
+      11.21875,
+      12.49023438
+     ]
+    },
+    "east": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      10.375,
+      12.4375,
+      11.21875,
+      12.49023438
+     ]
+    },
+    "up": {
+     "texture": "#sumi_appliance_appliance_machines",
+     "uv": [
+      7.6875,
+      9.25,
+      8.6875,
+      10.25
+     ]
+    },
+    "north": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      10.375,
+      12.4375,
+      11.21875,
+      12.49023438
+     ]
+    },
+    "south": {
+     "texture": "#sumi_appliance_appliance_fans",
+     "uv": [
+      10.375,
+      12.4375,
+      11.21875,
+      12.49023438
+     ]
+    }
+   }
+  },
+  {
+   "name": "tile",
+   "from": [
+    1.25,
+    14.328125,
+    1.25
+   ],
+   "to": [
+    14.75,
+    14.75,
+    2.09375
+   ],
+   "faces": {
+    "west": {
+     "texture": "#tile",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#tile",
+     "uv": [
+      15.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#tile",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      1.0
+     ]
+    },
+    "north": {
+     "texture": "#tile",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "tile",
+   "from": [
+    1.25,
+    14.328125,
+    3.78125
+   ],
+   "to": [
+    14.75,
+    14.75,
+    14.75
+   ],
+   "faces": {
+    "west": {
+     "texture": "#tile",
+     "uv": [
+      3.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#tile",
+     "uv": [
+      0.0,
+      0.0,
+      13.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#tile",
+     "uv": [
+      0.0,
+      3.0,
+      16.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "#tile",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "drain",
+   "from": [
+    1.25,
+    14.328125,
+    2.09375
+   ],
+   "to": [
+    14.75,
+    14.75,
+    3.78125
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#vent",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      4.0
+     ]
+    }
+   }
+  }
+ ]
+}

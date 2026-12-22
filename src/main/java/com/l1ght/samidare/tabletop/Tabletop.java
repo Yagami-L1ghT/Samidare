@@ -28,9 +28,13 @@ public final class Tabletop {
         public View view(int index) { return views.get(index); }
     }
     public static final Map<String, Family> FAMILIES;
+    /** These accept only specific hangers / inserts, not arbitrary table decorations. */
+    public static final Set<String> MOUNTS = Set.of("school_wall_hook","balcony_clothes_rack","towel_rail","toilet_roll_holder",
+            "picture_rail","mop_bucket","induction_hob","glazed_cupboard","microwave_hutch");
     public static final Set<String> TABLES, PROPS;
     // These stay real blocks, retaining their original interaction, inventory, BE and light.
-    public static final Set<String> DEVICES = Set.of("aero_aquarium", "aero_jellyfish_lamp", "desk_lamp", "fan_desk",
+    public static final Set<String> DEVICES;
+    private static final Set<String> LEGACY_DEVICES = Set.of("aero_aquarium", "aero_jellyfish_lamp", "desk_lamp", "fan_desk",
             "monitor", "television", "build_laptop", "vinyl_turntable", "konbini_register", "konbini_hot_case",
             "konbini_oden", "konbini_payment_terminal", "konbini_coffee_machine", "cafe_coffee_grinder",
             "cafe_pastry_case", "yakitori_charcoal_grill", "yakitori_sample_tray", "cafe_espresso_machine", "restaurant_food_display");
@@ -40,18 +44,28 @@ public final class Tabletop {
                 "folding_table", "round_table", "office_desk", "meeting_table", "school_student_desk", "school_student_desk_storage",
                 "school_lab_bench", "konbini_counter", "restaurant_bar_counter", "koban_reception_counter", "kitchen_base_cabinet",
                 "genkan_shoe_cabinet", "park_table", "park_picnic_table", "laundry_folding_table", "aero_bar", "aero_bar_corner"));
-        var props = new LinkedHashSet<>(new TreeSet<>(DEVICES));
+        var devices = new TreeSet<>(LEGACY_DEVICES);
+        com.l1ght.samidare.home.HomeCatalog.ALL.forEach((id, spec) -> {
+            if (spec.table() && !MOUNTS.contains(id)) tables.add(id);
+            if (spec.device()) devices.add(id);
+        });
+        com.l1ght.samidare.home.DistrictCatalog.ALL.forEach((id, entry) -> {
+            if (entry.spec().table()) tables.add(id);
+        });
+        DEVICES = Collections.unmodifiableSet(devices);
+        var props = new LinkedHashSet<>(devices);
         props.add(SODA);
         var families = new LinkedHashMap<String,Family>();
         tables.addAll(com.l1ght.samidare.school.SchoolCatalog.SURFACES);
+
         var gson = new Gson();
-        for (String file : List.of("tabletop", "school_props")) {
+        for (String file : List.of("tabletop", "school_props", "home_props", "home_mounts", "district_props", "kitchen_props")) {
             try (var input = Objects.requireNonNull(Tabletop.class.getResourceAsStream("/assets/samidare/"+file+".json"));
                  var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
                 for (Family family : gson.fromJson(reader, Family[].class)) {
                     if (family.names.length != 4 || family.views.isEmpty() || families.put(family.id, family) != null)
                         throw new IllegalStateException("Bad tabletop family: " + family.id);
-                    (family.furniture() ? tables : props).add(family.id);
+                    if (!family.kind.equals("mount_only")) (family.furniture() ? tables : props).add(family.id);
                 }
             } catch (java.io.IOException ex) { throw new java.io.UncheckedIOException(ex); }
         }
@@ -64,22 +78,34 @@ public final class Tabletop {
         var name = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         return name.getNamespace().equals(Samidare.MOD_ID) ? name.getPath() : "";
     }
-    public static boolean isTable(BlockState state) { return state.is(SUPPORTS) && TABLES.contains(id(state)); }
+    public static boolean isTable(BlockState state) {
+        if (!state.is(SUPPORTS)) return false;
+        var id = id(state);
+        return TABLES.contains(id) || MOUNTS.contains(id);
+    }
     public static boolean isDevice(BlockState state) { return state.is(PLACEABLES) && DEVICES.contains(id(state)); }
     public static boolean isSmall(String id) { return PROPS.contains(id) && !DEVICES.contains(id); }
-    public static boolean managed(String id) { return TABLES.contains(id) || PROPS.contains(id); }
+    public static boolean managed(String id) { return TABLES.contains(id) || PROPS.contains(id) || MOUNTS.contains(id); }
     public static void register() {
         for (var family : FAMILIES.values()) {
-            if (!family.school())
+            if (!family.school() && !family.kind.equals("district") && !family.kind.equals("home") && !family.kind.equals("mount_only"))
                 SamidareContent.registerBlock(family.id, () -> TableFurniture.make(family), "furniture");
         }
     }
+    public static void registerDistrictProps() {
+        for (var f : FAMILIES.values()) if (f.kind.equals("district"))
+            SamidareContent.registerBlock(f.id, () -> TableFurniture.make(f), "commerce");
+    }
+    public static void registerHomeProps() {
+        for (var f : FAMILIES.values()) if (f.kind.equals("home"))
+            SamidareContent.registerBlock(f.id, () -> TableFurniture.make(f), "furniture");
+    }
     public static void registerSchoolProps() {
-        for (var family : FAMILIES.values()) if (family.school())
+        for (var family : FAMILIES.values()) if (family.school() && !family.kind.equals("mount_only"))
             SamidareContent.registerBlock(family.id, () -> TableFurniture.make(family), "schools");
     }
     public static void translations(int lang, BiConsumer<String,String> add) {
-        for (var family : FAMILIES.values()) add.accept("block.samidare."+family.id, family.names[lang]);
+        for (var family : FAMILIES.values()) if (!family.kind.equals("mount_only")) add.accept("block.samidare."+family.id, family.names[lang]);
         String[][] text = {
                 {"support", "【可作台面】在台面空位右键摆放", "【天板】空いた場所を右クリックして置く", "[Surface] Right-click a free spot to place décor", "【可作臺面】在臺面空位按右鍵擺放"},
                 {"prop", "【可作摆件】可放在合适的台面上", "【卓上】対応する天板に置けます", "[Tabletop] Fits compatible surfaces", "【可作擺件】可放在合適的臺面上"},

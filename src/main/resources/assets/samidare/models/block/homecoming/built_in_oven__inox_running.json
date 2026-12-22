@@ -1,0 +1,3360 @@
+{
+ "textures": {
+  "particle": "samidare:block/appliance/appliance_finishes",
+  "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+  "appliance_kitchen": "samidare:block/appliance/appliance_kitchen",
+  "coal": "samidare:block/homecoming/coal",
+  "common": "samidare:block/appliance/common",
+  "glass": "samidare:block/school/glass",
+  "grid": "samidare:block/homecoming/grid",
+  "inox": "samidare:block/homecoming/inox",
+  "knob": "samidare:block/homecoming/knob",
+  "lamp": "samidare:block/school/lamp",
+  "slate": "samidare:block/school/slate",
+  "stainless": "samidare:block/school/stainless",
+  "steel": "samidare:block/school/steel",
+  "timer": "samidare:block/homecoming/timer",
+  "warm": "samidare:block/homecoming/warm",
+  "fold": "samidare:block/kitchen/fold",
+  "louver": "samidare:block/homecoming/rack_filter",
+  "skin": "samidare:block/homecoming/inox",
+  "kitchen_flint": "samidare:block/district/flint",
+  "kitchen_gun": "samidare:block/homecoming/gun",
+  "kitchen_stock": "samidare:block/kitchen/stock",
+  "kitchen_tin": "samidare:block/district/tin",
+  "kitchen_grid": "samidare:block/homecoming/grid",
+  "kitchen_stoneware": "samidare:block/homecoming/stoneware",
+  "kitchen_ember": "samidare:block/homecoming/ember",
+  "kitchen_lamp": "samidare:block/district/lamp",
+  "kitchen_zinc": "samidare:block/district/zinc",
+  "kitchen_walnut": "samidare:block/district/walnut",
+  "kitchen_clay": "samidare:block/district/clay"
+ },
+ "loader": "neoforge:composite",
+ "children": {
+  "solid": {
+   "textures": {
+    "particle": "samidare:block/appliance/appliance_finishes",
+    "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+    "appliance_kitchen": "samidare:block/appliance/appliance_kitchen",
+    "coal": "samidare:block/homecoming/coal",
+    "common": "samidare:block/appliance/common",
+    "glass": "samidare:block/school/glass",
+    "grid": "samidare:block/homecoming/grid",
+    "inox": "samidare:block/homecoming/inox",
+    "knob": "samidare:block/homecoming/knob",
+    "lamp": "samidare:block/school/lamp",
+    "slate": "samidare:block/school/slate",
+    "stainless": "samidare:block/school/stainless",
+    "steel": "samidare:block/school/steel",
+    "timer": "samidare:block/homecoming/timer",
+    "warm": "samidare:block/homecoming/warm",
+    "sumi_appliance_appliance_machines": "samidare:block/appliance/appliance_machines",
+    "sumi_appliance_appliance_fans": "samidare:block/appliance/appliance_fans",
+    "sumi_appliance_fridge_packed_goods": "samidare:block/appliance/fridge_packed_goods",
+    "fold": "samidare:block/kitchen/fold",
+    "louver": "samidare:block/homecoming/rack_filter",
+    "skin": "samidare:block/homecoming/inox",
+    "kitchen_flint": "samidare:block/district/flint",
+    "kitchen_gun": "samidare:block/homecoming/gun",
+    "kitchen_stock": "samidare:block/kitchen/stock",
+    "kitchen_tin": "samidare:block/district/tin",
+    "kitchen_grid": "samidare:block/homecoming/grid",
+    "kitchen_stoneware": "samidare:block/homecoming/stoneware",
+    "kitchen_ember": "samidare:block/homecoming/ember",
+    "kitchen_lamp": "samidare:block/district/lamp",
+    "kitchen_zinc": "samidare:block/district/zinc",
+    "kitchen_walnut": "samidare:block/district/walnut",
+    "kitchen_clay": "samidare:block/district/clay"
+   },
+   "render_type": "minecraft:solid",
+   "elements": [
+    {
+     "name": "plinth",
+     "from": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      16.0,
+      1.47,
+      12.56
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        13.5,
+        1.158125,
+        15.5,
+        1.341875
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "west": {
+       "uv": [
+        7.3125,
+        14.5625,
+        8.0975,
+        14.654375
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "north": {
+       "uv": [
+        0.0625,
+        15.125,
+        1.0625,
+        15.216875
+       ],
+       "texture": "#sumi_appliance_appliance_fans"
+      },
+      "east": {
+       "uv": [
+        7.3125,
+        14.5625,
+        8.0975,
+        14.654375
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "down": {
+       "uv": [
+        9.9375,
+        11.875,
+        10.9375,
+        12.66
+       ],
+       "texture": "#sumi_appliance_appliance_machines"
+      }
+     }
+    },
+    {
+     "name": "plinth_shadow_joint",
+     "from": [
+      0.0,
+      1.47,
+      0.0
+     ],
+     "to": [
+      16.0,
+      1.68,
+      12.56
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        2.09,
+        4.7479,
+        2.41,
+        4.7521
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "west": {
+       "uv": [
+        2.1244,
+        4.7479,
+        2.3756,
+        4.7521
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "north": {
+       "uv": [
+        2.09,
+        4.7479,
+        2.41,
+        4.7521
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "east": {
+       "uv": [
+        2.1244,
+        4.7479,
+        2.3756,
+        4.7521
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "up": {
+       "uv": [
+        13.3125,
+        8.125,
+        14.3125,
+        8.91
+       ],
+       "texture": "#sumi_appliance_appliance_machines"
+      }
+     }
+    },
+    {
+     "name": "left_end_cheek",
+     "from": [
+      15.56,
+      1.68,
+      12.5
+     ],
+     "to": [
+      16.0,
+      14.64,
+      13.74
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        6.375,
+        13.625,
+        6.4025,
+        14.435
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "west": {
+       "uv": [
+        6.375,
+        13.625,
+        6.4525,
+        14.435
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "east": {
+       "uv": [
+        6.375,
+        13.625,
+        6.4525,
+        14.435
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "down": {
+       "uv": [
+        1.7225,
+        1.92375,
+        1.7775,
+        2.07875
+       ],
+       "texture": "#appliance_finishes",
+       "rotation": 180
+      }
+     }
+    },
+    {
+     "name": "right_end_cheek",
+     "from": [
+      0.0,
+      1.68,
+      12.5
+     ],
+     "to": [
+      0.44,
+      14.64,
+      13.74
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        6.375,
+        13.625,
+        6.4025,
+        14.435
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "west": {
+       "uv": [
+        6.375,
+        13.625,
+        6.4525,
+        14.435
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "east": {
+       "uv": [
+        6.375,
+        13.625,
+        6.4525,
+        14.435
+       ],
+       "texture": "#sumi_appliance_fridge_packed_goods"
+      },
+      "down": {
+       "uv": [
+        1.7225,
+        1.92375,
+        1.7775,
+        2.07875
+       ],
+       "texture": "#appliance_finishes",
+       "rotation": 180
+      }
+     }
+    },
+    {
+     "name": "stone_worktop",
+     "from": [
+      0.0,
+      14.64,
+      0.0
+     ],
+     "to": [
+      16.0,
+      15.7,
+      14.62
+     ],
+     "faces": {
+      "south": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        16,
+        1
+       ]
+      },
+      "west": {
+       "uv": [
+        7.58625,
+        1.43375,
+        9.41375,
+        1.56625
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "north": {
+       "uv": [
+        7.5,
+        1.43375,
+        9.5,
+        1.56625
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "east": {
+       "uv": [
+        7.58625,
+        1.43375,
+        9.41375,
+        1.56625
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "up": {
+       "texture": "#fold",
+       "uv": [
+        0,
+        0,
+        16,
+        15
+       ]
+      },
+      "down": {
+       "uv": [
+        7.5,
+        0.58625,
+        9.5,
+        2.41375
+       ],
+       "texture": "#appliance_finishes",
+       "rotation": 180
+      }
+     }
+    },
+    {
+     "name": "eased_nose",
+     "from": [
+      0.0,
+      15.22,
+      14.62
+     ],
+     "to": [
+      16.0,
+      15.59,
+      14.75
+     ],
+     "faces": {
+      "south": {
+       "texture": "#fold",
+       "uv": [
+        0,
+        0,
+        16,
+        1
+       ]
+      },
+      "west": {
+       "uv": [
+        12.241875,
+        3.726875,
+        12.258125,
+        3.773125
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "east": {
+       "uv": [
+        12.241875,
+        3.726875,
+        12.258125,
+        3.773125
+       ],
+       "texture": "#appliance_finishes"
+      },
+      "up": {
+       "uv": [
+        12.09,
+        3.7487,
+        12.41,
+        3.7513
+       ],
+       "texture": "#appliance_finishes",
+       "rotation": 180
+      },
+      "down": {
+       "uv": [
+        12.09,
+        3.7487,
+        12.41,
+        3.7513
+       ],
+       "texture": "#appliance_finishes",
+       "rotation": 180
+      }
+     }
+    },
+    {
+     "name": "rear_upstand",
+     "from": [
+      0.0,
+      15.7,
+      0.0
+     ],
+     "to": [
+      16.0,
+      15.9875,
+      0.68
+     ],
+     "faces": {
+      "south": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        16,
+        0.5
+       ]
+      },
+      "west": {
+       "uv": [
+        1.9575,
+        1.98125,
+        2.0425,
+        2.01875
+       ],
+       "texture": "#appliance_kitchen"
+      },
+      "north": {
+       "uv": [
+        1.0,
+        1.98125,
+        3.0,
+        2.01875
+       ],
+       "texture": "#appliance_kitchen"
+      },
+      "east": {
+       "uv": [
+        1.9575,
+        1.98125,
+        2.0425,
+        2.01875
+       ],
+       "texture": "#appliance_kitchen"
+      },
+      "up": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        16,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "under_counter_nosing",
+     "from": [
+      0.44,
+      14.01,
+      13.35
+     ],
+     "to": [
+      15.56,
+      14.6,
+      13.7
+     ],
+     "faces": {
+      "south": {
+       "uv": [
+        0.0625,
+        14.375,
+        1.0075,
+        14.411875
+       ],
+       "texture": "#sumi_appliance_appliance_fans"
+      },
+      "north": {
+       "uv": [
+        0.0625,
+        14.375,
+        1.0075,
+        14.411875
+       ],
+       "texture": "#sumi_appliance_appliance_fans"
+      },
+      "up": {
+       "uv": [
+        0.0625,
+        14.375,
+        1.0075,
+        14.396875
+       ],
+       "texture": "#sumi_appliance_appliance_fans"
+      },
+      "down": {
+       "uv": [
+        0.0625,
+        14.375,
+        1.0075,
+        14.396875
+       ],
+       "texture": "#sumi_appliance_appliance_fans"
+      }
+     }
+    },
+    {
+     "name": "carcass",
+     "from": [
+      0.0,
+      1.68,
+      0.0
+     ],
+     "to": [
+      0.5,
+      14.64,
+      12.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12.5,
+        13
+       ]
+      },
+      "east": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12.5,
+        13
+       ]
+      },
+      "north": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        15.5625,
+        10.0,
+        15.59375,
+        10.81
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        15.5625,
+        10.0,
+        15.59375,
+        10.81
+       ]
+      }
+     }
+    },
+    {
+     "name": "carcass",
+     "from": [
+      15.5,
+      1.68,
+      0.0
+     ],
+     "to": [
+      16.0,
+      14.64,
+      12.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12.5,
+        13
+       ]
+      },
+      "east": {
+       "texture": "#skin",
+       "uv": [
+        0,
+        0,
+        12.5,
+        13
+       ]
+      },
+      "north": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        15.5625,
+        10.0,
+        15.59375,
+        10.81
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_appliance_machines",
+       "uv": [
+        15.5625,
+        10.0,
+        15.59375,
+        10.81
+       ]
+      }
+     }
+    },
+    {
+     "name": "carcass",
+     "from": [
+      0.5,
+      1.68,
+      0.0
+     ],
+     "to": [
+      15.5,
+      2.0,
+      12.5
+     ],
+     "faces": {
+      "up": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        3.3125,
+        12.5,
+        4.25,
+        13.28125
+       ]
+      },
+      "north": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        5.4375,
+        15.6875,
+        6.375,
+        15.7075
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        5.4375,
+        15.6875,
+        6.375,
+        15.7075
+       ]
+      }
+     }
+    },
+    {
+     "name": "carcass",
+     "from": [
+      0.5,
+      14.0,
+      0.0
+     ],
+     "to": [
+      15.5,
+      14.64,
+      12.5
+     ],
+     "faces": {
+      "down": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        3.3125,
+        11.5625,
+        4.25,
+        12.34375
+       ]
+      },
+      "north": {
+       "texture": "#sumi_appliance_appliance_fans",
+       "uv": [
+        5.4375,
+        15.6875,
+        6.375,
+        15.7275
+       ]
+      }
+     }
+    },
+    {
+     "name": "carcass",
+     "from": [
+      0.5,
+      2.0,
+      0.0
+     ],
+     "to": [
+      15.5,
+      14.0,
+      0.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#slate",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        12.0
+       ]
+      },
+      "south": {
+       "texture": "#slate",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "rail",
+     "from": [
+      0.5,
+      13.0,
+      12.5
+     ],
+     "to": [
+      15.5,
+      14.64,
+      13.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.64
+       ]
+      },
+      "east": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.64
+       ]
+      },
+      "north": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        1.64
+       ]
+      },
+      "south": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        1.64
+       ]
+      }
+     }
+    },
+    {
+     "name": "panel",
+     "from": [
+      0.5,
+      11.0,
+      12.5
+     ],
+     "to": [
+      15.5,
+      13.0,
+      13.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        2.0
+       ]
+      },
+      "east": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        2.0
+       ]
+      },
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        2.0
+       ]
+      },
+      "south": {
+       "texture": "#stainless",
+       "uv": [
+        0.5,
+        6.0,
+        15.5,
+        10.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "clock",
+     "from": [
+      6.0,
+      11.25,
+      13.5
+     ],
+     "to": [
+      10.0,
+      13.0,
+      13.75
+     ],
+     "faces": {
+      "west": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.75
+       ]
+      },
+      "east": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.75
+       ]
+      },
+      "down": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#timer",
+       "uv": [
+        0.0,
+        5.0,
+        16.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "liner",
+     "from": [
+      0.5,
+      10.5,
+      0.5
+     ],
+     "to": [
+      15.5,
+      11.0,
+      12.5
+     ],
+     "faces": {
+      "down": {
+       "texture": "#lamp",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        12.0
+       ]
+      },
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        12.0
+       ]
+      },
+      "south": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        15.0,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "dial_0",
+     "from": [
+      2.0,
+      11.5,
+      13.5
+     ],
+     "to": [
+      4.0,
+      12.5,
+      13.75
+     ],
+     "faces": {
+      "west": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "down": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "dial_0",
+     "from": [
+      2.5,
+      11.5,
+      13.75
+     ],
+     "to": [
+      3.5,
+      12.5,
+      14.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#knob",
+       "uv": [
+        6.0,
+        6.0,
+        10.0,
+        10.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "dial_1",
+     "from": [
+      12.0,
+      11.5,
+      13.5
+     ],
+     "to": [
+      14.0,
+      12.5,
+      13.75
+     ],
+     "faces": {
+      "west": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "down": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "dial_1",
+     "from": [
+      12.5,
+      11.5,
+      13.75
+     ],
+     "to": [
+      13.5,
+      12.5,
+      14.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        1.0
+       ]
+      },
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#knob",
+       "uv": [
+        6.0,
+        6.0,
+        10.0,
+        10.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "drop",
+     "from": [
+      0.5,
+      2.0,
+      12.5
+     ],
+     "to": [
+      2.0,
+      10.5,
+      13.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        8.5
+       ]
+      },
+      "south": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        8.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "drop",
+     "from": [
+      14.0,
+      2.0,
+      12.5
+     ],
+     "to": [
+      15.5,
+      10.5,
+      13.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        8.5
+       ]
+      },
+      "south": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        8.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "drop",
+     "from": [
+      2.0,
+      2.0,
+      12.5
+     ],
+     "to": [
+      14.0,
+      3.5,
+      13.5
+     ],
+     "faces": {
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.5
+       ]
+      },
+      "south": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "drop",
+     "from": [
+      2.0,
+      9.0,
+      12.5
+     ],
+     "to": [
+      14.0,
+      10.5,
+      13.5
+     ],
+     "faces": {
+      "down": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.0
+       ]
+      },
+      "north": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.5
+       ]
+      },
+      "south": {
+       "texture": "#inox",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        1.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "drop",
+     "from": [
+      2.5,
+      9.5,
+      13.5
+     ],
+     "to": [
+      3.0,
+      10.0,
+      14.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "drop",
+     "from": [
+      13.0,
+      9.5,
+      13.5
+     ],
+     "to": [
+      13.5,
+      10.0,
+      14.0
+     ],
+     "faces": {
+      "west": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "drop",
+     "from": [
+      2.5,
+      9.5,
+      14.0
+     ],
+     "to": [
+      13.5,
+      10.0,
+      14.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#coal",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#sumi_appliance_fridge_packed_goods",
+       "uv": [
+        14.75,
+        15.6875,
+        15.4375,
+        15.71875
+       ]
+      },
+      "up": {
+       "texture": "#sumi_appliance_fridge_packed_goods",
+       "uv": [
+        14.75,
+        15.6875,
+        15.4375,
+        15.71875
+       ]
+      },
+      "north": {
+       "texture": "#sumi_appliance_fridge_packed_goods",
+       "uv": [
+        14.75,
+        15.6875,
+        15.4375,
+        15.71875
+       ]
+      },
+      "south": {
+       "texture": "#sumi_appliance_fridge_packed_goods",
+       "uv": [
+        14.75,
+        15.6875,
+        15.4375,
+        15.71875
+       ]
+      }
+     }
+    },
+    {
+     "name": "guides",
+     "from": [
+      0.5,
+      4.5,
+      0.5
+     ],
+     "to": [
+      1.5,
+      5.0,
+      12.5
+     ],
+     "faces": {
+      "east": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      },
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "guides",
+     "from": [
+      0.5,
+      6.5,
+      0.5
+     ],
+     "to": [
+      1.5,
+      7.0,
+      12.5
+     ],
+     "faces": {
+      "east": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      },
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "guides",
+     "from": [
+      0.5,
+      8.5,
+      0.5
+     ],
+     "to": [
+      1.5,
+      9.0,
+      12.5
+     ],
+     "faces": {
+      "east": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      },
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "guides",
+     "from": [
+      14.5,
+      4.5,
+      0.5
+     ],
+     "to": [
+      15.5,
+      5.0,
+      12.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      },
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "guides",
+     "from": [
+      14.5,
+      6.5,
+      0.5
+     ],
+     "to": [
+      15.5,
+      7.0,
+      12.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      },
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "guides",
+     "from": [
+      14.5,
+      8.5,
+      0.5
+     ],
+     "to": [
+      15.5,
+      9.0,
+      12.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      },
+      "up": {
+       "texture": "#steel",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        12.0
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      2.0,
+      16.0,
+      0.125
+     ],
+     "to": [
+      5.0,
+      16.0,
+      0.555
+     ],
+     "faces": {
+      "up": {
+       "texture": "#louver",
+       "uv": [
+        0,
+        2,
+        12,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      6.0,
+      16.0,
+      0.125
+     ],
+     "to": [
+      9.0,
+      16.0,
+      0.555
+     ],
+     "faces": {
+      "up": {
+       "texture": "#louver",
+       "uv": [
+        0,
+        2,
+        12,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      10.0,
+      16.0,
+      0.125
+     ],
+     "to": [
+      13.0,
+      16.0,
+      0.555
+     ],
+     "faces": {
+      "up": {
+       "texture": "#louver",
+       "uv": [
+        0,
+        2,
+        12,
+        4
+       ]
+      }
+     }
+    },
+    {
+     "from": [
+      3,
+      3,
+      0.5
+     ],
+     "to": [
+      13,
+      10,
+      0.75
+     ],
+     "faces": {
+      "south": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        5.0,
+        3.5
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        7.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        7.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        10.0,
+        0.25
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        10.0,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      5.5,
+      4.75,
+      0.75
+     ],
+     "to": [
+      10.5,
+      9.75,
+      1
+     ],
+     "faces": {
+      "south": {
+       "texture": "#kitchen_gun",
+       "uv": [
+        0.0,
+        0.0,
+        5.0,
+        5.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_gun",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        10.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_gun",
+       "uv": [
+        0.0,
+        0.0,
+        0.5,
+        10.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_gun",
+       "uv": [
+        0.0,
+        0.0,
+        10.0,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_gun",
+       "uv": [
+        0.0,
+        0.0,
+        10.0,
+        0.5
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      6,
+      5.25,
+      1
+     ],
+     "to": [
+      10,
+      9.25,
+      1.25
+     ],
+     "faces": {
+      "south": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        8.0,
+        0.0,
+        16.0,
+        8.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        4.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        4.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      3.5,
+      4.5,
+      0.75
+     ],
+     "to": [
+      5.0,
+      9.5,
+      1
+     ],
+     "faces": {
+      "south": {
+       "texture": "#kitchen_grid",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        10.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        5.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        5.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        0.25
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      11,
+      4.5,
+      0.75
+     ],
+     "to": [
+      12.5,
+      9.5,
+      1
+     ],
+     "faces": {
+      "south": {
+       "texture": "#kitchen_grid",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        10.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        5.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        5.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        0.25
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      3.5,
+      9.5,
+      0.5
+     ],
+     "to": [
+      5.0,
+      10.5,
+      1.5
+     ],
+     "faces": {
+      "south": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        2.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        2.0
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      4.0,
+      9.75,
+      1.5
+     ],
+     "to": [
+      4.5,
+      10.25,
+      9.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        16.0
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        16.0
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      11,
+      9.5,
+      0.5
+     ],
+     "to": [
+      12.5,
+      10.5,
+      1.5
+     ],
+     "faces": {
+      "south": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        2.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        2.0
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      11.5,
+      9.75,
+      1.5
+     ],
+     "to": [
+      12,
+      10.25,
+      9.5
+     ],
+     "faces": {
+      "west": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        16.0
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        16.0
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      4,
+      9.75,
+      9.5
+     ],
+     "to": [
+      12,
+      10.25,
+      10
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_ember",
+       "uv": [
+        0.0,
+        0.0,
+        16.0,
+        1.0
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      6,
+      10,
+      4.5
+     ],
+     "to": [
+      10,
+      10.5,
+      7.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        0.25
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        1.5,
+        0.25
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        1.5
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      6.5,
+      9.75,
+      5
+     ],
+     "to": [
+      9.5,
+      10,
+      7
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_lamp",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        1.0
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_lamp",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        1.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_lamp",
+       "uv": [
+        0.0,
+        0.0,
+        2.6666666666666665,
+        1.0
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_lamp",
+       "uv": [
+        0.0,
+        0.0,
+        2.6666666666666665,
+        1.0
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_lamp",
+       "uv": [
+        0.0,
+        0.0,
+        2.0,
+        4.0
+       ]
+      }
+     },
+     "name": "kitchen_convection"
+    },
+    {
+     "from": [
+      1,
+      5,
+      1.5
+     ],
+     "to": [
+      15,
+      5.5,
+      12.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        7.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        7.0,
+        0.25
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        5.5,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        5.5,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        7.0,
+        5.5
+       ]
+      },
+      "down": {
+       "texture": "#kitchen_flint",
+       "uv": [
+        0.0,
+        0.0,
+        7.0,
+        5.5
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      1,
+      5.5,
+      1.5
+     ],
+     "to": [
+      1.5,
+      6,
+      12.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        0.25
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        5.5,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        5.5,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        5.5
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      14.5,
+      5.5,
+      1.5
+     ],
+     "to": [
+      15.0,
+      6,
+      12.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        0.25
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        5.5,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        5.5,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        0.25,
+        5.5
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      1.5,
+      5.5,
+      1.5
+     ],
+     "to": [
+      14.5,
+      6,
+      2.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        6.5,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        6.5,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        6.5,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      1.5,
+      5.5,
+      12
+     ],
+     "to": [
+      14.5,
+      6,
+      12.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        6.5,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        6.5,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_tin",
+       "uv": [
+        0.0,
+        0.0,
+        6.5,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      2,
+      5.5,
+      2.5
+     ],
+     "to": [
+      14,
+      5.75,
+      11.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_zinc",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_zinc",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        0.25
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_zinc",
+       "uv": [
+        0.0,
+        0.0,
+        9.0,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_zinc",
+       "uv": [
+        0.0,
+        0.0,
+        9.0,
+        0.25
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_stoneware",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        9.0
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      3,
+      5.75,
+      4.5
+     ],
+     "to": [
+      7,
+      6,
+      8.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      3,
+      6,
+      4.5
+     ],
+     "to": [
+      7,
+      6.5,
+      8.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        8.0,
+        11.0,
+        16.0,
+        12.0
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        8.0,
+        12.0,
+        16.0,
+        13.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        8.0,
+        8.0,
+        16.0,
+        16.0
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      3.5,
+      6.5,
+      5.0
+     ],
+     "to": [
+      6.5,
+      7,
+      8.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.5
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        9.0,
+        11.0,
+        15.0,
+        12.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        9.0,
+        9.0,
+        15.0,
+        15.0
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      9,
+      5.75,
+      5.5
+     ],
+     "to": [
+      13,
+      6,
+      9.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_walnut",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.25
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      9,
+      6,
+      5.5
+     ],
+     "to": [
+      13,
+      6.5,
+      9.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        8.0,
+        11.0,
+        16.0,
+        12.0
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        8.0,
+        12.0,
+        16.0,
+        13.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        4.0,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        8.0,
+        8.0,
+        16.0,
+        16.0
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    },
+    {
+     "from": [
+      9.5,
+      6.5,
+      6.0
+     ],
+     "to": [
+      12.5,
+      7,
+      9.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.5
+       ]
+      },
+      "south": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        9.0,
+        11.0,
+        15.0,
+        12.0
+       ]
+      },
+      "west": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#kitchen_clay",
+       "uv": [
+        0.0,
+        0.0,
+        3.0,
+        0.5
+       ]
+      },
+      "up": {
+       "texture": "#kitchen_stock",
+       "uv": [
+        9.0,
+        9.0,
+        15.0,
+        15.0
+       ]
+      }
+     },
+     "name": "kitchen_tray"
+    }
+   ]
+  },
+  "translucent": {
+   "textures": {
+    "particle": "samidare:block/appliance/appliance_finishes",
+    "appliance_finishes": "samidare:block/appliance/appliance_finishes",
+    "appliance_kitchen": "samidare:block/appliance/appliance_kitchen",
+    "coal": "samidare:block/homecoming/coal",
+    "common": "samidare:block/appliance/common",
+    "glass": "samidare:block/school/glass",
+    "grid": "samidare:block/homecoming/grid",
+    "inox": "samidare:block/homecoming/inox",
+    "knob": "samidare:block/homecoming/knob",
+    "lamp": "samidare:block/school/lamp",
+    "slate": "samidare:block/school/slate",
+    "stainless": "samidare:block/school/stainless",
+    "steel": "samidare:block/school/steel",
+    "timer": "samidare:block/homecoming/timer",
+    "warm": "samidare:block/homecoming/warm"
+   },
+   "render_type": "minecraft:translucent",
+   "elements": [
+    {
+     "name": "drop",
+     "from": [
+      2.0,
+      3.5,
+      13.0
+     ],
+     "to": [
+      14.0,
+      9.0,
+      13.25
+     ],
+     "faces": {
+      "north": {
+       "texture": "#glass",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        5.5
+       ]
+      },
+      "south": {
+       "texture": "#glass",
+       "uv": [
+        0.0,
+        0.0,
+        12.0,
+        5.5
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

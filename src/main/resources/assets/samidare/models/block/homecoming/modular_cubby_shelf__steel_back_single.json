@@ -1,0 +1,610 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/school/shell",
+  "shell": "samidare:block/school/shell",
+  "steel": "samidare:block/school/steel",
+  "warm": "samidare:block/homecoming/warm",
+  "sumi_home_housing_room_pattern": "samidare:block/home/housing_room_pattern",
+  "sumi_home_housing_room": "samidare:block/home/housing_room"
+ },
+ "elements": [
+  {
+   "name": "base",
+   "from": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "to": [
+    16.0,
+    0.5,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "top",
+   "from": [
+    0.0,
+    15.5,
+    0.5
+   ],
+   "to": [
+    16.0,
+    16.0,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "stiles",
+   "from": [
+    0.0,
+    0.5,
+    0.5
+   ],
+   "to": [
+    0.5,
+    15.5,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      15.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "fastener",
+   "from": [
+    -0.0,
+    1.0,
+    9.5
+   ],
+   "to": [
+    0.5,
+    1.5,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "fastener",
+   "from": [
+    -0.0,
+    14.5,
+    9.5
+   ],
+   "to": [
+    0.5,
+    15.0,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "stiles",
+   "from": [
+    15.5,
+    0.5,
+    0.5
+   ],
+   "to": [
+    16.0,
+    15.5,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      15.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "fastener",
+   "from": [
+    15.5,
+    1.0,
+    9.5
+   ],
+   "to": [
+    16.0,
+    1.5,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "fastener",
+   "from": [
+    15.5,
+    14.5,
+    9.5
+   ],
+   "to": [
+    16.0,
+    15.0,
+    10.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "shelf",
+   "from": [
+    0.5,
+    7.5,
+    0.5
+   ],
+   "to": [
+    15.5,
+    8.5,
+    9.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      15.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      15.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      15.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "divider",
+   "from": [
+    7.5,
+    8.5,
+    0.5
+   ],
+   "to": [
+    8.5,
+    15.5,
+    9.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      9.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "back",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    0.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      5.75,
+      12.75,
+      5.78125,
+      13.75
+     ]
+    },
+    "east": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      5.75,
+      12.75,
+      5.78125,
+      13.75
+     ]
+    },
+    "down": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      10.5625,
+      13.0625,
+      11.5625,
+      13.09375
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      10.5625,
+      13.0625,
+      11.5625,
+      13.09375
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_room",
+     "uv": [
+      6.125,
+      10.25,
+      7.125,
+      11.25
+     ]
+    },
+    "south": {
+     "texture": "#sumi_home_housing_room_pattern",
+     "uv": [
+      0.0625,
+      11.1875,
+      2.0625,
+      13.1875
+     ]
+    }
+   }
+  }
+ ]
+}

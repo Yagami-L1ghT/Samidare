@@ -16,13 +16,11 @@ Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. 
 
 **[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)** · **[Performance](#sra)**
 
-## 0.1.7 · After School
+## 0.1.8 · Samidare City
 
-Hang a satchel from a desk and sketch a seating plan beside the duty roster on the blackboard. In the gym, hold **Court Line** and press **V** to draw a three-point arc, then copy it into parallel running lanes.
+Buy a can of coffee with a Copper Offering Coin, ride the escalator upstairs, and switch on the sign above your ramen counter. This release adds **381 blocks** for apartments, shopping streets, offices and factory floors.
 
-This release adds **82 blocks**, including classroom and gym fixtures, modular curtains and writable menu noren. [Read the changelog](CHANGELOG.md) · [Download 0.1.7](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.7)
-
-Back up existing worlds and update the server and clients together. If you use LabPBR, replace the old ZIP with the matching 0.1.7 pack.
+[Changelog](CHANGELOG.md) · [Download 0.1.8](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.8) · Back up your world before upgrading. If you use LabPBR, update the pack too.
 
 ## In-game views
 

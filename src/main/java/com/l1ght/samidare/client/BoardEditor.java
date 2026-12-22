@@ -142,9 +142,16 @@ public final class BoardEditor extends BoardFormattingScreen {
         int ink = sign != null ? color : board.kind().ink;
         int bg = raised ? background ? 0xFF000000 | color : 0xFF334354
                 : sign != null ? contrast(ink) : board.kind() == Board.Kind.WHITE ? 0xFFEBEAE4 : 0xFF243F37;
+        if (face.mode() == BoardLayout.Mode.FASCIA) bg = 0xFFF5E9CC;
         int px = drawing ? left : previewX;
         preview(g, px, top, left + panel - px, areaHeight, face.w(), face.h(), bg, () -> {
             if (sketch != null) sketch.preview(g, face.w(), face.h());
+            if (face.mode() == BoardLayout.Mode.FASCIA) {
+                g.pose().pushPose();
+                g.pose().scale(1f / 64, 1f / 64, 1);
+                for (int i = 1; i < face.w(); i++) g.fill(i * 64 - 1, 0, i * 64 + 1, 64, 0xFF30313A);
+                g.pose().popPose();
+            }
             plan.drawPreview(g.pose(), g.bufferSource(), ink);
         });
         if (drawing) {

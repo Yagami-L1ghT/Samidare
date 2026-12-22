@@ -1,0 +1,630 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "samidare:block/homecoming/bath_done",
+  "bath_done": "samidare:block/homecoming/bath_done",
+  "coal": "samidare:block/homecoming/coal",
+  "cooler": "samidare:block/homecoming/cooler",
+  "door": "samidare:block/homecoming/door",
+  "edge": "samidare:block/school/edge",
+  "ivory": "samidare:block/homecoming/ivory",
+  "led": "samidare:block/school/led",
+  "refill": "samidare:block/homecoming/refill",
+  "slate": "samidare:block/school/slate",
+  "steel": "samidare:block/school/steel",
+  "supply": "samidare:block/homecoming/supply",
+  "warmer": "samidare:block/homecoming/warmer",
+  "sumi_home_housing_materials": "samidare:block/home/housing_materials"
+ },
+ "elements": [
+  {
+   "name": "seal",
+   "from": [
+    3.0,
+    4.5,
+    0.0
+   ],
+   "to": [
+    13.0,
+    11.5,
+    0.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      0.5
+     ]
+    },
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      0.0,
+      0.0,
+      10.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "face",
+   "from": [
+    2.5,
+    4.5,
+    0.5
+   ],
+   "to": [
+    13.5,
+    11.5,
+    1.0
+   ],
+   "faces": {
+    "west": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "#ivory",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      15.125,
+      15.125,
+      15.8125,
+      15.15625
+     ]
+    },
+    "up": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      15.125,
+      15.125,
+      15.8125,
+      15.15625
+     ]
+    },
+    "north": {
+     "texture": "#sumi_home_housing_materials",
+     "uv": [
+      14.3125,
+      14.0625,
+      15.0,
+      14.5
+     ]
+    },
+    "south": {
+     "texture": "#door",
+     "uv": [
+      5.0,
+      9.0,
+      16.0,
+      16.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "display",
+   "from": [
+    3.5,
+    7.5,
+    1.0
+   ],
+   "to": [
+    10.5,
+    10.5,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#coal",
+     "uv": [
+      0.0,
+      0.0,
+      7.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#bath_done",
+     "uv": [
+      1.0,
+      5.0,
+      15.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    4.0,
+    5.5,
+    1.0
+   ],
+   "to": [
+    5.5,
+    6.5,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#cooler",
+     "uv": [
+      5.0,
+      6.0,
+      11.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    6.0,
+    5.5,
+    1.0
+   ],
+   "to": [
+    7.5,
+    6.5,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#warmer",
+     "uv": [
+      5.0,
+      6.0,
+      11.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    8.5,
+    5.5,
+    1.0
+   ],
+   "to": [
+    10.0,
+    6.5,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#refill",
+     "uv": [
+      5.0,
+      6.0,
+      11.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    10.5,
+    5.5,
+    1.0
+   ],
+   "to": [
+    12.0,
+    6.5,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#supply",
+     "uv": [
+      5.0,
+      6.0,
+      11.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    11.0,
+    7.5,
+    1.0
+   ],
+   "to": [
+    12.5,
+    8.0,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    11.0,
+    8.5,
+    1.0
+   ],
+   "to": [
+    12.5,
+    9.0,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#steel",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "controls",
+   "from": [
+    11.0,
+    9.5,
+    1.0
+   ],
+   "to": [
+    12.5,
+    10.0,
+    1.5
+   ],
+   "faces": {
+    "west": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "#slate",
+     "uv": [
+      0.0,
+      0.0,
+      1.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#led",
+     "uv": [
+      0.0,
+      0.0,
+      3.0,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

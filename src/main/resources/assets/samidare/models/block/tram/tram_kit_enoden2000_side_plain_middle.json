@@ -2,7 +2,9 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/tram/kit_enoden2000",
-  "particle": "samidare:block/tram/kit_enoden2000"
+  "particle": "samidare:block/tram/kit_enoden2000",
+  "mill_roof": "samidare:block/structure/roof",
+  "mill_booth": "samidare:block/civic/booth"
  },
  "elements": [
   {
@@ -89,57 +91,48 @@
    "faces": {
     "north": {
      "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.9
      ],
-     "texture": "#body"
-    },
-    "south": {
-     "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
-     ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "east": {
      "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
+      2.6625,
+      14.15,
+      2.8375,
+      14.35
      ],
      "texture": "#body"
     },
     "west": {
      "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
+      2.6625,
+      14.15,
+      2.8375,
+      14.35
      ],
      "texture": "#body"
     },
     "up": {
      "uv": [
-      2.125,
-      14.125,
-      2.375,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.896875
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "down": {
      "uv": [
-      2.625,
-      14.125,
-      2.875,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.896875
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     }
    }
   },
@@ -158,57 +151,48 @@
    "faces": {
     "north": {
      "uv": [
-      2.125,
-      14.125,
-      2.375,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.9
      ],
-     "texture": "#body"
-    },
-    "south": {
-     "uv": [
-      2.125,
-      14.125,
-      2.375,
-      14.375
-     ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "east": {
      "uv": [
-      2.125,
-      14.125,
-      2.375,
-      14.375
+      2.175,
+      14.15,
+      2.325,
+      14.35
      ],
      "texture": "#body"
     },
     "west": {
      "uv": [
-      2.125,
-      14.125,
-      2.375,
-      14.375
+      2.175,
+      14.15,
+      2.325,
+      14.35
      ],
      "texture": "#body"
     },
     "up": {
      "uv": [
-      3.125,
-      14.125,
-      3.375,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.89375
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     },
     "down": {
      "uv": [
-      2.125,
-      14.125,
-      2.375,
-      14.375
+      2.15625,
+      12.875,
+      3.15625,
+      12.89375
      ],
-     "texture": "#body"
+     "texture": "#mill_roof"
     }
    }
   },
@@ -227,57 +211,50 @@
    "faces": {
     "north": {
      "uv": [
-      5.25,
-      12.5,
-      6.75,
-      13.25
+      3.5,
+      6.375,
+      4.25,
+      6.75
      ],
-     "texture": "#body"
-    },
-    "south": {
-     "uv": [
-      7.625,
-      14.125,
-      7.875,
-      14.375
-     ],
-     "texture": "#body"
+     "texture": "#mill_booth"
     },
     "east": {
      "uv": [
-      7.625,
-      14.125,
-      7.875,
-      14.375
+      4.875,
+      12.28125,
+      5.0625,
+      12.29375
      ],
-     "texture": "#body"
+     "texture": "#mill_roof",
+     "rotation": 90
     },
     "west": {
      "uv": [
-      7.625,
-      14.125,
-      7.875,
-      14.375
+      4.875,
+      12.28125,
+      5.0625,
+      12.29375
      ],
-     "texture": "#body"
+     "texture": "#mill_roof",
+     "rotation": 90
     },
     "up": {
      "uv": [
-      7.625,
-      14.125,
-      7.875,
-      14.375
+      3.5,
+      6.5625,
+      4.25,
+      6.5875
      ],
-     "texture": "#body"
+     "texture": "#mill_booth"
     },
     "down": {
      "uv": [
-      7.625,
-      14.125,
-      7.875,
-      14.375
+      3.5,
+      6.5625,
+      4.25,
+      6.5875
      ],
-     "texture": "#body"
+     "texture": "#mill_booth"
     }
    }
   }

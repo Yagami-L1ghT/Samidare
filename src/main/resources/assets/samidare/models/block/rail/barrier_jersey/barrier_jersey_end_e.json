@@ -2,7 +2,10 @@
  "parent": "block/block",
  "textures": {
   "body": "samidare:block/rail/rail",
-  "particle": "samidare:block/rail/rail"
+  "particle": "samidare:block/rail/rail",
+  "sumi_street_recycling_bin_bottles": "samidare:block/street/recycling_bin_bottles",
+  "sumi_street_restroom_wall_bin": "samidare:block/street/restroom_wall_bin",
+  "sumi_street_wastebasket_plastic_mesh": "samidare:block/street/wastebasket_plastic_mesh"
  },
  "elements": [
   {
@@ -38,21 +41,21 @@
     },
     "east": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      13.9375,
+      10.125,
+      14.625,
+      10.225
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_restroom_wall_bin"
     },
     "west": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      13.9375,
+      10.125,
+      14.625,
+      10.225
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_restroom_wall_bin"
     },
     "up": {
      "uv": [
@@ -98,21 +101,21 @@
     },
     "east": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      11.625,
+      12.25,
+      11.925,
+      13.1125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "west": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      11.625,
+      13.25,
+      11.925,
+      14.1125
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_recycling_bin_bottles"
     },
     "up": {
      "uv": [
@@ -218,21 +221,21 @@
     },
     "east": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      10.8125,
+      11.1875,
+      10.8875,
+      11.4615
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "west": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      10.8125,
+      11.1875,
+      10.8875,
+      11.4615
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "up": {
      "uv": [
@@ -287,21 +290,21 @@
     },
     "east": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      10.8125,
+      11.1875,
+      10.8875,
+      11.4615
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "west": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      10.8125,
+      11.1875,
+      10.8875,
+      11.4615
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "up": {
      "uv": [
@@ -365,12 +368,12 @@
     },
     "west": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      15.5625,
+      10.8125,
+      15.8625,
+      11.425
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_restroom_wall_bin"
     }
    }
   },
@@ -407,21 +410,21 @@
     },
     "east": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      10.375,
+      15.75,
+      10.675,
+      15.926775
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "west": {
      "uv": [
-      14.8125,
-      0.0625,
-      14.9375,
-      0.1875
+      10.375,
+      15.75,
+      10.675,
+      15.926775
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_wastebasket_plastic_mesh"
     },
     "up": {
      "uv": [
@@ -434,12 +437,12 @@
     },
     "down": {
      "uv": [
-      14.5625,
-      0.0625,
-      14.6875,
-      0.1875
+      15.5625,
+      10.125,
+      15.91605,
+      10.425
      ],
-     "texture": "#body"
+     "texture": "#sumi_street_restroom_wall_bin"
     }
    },
    "rotation": {
