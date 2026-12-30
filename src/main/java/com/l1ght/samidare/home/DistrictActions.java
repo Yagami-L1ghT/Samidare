@@ -4,6 +4,7 @@ import static net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
 
 import com.l1ght.samidare.block.FurnitureSeat;
 import com.l1ght.samidare.block.Shape;
+import com.l1ght.samidare.block.Props;
 import com.l1ght.samidare.tabletop.SurfaceStore;
 
 import net.minecraft.core.BlockPos;
@@ -110,7 +111,8 @@ final class DistrictActions {
         }
         if (seat && !world.getEntitiesOfClass(FurnitureSeat.class, new AABB(origin)).isEmpty())
             return InteractionResult.FAIL;
-        boolean link = shift && !entry.link().isEmpty();
+        boolean slide = shift && b.id.equals("district_transom");
+        boolean link = !slide && shift && !entry.link().isEmpty();
         boolean row =
                 entry.link().equals("sash")
                         || entry.link().equals("shutter")
@@ -121,7 +123,7 @@ final class DistrictActions {
         var changes = new ArrayList<Change>();
         var g = new Group(b, b.memberAt(s, 0), origin);
         if (link) seen.add(origin);
-        int desired = 1 - b.mode(s), visited = 0;
+        int desired = slide ? b.mode(s) : 1 - b.mode(s), visited = 0;
         do {
             var block = g.b();
             var cells = block.cells(g.root(), g.pos());
@@ -132,7 +134,8 @@ final class DistrictActions {
                 var current = loaded(world, pos);
                 if (current != block.memberAt(g.root(), i) || !world.mayInteract(user, pos))
                     return InteractionResult.FAIL;
-                var next = block.with(current, desired);
+                var next = slide ? current.setValue(Props.HANG, s.getValue(Props.HANG).next())
+                                 : block.with(current, desired);
                 if (next != current) {
                     if (desired == 1 && !coolerClear(world, pos, block, current)) return InteractionResult.FAIL;
                     if (block.district.action().equals("lift")
@@ -141,6 +144,14 @@ final class DistrictActions {
                         return InteractionResult.FAIL;
                     var before = current.getCollisionShape(world, pos);
                     var after = next.getCollisionShape(world, pos);
+                    if (block.id.equals("district_transom") && next.getValue(Props.HANG) == Props.Hang.OUTER
+                            && block.mode(next) == 1 && block.cell(next)[1] == 1) {
+                        var ahead = pos.relative(front);
+                        var obstacle = loaded(world, ahead);
+                        if (obstacle == null || Shapes.joinIsNotEmpty(after,
+                                obstacle.getCollisionShape(world, ahead).move(front.getStepX(), 0, front.getStepZ()),
+                                BooleanOp.AND)) return InteractionResult.FAIL;
+                    }
                     if (before != after
                             && !world.isUnobstructed(
                                     null,
@@ -188,7 +199,7 @@ final class DistrictActions {
                 return InteractionResult.FAIL;
             }
         }
-        boolean door = entry.action().equals("door") || entry.action().equals("hinge");
+        boolean door = !slide && (entry.action().equals("door") || entry.action().equals("hinge"));
         world.playSound(
                 null,
                 p,

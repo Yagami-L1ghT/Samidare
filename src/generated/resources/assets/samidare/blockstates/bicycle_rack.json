@@ -1,19 +1,351 @@
 {
-  "variants": {
-    "facing=east": {
-      "model": "samidare:block/home/bicycle_rack",
-      "y": 90
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "samidare:block/home/bicycle_rack"
+      }
     },
-    "facing=north": {
-      "model": "samidare:block/home/bicycle_rack"
+    {
+      "when": {
+        "facing": "north",
+        "left": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_left"
+      }
     },
-    "facing=south": {
-      "model": "samidare:block/home/bicycle_rack",
-      "y": 180
+    {
+      "when": {
+        "facing": "north",
+        "left": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_left"
+      }
     },
-    "facing=west": {
-      "model": "samidare:block/home/bicycle_rack",
-      "y": 270
+    {
+      "when": {
+        "facing": "north",
+        "left": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "samidare:block/home/bicycle_rack",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "samidare:block/home/bicycle_rack",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "samidare:block/home/bicycle_rack",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "1"
+      },
+      "apply": {
+        "model": "samidare:block/road/mamachari_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "2"
+      },
+      "apply": {
+        "model": "samidare:block/road/school_city_cycle_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "3"
+      },
+      "apply": {
+        "model": "samidare:block/road/assist_city_cycle_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right": "4"
+      },
+      "apply": {
+        "model": "samidare:block/road/family_assist_cycle_right",
+        "y": 270
+      }
     }
-  }
+  ]
 }

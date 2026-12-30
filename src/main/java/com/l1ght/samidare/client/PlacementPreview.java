@@ -103,7 +103,7 @@ public final class PlacementPreview {
                     || hit.getType() != HitResult.Type.BLOCK) continue;
             var base=mc.level.getBlockState(hit.getBlockPos());
             var id=Tabletop.id(item.getBlock().defaultBlockState());
-            boolean free=Tabletop.isSmall(id) && Tabletop.isTable(base)
+            boolean free=item.getBlock() instanceof com.l1ght.samidare.block.ParkedTwoWheeler || Tabletop.isSmall(id) && Tabletop.isTable(base)
                     && (hit.getDirection()==Direction.UP || hit instanceof SurfaceTarget)
                     && !com.l1ght.samidare.tabletop.HomeSurfaces.mount(base,id)
                     && !Tabletop.id(base).equals("induction_hob");

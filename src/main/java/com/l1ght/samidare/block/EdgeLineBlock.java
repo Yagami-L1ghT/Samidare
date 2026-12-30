@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
@@ -57,22 +56,26 @@ public class EdgeLineBlock extends ConnBlock {
     }
 
     protected static BlockState nearby(BlockGetter level, BlockPos pos) {
-        return level instanceof LevelReader reader && !reader.hasChunkAt(pos) ? null : level.getBlockState(pos);
+        return Conn.peek(level, pos);
     }
 
-    private boolean linked(BlockState state, BlockGetter level, BlockPos pos, Direction side, boolean previous) {
-        BlockState neighbor = nearby(level, pos.relative(side));
+    private boolean linked(BlockState state, BlockGetter level, BlockPos pos, Direction side, boolean previous, Conn.Local local) {
+        BlockState neighbor = Conn.neighbor(level, pos, side, local);
         return neighbor == null ? previous : acceptsEnd(neighbor, side.getOpposite())
                 && neighbor.getValue(FACING) == state.getValue(FACING);
     }
 
     @Override
     protected BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
+        return reconnect(state, level, pos, null);
+    }
+
+    BlockState reconnect(BlockState state, BlockGetter level, BlockPos pos, Conn.Local local) {
         Direction front = state.getValue(FACING);
         Props.Conn old = state.getValue(conn());
         return state.setValue(conn(), Props.Conn.of(
-                linked(state, level, pos, front.getClockWise(), old == Props.Conn.MIDDLE || old == Props.Conn.RIGHT),
-                linked(state, level, pos, front.getCounterClockWise(), old == Props.Conn.MIDDLE || old == Props.Conn.LEFT)));
+                linked(state, level, pos, front.getClockWise(), old == Props.Conn.MIDDLE || old == Props.Conn.RIGHT, local),
+                linked(state, level, pos, front.getCounterClockWise(), old == Props.Conn.MIDDLE || old == Props.Conn.LEFT, local)));
     }
 
     @Override
@@ -99,10 +102,10 @@ public class EdgeLineBlock extends ConnBlock {
         }
 
         @Override
-        protected BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
-            return super.connect(state, level, pos)
-                    .setValue(Props.UP, stacked(state, nearby(level, pos.above()), Props.UP))
-                    .setValue(Props.DOWN, stacked(state, nearby(level, pos.below()), Props.DOWN));
+        BlockState reconnect(BlockState state, BlockGetter level, BlockPos pos, Conn.Local local) {
+            return super.reconnect(state, level, pos, local)
+                    .setValue(Props.UP, stacked(state, Conn.neighbor(level, pos, Direction.UP, local), Props.UP))
+                    .setValue(Props.DOWN, stacked(state, Conn.neighbor(level, pos, Direction.DOWN, local), Props.DOWN));
         }
 
         private boolean stacked(BlockState state, BlockState neighbor,

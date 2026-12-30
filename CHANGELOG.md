@@ -1,3 +1,45 @@
+# Samidare 0.1.9 — After School
+
+## Downloads
+
+| Minecraft | Loaders | Java |
+| --- | --- | --- |
+| 1.20.1 | Forge, NeoForge, Fabric | 17 |
+| 1.20.4 | NeoForge, Fabric | 17 |
+| 1.21.1 | NeoForge, Fabric | 21 |
+| 26.1 | NeoForge, Fabric | 25 |
+
+Use **one** matching build on the client and server. Forge 1.20.1 and NeoForge 1.20.1 are separate downloads. Fabric requires Fabric API. Back up the complete world before upgrading and test a copy first. To roll back, restore the pre-upgrade world and its mod set together. LabPBR is optional and client-side; use the separate pack for 26.1. Verify files with `SHA256SUMS.txt`.
+
+## Added
+
+- Four bicycles: Japanese city, school, electric-assist and family electric-assist. The existing rack now accepts a different bicycle on each side.
+- Four motorized two-wheelers: a retro scooter, compact electric scooter, underbone motorcycle and postal delivery motorcycle. All eight are stationary props with seats, not drivable vehicles.
+- A mature Yoshino cherry with a spreading crown and staggered branches.
+- A shapeless 2×2 recipe for the first flip phone: one **glass block**, one copper ingot, one iron ingot and one redstone dust. Opening the catalog does not require copper exchange.
+- **Things to try** on the phone, tablet and laptop. Select the star or press **G** to browse 143 tips, or 145 with the supported Create integration. Follow a tip to its related item.
+
+## Changed
+
+- Updated the optional LabPBR pack for the eight two-wheelers, Yoshino cherry and all three devices. All 2,260 block textures have matching normal and specular maps at their original resolution.
+- Stack classroom windows vertically. Right-click a lower pane with an empty hand to toggle the top vent in that column, within reach. Sneak-right-click the office window assembly with an empty hand to cycle between center, outside and inside mounting.
+- Reworked the AE86 engine bay, wheels, tire sidewalls, panel lines and right-hand-drive cabin. Refined the three physical devices without replacing the paper-style interface.
+- Reduced hidden geometry on rails and façades, repeated collision work and allocations during chunk reconnection. The standard build retains the original texture resolution. These changes do not require LOD.
+
+## Fixed
+
+- Pruning now exposes the neighboring foliage surfaces without replacing the removed block.
+- Addressed texture bleeding on selected roof edges, wall-backed tile sampling on Forge and light passing through bicycle shelters.
+- Fixed raw item translation keys on NeoForge 26.1. Older office windows without a mount setting load centered.
+
+## Technical notes
+
+- In one fixed Samidare City view with LOD disabled, the last optimization pass removed 13,185 candidate faces compared with the previous development build. A separate 16-chunk refresh benchmark measured median thread allocations of 8,128 bytes versus 565,888 bytes for already connected chunks. These are not whole-game memory or frame-rate claims.
+- Tested all nine builds on isolated clients and dedicated servers, including save/reopen tests using 0.1.8 fixtures. A two-client permissions and synchronization test ran on NeoForge 1.21.1. A reconstructed Fabric 1.21.1 mod set passed item and block model scans before and after resource reload.
+- One NeoForge 1.21.1 run with Create encountered a bitmap-font upload error after a resource reload. Two repeats, a seven-reload test and a further ten reloads with the final LabPBR pack passed. The cause is unconfirmed. Please include the full client log and mod list if it recurs.
+
+---
+
 # Samidare 0.1.8
 
 **Samidare City adds 381 blocks and 7 items.** Build a shopping street from the apartment upstairs to the loading dock out back. The drink machines you already placed now sell drinks, and the escalator to the next floor actually carries you there.

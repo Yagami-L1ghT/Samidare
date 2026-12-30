@@ -75,6 +75,36 @@ public class FacingBlock extends HorizontalDirectionalBlock {
         return defaultBlockState().setValue(FACING, EdgePlacement.front(c));
     }
 
+    /** The coping extrudes the same closed cross section along local X. Only its
+     * seven full-width parts have end caps tagged by SraShell. Never hide a corner. */
+    public static final class Coping extends FacingBlock {
+        public Coping(Properties properties, double[]... boxes) { super(properties, boxes); }
+
+        @Override
+        public boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
+            return (state == neighbor && side.getAxis().isHorizontal()
+                    && side.getAxis() != state.getValue(FACING).getAxis()) || super.skipRendering(state, neighbor, side);
+        }
+    }
+
+    /** Only reviewed full-length parts have cullface, in their model's local axis.
+     * The asymmetric ballast lip rules out joins against a reversed track. */
+    public static final class Extrusion extends FacingBlock {
+        private final boolean vertical;
+
+        public Extrusion(Properties properties, boolean vertical, double[]... boxes) {
+            super(properties, boxes);
+            this.vertical = vertical;
+        }
+
+        @Override
+        public boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
+            if (state == neighbor && side.getAxis() == (vertical ? Direction.Axis.Y : state.getValue(FACING).getAxis()))
+                return true;
+            return super.skipRendering(state, neighbor, side);
+        }
+    }
+
     protected double[][] boxes(BlockState s) {
         return boxes;
     }
