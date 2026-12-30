@@ -37,6 +37,11 @@ public final class PanelChunkRefresh {
     private final Long2ObjectOpenHashMap<LongSet> ready = new Long2ObjectOpenHashMap<>();
     private int landingCount;
 
+    // Soft limit per dimension. Preserve FIFO order, process at least one entry,
+    // and never suspend a published chunk halfway through its reconciliation.
+    private static final int MAX_ATTEMPTS = 64;
+    private static final long REFRESH_NANOS = 2_000_000L;
+
     public static void load(ServerLevel level, LevelChunk chunk) {
         // Even getChunkNow may expose NeoForge's currentlyLoading chunk inside Load.
         // Publish only at the end of a level tick, after the callback has unwound.
@@ -59,8 +64,11 @@ public final class PanelChunkRefresh {
     public static void flush(ServerLevel level) {
         var panels = of(level);
         var queue = panels.pending;
-        int budget = Math.min(64, queue.size());
+        if (queue.isEmpty()) return;
+        int budget = Math.min(MAX_ATTEMPTS, queue.size());
+        long start = System.nanoTime();
         for (int i = 0; i < budget && !queue.isEmpty(); i++) {
+            if (i != 0 && System.nanoTime() - start >= REFRESH_NANOS) break;
             long key = queue.firstLongKey();
             var ref = queue.removeFirst();
             var chunk = ref.get();
@@ -114,16 +122,27 @@ public final class PanelChunkRefresh {
         MultiBlockCleanup.reconcile(level, chunk.getPos());
         refreshUrbanSkylight(level, chunk, x0, z0);
         var pos = new BlockPos.MutableBlockPos();
+        var local = new Conn.Local(chunk);
         var sections = chunk.getSections();
         for (int index = 0; index < sections.length; index++) {
             var section = sections[index];
             if (section.hasOnlyAir() || !section.maybeHas(PanelChunkRefresh::needsRefresh)) continue;
             int y0 = level.getSectionYFromSectionIndex(index) * 16;
+            // The palette test admits whole sections. Most cells in them are air
+            // or repeated wall/floor states. Reuse only the pure classification,
+            // never the world-dependent join, signal tick or lookup result.
+            BlockState last = null;
+            boolean eligible = false;
             for (int y = 0; y < 16; y++) {
                 for (int z = 0; z < 16; z++) {
                     for (int x = 0; x < 16; x++) {
                         var state = section.getBlockState(x, y, z);
-                        if (needsRefresh(state)) refreshAt(level, pos.set(x0 + x, y0 + y, z0 + z), state);
+                        if (state.isAir()) continue;
+                        if (state != last) {
+                            last = state;
+                            eligible = needsRefresh(state);
+                        }
+                        if (eligible) refreshAt(level, pos.set(x0 + x, y0 + y, z0 + z), state, local);
                     }
                 }
             }
@@ -133,6 +152,7 @@ public final class PanelChunkRefresh {
                     z0 + (side == Direction.SOUTH ? 15 : 0)).relative(side);
             LevelChunk neighbor = readyChunk(level, start);
             if (neighbor == null) continue;
+            var border = new Conn.Local(neighbor);
             boolean alongX = side.getAxis() == Direction.Axis.Z;
             for (int index = 0; index < sections.length; index++) {
                 var section = neighbor.getSections()[index];
@@ -144,7 +164,7 @@ public final class PanelChunkRefresh {
                         var state = section.getBlockState(x & 15, y, z & 15);
                         // A palette hit anywhere in this section is not a reason to run
                         // unrelated fixtures, timers or cleanup on the entire border.
-                        if (needsNeighborRefresh(state)) refreshAt(level, pos.set(x, y0 + y, z), state);
+                        if (needsNeighborRefresh(state)) refreshAt(level, pos.set(x, y0 + y, z), state, border);
                     }
                 }
             }
@@ -205,15 +225,16 @@ public final class PanelChunkRefresh {
         refreshAt(level, pos);
         for (Direction side : Direction.values()) {
             BlockPos adjacent = pos.relative(side);
-            if (level.hasChunkAt(adjacent)) refreshAt(level, adjacent);
+            refreshAt(level, adjacent);
         }
     }
 
     private static void refreshAt(ServerLevel level, BlockPos pos) {
-        refreshAt(level, pos, level.getBlockState(pos));
+        var current = Conn.peek(level, pos);
+        if (current != null) refreshAt(level, pos, current, null);
     }
 
-    private static void refreshAt(ServerLevel level, BlockPos pos, BlockState before) {
+    private static void refreshAt(ServerLevel level, BlockPos pos, BlockState before, Conn.Local local) {
         BlockState after = before;
         if (before.getBlock() instanceof StreetBlock signal && signal.cyclesSignal()) {
             signal.refreshSignal(level, pos, before);
@@ -230,11 +251,11 @@ public final class PanelChunkRefresh {
         } else if (before.getBlock() instanceof DirectionBoardBlock board) {
             board.refreshAssembly(level, pos, before);
         } else if (before.getBlock() instanceof ConnectedPanelBlock panel) {
-            after = panel.connect(before, level, pos);
+            after = panel.reconnect(before, level, pos, local);
         } else if (before.getBlock() instanceof MeshTransitionPostBlock post) {
             after = post.connect(before, level, pos);
         } else if (before.getBlock() instanceof EdgeLineBlock edge) {
-            after = edge.joinedState(before, level, pos);
+            after = edge.reconnect(before, level, pos, local);
         } else if (before.getBlock() instanceof OfficeDeskBlock desk) {
             after = desk.connect(before, level, pos);
         } else if (before.getBlock() instanceof StreetBlock wall && wall.connectsGardenWall()) {
@@ -251,7 +272,8 @@ public final class PanelChunkRefresh {
         } else if (before.getBlock() instanceof MeshPostBlock post) {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos neighbor = pos.relative(side);
-                if (level.hasChunkAt(neighbor)) after = post.connect(after, side, level.getBlockState(neighbor));
+                var next = Conn.peek(level, neighbor);
+                if (next != null) after = post.connect(after, side, next);
             }
         } else if (RailBogeyBlock.needsFloor(before)) {
             after = RailBogeyBlock.matchCarFloor(before, level, pos);

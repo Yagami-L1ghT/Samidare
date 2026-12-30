@@ -109,9 +109,11 @@ public final class StreetBlock extends MultiBlock {
         for (var form : spec.forms())
             for (int n = 0; n < form.cells().size(); n++) values.add(new Member(form, form.cells().get(n), n));
         members = List.copyOf(values);
-        boolean treeParts = part != null && id.startsWith("street_tree_");
-        sharedOutlines = treeParts ? Shape.representatives(members.size(), i -> members.get(i).cell().boxes()) : null;
-        sharedCollisions = treeParts ? Shape.representatives(members.size(), i -> members.get(i).cell().collision()) : null;
+        // Only canonicalize world-independent, axis-aligned part geometry. The two maps
+        // must remain independent: an outline never implies an identical collision.
+        boolean shareParts = part != null && !hasDynamicShape() && spec.outline() == null;
+        sharedOutlines = shareParts ? Shape.representatives(members.size(), i -> members.get(i).cell().boxes()) : null;
+        sharedCollisions = shareParts ? Shape.representatives(members.size(), i -> members.get(i).cell().collision()) : null;
         var state = state(spec.defaultForm(), Direction.NORTH);
         if (signalLamp != null) state = state.setValue(signalLamp, StreetSignal.defaultLamp(spec.defaultForm()));
         if (state.hasProperty(RoadSignalBlock.WIRED)) state = state.setValue(RoadSignalBlock.WIRED, false);
@@ -1035,7 +1037,17 @@ public final class StreetBlock extends MultiBlock {
 
     @Override
     protected BlockState shapeKey(BlockState state) {
-        return sharedOutlines == null ? state : state.setValue(part, sharedOutlines[state.getValue(part)]);
+        return geometryKey(state, sharedOutlines);
+    }
+
+    private BlockState geometryKey(BlockState state, int[] indices) {
+        if (hasDynamicShape() || spec.outline() != null) return state;
+        // The lamp, its power source and the wall texture only change appearance.
+        // Keep block identity, facing and reflection in both bounded per-block caches.
+        if (signalLamp != null) state = state.setValue(signalLamp, StreetSignal.Lamp.RED)
+                .setValue(RoadSignalBlock.WIRED, false);
+        if (spec.wallSkin() != null) state = state.setValue(WALL_SOURCE, WallSource.AUTO);
+        return indices == null ? state : state.setValue(part, indices[state.getValue(part)]);
     }
 
     @Override
@@ -1048,7 +1060,12 @@ public final class StreetBlock extends MultiBlock {
             }
             return new OrientedOutline(Shape.unclipped(member(state).cell().boxes(), facing), pieces, facing);
         }
-        return spec.full() ? Shapes.block() : Shape.unclipped(member(state).cell().boxes(), facing);
+        if (spec.full()) return Shapes.block();
+        var cell = member(state).cell();
+        if (!spec.ghost() && cell.collision() == null && !id.equals("commercial_shop_noren_block")) {
+            return Shape.streetFallback(cell.boxes(), facing);
+        }
+        return Shape.unclipped(cell.boxes(), facing);
     }
 
     @Override
@@ -1057,8 +1074,8 @@ public final class StreetBlock extends MultiBlock {
         double[][] collision = member(state).cell().collision();
         if (collision == null) return super.getCollisionShape(state, level, pos, context);
         if (collision.length == 0) return Shapes.empty();
-        BlockState shape = sharedCollisions == null ? state : state.setValue(part, sharedCollisions[state.getValue(part)]);
-        return collisionShapes.computeIfAbsent(shape, key -> reflectShape(key, Shape.unclipped(collision, key.getValue(FACING))));
+        BlockState shape = geometryKey(state, sharedCollisions);
+        return collisionShapes.computeIfAbsent(shape, key -> reflectShape(key, Shape.streetCollision(collision, key.getValue(FACING))));
     }
 
     public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, net.minecraft.world.entity.LivingEntity entity) {

@@ -173,7 +173,19 @@ public final class SchoolActions {
                 next=now==hinge ? (inside && player.isShiftKeyDown() ? hinge+1 : hinge+2) : hinge;
             }
             case SWITCH -> next=now^(right && b.spec.modes().size()==4 ? 2 : 1);
-            case WINDOW -> next=now==1 ? b.mode(SchoolConnections.resolve(b,b.withMode(base,0),world,root)) : 1;
+            case WINDOW -> {
+                // Click the fixed glass to operate the nearby sash. Do not reach
+                // through a different column or toggle windows beyond player range.
+                var top=root;
+                for (int i=0;i<4 && SchoolConnections.sameWindow(b,base,SchoolConnections.read(world,top.above()));i++) top=top.above();
+                if (SchoolConnections.sameWindow(b,base,SchoolConnections.read(world,top.above()))) return InteractionResult.PASS;
+                var sash=world.getBlockState(top);
+                if (!top.equals(root) && (!player.isWithinBlockInteractionRange(top,0) || !allowed(b,world,top,sash,player))) return InteractionResult.FAIL;
+                boolean open=!SchoolConnections.ventOpen(b.mode(sash));
+                mode(b,world,top,b.mode(SchoolConnections.window(b,sash,world,top,open)));
+                sound(world,top,effect,open ? 1.05f : .9f);
+                return InteractionResult.CONSUME;
+            }
             case BOARD -> next=(now+4)%b.spec.modes().size();
             case SPEAKER -> {
                 sound(world,root,SoundEvents.NOTE_BLOCK_CHIME.value(),1.4f);

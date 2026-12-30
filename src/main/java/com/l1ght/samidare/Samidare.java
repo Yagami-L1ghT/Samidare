@@ -28,8 +28,9 @@ public final class Samidare implements ModInitializer {
             if (entity instanceof com.l1ght.samidare.platform.LoadAware aware) aware.onLoad();
         });
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) ->
-                !(state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock block)
-                        || block.allowBreak(state, level, pos, player, player.hasCorrectToolForDrops(state)));
+                com.l1ght.samidare.block.BicycleRack.allowBreak(level,pos,state,player)
+                        && (!(state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock block)
+                        || block.allowBreak(state, level, pos, player, player.hasCorrectToolForDrops(state))));
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((from, to, alive) -> {
             if (alive) ((com.l1ght.samidare.platform.PlayerGuide) to).samidare$guideData()
                     .merge(((com.l1ght.samidare.platform.PlayerGuide) from).samidare$guideData());
@@ -44,6 +45,11 @@ public final class Samidare implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> server.getPlayerList().getPlayers().forEach(com.l1ght.samidare.school.SchoolActions::motion));
         ServerChunkEvents.CHUNK_LOAD.register((world,chunk,generated) -> PanelChunkRefresh.load(world,chunk));
         net.fabricmc.fabric.api.event.player.PlayerPickItemEvents.BLOCK.register((player,pos,state,includeData) -> {
+            if (com.l1ght.samidare.block.BicycleRack.handles(state)) {
+                var ray = player.pick(player.blockInteractionRange(),1f,false);
+                if (ray instanceof net.minecraft.world.phys.BlockHitResult target && target.getBlockPos().equals(pos))
+                    return com.l1ght.samidare.block.BicycleRack.pickBike(player.level(),pos,target.getLocation());
+            }
             if (state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock part) {
                 var hit = player.pick(player.blockInteractionRange(),1f,false);
                 if (hit instanceof net.minecraft.world.phys.BlockHitResult block && block.getBlockPos().equals(pos))
