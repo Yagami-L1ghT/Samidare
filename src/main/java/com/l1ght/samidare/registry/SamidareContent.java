@@ -3,6 +3,9 @@ package com.l1ght.samidare.registry;
 import com.l1ght.samidare.platform.Entries;
 import com.l1ght.samidare.platform.Entries.Ref;
 import com.l1ght.samidare.block.Trueno;
+import com.l1ght.samidare.block.Bicycle;
+import com.l1ght.samidare.block.Motorcycle;
+import com.l1ght.samidare.block.BicycleRack;
 import com.l1ght.samidare.tabletop.Tabletop;
 
 import com.l1ght.samidare.Samidare;
@@ -107,6 +110,8 @@ public final class SamidareContent {
     public static final net.minecraft.resources.ResourceLocation SHELF_GOODS =
             new net.minecraft.resources.ResourceLocation(Samidare.MOD_ID, "shelf_goods");
     public static final Entries<Block> BLOCKS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.BLOCK);
+    public static final Ref<BicycleRack.Bay> BICYCLE_BAY = BLOCKS.register("bicycle_bay",
+            () -> new BicycleRack.Bay(decoration().dynamicShape().noLootTable()));
     public static final Entries<Item> ITEMS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.ITEM);
     public static final Entries<CreativeModeTab> TABS = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB);
     public static final Entries<BlockEntityType<?>> BLOCK_ENTITY_TYPES = new Entries<>(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE);
@@ -493,6 +498,10 @@ public final class SamidareContent {
             return new com.l1ght.samidare.block.ConcreteJoinBlock(properties,
                     asset.id().startsWith("concrete_fair_faced_beam"), asset.boxes());
         }
+        if (Motorcycle.IDS.contains(asset.id())) return new Motorcycle(properties.sound(SoundType.METAL), asset.id());
+        if (Bicycle.IDS.contains(asset.id())) return new Bicycle(properties.sound(SoundType.METAL),asset.id());
+        if (asset.id().equals("bicycle_rack")) return new BicycleRack(properties,asset.boxes());
+        if (asset.id().equals("bicycle_shelter")) return new BicycleRack.Shelter(properties.dynamicShape(),index -> exportedBoxes(asset,index));
         if (asset.id().equals("ae86_trueno")) return new Trueno(properties.noOcclusion());
         var appliance = ApplianceBlocks.create(asset, properties);
         if (appliance != null) return appliance;
@@ -570,6 +579,9 @@ public final class SamidareContent {
             return new com.l1ght.samidare.board.WritableSignBlock(properties, run, powered || tofu, asset.boxes()[0]).plane(asset.id());
         }
         switch (asset.id()) {
+            case "rail_ballast_track": return new FacingBlock.Extrusion(properties, false, asset.boxes());
+            case "alc_white_vjoint", "alc_beige_vjoint": return new FacingBlock.Extrusion(properties, true, asset.boxes());
+            case "flat_roof_coping": return new FacingBlock.Coping(properties, asset.boxes());
             case "phone_booth": return new com.l1ght.samidare.block.PhoneBoothBlock(properties);
             case "konbini_freezer": return new com.l1ght.samidare.block.konbini.FreezerBlock(properties);
             case "dining_table": return new DiningTableBlock(properties);
@@ -701,6 +713,8 @@ public final class SamidareContent {
         Ref<BlockItem> item = ITEMS.register(id, () -> {
             Block value = block.get();
             if (value instanceof com.l1ght.samidare.urban.StreetBlock street) return street.createItem();
+            if (value instanceof Bicycle bike) return new Bicycle.Item(bike);
+            if (value instanceof Motorcycle bike) return new Motorcycle.Item(bike);
             if (value instanceof MultiBlock multi) return new MultiBlockItem(multi);
             if (value instanceof GroundLitterBlock litter) return new GroundLitterBlock.LitterItem(litter);
             if (value instanceof com.l1ght.samidare.block.ParkAccessRailBlock rail) return new com.l1ght.samidare.block.ParkAccessRailBlock.RailItem(rail);

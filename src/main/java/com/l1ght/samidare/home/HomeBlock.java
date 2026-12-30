@@ -5,6 +5,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 import com.l1ght.samidare.block.EdgePlacement;
 import com.l1ght.samidare.block.MultiBlock;
 import com.l1ght.samidare.block.Shape;
+import com.l1ght.samidare.block.Props;
 import com.l1ght.samidare.tabletop.*;
 
 import net.minecraft.core.BlockPos;
@@ -67,6 +68,7 @@ public class HomeBlock extends MultiBlock {
 
     private static Property<?>[] properties(HomeCatalog.Spec spec, IntegerProperty piece) {
         if (piece == null) return new Property<?>[0];
+        if ("district_transom".equals(spec.id())) return new Property<?>[] {piece, Props.HANG};
         if (Escalator.RUN.equals(spec.id())) return new Property<?>[] {piece, Escalator.TRAVEL};
         if (bed(spec.id())) return new Property<?>[] {piece, OCCUPIED};
         if (HomePower.tracksSignal(spec.id()))
@@ -119,6 +121,7 @@ public class HomeBlock extends MultiBlock {
         }
         multiple = length > start.length;
         var state = atPiece(defaultBlockState(), 0);
+        if (id.equals("district_transom")) state = state.setValue(Props.HANG, Props.Hang.CENTER);
         if (Escalator.RUN.equals(id)) state = state.setValue(Escalator.TRAVEL, Escalator.Travel.STOPPED);
         if (bed(id)) state = state.setValue(OCCUPIED, false);
         if (state.hasProperty(BlockStateProperties.POWERED))
@@ -237,12 +240,32 @@ public class HomeBlock extends MultiBlock {
 
     @Override
     protected BlockState shapeKey(BlockState s) {
-        return atPiece(defaultBlockState().setValue(FACING, s.getValue(FACING)), canonical[cell(s)[3]]);
+        var key = atPiece(defaultBlockState().setValue(FACING, s.getValue(FACING)), canonical[cell(s)[3]]);
+        return id.equals("district_transom") ? key.setValue(Props.HANG, s.getValue(Props.HANG)) : key;
     }
 
     @Override
     protected VoxelShape computeShape(BlockState s) {
-        return Shape.unclipped(spec.shapes()[cell(s)[3]], s.getValue(FACING).getOpposite());
+        var facing = s.getValue(FACING);
+        int shape = cell(s)[3];
+        var bounds = spec.shapes()[shape];
+        if (!id.equals("district_transom")) return Shape.unclipped(bounds, facing.getOpposite());
+        if (shape == 2 || shape == 3) {
+            // The original coarse box extended behind the hinge. Follow the outward tilt
+            // instead, so the inward mounting never blocks the room behind the window.
+            boolean left = shape == 2;
+            int x0 = left ? 1 : 0, x1 = left ? 16 : 15;
+            bounds = new double[][] {
+                    {0, 0, 6, 16, 1, 9}, {0, 15, 6, 16, 16, 9},
+                    {left ? 0 : 15, 1, 6, left ? 1 : 16, 15, 9},
+                    {x0, 10, 7, x1, 15, 10}, {x0, 6, 9, x1, 10, 11.75},
+                    {x0, 1.75, 10.5, x1, 6, 13.5}, {left ? 14 : 0, 2, 13, left ? 16 : 2, 3.75, 14.25}
+            };
+        }
+        var depth = s.getValue(Props.HANG);
+        double delta = depth == Props.Hang.OUTER ? 7.0 / 16 : depth == Props.Hang.WALL ? -6.0 / 16 : 0;
+        return Shape.unclipped(bounds, facing.getOpposite())
+                .move(facing.getStepX() * delta, 0, facing.getStepZ() * delta);
     }
 
     @Override
