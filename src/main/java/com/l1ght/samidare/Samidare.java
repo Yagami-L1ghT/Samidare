@@ -28,8 +28,9 @@ public final class Samidare implements ModInitializer {
             if (entity instanceof com.l1ght.samidare.platform.LoadAware aware) aware.onLoad();
         });
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) ->
-                !(state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock block)
-                        || block.allowBreak(state, level, pos, player, player.hasCorrectToolForDrops(state)));
+                com.l1ght.samidare.block.BicycleRack.allowBreak(level,pos,state,player)
+                        && (!(state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock block)
+                        || block.allowBreak(state, level, pos, player, player.hasCorrectToolForDrops(state))));
         net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.COPY_FROM.register((from, to, alive) -> {
             if (alive) ((com.l1ght.samidare.platform.PlayerGuide) to).samidare$guideData()
                     .merge(((com.l1ght.samidare.platform.PlayerGuide) from).samidare$guideData());

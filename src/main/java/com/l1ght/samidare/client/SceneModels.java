@@ -19,6 +19,17 @@ import org.joml.*;
 /** Bake Samidare's shared model assets without requiring a second platform's model loader. */
 public final class SceneModels {
     private SceneModels() {}
+
+    // Nested fixtures are private geometry too. The common model parser only
+    // needs vanilla fields (including the child's own parent and texture slots).
+    private static String vanillaPart(JsonObject part) {
+        if (ModelSource.loader(part) == null) return part.toString();
+        var shell = new JsonObject();
+        for (String key : List.of("parent", "textures", "ambientocclusion", "gui_light", "display", "overrides", "elements")) {
+            if (part.has(key)) shell.add(key, part.get(key));
+        }
+        return shell.toString();
+    }
     private static final Gson JSON = new Gson();
     private static final FaceBakery FACES = new FaceBakery();
 
@@ -52,7 +63,7 @@ public final class SceneModels {
             for (String key : order) {
                 var part = children.getAsJsonObject(key);
                 if (part == null) continue;
-                var child = BlockModel.fromString(part.toString());
+                var child = BlockModel.fromString(vanillaPart(part));
                 child.resolveParents(baker::getModel);
                 // Roof metal, wall infill and stair mitres are nested static meshes,
                 // not element lists. Resolve each child's own atlas and rotation.

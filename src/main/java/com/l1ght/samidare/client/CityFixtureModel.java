@@ -5,6 +5,8 @@ import com.google.gson.Gson;
 import com.l1ght.samidare.block.Shape;
 import com.l1ght.samidare.city.CityFixtureBlock;
 import com.l1ght.samidare.city.CityFixtures;
+import com.l1ght.samidare.client.sra.SectionLod;
+import com.l1ght.samidare.client.sra.StreetDetail;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -73,7 +75,7 @@ final class CityFixtureModel implements LayeredModel {
         }
     }
 
-    record Source(String id, int[] layers, float[][] quads, Map<String,Pose> poses, int[] item, boolean singleCell, int[] cull) {
+    record Source(String id, int[] layers, float[][] quads, Map<String,Pose> poses, int[] item, boolean singleCell, int[] cull, byte[] detail) {
         public BakedModel bake(net.minecraft.client.renderer.block.model.BlockModel context, ModelBaker baker,
                 Function<Material,TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides) {
             var atlases = new TextureAtlasSprite[layers.length];
@@ -129,6 +131,33 @@ final class CityFixtureModel implements LayeredModel {
     private final ChunkRenderTypeSet worldLayers;
     private final List<RenderType> itemLayers;
     private volatile Rendered inventory;
+    private volatile DetailViews details;
+    private record DetailViews(List<BakedQuad> medium, List<BakedQuad> distant) {}
+
+    // Optional authored detail flags. Share the already baked solid quads instead of
+    // baking two new models; the basket and spokes always keep their cutout pass.
+    private List<BakedQuad> solids(StreetDetail.Tier tier) {
+        var full = held().solid();
+        if (tier == null || tier == StreetDetail.Tier.FULL || source.detail.length != source.quads.length) return full;
+        var cache = details;
+        if (cache == null) synchronized (this) {
+            cache = details;
+            if (cache == null) {
+                var medium = new ArrayList<BakedQuad>();
+                var distant = new ArrayList<BakedQuad>();
+                int index = 0;
+                for (int face : source.item) {
+                    if (source.layers[(int)source.quads[face][0]] != 0) continue;
+                    var quad = full.get(index++);
+                    int part = source.detail[face];
+                    if (part != 1) medium.add(quad);
+                    if (part != 1 && part != 2) distant.add(quad);
+                }
+                details = cache = new DetailViews(List.copyOf(medium),List.copyOf(distant));
+            }
+        }
+        return tier == StreetDetail.Tier.MEDIUM ? cache.medium : cache.distant;
+    }
     private volatile List<List<BakedQuad>> cellSides;
     private final boolean lamp;
     private final List<BakedModel> itemPasses;
@@ -215,6 +244,8 @@ final class CityFixtureModel implements LayeredModel {
 
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData incoming) {
+        if (source.singleCell && source.detail != null && !incoming.has(StreetDetail.DETAIL))
+            return StreetDetail.with(incoming, SectionLod.tier(pos));
         if (source.singleCell || !(state.getBlock() instanceof CityFixtureBlock block)) return incoming;
         return incoming.derive().with(VISUAL, block.appearance(level, pos, state)).build();
     }
@@ -230,6 +261,8 @@ final class CityFixtureModel implements LayeredModel {
         // pose cache, or world lookup is needed to reuse its baked faces.
         if (source.singleCell) {
             if (layer == null) return held().all();
+            if (source.detail != null && state != null && layer == RenderType.solid())
+                return solids(data.get(StreetDetail.DETAIL));
             int index = BLOCK_LAYERS.indexOf(layer);
             if (index < 0) index = ENTITY_LAYERS.indexOf(layer);
             return index < 0 ? List.of() : held().layer(index);
