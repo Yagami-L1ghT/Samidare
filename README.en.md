@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <strong>Minecraft Java 1.20.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
+  <strong>Minecraft Java 1.20.1</strong> &nbsp;·&nbsp; <strong>Forge</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
 </p>
 
 Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. Build a row of shops from concrete, curtain walls, and roof tiles. Lay out an intersection with tactile paving, curbs, and traffic lights. Outfit the shops and tram stops with their own fixtures, signs, and interiors.
 
 **[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)**
 
-## 0.1.8 · Samidare City
+## 0.1.9 · After School
 
-Buy a can of coffee with a Copper Offering Coin, ride the escalator upstairs, and switch on the sign above your ramen counter. This release adds **381 blocks** for apartments, shopping streets, offices and factory floors.
+Park two bicycles at one rack, prune a mature Yoshino cherry or open a classroom vent from the pane below. Four bicycles and four motorized two-wheelers are stationary props with seats. Craft a flip phone with a glass block, a copper ingot, an iron ingot and redstone dust. Select the star or press **G** to browse **143 tips** (145 with supported Create integration).
 
-[Changelog](CHANGELOG.md) · [Download 0.1.8](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.8) · Back up your world before upgrading. If you use LabPBR, update the pack too.
+[Changelog](CHANGELOG.md) · [Download 0.1.9](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.9) · Back up your world first. Forge and NeoForge 1.20.1 have separate builds. Use the dedicated LabPBR pack for 26.1.
 
 ## In-game views
 
@@ -42,7 +42,7 @@ Buy a can of coffee with a Copper Offering Coin, ride the escalator upstairs, an
 
 ![A gallery of lights, furniture, street fixtures, and vehicles](src/readme/pbr-block-gallery.webp)
 
-These two screenshots use an optional LabPBR resource pack and shaders to show the materials on tiled surfaces and individual models. The base mod runs on NeoForge.
+These two screenshots use an optional LabPBR resource pack and shaders to show the materials on tiled surfaces and individual models. The base mod runs on Forge.
 
 </details>
 
@@ -97,8 +97,8 @@ Find Samidare blocks in the **Creative inventory** under tabs beginning with “
 
 ### Install the mod
 
-1. Install **Minecraft Java 1.20.1**, **Java 17** and **NeoForge 47.1.106**.
-2. Put `samidare-0.1.6-neoforge-1.20.1.jar` in `mods/`. For multiplayer, install the same build on the server and all clients.
+1. Install **Minecraft Java 1.20.1**, **Java 17** and **Forge 47.4.32**.
+2. Put `samidare-0.1.9-forge-1.20.1.jar` in `mods/`. For multiplayer, install the same build on the server and all clients.
 3. Enter Creative mode and open a Samidare tab in the inventory. Install **Create 6.0.8** only if you want to assemble and drive trains.
 
 ### Run trains with Create
@@ -113,7 +113,7 @@ Enable the matching LabPBR ZIP from `resourcepacks/` and turn on material reflec
 
 ### Build from GitHub
 
-Install JDK 21 (Gradle) + JDK 17 (Minecraft), check out `neoforge-1.20.1`, and run the wrapper from the repository root:
+Install JDK 21 (Gradle) + JDK 17 (Minecraft), check out `forge-1.20.1`, and run the wrapper from the repository root:
 
 ```powershell
 .\gradlew.bat build
@@ -123,7 +123,7 @@ Install JDK 21 (Gradle) + JDK 17 (Minecraft), check out `neoforge-1.20.1`, and r
 ./gradlew build
 ```
 
-The release file is `build/libs/samidare-0.1.6-neoforge-1.20.1.jar`. Use `runClient` for the development client.
+The release file is `build/libs/samidare-0.1.9-forge-1.20.1.jar`. Use `runClient` for the development client.
 
 | Path | Contents |
 | --- | --- |

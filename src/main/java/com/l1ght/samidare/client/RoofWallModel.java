@@ -45,12 +45,13 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
 
     static void wrap(ModelEvent.ModifyBakingResult event) {
         REVISION.incrementAndGet();
+        RoofSeams.reload();
         event.getModels().replaceAll((id, model) -> id.getNamespace().equals("samidare")
                 && !(id instanceof net.minecraft.client.resources.model.ModelResourceLocation location && location.getVariant().equals("inventory")) && RoofBlock.inheritsWall(id.getPath())
                 ? new RoofWallModel(model) : model);
     }
 
-    private static boolean hasWall(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+    static boolean hasWall(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         if (state.getBlock() instanceof RoofBlock roof) return roof.hasBacking(state);
         if (state.getBlock() instanceof RoofBlock.Line roof) return roof.hasBacking(state);
         if (state.getBlock() instanceof ShrineRoofBlock) return state.getValue(ShrineRoofBlock.FULL_WALL);
@@ -78,6 +79,14 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         BlockPos materialPos = pos.below();
         BlockState material = level.getBlockState(materialPos);
         while (materialPos.getY() > level.getMinBuildHeight() && hasWall(level, materialPos, material)) {
+            // A reused, bounded render slice is not a full-height column. Never cache its
+            // out-of-slice air as an absent material, or let a lower section's cache mask it.
+            if (materialPos.getY() < (pos.getY() & ~15) && !(level instanceof ClientLevel)
+                    && !(level instanceof net.minecraft.client.renderer.chunk.RenderChunkRegion)) {
+                var world = Minecraft.getInstance().level;
+                if (world != null && level.getModelDataManager() == world.getModelDataManager())
+                    return withSurfaces(base, RoofSeams.lookup(materialPos.above()));
+            }
             hit = resolved.get(materialPos);
             if (hit != null) break;
             stack.add(materialPos);
@@ -89,6 +98,12 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
         stack.forEach(at -> resolved.put(at, surfaces));
         while (resolved.size() > 2048) resolved.remove(resolved.keySet().iterator().next());
         return withSurfaces(base, surfaces.orElse(null));
+    }
+
+    static Surface[] sampleSeam(ClientLevel level, BlockPos seam) {
+        // Sample on the client thread. Do not retain a previous chunk incarnation's result.
+        COLUMNS.remove();
+        return withSupport(level, seam, ModelData.EMPTY).get(SURFACES);
     }
 
     private static ModelData withSurfaces(ModelData base, Surface[] surfaces) {
@@ -391,6 +406,7 @@ public final class RoofWallModel extends BakedModelWrapper<BakedModel> {
     public static void refreshStack(ClientLevel level, BlockPos changed) {
         BlockPos top = changed.above();
         while (top.getY() < level.getMaxBuildHeight() && hasWall(level, top, level.getBlockState(top))) top = top.above();
+        RoofSeams.changed(changed, top.getY());
         if (top.getY() > changed.getY() + 1 || hasWall(level, changed, level.getBlockState(changed))) {
             REVISION.incrementAndGet();
         }

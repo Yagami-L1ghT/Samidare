@@ -11,7 +11,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -109,8 +108,8 @@ public final class MeshTransitionPostBlock extends MultiBlock {
 
     private BlockState readSide(BlockState state, BlockGetter level, BlockPos pos, Direction side, EnumProperty<Profile> property) {
         var adjacent = pos.relative(side);
-        if (level instanceof LevelReader reader && !reader.hasChunkAt(adjacent)) return state;
-        return state.setValue(property, profile(level.getBlockState(adjacent), side.getOpposite()));
+        var next = Conn.peek(level, adjacent);
+        return next == null ? state : state.setValue(property, profile(next, side.getOpposite()));
     }
 
     private Profile profile(BlockState facingNeighbor, Direction towardPost) {

@@ -80,6 +80,7 @@ public final class DistrictCatalog {
         add.accept("item.samidare.ramen_stock", new String[]{"高汤", "スープ", "Soup Stock", "高湯"}[language]);
         ALL.forEach((id, e) -> add.accept("block.samidare." + id, e.spec().names()[language]));
         add.accept("home.samidare.district.switch", new String[] {"空手右键切换状态", "素手で右クリックして切り替え", "Right-click with an empty hand to toggle.", "空手右鍵切換狀態"}[language]);
+        add.accept("home.samidare.district.transom", new String[] {"空手右键开关气窗，潜行右键切换整组位置：居中 → 靠外 → 靠内", "素手で右クリックして欄間窓を開閉。スニークしながら右クリックで窓枠の位置を中央 → 外側 → 内側に切り替えます。", "Right-click with an empty hand to open or close. Sneak + right-click to move the frame: center → outside → inside.", "空手右鍵開關氣窗，潛行右鍵切換整組位置：居中 → 靠外 → 靠內"}[language]);
         add.accept("home.samidare.district.linked", new String[] {"空手右键切换，潜行时联动相邻同组设备", "素手で右クリック。スニーク中は隣接する同系統の設備も連動", "Right-click empty-handed. Sneak to toggle linked neighbors.", "空手右鍵切換，潛行時連動相鄰同組設備"}[language]);
         add.accept("home.samidare.district.seat", new String[] {"空手右键入座，潜行右键切换座椅状态", "素手で右クリックして座る。スニーク中は座席を切り替え", "Right-click empty-handed to sit. Sneak to change the seat.", "空手右鍵入座，潛行右鍵切換座椅狀態"}[language]);
         add.accept("home.samidare.district.travel", new String[] {"空手右键切换整段扶梯：上行、下行、停止", "素手で右クリック：上り・下り・停止を切り替え", "Right-click empty-handed to cycle up, down and stop.", "空手右鍵切換整段扶梯：上行、下行、停止"}[language]);

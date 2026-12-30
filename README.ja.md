@@ -9,18 +9,18 @@
 </p>
 
 <p align="center">
-  <strong>Minecraft Java 1.20.1</strong> &nbsp;·&nbsp; <strong>NeoForge</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
+  <strong>Minecraft Java 1.20.1</strong> &nbsp;·&nbsp; <strong>Forge</strong> &nbsp;·&nbsp; Java 17 &nbsp;·&nbsp; <code>samidare</code>
 </p>
 
 五月雨は、**現代日本の街並み**をクリエイティブモードで作るための建築 Mod です。打ち放しコンクリートや瓦で建物を作り、点字ブロックや縁石、信号機で交差点を組み立てます。コンビニの内装から路面電車の停留場まで、街の表通りと建物の中を一つのワールドで作れます。
 
 **[五月雨をダウンロード](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[ゲーム内の作例](#ゲーム内の作例)** · **[ブロックと建築例](#作れる街の風景)** · **[配置と操作](#配置と操作)** · **[導入とビルド](#導入とビルド)**
 
-## 0.1.8 · 五月雨市
+## 0.1.9 · 放課後
 
-自販機で缶コーヒーを買い、エスカレーターで二階へ。ラーメン店の看板に明かりをつけたら、開店の準備は完了です。住宅や商店街、オフィス、工場向けに **381 種類のブロック**を追加しました。
+駐輪ラックの両側に自転車を停め、満開のソメイヨシノを剪定し、教室の下段の窓から欄間を開けられます。自転車とバイクが各4種類登場。座れますが、運転はできません。ガラスブロック、銅インゴット、鉄インゴット、レッドストーンダスト各1個で折りたたみ携帯を作れます。端末の星印か **G** キーで **143 件のヒント**（対応する Create との連携時は145件）を確認できます。
 
-[更新内容](CHANGELOG.md) · [0.1.8 をダウンロード](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.8) · 更新前にワールドをバックアップしてください。LabPBR をお使いの場合はリソースパックも更新してください。
+[更新内容](CHANGELOG.md) · [0.1.9 をダウンロード](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.9) · 更新前にワールドをバックアップしてください。1.20.1 は Forge と NeoForge で別ファイル、26.1 は専用の LabPBR パックです。
 
 ## ゲーム内の作例
 
@@ -42,7 +42,7 @@
 
 ![照明、家具、街の設備、車両を並べた展示場](src/readme/pbr-block-gallery.webp)
 
-この二枚は、オプションの LabPBR リソースパックとシェーダーを適用した作例です。床を敷いたときの質感と、設備や車両を単体で置いたときの質感を確認できます。Mod 本体は NeoForge で動作します。
+この二枚は、オプションの LabPBR リソースパックとシェーダーを適用した作例です。床を敷いたときの質感と、設備や車両を単体で置いたときの質感を確認できます。Mod 本体は Forge で動作します。
 
 </details>
 
@@ -97,8 +97,8 @@
 
 ### ゲームに導入する
 
-1. **Minecraft Java 1.20.1** の環境に **Java 17** と **NeoForge 47.1.106** を用意します。
-2. `samidare-0.1.6-neoforge-1.20.1.jar` を `mods/` に入れます。マルチプレイではサーバーと各クライアントで同じビルドを使用してください。
+1. **Minecraft Java 1.20.1** の環境に **Java 17** と **Forge 47.4.32** を用意します。
+2. `samidare-0.1.9-forge-1.20.1.jar` を `mods/` に入れます。マルチプレイではサーバーと各クライアントで同じビルドを使用してください。
 3. クリエイティブモードでインベントリの「五月雨」タブを開きます。 車両を組み立てて運転する場合は **Create 6.0.8** も導入してください。
 
 ### Create で車両を運行する
@@ -113,7 +113,7 @@ Create の直線線路に車両設置ツールを使います。最前部の台�
 
 ### GitHub のソースをビルドする
 
-JDK 21 (Gradle) + JDK 17 (Minecraft) を用意し、`neoforge-1.20.1` ブランチのルートで実行します。
+JDK 21 (Gradle) + JDK 17 (Minecraft) を用意し、`forge-1.20.1` ブランチのルートで実行します。
 
 ```powershell
 .\gradlew.bat build
@@ -123,7 +123,7 @@ JDK 21 (Gradle) + JDK 17 (Minecraft) を用意し、`neoforge-1.20.1` ブラン�
 ./gradlew build
 ```
 
-配布用ファイルは `build/libs/samidare-0.1.6-neoforge-1.20.1.jar` です。開発用クライアントは `runClient` で起動します。
+配布用ファイルは `build/libs/samidare-0.1.9-forge-1.20.1.jar` です。開発用クライアントは `runClient` で起動します。
 
 | パス | 内容 |
 | --- | --- |

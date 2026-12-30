@@ -92,7 +92,8 @@ public final class FurnitureSeat extends Entity {
             seat.entityData.set(CITY_SLOT, slot);
         }
         seat.setPos(location);
-        seat.setYRot(facing.toYRot());
+        boolean diagonal = support instanceof ParkedTwoWheeler && level.getBlockState(pos).getValue(ParkedTwoWheeler.CELL) >= 2;
+        seat.setYRot(facing.toYRot() + (diagonal ? 45 : 0));
         if (!level.addFreshEntity(seat) || !player.startRiding(seat, true)) {
             seat.discard();
             return false;
@@ -173,7 +174,7 @@ public final class FurnitureSeat extends Entity {
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         if (support != null) {
-            if (furniture instanceof Trueno) {
+            if (furniture instanceof Trueno || furniture instanceof ParkedTwoWheeler) {
                 Direction front = Direction.fromYRot(getYRot());
                 Direction side = (slot & 1) == 0 ? front.getCounterClockWise() : front.getClockWise();
                 for (int distance : new int[]{1, 2}) {
