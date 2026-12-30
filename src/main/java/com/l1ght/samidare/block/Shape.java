@@ -61,6 +61,21 @@ public final class Shape {
     }
 
     private static VoxelShape of(double[][] boxes, Direction facing, double dx, double dy, double dz, boolean clip) {
+        return of(boxes, facing, dx, dy, dz, clip, false);
+    }
+
+    /** Only static street outlines also used as collisions. Keep explicit and oriented paths separate. */
+    public static VoxelShape streetFallback(double[][] boxes, Direction facing) {
+        return of(boxes, facing, 0, 0, 0, false, boxes.length >= 16);
+    }
+
+    /** Avoid re-meshing every prefix of a dense explicit street collision union. */
+    public static VoxelShape streetCollision(double[][] boxes, Direction facing) {
+        return of(boxes, facing, 0, 0, 0, false, boxes.length >= 64);
+    }
+
+    private static VoxelShape of(double[][] boxes, Direction facing, double dx, double dy, double dz,
+                                 boolean clip, boolean deferOptimization) {
         int n = rotY(facing) / 90;
         VoxelShape s = Shapes.empty();
         for (double[] b : boxes) {
@@ -78,7 +93,10 @@ public final class Shape {
                 z0 = t0;
                 z1 = t1;
             }
-            s = Shapes.or(s, Block.box(x0, y0, z0, x1, y1, z1));
+            var next = Block.box(x0, y0, z0, x1, y1, z1);
+            s = deferOptimization
+                    ? Shapes.joinUnoptimized(s, next, net.minecraft.world.phys.shapes.BooleanOp.OR)
+                    : Shapes.or(s, next);
         }
         return s.optimize();
     }
