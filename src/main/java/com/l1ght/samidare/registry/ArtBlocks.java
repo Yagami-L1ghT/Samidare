@@ -258,6 +258,14 @@ public final class ArtBlocks {
             new Asset("barrier_construction", "施工围挡", "工事用バリケード", "Construction Barrier", "roads_traffic", "rail/barrier_construction", "barrier_construction", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 3.6, 16, 15, 12.4)}),
             new Asset("barrier_jersey", "混凝土隔离墩", "ジャージーバリア", "Jersey Barrier", "roads_traffic", "rail/barrier_jersey", "barrier_jersey", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 2.5, 16, 16, 13.5)}),
             new Asset("guardrail_thrie_beam", "三波护栏", "三山ガードレール", "Thrie-Beam Guardrail", "roads_traffic", "rail/guardrail_thrie_beam", "guardrail_thrie_beam", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 4.2, 16, 13.1, 9.3)}),
+            new Asset("mamachari", "日式家用自行车", "ママチャリ", "Japanese City Bicycle", "roads_traffic", "road", "mamachari", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
+            new Asset("school_city_cycle", "通学自行车", "通学自転車", "School Bicycle", "roads_traffic", "road", "school_city_cycle", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
+            new Asset("assist_city_cycle", "电动助力自行车", "電動アシスト自転車", "Electric-Assist Bicycle", "roads_traffic", "road", "assist_city_cycle", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
+            new Asset("family_assist_cycle", "亲子电动自行车", "子乗せ電動アシスト自転車", "Family Electric-Assist Bicycle", "roads_traffic", "road", "family_assist_cycle", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
+            new Asset("retro_scooter", "复古踏板车", "レトロスクーター", "Retro Scooter", "roads_traffic", "road", "retro_scooter", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
+            new Asset("electric_scooter", "电动小踏板", "小型電動スクーター", "Compact Electric Scooter", "roads_traffic", "road", "electric_scooter", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
+            new Asset("underbone_motorcycle", "弯梁摩托车", "アンダーボーンバイク", "Underbone Motorcycle", "roads_traffic", "road", "underbone_motorcycle", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
+            new Asset("postal_motorcycle", "邮政配送摩托车", "郵便配達バイク", "Postal Delivery Motorcycle", "roads_traffic", "road", "postal_motorcycle", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(4, 0, 1, 12, 16, 16)}),
             new Asset("ae86_trueno", "AE86", "AE86", "AE86", "roads_traffic", "road", "ae86_trueno", Style.SINGLE, 1, 1, 0, new double[][]{Shape.b(2, 3, 6, 16, 11, 16)}),
             new Asset("guardrail_w_beam_white", "白色波形护栏", "白色ガードレール", "White W-Beam Guardrail", "roads_traffic", "rail/guardrail_w_beam_white", "guardrail_w_beam_white", Style.LINE, 1, 1, 0, new double[][]{Shape.b(0, 0, 4.2, 16, 12.9, 9.3)})
     );

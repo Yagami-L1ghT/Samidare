@@ -97,6 +97,8 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
             if (hit instanceof net.minecraft.world.phys.BlockHitResult blockHit) {
                 var pos = blockHit.getBlockPos();
                 var state = player.level().getBlockState(pos);
+                if (com.l1ght.samidare.block.BicycleRack.handles(state))
+                    return com.l1ght.samidare.block.BicycleRack.pickBike(player.level(),pos,hit.getLocation());
                 if (state.getBlock() instanceof com.l1ght.samidare.urban.UrbanBlock part)
                     return part.pickPart(state, hit, player.level(), pos, player);
             }
@@ -189,6 +191,7 @@ public final class SamidareClient implements net.fabricmc.api.ClientModInitializ
         NameplateMountModel.wrap(event);
         com.l1ght.samidare.client.sra.StructuralDetail.wrap(event);
         RoofWallModel.wrap(event);
+        TreeCutModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
         JoineryModel.wrap(event);
         TabletopModel.wrap(event);
