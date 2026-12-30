@@ -168,6 +168,7 @@ public final class SamidareClient {
         NameplateMountModel.wrap(event);
         com.l1ght.samidare.client.sra.StructuralDetail.wrap(event);
         RoofWallModel.wrap(event);
+        TreeCutModel.wrap(event);
         ReflectedAssemblyModel.wrap(event);
         JoineryModel.wrap(event);
         TabletopModel.wrap(event);

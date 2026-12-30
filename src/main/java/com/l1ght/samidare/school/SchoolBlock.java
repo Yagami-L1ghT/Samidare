@@ -111,11 +111,11 @@ public final class SchoolBlock extends MultiBlock {
         return pos.subtract(offsets[s.getValue(FACING).get2DDataValue()][part(s)]);
     }
     public boolean needsJoinRefresh(BlockState s) {
-        return spec.action()==Action.PARTITION || spec.action()==Action.BASIN
+        return spec.action()==Action.PARTITION || spec.action()==Action.BASIN || spec.action()==Action.WINDOW
                 || spec.action()==Action.LIGHT && mode(s)!=0;
     }
     public BlockState refreshJoin(ServerLevel level, BlockPos pos, BlockState s) {
-        if (spec.action()==Action.PARTITION || spec.action()==Action.BASIN) {
+        if (spec.action()==Action.PARTITION || spec.action()==Action.BASIN || spec.action()==Action.WINDOW) {
             return SchoolConnections.resolve(this,s,level,pos);
         }
         if (spec.action()==Action.LIGHT && mode(s)!=0) {
@@ -228,7 +228,7 @@ public final class SchoolBlock extends MultiBlock {
             }
             return s;
         }
-        if (spec.action().connected() && dir.getAxis().isHorizontal()) return SchoolConnections.resolve(this,s,level,pos);
+        if (spec.action()==Action.WINDOW || spec.action().connected() && dir.getAxis().isHorizontal()) return SchoolConnections.resolve(this,s,level,pos);
         return s;
     }
     @Override protected InteractionResult useItemOn(ItemStack stack, BlockState s, Level level, BlockPos pos,

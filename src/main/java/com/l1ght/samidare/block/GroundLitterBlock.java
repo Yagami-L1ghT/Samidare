@@ -227,7 +227,7 @@ public final class GroundLitterBlock extends Block implements EntityBlock {
         private final Material material;
 
         public LitterItem(GroundLitterBlock block) {
-            super(block, com.l1ght.samidare.port.RegistryKeys.item());
+            super(block, com.l1ght.samidare.port.RegistryKeys.item().useBlockDescriptionPrefix());
             material = block.initial;
         }
 

@@ -120,7 +120,7 @@ public final class UrbanBlock extends BaseEntityBlock implements com.l1ght.samid
     }
 
     public static final class ModuleItem extends BlockItem {
-        public ModuleItem(UrbanBlock block) { super(block, com.l1ght.samidare.port.RegistryKeys.item()); }
+        public ModuleItem(UrbanBlock block) { super(block, com.l1ght.samidare.port.RegistryKeys.item().useBlockDescriptionPrefix()); }
 
         private ItemStack replacement(ItemStack stack) {
             String id = ((UrbanBlock) getBlock()).family;

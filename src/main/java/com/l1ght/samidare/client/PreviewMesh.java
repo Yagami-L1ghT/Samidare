@@ -48,6 +48,8 @@ record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
             ModelData data = cell.insert() != null ? ModelData.EMPTY : SurfaceStore.small(state) && model instanceof TabletopModel table
                     ? table.previewData(state) : model.getModelData(mc.level, pos, state,
                     state.getBlock() instanceof com.l1ght.samidare.urban.StreetBlock
+                            || state.getBlock() instanceof com.l1ght.samidare.block.ParkedTwoWheeler
+                            || state.getBlock() instanceof com.l1ght.samidare.block.BicycleRack
                             ? com.l1ght.samidare.client.sra.StreetDetail.PREVIEW : ModelData.EMPTY);
             var faces = new ArrayList<BakedQuad>();
             long seed = state.getSeed(pos);
@@ -63,6 +65,12 @@ record PreviewMesh(BlockPos origin, List<Part> parts, AABB bounds, AABB watch) {
                 var bare = b.with(state, 0);
                 var shelf = com.l1ght.samidare.client.model.SceneBake261.block(bare);
                 var shared = new java.util.HashSet<>(shelf.getQuads(bare, null, RandomSource.create(seed), ModelData.EMPTY, null));
+                faces.removeIf(shared::contains);
+            }
+            if (state.getBlock() instanceof com.l1ght.samidare.block.BicycleRack) {
+                var empty = com.l1ght.samidare.block.BicycleRack.empty(state);
+                var base = com.l1ght.samidare.client.model.SceneBake261.block(empty);
+                var shared = new java.util.HashSet<>(base.getQuads(empty,null,RandomSource.create(seed),ModelData.EMPTY,null));
                 faces.removeIf(shared::contains);
             }
             if (faces.isEmpty()) continue;

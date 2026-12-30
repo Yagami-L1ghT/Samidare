@@ -26,7 +26,7 @@ final class SchoolConnections {
         if (!action.connected()) return s;
         if (action==Action.TILE) return tile(b,s,level,pos);
         if (action==Action.PARTITION) return SchoolPartitions.resolve(b,s,level,pos);
-        if (action==Action.WINDOW && b.pose(s).equals("vent")) return s;
+        if (action==Action.WINDOW) return window(b,s,level,pos,ventOpen(b.mode(s)));
         var front=s.getValue(FACING);
         var x = front.getCounterClockWise();
         var start=b.anchorPos(s,pos);
@@ -41,9 +41,34 @@ final class SchoolConnections {
             case BASIN -> b.withMode(s, (b.mode(s)>=POUR ? POUR : 0)+segment);
             case SEATS -> b.withMode(s, left && right ? 1 : 0);
             case BOARD -> b.withMode(s, b.mode(s)/4*4+segment);
-            case WINDOW -> b.withMode(s, segment==0 ? 0 : segment+1);
             default -> b.withMode(s,segment);
         };
+    }
+    // Appended poses from transom.py. Each pane owns its right mullion. The
+    // first pane supplies the left jamb; no horizontal rail at a vertical seam.
+    static boolean ventOpen(int mode) { return mode==1 || (mode>=11 && mode<=13); }
+    static boolean sameWindow(SchoolBlock b, BlockState s, BlockState other) {
+        return other!=null && other.is(b) && other.getValue(FACING)==s.getValue(FACING);
+    }
+    static BlockState window(SchoolBlock b, BlockState s, LevelReader level, BlockPos pos, boolean open) {
+        Direction axis=s.getValue(FACING).getCounterClockWise();
+        var left=read(level,pos.relative(axis.getOpposite()));
+        var right=read(level,pos.relative(axis));
+        var above=read(level,pos.above());
+        var below=read(level,pos.below());
+        if (above==null || below==null) return s;
+        int old=b.mode(s);
+        // An unloaded neighbour is unknown. Retain its previous joint without
+        // suppressing a vertical update in our own loaded column.
+        boolean l=left==null ? old==3 || old==4 || old==13 || (old>=5 && old%2==0) : sameWindow(b,s,left);
+        boolean r=right==null ? old==2 || old==3 : sameWindow(b,s,right);
+        boolean up=sameWindow(b,s,above), down=sameWindow(b,s,below);
+        if (up || down) {
+            int band=up ? (down ? 7 : 5) : (open ? 11 : 9);
+            return b.withMode(s,band+(l ? 1 : 0));
+        }
+        if (open) return b.withMode(s,l ? 13 : 1);
+        return b.withMode(s,l ? (r ? 3 : 4) : (r ? 2 : 0));
     }
     private static BlockState tile(SchoolBlock b, BlockState s, LevelReader level, BlockPos pos) {
         int outside=0;

@@ -38,7 +38,7 @@ public class BuildItem extends BlockItem {
         }
     }
 
-    public BuildItem(Block block) { super(block, com.l1ght.samidare.port.RegistryKeys.item()); }
+    public BuildItem(Block block) { super(block, com.l1ght.samidare.port.RegistryKeys.item().useBlockDescriptionPrefix()); }
 
     // Ordinary BlockItems are never opted in by registry namespace alone.
     public boolean supportsPreview() {
@@ -98,6 +98,8 @@ public class BuildItem extends BlockItem {
         var pos = context.getClickedPos();
         boolean usable = adjusted != null && level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos);
         var placed = usable ? getBlock().getStateForPlacement(context) : null;
+        if (placed != null && getBlock() instanceof com.l1ght.samidare.block.ParkedTwoWheeler)
+            placed = com.l1ght.samidare.block.ParkedTwoWheeler.orient(placed,diagonal);
         boolean valid = !occupied && placed != null && initial.canPlace() && getBlock().isEnabled(level.enabledFeatures())
                 && level.getWorldBorder().isWithinBounds(support) && level.getWorldBorder().isWithinBounds(pos)
                 && level.mayInteract(player, support) && player.mayUseItemAt(pos, context.getClickedFace(), stack)

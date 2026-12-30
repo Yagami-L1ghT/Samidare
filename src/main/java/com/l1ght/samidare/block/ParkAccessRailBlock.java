@@ -406,7 +406,7 @@ public final class ParkAccessRailBlock extends FacingBlock implements com.l1ght.
 
     public static final class RailItem extends BlockItem {
         public RailItem(ParkAccessRailBlock block) {
-            super(block, com.l1ght.samidare.port.RegistryKeys.item());
+            super(block, com.l1ght.samidare.port.RegistryKeys.item().useBlockDescriptionPrefix());
         }
 
         @Override

@@ -1,11 +1,11 @@
 plugins { id 'java' }
 
 group = 'com.l1ght.samidare'
-version = '0.1.8'
+version = '0.1.9'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 def index = file('deps/classpath.txt')
-if (!index.exists()) throw new GradleException('Run python bootstrap.py first')
+if (!index.exists()) throw new GradleException('Run bootstrap.py with Python first')
 dependencies {
     compileOnly files(index.readLines('UTF-8'))
     compileOnly fileTree('deps/media') { include '*.jar' }
