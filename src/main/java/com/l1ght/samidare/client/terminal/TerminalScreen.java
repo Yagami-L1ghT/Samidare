@@ -27,7 +27,10 @@ import org.joml.Vector2f;
 import org.lwjgl.glfw.GLFW;
 
 final class TerminalScreen extends Screen {
-    private enum Page { INDEX, DETAIL, EXAMPLE, WALLET }
+    private enum Page { INDEX, DETAIL, EXAMPLE, WALLET, TIPS }
+    private static final int[] STAR = {16, 16, 56, 511, 254, 124, 124, 198, 130};
+    private Page beforeTips = Page.INDEX;
+    private TerminalTips tips;
 
     private static final int INK = 0xff332f28, FADED = 0xff655747, VERMILION = 0xff9e3d2b, RULE = 0xffa89475;
     private static final int TAN = 0xffe4d5b7;
@@ -128,6 +131,8 @@ final class TerminalScreen extends Screen {
     }
 
     void resourcesChanged() {
+        if (page == Page.TIPS) page(beforeTips);
+        tips = null;
         catalog = null;
         init();
     }
@@ -252,7 +257,10 @@ final class TerminalScreen extends Screen {
         var skin = Terminals.id("textures/gui/terminal/" + (phone() ? "pocket" : "folio") + ".png");
         int textureW = phone() ? 360 : 768, textureH = phone() ? 360 : 480;
         gui.blit(skin, 0, 0, w(), h(), 0, 0, textureW, textureH, textureW, textureH);
-        text(gui, t(phone() ? "pocket_title" : "title"), 23, 20, phone() ? 2 : 2.2f, INK, w() - 165);
+        boolean hasTips = page == Page.TIPS || page == Page.INDEX || page == Page.DETAIL;
+        text(gui, t(page == Page.TIPS ? "tips.interest" : phone() ? "pocket_title" : "title"),
+                23, 20, phone() && page == Page.TIPS ? 1.8f : phone() ? 2 : 2.2f, INK, hasTips ? starX() - 30 : w() - 165);
+        if (hasTips) star(gui);
         gui.renderItem(new ItemStack(Terminals.coin.get()), w() - 86, 25);
         text(gui, Component.literal(Integer.toString(Math.max(0, balance))), w() - 65, 25, 1.65f, VERMILION, 53);
         rule(gui, 20, 48, w() - 20);
@@ -261,12 +269,130 @@ final class TerminalScreen extends Screen {
             case INDEX -> index(gui);
             case DETAIL -> phoneDetail(gui);
             case EXAMPLE -> example(gui);
+            case TIPS -> discovery(gui);
             case WALLET -> wallet(gui);
         }
         rule(gui, 20, h() - 39, w() - 20);
         boolean hint = phone() ? !hoveredKey.isEmpty() : page == Page.INDEX && hoveredTab != NO_TAB;
         text(gui, message == null || hint ? footer() : message, 23, h() - 28, phone() ? 1.18f : 1.32f,
                 message == null && !hint ? FADED : VERMILION, w() - 46);
+    }
+
+    private int starX() { return w() - (phone() ? 157 : 195); }
+
+    private void star(GuiGraphics gui) {
+        int left = starX(), color = page == Page.TIPS ? INK : VERMILION;
+        // Draw the same little bookmark on every device, independent of symbol font coverage.
+        for (int y = 0; y < STAR.length; y++) {
+            int line = STAR[y];
+            for (int x = 0; x < 9; x++) if ((line & (1 << x)) != 0)
+                gui.fill(left + 2*x, 21 + 2*y, left + 2*x + 2, 23 + 2*y, color);
+        }
+        text(gui, t(page == Page.TIPS ? "tips.back" : "tips.star"), left + 23, 23,
+                phone() ? 1.34f : 1.65f, color, w() - left - 115);
+    }
+
+    private void toggleTips() {
+        if (page == Page.TIPS) {
+            page(beforeTips);
+            return;
+        }
+        if (catalog == null || page != Page.INDEX && page != Page.DETAIL) return;
+        boolean initial = tips == null;
+        if (initial) tips = TerminalTips.load(catalog);
+        if (tips.topics.isEmpty()) { message = t("tips.empty"); dirty = true; return; }
+        if (initial) tips.focus("pairs.satchel", null);
+        if (chosen != null && (page == Page.DETAIL || !phone() || !search.getValue().isBlank()))
+            tips.focus(null, chosen.id());
+        beforeTips = page;
+        page(Page.TIPS);
+    }
+
+    private int tipLeft() { return phone() ? 23 : 224; }
+    private int topicRows() { return Math.min(tips.topics.size(), (h() - 181) / 26); }
+    private int topicStart() { return Mth.clamp(tips.group - topicRows()/2, 0, tips.topics.size() - topicRows()); }
+    private int tipBar() { return h() - 71; }
+    private int tipIcons() { return tipBar() - 39; }
+
+    private void discovery(GuiGraphics gui) {
+        int x = tipLeft(), width = w() - x - 23;
+        int y = phone() ? 59 : 106;
+        if (!phone()) {
+            text(gui, t("tips.topic"), 25, y, 1.55f, FADED, 114);
+            text(gui, Component.literal((tips.group + 1) + " / " + tips.topics.size()), 144, y, 1.32f, FADED, 69);
+            for (int i = 0; i < topicRows(); i++) {
+                int at = 133 + i * 26, index = topicStart() + i;
+                boolean selected = index == tips.group;
+                if (selected) {
+                    gui.fill(23, at, 202, at + 25, TAN);
+                    gui.fill(24, at + 2, 26, at + 23, VERMILION);
+                }
+                text(gui, Component.literal(tips.topics.get(index).title()), 33, at + 6, 1.4f,
+                        selected ? VERMILION : INK, 165);
+            }
+            text(gui, t("tips.intro"), x, y, 1.42f, FADED, width);
+            y += 30;
+        }
+        var topic = tips.topic();
+        var card = tips.card();
+        text(gui, Component.literal("<  " + topic.title() + "  >"), x, y, 1.45f, VERMILION, width - 65);
+        text(gui, Component.literal((tips.row + 1) + " / " + topic.cards().size()), w() - 78, y, 1.28f, FADED, 58);
+        rule(gui, x, y + 22, w() - 23);
+        text(gui, Component.literal(card.title()), x, y + 34, phone() ? 1.88f : 2.2f, INK, width);
+        int start = y + (phone() ? 66 : 74);
+        float scale = phone() ? 1.58f : 1.78f;
+        var body = Component.literal(card.body());
+        var lines = typeface.split(body, (int)(width / scale));
+        while (scale > 1.08f && lines.size() * (int)(13 * scale) > tipIcons() - start - 8) {
+            scale -= .08f;
+            lines = typeface.split(body, (int)(width / scale));
+        }
+        for (var line : lines) {
+            drawLine(gui, line, x, start, scale, INK);
+            start += (int)(13 * scale);
+        }
+        for (int i = 0; i < card.items().size(); i++) {
+            int left = x + i * 30;
+            gui.fill(left, tipIcons(), left + 25, tipIcons() + 25, TAN);
+            gui.renderItem(card.items().get(i).stack(), left + 4, tipIcons() + 4);
+        }
+        int label = x + card.items().size() * 30 + 4;
+        text(gui, card.items().get(0).title(), label, tipIcons() + 6, 1.3f, FADED, w() - label - 22);
+        int unit = width / 4;
+        command(gui, t("tips.previous"), x, tipBar(), unit - 8, INK);
+        command(gui, t("tips.next"), x + unit, tipBar(), unit - 8, INK);
+        command(gui, t("tips.view"), x + 2 * unit, tipBar(), unit - 8, VERMILION);
+        command(gui, t("tips.back"), x + 3 * unit, tipBar(), unit, INK);
+    }
+
+    private void showTipItem(int index) {
+        var item = tips.card().items().get(index);
+        // Navigate through the normal catalogue; no order is submitted by opening a card.
+        page(phone() ? Page.DETAIL : Page.INDEX);
+        category = -1;
+        search.setValue(item.itemId().toString());
+        filter(item.id());
+    }
+
+    private void clickTip(float x, float y) {
+        int left = tipLeft(), width = w() - left - 23;
+        if (!phone() && x >= 23 && x < 202 && y >= 133 && y < 133 + 26 * topicRows()) {
+            tips.topic(topicStart() + ((int)y - 133) / 26);
+        } else if (x >= left && x < w() - 23) {
+            int offset = (int)x - left, top = phone() ? 59 : 136;
+            if (y >= top - 4 && y < top + 23) tips.topic(tips.group + (offset < 26 ? -1 : 1));
+            else if (y >= tipIcons() && y < tipIcons() + 25 && offset % 30 < 25 && offset / 30 < tips.card().items().size())
+                showTipItem(offset / 30);
+            else if (y >= tipBar() - 3 && y < tipBar() + 23) {
+                switch (offset / (width / 4)) {
+                    case 0 -> tips.advance(-1);
+                    case 1 -> tips.advance(1);
+                    case 2 -> showTipItem(0);
+                    case 3 -> toggleTips();
+                }
+            }
+        }
+        dirty = true;
     }
 
     private void nav(GuiGraphics gui) {
@@ -497,7 +623,7 @@ final class TerminalScreen extends Screen {
             case INDEX -> new TerminalPreview.Area(split() + 16, 105, split() - 37, h() - 318);
             case DETAIL -> new TerminalPreview.Area(23, 58, w() - 46, 88);
             case EXAMPLE -> new TerminalPreview.Area(23, phone() ? 82 : 126, w() - 46, h() - (phone() ? 235 : 273));
-            case WALLET -> new TerminalPreview.Area(0, 0, 0, 0);
+            case WALLET, TIPS -> new TerminalPreview.Area(0, 0, 0, 0);
         };
     }
 
@@ -532,7 +658,7 @@ final class TerminalScreen extends Screen {
 
     private Component footer() {
         if (page == Page.INDEX && hoveredTab != NO_TAB) return categoryTitle(hoveredTab);
-        if (phone() && !hoveredKey.isEmpty()) {
+        if (page != Page.TIPS && phone() && !hoveredKey.isEmpty()) {
             String gesture = switch (hoveredKey) {
                 case "up" -> page == Page.EXAMPLE ? "example_next" : page == Page.DETAIL ? "tilt" : "select";
                 case "down" -> page == Page.EXAMPLE ? "direction" : page == Page.DETAIL ? "tilt" : "select";
@@ -547,6 +673,7 @@ final class TerminalScreen extends Screen {
             case INDEX -> phone() ? t("phone_list") : t("listing", results.size());
             case DETAIL -> t(examples.isEmpty() ? "phone_detail" : "phone_example");
             case EXAMPLE -> t(phone() ? "example_phone_hint" : "example_hint");
+            case TIPS -> t("tips.hint");
             case WALLET -> t("wallet_hint");
         };
     }
@@ -561,6 +688,11 @@ final class TerminalScreen extends Screen {
         var point = glass.pointer(mx, my);
         if (point == null) return false;
         float x = point.x, y = point.y;
+        if (y >= 14 && y <= 45 && x >= starX() - 4 && x < w() - 91
+                && (page == Page.TIPS || page == Page.INDEX || page == Page.DETAIL)) {
+            toggleTips();
+            return true;
+        }
         if (!phone() && y >= 55 && y <= 86) {
             if (x < 129) page(Page.INDEX);
             else if (x < 280 && TerminalClient.guide != null) resumeExample();
@@ -600,6 +732,7 @@ final class TerminalScreen extends Screen {
             case DETAIL -> {
                 if (onExampleLink(x, y)) openExample();
             }
+            case TIPS -> { clickTip(x, y); return true; }
             case EXAMPLE -> exampleControl(x, y);
             case WALLET -> {
                 if (phone()) return false;
@@ -650,7 +783,11 @@ final class TerminalScreen extends Screen {
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
         var point = glass.pointer(x, y);
         if (point == null || vertical == 0) return false;
-        if (page == Page.INDEX && (phone() || point.x < split())) {
+        if (page == Page.TIPS) {
+            int step = vertical > 0 ? -1 : 1;
+            if (!phone() && point.x < tipLeft()) tips.topic(tips.group + step);
+            else tips.advance(step);
+        } else if (page == Page.INDEX && (phone() || point.x < split())) {
             first = Mth.clamp(first - (vertical > 0 ? 2 : -2), 0, scrollRange());
         } else if (viewport().contains(point.x, point.y)) {
             zoom = Mth.clamp(zoom * (vertical > 0 ? 1.12f : .89f), .5f, 3);
@@ -771,6 +908,20 @@ final class TerminalScreen extends Screen {
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.35f, .27f));
         key = pressed;
         keyTime = System.nanoTime();
+        if (page == Page.TIPS) {
+            switch (pressed) {
+                case "up" -> tips.advance(-1);
+                case "down" -> tips.advance(1);
+                case "left" -> tips.topic(tips.group - 1);
+                case "right", "tabs" -> tips.topic(tips.group + 1);
+                case "back" -> toggleTips();
+                case "accept" -> showTipItem(0);
+                case "wallet" -> page(Page.WALLET);
+                case "search" -> { page(Page.INDEX); search.setFocused(true); }
+            }
+            dirty = true;
+            return;
+        }
         switch (pressed) {
             case "back" -> {
                 if (search.isFocused()) search.setFocused(false);
@@ -831,7 +982,12 @@ final class TerminalScreen extends Screen {
             }
             if (search.keyPressed(code, scan, mods)) { dirty = true; return true; }
         }
-        if (phone()) {
+        if (!search.isFocused() && (code == GLFW.GLFW_KEY_G && (page == Page.INDEX || page == Page.DETAIL)
+                || page == Page.TIPS && (code == GLFW.GLFW_KEY_ESCAPE || code == GLFW.GLFW_KEY_G))) {
+            toggleTips();
+            return true;
+        }
+        if (phone() || page == Page.TIPS) {
             String control = switch (code) {
                 case GLFW.GLFW_KEY_LEFT -> "left";
                 case GLFW.GLFW_KEY_RIGHT -> "right";

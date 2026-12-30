@@ -15,6 +15,7 @@ import com.l1ght.samidare.block.GuardrailBlock;
 import com.l1ght.samidare.block.HousingGateBlock;
 import com.l1ght.samidare.block.LiddedBinBlock;
 import com.l1ght.samidare.block.MultiBlock;
+import com.l1ght.samidare.block.Motorcycle;
 import com.l1ght.samidare.block.NoticeBoardBlock;
 import com.l1ght.samidare.block.OpenBinBlock;
 import com.l1ght.samidare.block.ParasolBlock;
@@ -459,6 +460,14 @@ public final class SamidareData {
                     protected void addTranslations() {
                         add(MOD_DESCRIPTION, TRADITIONAL_DESCRIPTION);
                         add("block.samidare.ae86_trueno", "AE86");
+                        add("block.samidare.mamachari", "日式家用自行車");
+                        add("block.samidare.school_city_cycle", "通學自行車");
+                        add("block.samidare.assist_city_cycle", "電動輔助自行車");
+                        add("block.samidare.family_assist_cycle", "親子電動自行車");
+                        add("block.samidare.retro_scooter", locale.equals("zh_hk") ? "復古綿羊仔" : "復古速克達");
+                        add("block.samidare.electric_scooter", locale.equals("zh_hk") ? "電動小綿羊" : "小型電動速克達");
+                        add("block.samidare.underbone_motorcycle", locale.equals("zh_hk") ? "彎樑電單車" : "彎樑機車");
+                        add("block.samidare.postal_motorcycle", locale.equals("zh_hk") ? "郵政配送電單車" : "郵政配送機車");
                         add("block.samidare.fujiwara_tofu_fascia", "商鋪燈箱");
                         add("block.samidare.sign_road_no_entry", "道路標誌·立入禁止");
                         add("block.samidare.sign_road_stop", "道路標誌·止まれ");
@@ -1422,6 +1431,34 @@ public final class SamidareData {
             frontItem("kerb_gutter", existing(family, "kerb_gutter_single"));
         }
 
+        private void motorcycle(String id, String family, String model) {
+            var parts = getMultipartBuilder(block(id));
+            for (Direction f : Direction.Plane.HORIZONTAL) {
+                for (int i = 0; i < 6; i++) {
+                    String cell = model + "_" + i;
+                    int index = i;
+                    var part = (java.util.function.Function<String, net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder.PartBuilder>)
+                            suffix -> parts.part().modelFile(existing(family, cell + suffix)).rotationY(Shape.rotY(f)).addModel()
+                                    .condition(HorizontalDirectionalBlock.FACING, f).condition(Motorcycle.CELL, index);
+                    part.apply("").end();
+                    boolean front = i == 0 || i == 2;
+                    boolean rear = i == 1 || i == 5;
+                    if (front || rear) {
+                        part.apply("_off").condition(Motorcycle.LIT, false).end();
+                        part.apply("_on").condition(Motorcycle.LIT, true).end();
+                    }
+                    if (!id.equals(Motorcycle.POSTAL)) continue;
+                    if (front) part.apply("_mail").condition(Motorcycle.MAIL, true).end();
+                    if (rear) {
+                        part.apply("_closed").condition(Motorcycle.OPEN, false).end();
+                        part.apply("_open").condition(Motorcycle.OPEN, true).end();
+                        part.apply("_parcel").condition(Motorcycle.OPEN, true).condition(Motorcycle.MAIL, true).end();
+                    }
+                }
+            }
+            guiItem(id, existing(family, model), 16, 122, new ModelAdaptations.Gui(0, 0, .49f));
+        }
+
         private void exported(ExportedBlocks.Asset asset) {
             String id = asset.id(), family = asset.family(), model = asset.model();
             if (block(id) instanceof com.l1ght.samidare.block.BalconyDeckBlock) {
@@ -1531,6 +1568,31 @@ public final class SamidareData {
                 if (asset.height() == 1 && item == null) {
                     guiItem(id, worldModel(family, model + "_faces"), 12, 159, art.fit(existing(family, model).getLocation(), 12, 159));
                 }
+                return;
+            }
+            if (block(id) instanceof Motorcycle) {
+                motorcycle(id, family, model);
+                return;
+            }
+            if (block(id) instanceof com.l1ght.samidare.block.Bicycle) {
+                appliance(id, family, null, s -> model + "_" + s.getValue(com.l1ght.samidare.block.Bicycle.CELL));
+                guiItem(id, existing(family,model),16,122,new ModelAdaptations.Gui(0,0,.49f));
+                return;
+            }
+            if (block(id) instanceof com.l1ght.samidare.block.BicycleRack) {
+                var parts = getMultipartBuilder(block(id));
+                for (Direction f : Direction.Plane.HORIZONTAL) {
+                    parts.part().modelFile(existing(family,model)).rotationY(Shape.rotY(f)).addModel()
+                            .condition(HorizontalDirectionalBlock.FACING,f).end();
+                    for (var side : List.of(com.l1ght.samidare.block.BicycleRack.LEFT,com.l1ght.samidare.block.BicycleRack.RIGHT)) {
+                        int n = 0;
+                        for (var bike : com.l1ght.samidare.block.Bicycle.IDS) {
+                            parts.part().modelFile(existing("road",bike+"_"+side.getName())).rotationY(Shape.rotY(f)).addModel()
+                                    .condition(HorizontalDirectionalBlock.FACING,f).condition(side,++n).end();
+                        }
+                    }
+                }
+                frontItem(id,existing(family,model));
                 return;
             }
             if (id.equals("ae86_trueno")) {

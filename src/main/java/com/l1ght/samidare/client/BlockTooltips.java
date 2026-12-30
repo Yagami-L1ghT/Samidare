@@ -92,6 +92,7 @@ public final class BlockTooltips {
     }
 
     private static String districtHint(String id, com.l1ght.samidare.home.DistrictCatalog.Entry entry) {
+        if (id.equals("district_transom")) return "district.transom";
         if (id.equals(com.l1ght.samidare.home.Escalator.RUN) || id.equals(com.l1ght.samidare.home.Escalator.LANDING))
             return "district.travel";
         return switch (entry.action()) {

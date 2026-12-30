@@ -27,6 +27,7 @@ public class ConnectedPanelBlock extends MultiBlock {
         return id.equals("curtain_glass") || id.equals("curtain_wall_glass_continuous");
     }
 
+    private static final Direction[] PORTS = { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST };
     private final boolean glass;
     private final boolean cone;
     private final boolean stack;
@@ -119,24 +120,27 @@ public class ConnectedPanelBlock extends MultiBlock {
     protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level,
             BlockPos pos, BlockPos neighborPos) {
         var next = super.updateShape(state, side, neighbor, level, pos, neighborPos);
-        return next.is(this) ? connect(next, level, pos, side, neighbor) : next;
+        return next.is(this) ? connect(next, level, pos, side, neighbor, null) : next;
     }
 
     public BlockState connect(BlockState state, BlockGetter level, BlockPos pos) {
-        return connect(state, level, pos, null, null);
+        return reconnect(state, level, pos, null);
     }
 
-    private BlockState connect(BlockState state, BlockGetter level, BlockPos pos, Direction changed, BlockState replacement) {
-        BlockPos base = anchorPos(state, pos);
+    final BlockState reconnect(BlockState state, BlockGetter level, BlockPos pos, Conn.Local local) {
+        return connect(state, level, pos, null, null, local);
+    }
+
+    private BlockState connect(BlockState state, BlockGetter level, BlockPos pos, Direction changed, BlockState replacement, Conn.Local local) {
+        // Panels are one column wide. Row offsets never change either horizontal coordinate.
+        BlockPos base = pos;
         int count = 0;
         Direction first = null;
         boolean straight = false;
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
+        for (Direction direction : PORTS) {
             if (sockets != null && !sockets.hasPort(state, direction)) continue;
-            BlockPos adjacent = pos.relative(direction);
             BlockState neighbor = direction == changed ? replacement
-                    : level instanceof net.minecraft.world.level.LevelReader reader && !reader.hasChunkAt(adjacent)
-                    ? null : level.getBlockState(adjacent);
+                    : Conn.neighbor(level, pos, direction, local);
             boolean linked;
             if (neighbor == null) {
                 linked = hasLink(state, direction);
@@ -172,14 +176,15 @@ public class ConnectedPanelBlock extends MultiBlock {
         if (glass) post = count >= 2 && (!straight || count != 2 || Math.floorMod(base.getX() + base.getZ(), 2) == 0);
         else post = count != 2 || !straight || Math.floorMod(h == 1 ? base.getX() + base.getZ() : coordinate, spacing) == 0;
         state = state.setValue(GuardrailBlock.POST, post);
+        if (!stack && !glass) return state;
+        BlockState above = changed == Direction.UP ? replacement : local == null
+                ? level.getBlockState(pos.above()) : Conn.neighbor(level, pos, Direction.UP, local);
         if (stack) {
-            BlockState above = changed == Direction.UP ? replacement : level.getBlockState(pos.above());
             return state.setValue(Props.UP, above.getBlock() instanceof ConnectedPanelBlock panel && panel.mesh == mesh);
         }
-        if (!glass) return state;
-        return state
-                .setValue(Props.UP, glassCourse(changed == Direction.UP ? replacement : level.getBlockState(pos.above())))
-                .setValue(Props.DOWN, glassCourse(changed == Direction.DOWN ? replacement : level.getBlockState(pos.below())));
+        BlockState below = changed == Direction.DOWN ? replacement : local == null
+                ? level.getBlockState(pos.below()) : Conn.neighbor(level, pos, Direction.DOWN, local);
+        return state.setValue(Props.UP, glassCourse(above)).setValue(Props.DOWN, glassCourse(below));
     }
 
     private boolean glassCourse(BlockState state) {
@@ -197,6 +202,15 @@ public class ConnectedPanelBlock extends MultiBlock {
 
     private static boolean cone(BlockState state) {
         return state.getBlock() instanceof ConnectedPanelBlock panel && panel.cone;
+    }
+
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState neighbor, Direction side) {
+        // Only paired low-mesh arms have identical end profiles. Gates, posts,
+        // transitions and one-sided stale connections must retain the end plate.
+        return (mesh == Mesh.GREEN && h == 1 && sockets == null && side.getAxis().isHorizontal()
+                && neighbor.is(this) && hasLink(state, side) && hasLink(neighbor, side.getOpposite()))
+                || super.skipRendering(state, neighbor, side);
     }
 
     protected final boolean hasLink(BlockState state, Direction side) {

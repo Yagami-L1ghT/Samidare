@@ -28,13 +28,17 @@ public final class SectionLod {
     private static final int MARGIN = 8;
     private static volatile SectionLod active = new SectionLod();
     private final ConcurrentHashMap<Long, Tier> sections = new ConcurrentHashMap<>();
-    private final PriorityQueue<Change> pending = new PriorityQueue<>(Comparator.comparing(Change::next)
+    private final PriorityQueue<Change> pending = new PriorityQueue<>(Comparator.comparing((Change c) -> c.next.ordinal() > c.previous.ordinal())
+            .thenComparing(Change::next)
             .thenComparingDouble(Change::distanceSq));
     private volatile View view = new View(Vec3.ZERO, 0);
     private final RenderBudget.Pressure pressure = new RenderBudget.Pressure();
     private int ticks, scopedTicks;
     private final VideoMemory video = new VideoMemory();
-    private long refreshed;
+    // Diagnostics count decisions, not frames or completed mesh builds.
+    private long refreshed, visited, validated, deferred;
+    private static final int SETTLE_TICKS = 12;
+    private int settling;
     private int lastBudget;
 
     private record Change(long section, Tier previous, Tier next, double distanceSq) {}
@@ -90,10 +94,13 @@ public final class SectionLod {
     }
 
     private void update(Minecraft mc) {
-        var camera = mc.gameRenderer.getMainCamera().getPosition();
         ++ticks;
         int base = ClientSettings.lod() ? ClientSettings.radius() : 0;
-        if (base == 0 && view.radius == 0 && pending.isEmpty() && sections.isEmpty()) return;
+        // Keep registrations while disabled: the first enable must find baked meshes.
+        // Only the slow reconciliation tick needs to look for stale worker entries.
+        boolean sweep = ticks % 100 == 0;
+        if (base == 0 && view.radius == 0 && pending.isEmpty() && (!sweep || sections.isEmpty())) return;
+        var camera = mc.gameRenderer.getMainCamera().getPosition();
         if (ticks % 10 == 0) {
             var heap = Runtime.getRuntime();
             pressure.observe(heap.totalMemory()-heap.freeMemory(), heap.maxMemory());
@@ -103,31 +110,54 @@ public final class SectionLod {
         if (base != 0 && mc.player != null && mc.player.isScoping()) scopedTicks = 16;
         else if (scopedTicks > 0) scopedTicks--;
         int radius = RenderBudget.projectedRadius(base, mc.options.fov().get(), scopedTicks > 0, constrained);
-        boolean changed = view.radius != radius || (radius > 0 && ticks % 4 == 0 && camera.distanceToSqr(view.camera) >= 1);
-        // Reconcile late mesh jobs and chunks dropped on a render-distance change, even while stationary.
-        if (changed || ticks % 100 == 0) {
+        boolean setting = view.radius != radius;
+        boolean moved = !setting && radius > 0 && ticks % 4 == 0 && camera.distanceToSqr(view.camera) >= 1;
+        // Moving away may produce FULL -> MEDIUM -> DISTANT in a few ticks. Never
+        // delay a nearer tier. Collapse those outward rebuilds until the camera
+        // settles; during sustained travel admit one downgrade every 16 ticks.
+        if (setting) settling = 0;
+        else if (moved) settling = SETTLE_TICKS;
+        boolean settled = !moved && settling > 0 && --settling == 0;
+        boolean cruise = settling > 0 && ticks % 16 == 0;
+        if (setting || moved || settled || sweep || cruise) {
             var next = new View(camera, radius);
             view = next;
             pending.clear();
+            boolean hold = settling > 0 && !cruise;
             sections.forEach((key, previous) -> {
-                if (mc.level.getChunkSource().getChunkNow(SectionPos.x(key), SectionPos.z(key)) == null) {
+                ++visited;
+                if (sweep && !loaded(mc, key)) {
                     sections.remove(key, previous);
                     return;
                 }
                 double distance = next.distanceSq(key);
                 var target = next.tier(distance, previous);
-                if (target != previous) pending.add(new Change(key, previous, target, distance));
+                if (target == previous) return;
+                if (hold && target.ordinal() > previous.ordinal()) { ++deferred; return; }
+                pending.add(new Change(key, previous, target, distance));
             });
         }
-        // A large teleport or an option change must not cause a full terrain rebuild.
         lastBudget = constrained && radius > 0 ? 1 : BUDGET;
         for (int i = 0; i < lastBudget && !pending.isEmpty(); i++) {
-            var change = pending.remove();
+            var change = pending.peek();
+            boolean downgrade = change.next.ordinal() > change.previous.ordinal();
+            if (settling > 0 && downgrade && !cruise) break;
+            pending.remove();
             long k = change.section;
+            if (!sweep && !loaded(mc, k)) {
+                sections.remove(k, change.previous);
+                continue;
+            }
             if (sections.replace(k, change.previous, change.next)) {
                 ++refreshed;
                 mc.levelRenderer.setSectionDirty(SectionPos.x(k), SectionPos.y(k), SectionPos.z(k));
             }
+            if (cruise && downgrade) break;
         }
+    }
+
+    private boolean loaded(Minecraft mc, long key) {
+        ++validated;
+        return mc.level.getChunkSource().getChunkNow(SectionPos.x(key), SectionPos.z(key)) != null;
     }
 }

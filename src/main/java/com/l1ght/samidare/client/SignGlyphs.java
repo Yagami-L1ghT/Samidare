@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,48 +23,48 @@ import java.util.zip.ZipInputStream;
 final class SignGlyphs {
     private static final RenderType SURFACE = RenderType.entityCutout(ResourceLocation.withDefaultNamespace("textures/misc/white.png"));
     private static final float DEPTH = 1.15f / 16;
-    private static Map<Integer, Mask> masks = Map.of();
+    private static volatile GlyphPages masks = new GlyphPages();
     private static final Map<Integer, Mesh> MESHES = new LinkedHashMap<>(128, .75f, true) {
         @Override protected boolean removeEldestEntry(Map.Entry<Integer, Mesh> entry) { return size() > 1024; }
     };
 
     static void reload(ResourceManager resources) {
-        var result = new HashMap<Integer, Mask>();
+        var result = new GlyphPages();
         try {
             readHex(resources, result);
             readBitmap(resources, result);
         } catch (IOException exception) {
             com.mojang.logging.LogUtils.getLogger().warn("Could not load Minecraft glyphs for Samidare shop signs", exception);
         }
-        if (!result.containsKey((int)'?')) result.put((int)'?', new Mask(3, 5, new int[]{7, 1, 3, 0, 2}));
-        masks = Map.copyOf(result);
+        if (result.get('?') == null) result.put('?', 3, 5, new int[]{7, 1, 3, 0, 2});
+        masks = result;
         MESHES.clear();
     }
 
-    private static void readHex(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
+    private static void readHex(ResourceManager resources, GlyphPages result) throws IOException {
         var resource = resources.getResource(ResourceLocation.withDefaultNamespace("font/unifont.zip"));
         if (resource.isEmpty()) return;
         try (var zip = new ZipInputStream(resource.get().open())) {
             for (var entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
                 if (!entry.getName().endsWith(".hex")) continue;
                 var reader = new BufferedReader(new InputStreamReader(zip, StandardCharsets.US_ASCII));
+                int[] rows = new int[16];
                 for (String line; (line = reader.readLine()) != null;) {
                     int separator = line.indexOf(':');
                     if (separator < 4) continue;
-                    String pixels = line.substring(separator + 1);
-                    int stride = pixels.length() / 16;
-                    if (pixels.length() % 16 != 0 || stride < 2 || stride > 8) continue;
-                    int[] rows = new int[16];
+                    int length = line.length() - (separator + 1);
+                    int stride = length / 16;
+                    if (length % 16 != 0 || stride < 2 || stride > 8) continue;
                     for (int y = 0; y < rows.length; y++) {
-                        rows[y] = Integer.parseUnsignedInt(pixels, y * stride, (y + 1) * stride, 16);
+                        rows[y] = Integer.parseUnsignedInt(line, separator + 1 + y * stride, separator + 1 + (y + 1) * stride, 16);
                     }
-                    result.put(Integer.parseInt(line, 0, separator, 16), new Mask(stride * 4, 16, rows));
+                    result.put(Integer.parseInt(line, 0, separator, 16), stride * 4, 16, rows);
                 }
             }
         }
     }
 
-    private static void readBitmap(ResourceManager resources, Map<Integer, Mask> result) throws IOException {
+    private static void readBitmap(ResourceManager resources, GlyphPages result) throws IOException {
         var config = ResourceLocation.withDefaultNamespace("font/include/default.json");
         try (var reader = resources.openAsReader(config)) {
             for (var entry : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("providers")) {
@@ -90,7 +89,7 @@ final class SignGlyphs {
                                         rows[y] |= 1 << (width - 1 - x);
                                 }
                             }
-                            result.put(characters[col], new Mask(width, height, rows));
+                            result.put(characters[col], width, height, rows);
                         }
                     }
                 }
@@ -131,7 +130,7 @@ final class SignGlyphs {
     }
 
     private static Mesh mesh(int codepoint) {
-        Mask mask = masks.getOrDefault(codepoint, masks.get((int)'?'));
+        Mask mask = masks.lookup(codepoint);
         if (mask == null) return new Mesh(1, 1, List.of());
         int left = mask.width, right = -1, top = mask.height, bottom = -1;
         for (int y = 0; y < mask.height; y++) {
@@ -162,6 +161,56 @@ final class SignGlyphs {
         return new Mesh(right-left+1, bottom-top+1, List.copyOf(faces));
     }
 
+    // Reload-local, no strong references to the old atlas. Each occupied page indexes
+    // 256 Unicode scalars. Store exact row bits, including 24/32-bit resource-pack glyphs.
+    private static final class GlyphPages {
+        private static final int SHIFT = 15;
+        private static final int SIZE = 1 << SHIFT;
+        private final int[][] pages = new int[(Character.MAX_CODE_POINT + 1) >>> 8][];
+        private final ArrayList<byte[]> data = new ArrayList<>();
+        private int cursor = SIZE;
+
+        void put(int cp, int width, int height, int[] rows) {
+            if (!Character.isValidCodePoint(cp)) return;
+            int bytes = (width + 7) / 8;
+            if (cursor + 2 + height * bytes > SIZE) {
+                data.add(new byte[SIZE]);
+                cursor = 0;
+            }
+            int page = cp >>> 8;
+            if (pages[page] == null) pages[page] = new int[256];
+            int chunk = data.size() - 1;
+            pages[page][cp & 255] = (chunk << SHIFT) + cursor + 1;
+            byte[] block = data.get(chunk);
+            block[cursor++] = (byte) width;
+            block[cursor++] = (byte) height;
+            for (int y = 0; y < height; y++) {
+                for (int i = 0; i < bytes; i++) block[cursor++] = (byte)(rows[y] >>> (8 * i));
+            }
+        }
+
+        Mask lookup(int cp) {
+            Mask found = get(cp);
+            return found != null ? found : get('?');
+        }
+
+        Mask get(int cp) {
+            if (!Character.isValidCodePoint(cp)) return null;
+            int[] page = pages[cp >>> 8];
+            if (page == null || page[cp & 255] == 0) return null;
+            int index = page[cp & 255] - 1;
+            byte[] block = data.get(index >>> SHIFT);
+            int offset = index & (SIZE - 1);
+            int width = block[offset++], height = block[offset++];
+            int bytes = (width + 7) / 8;
+            int[] rows = new int[height];
+            for (int y = 0; y < height; y++) {
+                for (int i = 0; i < bytes; i++) rows[y] |= (block[offset++] & 255) << (8 * i);
+            }
+            return new Mask(width, height, rows);
+        }
+    }
+
     private record Mask(int width, int height, int[] rows) {
         boolean filled(int x, int y) {
             return x >= 0 && x < width && y >= 0 && y < height && ((rows[y] >>> (width - 1 - x)) & 1) == 1;
@@ -169,7 +218,7 @@ final class SignGlyphs {
     }
 
     static java.awt.image.BufferedImage stationGlyph(int codepoint) {
-        Mask mask = masks.getOrDefault(codepoint, masks.get((int)'?'));
+        Mask mask = masks.lookup(codepoint);
         if (mask == null || Character.isWhitespace(codepoint)) return null;
         int minX = mask.width, maxX = -1, minY = mask.height, maxY = -1;
         for (int y = 0; y < mask.height; y++) {

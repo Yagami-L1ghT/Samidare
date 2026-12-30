@@ -7,7 +7,7 @@ def compilerLib = configurations.create('sraAtlasCompilerLib') {
 dependencies.add(compilerLib.name, 'com.google.code.gson:gson:2.10.1')
 def compilerDir = layout.buildDirectory.dir('classes/sra-atlas')
 def compileAtlas = tasks.register('compileSraAtlasTool', JavaCompile) {
-    source file('tools/catalog/SraAtlas.java')
+    source files('tools/catalog/SraAtlas.java', 'tools/catalog/SraShell.java')
     classpath = compilerLib
     destinationDirectory.set(compilerDir)
     options.encoding = 'UTF-8'

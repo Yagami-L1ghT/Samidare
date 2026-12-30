@@ -16,11 +16,11 @@ Samidare is a Creative-mode building mod for **modern Japanese neighborhoods**. 
 
 **[Download Samidare](https://github.com/Yagami-L1ghT/Samidare/releases/latest)** · **[In-game views](#in-game-views)** · **[Blocks and scenes](#what-you-can-build)** · **[Placement and controls](#placement-and-controls)** · **[Install and build](#install-and-build)** · **[Performance](#sra)**
 
-## 0.1.8 · Samidare City
+## 0.1.9 · After School
 
-Buy a can of coffee with a Copper Offering Coin, ride the escalator upstairs, and switch on the sign above your ramen counter. This release adds **381 blocks** for apartments, shopping streets, offices and factory floors.
+Park two bicycles at one rack, prune a mature Yoshino cherry or open a classroom vent from the pane below. Four bicycles and four motorized two-wheelers are stationary props with seats. Craft a flip phone with a glass block, a copper ingot, an iron ingot and redstone dust. Select the star or press **G** to browse **143 tips** (145 with supported Create integration).
 
-[Changelog](CHANGELOG.md) · [Download 0.1.8](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.8) · Back up your world before upgrading. If you use LabPBR, update the pack too.
+[Changelog](CHANGELOG.md) · [Download 0.1.9](https://github.com/Yagami-L1ghT/Samidare/releases/tag/v0.1.9) · Back up your world first. Forge and NeoForge 1.20.1 have separate builds. Use the dedicated LabPBR pack for 26.1.
 
 ## In-game views
 

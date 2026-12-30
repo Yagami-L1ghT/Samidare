@@ -405,6 +405,7 @@ public final class SraAtlas {
         }
         for (String file : models) model(file,true);
         for (String file : geometry) writeGeometry(file);
+        SraShell.compile(root, out);
         var plan = new TreeMap<>(Map.of("format", 2, "heights", heights, "padding", padding,
                 "models", changed, "saved_pixels", saved));
         Files.writeString(output(MANIFEST), gson.toJson(plan) + "\n");

@@ -233,3 +233,32 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// These two retired OBJ sets have JSON cube replacements. Check the actual processed
+// models before omitting the authoring meshes, never other tram or shrine geometry.
+def noseDir = 'assets/samidare/models/block/tram/'
+def retiredNoses = ['shinkansen_s0_nose_z*.obj', 'shinkansen_n700s_nose_z*.obj']
+tasks.named('jar') {
+    def resources = tasks.named('processResources').get().destinationDir
+    def noses = fileTree(new File(resources, noseDir)) { include retiredNoses }
+    inputs.files(noses).withPropertyName('oldNoseSources').withPathSensitivity(PathSensitivity.RELATIVE)
+    retiredNoses.each { exclude noseDir + it }
+    exclude noseDir + 'shinkansen_nose.mtl'
+    doFirst {
+        def base = new File(resources, noseDir)
+        if (noses.isEmpty() && !new File(base, 'shinkansen_nose.mtl').exists()) return
+        if (noses.files.size() != 160) throw new GradleException('Unexpected shinkansen OBJ inventory')
+        if (noses.files.count { it.name.startsWith('shinkansen_s0_') } != 64 ||
+                noses.files.count { it.name.startsWith('shinkansen_n700s_') } != 96)
+            throw new GradleException('Unexpected model counts per retired train family')
+        def parser = new groovy.json.JsonSlurper()
+        noses.files.each { mesh ->
+            def name = mesh.name.replaceFirst(/\.obj$/, '.json')
+            def model = parser.parse(new File(base, name))
+            if (!(model.loader == 'neoforge:composite' && model.children) &&
+                    !(model.loader == null && model.elements == [] && !model.parent)) {
+                throw new GradleException('Missing cube replacement for ' + name)
+            }
+        }
+    }
+}
